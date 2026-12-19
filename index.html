@@ -4,9 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mobility Routine</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="theme-color" content="#1F4E79">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
 <style>
+/* Schriften liegen im Ordner fonts (SIL Open Font License, siehe fonts/OFL.txt). Geladen wird nur, was die Seite braucht. */
+@font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/barlow-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 /* Layout: eine Spalte, vier Reiter unten (Heute, Übungen, Workout, Selbsttest), Vollbild-Ansicht für die geführte Routine. */
 :root{
   --bg:#F2F4F3; --surface:#FFFFFF; --ink:#14201C; --muted:#5B6862; --line:#D9DFDC;
@@ -1656,6 +1669,7 @@ function settingsView(){
   html += '</div></div>';
   html += '<h3 class="sect sg">Daten</h3>';
   html += backupCard();
+  html += persistCard();
   html += '<p class="muted small" style="margin:0">Alle Daten liegen nur in diesem Browser auf diesem Gerät. Eine Sicherung schützt sie, falls der Browser-Speicher gelöscht wird.</p>';
   html += '<button class="ghost" data-act="introshow" style="width:100%">Einführung ansehen</button>';
   html += '<h3 class="sect sg">Über die App</h3>';
@@ -1673,18 +1687,8 @@ function backupObj(){
 }
 function backupJSON(){ return JSON.stringify(backupObj()); }
 function markExport(){ store.set("mob.lastExport", dayKey()); }
-var dlNs = null;
-try{ if(window.claude && claude.use){ claude.use("downloads").then(function(d){ dlNs = d; }, function(){}); } }catch(e){}
 function doDownload(){
   var fname = "Mobility-Sicherung-"+dayKey()+".json", data = JSON.stringify(backupObj(),null,1);
-  if(dlNs){
-    dlNs.save({filename:fname, data:data}).then(function(){ markExport(); bakMsg = "Sicherungsdatei gespeichert."; keepScroll(render); toast("Sicherung gespeichert"); }, function(err){
-      var c = err && err.code;
-      bakMsg = c==="declined" ? "Speichern abgebrochen." : c==="host_unavailable" ? "Diese App kann keine Dateien speichern. Nutze „Als Text kopieren“." : c==="rate_limited" ? "Bitte kurz warten und noch einmal versuchen." : "Die Datei konnte nicht gespeichert werden. Nutze „Als Text kopieren“.";
-      keepScroll(render);
-    });
-    return;
-  }
   try{
     var blob = new Blob([data],{type:"application/json"}), url = URL.createObjectURL(blob);
     var a = document.createElement("a"); a.href = url; a.download = fname; document.body.appendChild(a); a.click();
@@ -2104,6 +2108,11 @@ var introStep = 0, introOn = !store.get("mob.intro",false);
 if(introOn && (tests.length || allDoneKeys().length)){ introOn = false; store.set("mob.intro",true); }
 /* ---------- Versionshistorie ---------- */
 var CHANGELOG = [
+  {v:"5.0", d:"19. Dez. 2026", t:"Als App installierbar", items:[
+    "Du kannst die App in Firefox auf dem Startbildschirm installieren. Sie startet dann mit eigenem Symbol und ohne Browserleiste.",
+    "Sie läuft komplett offline. Schrift und Bildschirm-Anlassen kommen nicht mehr aus dem Internet.",
+    "Neue Versionen lädt die App im Hintergrund. Aktiv werden sie beim nächsten Öffnen, nie während einer Routine.",
+    "Unter Einstellungen, Daten siehst du, ob dauerhafter Speicher aktiv ist. Dann löscht der Browser deine Daten nicht von selbst."]},
   {v:"4.3", d:"17. Dez. 2026", t:"Zwei Schwerpunkte aus dem Selbsttest", items:[
     "Die zwei schwächsten Bereiche aus deinem letzten Selbsttest bekommen feste Zeit in Morgenroutine, Cool-down und Ruhetag-Einheit, bis 8 Min. pro Seite und Woche erreicht sind.",
     "Jeder neue Selbsttest legt sie neu fest. Bis zum ersten Test bleiben sie offen.",
@@ -2731,15 +2740,12 @@ function render(){
 function keepScroll(fn){ var y = window.scrollY; fn(); window.scrollTo(0,y); }
 
 /* ---------- Sprachansage ---------- */
-var tts = null;
-try{ if(window.claude && claude.use){ claude.use("tts").then(function(t){ tts = t; if(g){ renderGuide(); } }, function(){}); } }catch(e){}
-function canSpeak(){ return !!(tts || ("speechSynthesis" in window && window.SpeechSynthesisUtterance)); }
+function canSpeak(){ return !!("speechSynthesis" in window && window.SpeechSynthesisUtterance); }
 function say(text){
   if(!voiceOn) return;
-  try{ if(tts){ var pr = tts.speak(text,{language:"de"}); if(pr && pr.catch){ pr.catch(function(){}); } return; } }catch(e){}
   try{ if(window.speechSynthesis){ speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = "de-DE"; speechSynthesis.speak(u); } }catch(e){}
 }
-function sayStop(){ try{ if(tts && tts.stop){ tts.stop(); } }catch(e){} try{ if(window.speechSynthesis){ speechSynthesis.cancel(); } }catch(e){} }
+function sayStop(){ try{ if(window.speechSynthesis){ speechSynthesis.cancel(); } }catch(e){} }
 function amount(s){
   if(s.s){ if(s.s===60) return "eine Minute"; if(s.s%60===0) return (s.s/60===2?"zwei":s.s/60)+" Minuten"; return s.s+" Sekunden"; }
   return /Wechsel/.test(s.label) ? "" : s.r+" Wiederholungen";
@@ -3076,12 +3082,70 @@ render();
 renderIntro();
 renderWhatsNew();
 
-/* ---------- Nachladen: Schrift und Wach-Halten erst nach dem ersten Anzeigen ---------- */
+/* ---------- Offline und Updates (Service Worker, Datei sw.js) ---------- */
+/* Eine neue Version wartet im Hintergrund. Sie wird nur übernommen, wenn gerade nichts läuft:
+   beim Öffnen der App oder wenn sie aus dem Hintergrund zurückkommt. Nie während einer Routine
+   und nie mitten im Selbsttest. Danach lädt die Seite einmal neu. */
+var swReg = null, swReload = false;
+function appIdle(){
+  if(g) return false;
+  if(Object.keys(draft).length || Object.keys(vals).length) return false;
+  var it = document.getElementById("imptext"); if(it && it.value) return false;
+  return true;
+}
+function swApply(){
+  if(!swReg || !swReg.waiting || !navigator.serviceWorker.controller || !appIdle()) return;
+  swReload = true; swReg.waiting.postMessage("skipWaiting");
+}
+if("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost" || location.hostname==="127.0.0.1")){
+  navigator.serviceWorker.addEventListener("controllerchange", function(){ if(swReload){ swReload = false; location.reload(); } });
+  navigator.serviceWorker.register("sw.js").then(function(r){
+    swReg = r; swApply();
+  }, function(){});
+  document.addEventListener("visibilitychange", function(){
+    if(!swReg) return;
+    if(document.visibilityState==="visible"){ swApply(); try{ swReg.update().catch(function(){}); }catch(e){} }
+  });
+}
+
+/* ---------- Dauerhafter Speicher ---------- */
+/* Bittet den Browser, die Daten nicht von selbst zu löschen, wenn der Speicher knapp wird.
+   Beim ersten Start einmal automatisch, danach nur über den Knopf in den Einstellungen. */
+var persistState = "pending";
+function persistCard(){
+  var t = persistState==="yes" ? "Aktiv. Der Browser löscht deine Daten nicht von selbst, auch wenn der Speicher knapp wird."
+        : persistState==="no" ? "Nicht aktiv. Wird der Speicher knapp, darf der Browser die Daten löschen. Eine Sicherung schützt dich trotzdem."
+        : persistState==="na" ? "Dieser Browser kennt keinen dauerhaften Speicher. Mach regelmäßig eine Sicherung."
+        : "Wird geprüft …";
+  var h = '<div class="card"><div class="row between"><h3>Dauerhafter Speicher</h3><span class="small'+(persistState==="yes"?'':' muted')+'"><b>'+(persistState==="yes"?"Aktiv":persistState==="no"?"Aus":persistState==="na"?"Nicht verfügbar":"…")+'</b></span></div><p class="muted small" style="margin:4px 0 0">'+t+'</p>';
+  if(persistState==="no"){ h += '<button data-act="persist" style="width:100%;margin-top:10px">Dauerhaft speichern anfordern</button>'; }
+  return h + '</div>';
+}
+function persistShow(){ if(tab==="settings"){ keepScroll(render); } }
+function persistAsk(byHand){
+  try{
+    store.set("mob.persistAsked", true);
+    navigator.storage.persist().then(function(ok){
+      persistState = ok ? "yes" : "no"; persistShow();
+      if(byHand){ toast(ok ? "Dauerhafter Speicher ist aktiv" : "Der Browser hat abgelehnt"); }
+    }, function(){ persistState = "no"; persistShow(); });
+  }catch(e){ persistState = "na"; persistShow(); }
+}
+(function(){
+  try{
+    if(!(navigator.storage && navigator.storage.persisted && navigator.storage.persist)){ persistState = "na"; return; }
+    navigator.storage.persisted().then(function(p){
+      persistState = p ? "yes" : "no"; persistShow();
+      if(!p && !store.get("mob.persistAsked", false)){ persistAsk(false); }
+    }, function(){ persistState = "na"; persistShow(); });
+  }catch(e){ persistState = "na"; }
+})();
+
+/* ---------- Nachladen: Wach-Halten erst nach dem ersten Anzeigen ---------- */
 (function(){
   function later(fn){ if(window.requestIdleCallback){ requestIdleCallback(fn,{timeout:1500}); } else { setTimeout(fn,300); } }
   later(function(){
-    try{ var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap"; document.head.appendChild(l); }catch(e){}
-    try{ if(!window.NoSleep){ var sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/nosleep/0.12.0/NoSleep.min.js"; sc.async = true; document.head.appendChild(sc); } }catch(e){}
+    try{ if(!window.NoSleep){ var sc = document.createElement("script"); sc.src = "vendor/NoSleep.min.js"; sc.async = true; document.head.appendChild(sc); } }catch(e){}
   });
 })();
 </script>
