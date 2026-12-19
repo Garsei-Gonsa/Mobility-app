@@ -1,0 +1,201 @@
+/* js/views.js – Ansichten: Design, Heute, Workout, Übungen, Einstellungen, Einführung, „Was ist neu“, render. */
+
+/* ---------- Unterbereiche, Design, Einstellungen ---------- */
+var sub = store.get("mob.sub",{today:"heute", ex:"all", test:"test"});
+var theme = store.get("mob.theme","auto");
+var tstep = 0, exq = "", exreg = "", openMap = {};
+function op(k){ return ' data-k="'+k+'"'+(openMap[k]?' open':''); }
+document.addEventListener("toggle", function(ev){ var d = ev.target; if(d && d.tagName==="DETAILS" && d.getAttribute("data-k")){ openMap[d.getAttribute("data-k")] = d.open; } }, true);
+var toastT = null;
+function toast(msg){ var t = document.getElementById("toast"); if(!t) return; t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove("on"); }, 2200); }
+function applyTheme(){ var r = document.documentElement; if(theme==="auto"){ r.removeAttribute("data-theme"); } else { r.setAttribute("data-theme",theme); } }
+applyTheme();
+function subnav(key, opts, cur){
+  return '<div class="subnav" role="tablist">'+opts.map(function(o){ return '<button role="tab" data-act="sub" data-k="'+key+'" data-v="'+o[0]+'" aria-selected="'+(cur===o[0])+'">'+o[1]+'</button>'; }).join('')+'</div>';
+}
+function itemList(P,ctx){
+  var h = '<div class="ilist">';
+  P.items.forEach(function(it){
+    h += '<details class="itm"'+op((ctx||"x")+":"+it.ex)+'><summary><span class="nm">'+esc(EX[it.ex].name)+'</span><span class="meta"><span class="tag">'+lvIcon(it.lv)+' '+LVN[it.lv]+'</span> '+esc(it.dose)+'</span></summary><div class="ib">';
+    h += '<p class="small muted" style="margin:0">'+esc(it.why)+'</p>';
+    if(LV[it.ex]){ h += '<p class="small" style="margin:6px 0 0"><b>'+LVN[it.lv]+':</b> '+esc(LV[it.ex][it.lv])+'</p>'; }
+    h += lvlRow(it.ex,it.lv)+'</div></details>';
+  });
+  return h + '</div>';
+}
+var SHIELD = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg>';
+function streakLine(){
+  var si = streakInfo(), st = si.cur, key = dayKey(), cnt = weekCount(0), names = ["Mo","Di","Mi","Do","Fr","Sa","So"], dots = "";
+  weekDays(0).forEach(function(k,i){ var ok = anyDone(k), us = si.used.indexOf(k)>=0; dots += '<i class="'+(ok?'ok':us?'sh':pausedOn(k)?'pz':'')+(k===key?' now':'')+'"></i>'; });
+  return '<button class="streakline" data-act="sub" data-k="today" data-v="fort" aria-label="'+st+' '+(st===1?'Tag':'Tage')+' Streak, '+si.shields+' Streak-Schutz, Woche '+cnt+' von '+goal+'. Fortschritt anzeigen"><span class="flame'+(st?' on':'')+'">'+FLAME+'</span><b>'+st+'</b><span>'+(st===1?'Tag':'Tage')+'</span>'+(si.shields?'<span class="shc">'+SHIELD+si.shields+'</span>':'')+'<span class="wdots" aria-hidden="true">'+dots+'</span><span class="wk">'+cnt+'/'+goal+'</span></button>';
+}
+function todayView(){
+  buildDaily();
+  var key = dayKey(), wd = new Date().getDay(), cur = sub.today;
+  if(cur!=="fort"){ cur = "heute"; }
+  var html = subnav("today",[["heute","Heute"],["fort","Fortschritt"]],cur)+'<div class="stack">';
+  if(badgeMsg){ html += '<div class="card good"><b>Neues Abzeichen:</b> '+esc(badgeMsg)+'</div>'; badgeMsg = ""; }
+  if(cur==="fort"){
+    html += motivationCard() + pauseCard() + minutesCard();
+    var e = earnedIds();
+    var nextB = BADGES.filter(function(b){ return e.indexOf(b.id)<0; })[0];
+    html += '<details class="ex"'+op("badges")+'><summary><span><h3>Abzeichen</h3><span class="muted small">'+e.length+' von '+BADGES.length+' erreicht'+(nextB?' · Nächstes: '+esc(nextB.n):'')+'</span></span></summary><div class="body"><div class="badges">';
+    BADGES.forEach(function(b){ var ok = e.indexOf(b.id)>=0; html += '<div class="badge'+(ok?' on':'')+'"><span class="bi" aria-hidden="true">'+(ok?'★':'☆')+'</span><div><b>'+esc(b.n)+'</b><span class="small muted">'+esc(b.d)+'</span></div></div>'; });
+    html += '</div></div></details><p class="muted small" style="margin:0">Insgesamt '+totalRoutines()+' Routinen geschafft.</p>';
+    return html + '</div>';
+  }
+  var pick = heroPick();
+  html += resumeCard();
+  var rs = getResume(), same = rs && (pick.kind==="cool" ? rs.g.key==="C" : rs.g.p===pick.p);
+  if(same){ /* die Fortsetzen-Karte ersetzt die Empfehlung */ }
+  else if(pick.p){ html += bigCard(pick.p, pick.eye, pick.title); }
+  else { html += infoHero(pick); }
+  html += testDueCard();
+  html += checkCard();
+  html += moreList(pick);
+  return html + '</div>';
+}
+function wodView(){
+  var res = buildWod(), P = res.prog, wk = res.wk;
+  var html = subnav("wod",[["w","Warm-up"],["c","Cool-down"]],wod.mode)+'<div class="stack">';
+  html += '<div class="card"><div class="row between"><h3>Dauer</h3><div class="seg three tight">';
+  MINS.forEach(function(m){ html += '<button data-act="wmin" data-v="'+m+'" aria-pressed="'+(wodMin()===m)+'">'+m+' Min.</button>'; });
+  html += '</div></div>';
+  html += '<div class="row between" style="margin-top:14px"><h3>Was kommt im Workout dran?</h3>'+(wod.mv.length?'<button class="small ghost" data-act="wclear">Alle entfernen</button>':'')+'</div>';
+  if(wod.mv.length){
+    html += '<p class="small muted" style="margin:6px 0 6px">'+wod.mv.length+' ausgewählt, zum Entfernen antippen</p><div class="chips" id="wsel">';
+    wod.mv.forEach(function(id){ html += '<button class="chip" data-act="wmv" data-v="'+id+'" aria-label="'+esc(MV[id].n)+' entfernen">'+esc(MV[id].n)+' <span aria-hidden="true">×</span></button>'; });
+    html += '</div>';
+  }
+  html += '<label class="vh" for="wsearch">Übung suchen</label><input type="search" id="wsearch" placeholder="'+(wod.mv.length?'Weitere Übung suchen':'Suchen, z. B. Snatch, Klimmzug, Rudern')+'" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" value="'+esc(wq)+'" style="margin-top:10px">';
+  html += '<div id="wsugg" class="suggs">'+suggHtml()+'</div>';
+  if(!wod.mv.length){ html += '<p class="small muted" style="margin:8px 0 0">'+MOVES.length+' Übungen von crossfit.com, Suche auf Englisch oder Deutsch.</p>'; }
+  html += '</div>';
+  if(!wod.mv.length){
+    html += '<div class="card"><p class="muted" style="margin:0">Such oben die Übungen aus dem heutigen Workout. Dann erscheint hier dein '+(wod.mode==="w"?"Warm-up":"Cool-down")+'.</p></div>';
+  } else if(!P.items.length){
+    html += '<div class="card"><p class="muted" style="margin:0">Für diese Auswahl gibt es keine passende Übung. Wähle mehr Übungen oder eine längere Dauer.</p></div>';
+  } else {
+    html += '<div class="card"><div class="row between"><h3>Dein '+esc(P.name)+'</h3><span class="tag">ca. '+P.min+' Min.</span></div><div style="margin-top:10px">'+placeToggle("W")+'</div>'+itemList(P,"W"+wod.mode);
+    html += '<button class="primary big-btn" data-act="start" data-p="W">'+esc(P.name)+' starten</button></div>';
+  }
+  var wl = Object.keys(wk.w).sort(function(a,b){ return wk.w[b]-wk.w[a]; });
+  html += '<details class="ex"'+op("weak")+'><summary><span><h3>Deine Schwachstellen</h3><span class="muted small">'+(!wk.test?'Noch kein Selbsttest':(wl.length?wl.length+' Bereiche bekommen mehr Gewicht':'Alles ab Stufe 4'))+'</span></span></summary><div class="body">';
+  if(!wk.test){ html += '<p class="muted small" style="margin:10px 0 0">Mach den Selbsttest, damit deine Schwachstellen mitzählen.</p>'; }
+  else if(wl.length){ html += '<p class="muted small" style="margin:10px 0 8px">Aus dem Selbsttest vom '+esc(fmt(wk.test.date))+'.</p><div class="chips">'+wl.map(function(r){ return '<span class="tag '+scCls(wk.sc[r])+'">'+esc(REG[r])+': '+RAMP[wk.sc[r]]+'</span>'; }).join('')+'</div>'; }
+  else { html += '<p class="muted small" style="margin:10px 0 0">Selbsttest vom '+esc(fmt(wk.test.date))+': alles ab Stufe 4.</p>'; }
+  html += '</div></details>';
+  return html + '</div>';
+}
+function exMatches(id){
+  var mm = META[id] && META[id].m; if(mm==="x") mm = "w"; if(mm==="s" && (sub.ex==="w" || sub.ex==="c")) return false;
+  if(sub.ex==="w" && mm==="c") return false;
+  if(sub.ex==="c" && mm==="w") return false;
+  if(exreg && !((META[id].r[exreg]||0)>=0.5)) return false;
+  if(exq.trim()){ var e = EX[id], hay = normS(e.name+" "+e.area), toks = exq.toLowerCase().split(/\s+/).map(normS).filter(Boolean); if(!toks.every(function(t){ return hay.indexOf(t)>=0; })) return false; }
+  return true;
+}
+function exCard(id,wk){
+  var e = EX[id], mm = META[id]&&META[id].m; if(mm==="x") mm = "w"; var tags = mm==="s" ? '<span class="tag">Kraft</span>' : (mm&&mm!=="c"?'<span class="tag">Warm-up</span>':'')+(mm&&mm!=="w"?'<span class="tag">Cool-down</span>':'');
+  var fr = FIG[id] ? FIG[id][FIG[id].length-1] : null;
+  var html = '<details class="ex exrow"'+op("ex:"+id)+'><summary><span class="thumb" aria-hidden="true">'+(fr?fig(fr.p):'')+'</span><span class="exm"><h3>'+esc(e.name)+'</h3><span class="muted small">'+esc(e.area)+'</span><span class="etags">'+tags+'</span></span></summary><div class="body">';
+  html += figsHtml(id);
+  html += '<h3 style="margin-top:14px">Startposition</h3><p style="margin:6px 0 0">'+esc(e.start)+'</p>';
+  html += '<h3 style="margin-top:14px">Ausführung</h3><ol class="plain">'+e.how.map(function(h){ return '<li>'+esc(h)+'</li>'; }).join('')+'</ol>';
+  if(e.side){ html += '<p class="muted small" style="margin:8px 0 0">Seitenangabe: Links = '+esc(e.side[0])+'. Rechts = '+esc(e.side[1])+'.</p>'; }
+  html += '<h3 style="margin-top:14px">Das solltest du spüren</h3><p style="margin:6px 0 0">'+esc(e.feel)+'</p>';
+  html += '<div class="note"><b>Typischer Fehler:</b> '+esc(e.mistake)+'</div>';
+  if(HOMENOTE[id]){ html += '<p class="small" style="margin:10px 0 0"><b>'+esc(HOMENOTE[id])+'</b></p>'; }
+  if(EQ[id]){ html += '<p class="small muted" style="margin:10px 0 0">Braucht '+(EQ[id]==="bb"?'eine Langhantel':EQ[id]==="roll"?'eine Faszienrolle':'eine Klimmzugstange')+' und kommt deshalb in Routinen für Zuhause nicht vor.</p>'; }
+  if(LV[id]){ var cl = levelOf(id,wk); html += '<h3 style="margin-top:14px">Stufen</h3><ul class="plain" style="margin-top:6px">'+[0,1,2,3,4].map(function(v){ return '<li'+(v===cl?' style="font-weight:600"':'')+'><b>'+lvIcon(v)+' '+LVN[v]+':</b> '+esc(LV[id][v])+'</li>'; }).join('')+'</ul><div style="margin-top:6px">'+lvlRow(id,cl)+'</div>'; }
+  html += '<p style="margin:14px 0 0"><a class="btn primary" href="'+yt(e.q)+'" target="_blank" rel="noopener noreferrer">Video auf YouTube ansehen</a></p></div></details>';
+  return html;
+}
+function exListHtml(){
+  var wk = weakness(), ids = ORDM.concat(["carhip","carshoulder","carspine","carankle","rdl"]).filter(exMatches);
+  if(!ids.length) return '<p class="muted">Keine Übung passt zu Suche und Filter.</p>';
+  return '<p class="muted small" style="margin:0">'+ids.length+' Übungen</p>'+ids.map(function(id){ return exCard(id,wk); }).join('');
+}
+function exView(){
+  var html = subnav("ex",[["all","Alle"],["w","Warm-up"],["c","Cool-down"]],sub.ex)+'<div class="stack">';
+  html += '<div><label class="vh" for="exsearch">Übung suchen</label><input type="search" id="exsearch" placeholder="Übung oder Bereich suchen" autocomplete="off" value="'+esc(exq)+'">';
+  html += '<div class="chips scrollx" style="margin-top:10px"><button class="chip" data-act="exreg" data-v="" aria-pressed="'+(!exreg)+'">Alle Bereiche</button>';
+  for(var r in REG){ html += '<button class="chip" data-act="exreg" data-v="'+r+'" aria-pressed="'+(exreg===r)+'">'+esc(REG[r])+'</button>'; }
+  html += '</div></div><div id="exlist" class="stack">'+exListHtml()+'</div>';
+  return html + '</div>';
+}
+function settingsView(){
+  var html = '<div class="stack">';
+  html += '<h3 class="sect sg">Training</h3>';
+  html += '<div class="card"><div class="row between"><div><h3>Wochenziel</h3><span class="muted small">Tage pro Woche mit einer Routine</span></div><span class="row" style="gap:6px"><button class="small ghost" data-act="goal" data-v="-1" aria-label="Wochenziel verringern"'+(goal<=2?' disabled':'')+'>−</button><b style="min-width:2ch;text-align:center">'+goal+'</b><button class="small ghost" data-act="goal" data-v="1" aria-label="Wochenziel erhöhen"'+(goal>=7?' disabled':'')+'>+</button></span></div></div>';
+  html += focusCard();
+  html += '<div class="card"><h3>Ansagen</h3><p class="muted small" style="margin:4px 0 10px">'+(canSpeak()?'Zeit: Dauer und Seitenwechsel. Ohne Hinschauen: zusätzlich Übung, Merksatz, Anspannen und Atmung, mit 15 Sek. zwischen den Übungen.':'Auf diesem Gerät nicht verfügbar.')+'</p><div class="seg three">';
+  ["off","time","eyes"].forEach(function(m){ html += '<button data-act="vmset" data-v="'+m+'" aria-pressed="'+(vmode()===m)+'"'+(canSpeak()?'':' disabled')+'>'+VMN[m]+'</button>'; });
+  html += '</div></div>';
+  html += '<h3 class="sect sg">Anzeige</h3>';
+  html += '<div class="card"><h3>Design</h3><p class="muted small" style="margin:4px 0 10px">Automatisch folgt der Einstellung deines Geräts.</p><div class="seg three">';
+  [["auto","Automatisch"],["light","Hell"],["dark","Dunkel"]].forEach(function(o){ html += '<button data-act="theme" data-v="'+o[0]+'" aria-pressed="'+(theme===o[0])+'">'+o[1]+'</button>'; });
+  html += '</div></div>';
+  html += '<h3 class="sect sg">Daten</h3>';
+  html += backupCard();
+  html += persistCard();
+  html += '<p class="muted small" style="margin:0">Alle Daten liegen nur in diesem Browser auf diesem Gerät. Eine Sicherung schützt sie, falls der Browser-Speicher gelöscht wird.</p>';
+  html += '<button class="ghost" data-act="introshow" style="width:100%">Einführung ansehen</button>';
+  html += '<h3 class="sect sg">Über die App</h3>';
+  html += '<button class="card mini" data-act="changes"><span class="mt"><b>Was ist neu</b><br><span class="small muted">Version '+esc(APPVER)+' vom '+esc(CHANGELOG[0].d)+' · alle Versionen und Änderungen</span></span><span class="chev" aria-hidden="true" style="font-size:24px;color:var(--muted)">›</span></button>';
+  html += '<h3 class="sect sg">Regeln</h3>';
+  html += '<div class="card"><h3>So zählt die Streak</h3><ul class="plain muted small" style="margin-top:6px"><li>Eine Routine zählt nur, wenn alle Übungen bis zum Ende laufen. Überspringen macht sie ungültig.</li><li>Montag bis Freitag muss jeden Tag eine Routine gemacht werden. Samstag und Sonntag unterbrechen die Streak nicht.</li><li>Jedes erreichte Wochenziel bringt einen Streak-Schutz, du kannst höchstens 2 sammeln. Verpasst du einen Werktag, rettet ein Schutz die Streak automatisch.</li><li>Für Ferien und Krankheit trägst du unter Heute, Fortschritt eine Streak-Pause ein, auch im Voraus oder nachträglich. Diese Tage unterbrechen die Streak nicht.</li><li>Die Übungen wechseln täglich und richten sich nach deinen Schwachstellen aus dem Selbsttest.</li><li>Abzeichen für Verbesserungen im Selbsttest gibt es nur, wenn zwischen zwei Tests mindestens 3 Wochen liegen.</li></ul></div>';
+  return html + '</div>';
+}
+
+/* ---------- Einführung beim ersten Start ---------- */
+var INTRO = [
+  {t:"Willkommen", b:"Die App stellt dir jeden Tag eine kurze Mobility-Routine zusammen, passend zu deinen Schwachstellen und deinem Workout."},
+  {t:"1. Selbsttest", b:"11 kurze Tests, etwa 10 Minuten. Sie zeigen für jeden Bereich eine Stufe von 1 bis 5. Die zwei schwächsten werden deine Schwerpunkte. Wiederhole ihn alle 4 Wochen."},
+  {t:"2. Jeden Tag", b:"Morgens die Morgenroutine (7 Min.) oder die Kurzversion (3 Min.). Vor und nach dem WOD: Warm-up und Cool-down unter Workout. In der Box 2-mal pro Woche: Kraft in der Dehnung. Für gezielten Fortschritt: ein 6-Wochen-Programm unter Programme."},
+  {t:"3. Dranbleiben", b:"Jede vollständig durchlaufene Routine zählt für Streak und Wochenziel. Am Wochenende und in einer Streak-Pause kannst du die Streak nicht verlieren."}
+];
+var introStep = 0, introOn = !store.get("mob.intro",false);
+if(introOn && (tests.length || allDoneKeys().length)){ introOn = false; store.set("mob.intro",true); }
+
+/* ---------- Versionshistorie ---------- */
+var verSeen = store.get("mob.ver", null);
+if(introOn && !verSeen){ verSeen = APPVER; store.set("mob.ver", APPVER); }
+function verList(entries, max){
+  return entries.map(function(c){ return '<div class="vrow"><div class="row between"><h3>Version '+esc(c.v)+' · '+esc(c.t)+'</h3><span class="muted small">'+esc(c.d)+'</span></div><ul class="plain small" style="margin-top:6px">'+c.items.slice(0,max||99).map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></div>'; }).join('');
+}
+function changesView(){
+  return '<div class="stack"><button class="small ghost" data-act="settings" style="align-self:flex-start">‹ Einstellungen</button><div class="card vcard">'+verList(CHANGELOG)+'</div></div>';
+}
+function newSince(v){ var out = []; for(var i=0;i<CHANGELOG.length;i++){ if(CHANGELOG[i].v===v) break; out.push(CHANGELOG[i]); } return out.slice(0,3); }
+function renderWhatsNew(){
+  var el = document.getElementById("whatsnew"); if(!el) return;
+  if(introOn || verSeen===APPVER){ el.hidden = true; el.innerHTML = ""; return; }
+  var list = newSince(verSeen);
+  el.hidden = false;
+  el.innerHTML = '<div class="introbox" role="dialog" aria-modal="true" aria-labelledby="wnT"><p class="eyebrow" style="margin:0">Update</p><h2 id="wnT" style="margin:4px 0 8px">Was ist neu</h2><div class="wnlist">'+verList(list)+'</div><div class="ctrl two" style="margin-top:16px"><button data-act="wnall">Alle Versionen</button><button class="primary" data-act="wnclose">Alles klar</button></div></div>';
+}
+function seeVer(){ verSeen = APPVER; store.set("mob.ver", APPVER); renderWhatsNew(); }
+function renderIntro(){
+  var el = document.getElementById("intro"); if(!el) return;
+  if(!introOn){ el.hidden = true; el.innerHTML = ""; return; }
+  var it = INTRO[introStep], last = introStep===INTRO.length-1;
+  el.hidden = false;
+  el.innerHTML = '<div class="introbox" role="dialog" aria-modal="true" aria-labelledby="introT"><p class="eyebrow" style="margin:0">'+(introStep+1)+' von '+INTRO.length+'</p><h2 id="introT" style="margin:4px 0 8px">'+esc(it.t)+'</h2><p style="margin:0">'+esc(it.b)+'</p><div class="ctrl two" style="margin-top:18px"><button data-act="introskip">'+(introStep>0?'Zurück':'Überspringen')+'</button><button class="primary" data-act="'+(last?'introdone':'intronext')+'">'+(last?(tests.length?'Los geht\'s':'Selbsttest starten'):'Weiter')+'</button></div></div>';
+}
+
+/* ---------- Render ---------- */
+function render(){
+  var now = new Date();
+  document.getElementById("dateline").textContent = DAYS[now.getDay()]+", "+fmt(dayKey(now));
+  var titles = {today:"Mobility Routine", ex:"Übungen", wod:"Workout", test:"Selbsttest", settings:"Einstellungen", plans:"Programme", changes:"Was ist neu"};
+  document.getElementById("title").textContent = titles[tab];
+  document.getElementById("app").setAttribute("data-tab",tab);
+  document.getElementById("hdrx").innerHTML = tab==="today" ? streakLine() : "";
+  var v = document.getElementById("view");
+  v.innerHTML = tab==="today" ? todayView() : tab==="ex" ? exView() : tab==="wod" ? wodView() : tab==="settings" ? settingsView() : tab==="changes" ? changesView() : tab==="plans" ? plansView() : testView();
+  var gb = document.getElementById("gear"); if(gb){ if(tab==="settings"||tab==="changes"){ gb.setAttribute("aria-current","page"); } else { gb.removeAttribute("aria-current"); } }
+  var bs = document.querySelectorAll("#tabs button");
+  for(var i=0;i<bs.length;i++){ if(bs[i].getAttribute("data-tab")===tab){ bs[i].setAttribute("aria-current","page"); } else { bs[i].removeAttribute("aria-current"); } }
+}
+function keepScroll(fn){ var y = window.scrollY; fn(); window.scrollTo(0,y); }

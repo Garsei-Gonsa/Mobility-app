@@ -1,0 +1,95 @@
+/* data/changelog.js – Versionshistorie für „Was ist neu“. APPVER = oberster Eintrag, gleich VERSION in sw.js. */
+
+/* ---------- Versionshistorie ---------- */
+var CHANGELOG = [
+  {v:"5.1", d:"19. Dez. 2026", t:"Umbau im Hintergrund", items:[
+    "Der Code der App ist jetzt auf mehrere Dateien verteilt. Das macht neue Funktionen leichter.",
+    "Für dich ändert sich nichts: Aussehen, Routinen und deine Daten bleiben gleich."]},
+  {v:"5.0", d:"19. Dez. 2026", t:"Als App installierbar", items:[
+    "Du kannst die App in Firefox auf dem Startbildschirm installieren. Sie startet dann mit eigenem Symbol und ohne Browserleiste.",
+    "Sie läuft komplett offline. Schrift und Bildschirm-Anlassen kommen nicht mehr aus dem Internet.",
+    "Neue Versionen lädt die App im Hintergrund. Aktiv werden sie beim nächsten Öffnen, nie während einer Routine.",
+    "Unter Einstellungen, Daten siehst du, ob dauerhafter Speicher aktiv ist. Dann löscht der Browser deine Daten nicht von selbst."]},
+  {v:"4.3", d:"17. Dez. 2026", t:"Zwei Schwerpunkte aus dem Selbsttest", items:[
+    "Die zwei schwächsten Bereiche aus deinem letzten Selbsttest bekommen feste Zeit in Morgenroutine, Cool-down und Ruhetag-Einheit, bis 8 Min. pro Seite und Woche erreicht sind.",
+    "Jeder neue Selbsttest legt sie neu fest. Bis zum ersten Test bleiben sie offen.",
+    "In den Einstellungen kannst du sie ändern. Das gilt bis zum nächsten Selbsttest.",
+    "Dehnungen für beide Seiten gleichzeitig kommen öfter dran, und Bereiche mit wenig Zeit rücken schneller nach. Die Routinen werden dadurch nicht länger."]},
+  {v:"4.2", d:"17. Dez. 2026", t:"Mehr für die hintere Kette", items:[
+    "Schwerpunkt: Morgenroutine und Cool-down enthalten feste Haltezeit für die hintere Kette, bis 10 Min. pro Seite und Woche erreicht sind. Änderbar in den Einstellungen. Dehnminuten zählen jetzt pro Seite.",
+    "Neu: Kraft in der Dehnung. 4 Sätze langsame RDLs in der Box, 2-mal pro Woche, ca. 5 Min.",
+    "Nach dem Warm-up schlägt „Heute“ jetzt den Cool-down vor. Beide haben eine eigene Dauer.",
+    "Unterbrochene Routinen kannst du am selben Tag fortsetzen. Der Timer läuft richtig weiter, wenn das Handy die App kurz anhält.",
+    "Streak-Pause für Ferien und Krankheit, bewegte Figuren im Ablauf und größere Kreise auf der Körperkarte."]},
+  {v:"4.1", d:"17. Dez. 2026", t:"Kürzerer Selbsttest", items:[
+    "13 Bewertungen in 11 Schritten statt 15 Tests: Thomas-Test liest Hüftbeuger und Oberschenkel vorn zugleich ab, der 90/90-Sitz Hüftrotation und Gesäß.",
+    "Couch Stretch, Ferse zum Gesäß, Figur 4 im Sitzen und Wand-Reach als eigene Tests entfallen; der Overhead Squat prüft die Arme über Kopf mit.",
+    "„Was ist heute steif?“ nur noch mit der Körperkarte, ohne die zusätzlichen Auswahlknöpfe."]},
+  {v:"4.0", d:"17. Dez. 2026", t:"Entschlackt", items:[
+    "Heute zeigt nur noch eine Empfehlung: morgens die Morgenroutine, danach das, was gerade passt (Programm-Einheit, Kurzversion, WOD oder „erledigt“).",
+    "Alles Weitere findest du unter „Mehr“ auf der Startseite.",
+    "Ein Schalter Zuhause/Box gilt jetzt für die ganze App.",
+    "Entfernt: Eigene Routinen, Squat-Videos, Favoriten und gesperrte Übungen.",
+    "Aufgeräumter Code: kleiner und schneller geladen, ohne sichtbare Änderungen."]},
+  {v:"3.6", d:"17. Dez. 2026", t:"4 neue Körperbereiche", items:[
+    "Neue Bereiche: Unterer Rücken, Gesäß, Oberschenkel vorn und Knie, Nacken – im Check-in, in der Körperkarte, bei den Dehnminuten und in den Workouts.",
+    "12 neue Übungen, u. a. Knie zur Brust, Becken kippen, Sphinx, Nacken-Seitdehnung, Figur 4 im Sitzen, Hydrant, Fersensitz und Reverse Nordic.",
+    "4 neue Selbsttests: Seitneigung im Stand, Nackenrotation, Figur 4 im Sitzen, Ferse zum Gesäß.",
+    "4 neue 6-Wochen-Programme für die neuen Bereiche.",
+    "Im Check-in gewählte Bereiche bekommen jetzt mehr passende Übungen (im Schnitt 2 bis 3)."]},
+  {v:"3.5", d:"16. Dez. 2026", t:"Flexible Atemübung", items:[
+    "Die Atemübung am Ende dauert zwischen 1 und 2 Minuten, je nachdem, wie viel Zeit in der Routine übrig ist.",
+    "Die Dauer wird in 10-Sekunden-Schritten angepasst, zum Beispiel 1:30 Min."]},
+  {v:"3.4", d:"16. Dez. 2026", t:"Längere Atemübung", items:[
+    "Die Atemübung am Ende dauert 2 Minuten, wenn die Routine 10 Minuten oder länger ist (Ruhetag-Einheit, Cool-down ab 10 Min.).",
+    "Beim kurzen Cool-down mit 5 Minuten bleibt es bei 1 Minute."]},
+  {v:"3.3", d:"16. Dez. 2026", t:"5 Stufen", items:[
+    "Jede Übung hat jetzt 5 Stufen statt 3. Deine bisherigen Stufen wurden übernommen (Leicht = Stufe 2, Mittel = 3, Schwer = 4).",
+    "Der Selbsttest bewertet jeden Test in 5 Stufen statt Rot, Gelb, Grün, mit genaueren Kriterien (z. B. Knee-to-Wall in cm).",
+    "Alte Testergebnisse wurden umgerechnet: Rot = Stufe 1, Gelb = Stufe 3, Grün = Stufe 4.",
+    "Die Stufe der Übungen folgt direkt deiner Teststufe im jeweiligen Bereich; Anspannen in der Endposition gibt es ab Stufe 4."]},
+  {v:"3.2", d:"16. Dez. 2026", t:"15 neue Übungen", items:[
+    "Hüfte und Adduktoren: Frosch-Dehnung, Adduktoren-Wippen, Copenhagen Plank, Echse.",
+    "Schulter: Boden-Engel, Bauchlage-Schwimmer, Band-Außenrotation.",
+    "Sprunggelenk und Knie: Schienbein-Heben, Fersen absenken an der Stufe, Knie-über-Zeh Split Squat.",
+    "Rücken und Handgelenke: Jefferson Curl, Offenes Buch, Handballen-Lift-offs; neu mit Faszienrolle (nur Box): Brustwirbelsäule über die Rolle, Oberschenkel vorn ausrollen.",
+    "Mehr Abwechslung: Übungen der letzten 3 Tage werden seltener vorgeschlagen."]},
+  {v:"3.1", d:"16. Dez. 2026", t:"Versionshistorie", items:[
+    "Neu: Seite „Was ist neu“ mit allen Versionen, erreichbar über die Einstellungen.",
+    "Nach jedem Update zeigt die App einmal kurz, was sich geändert hat."]},
+  {v:"3.0", d:"16. Dez. 2026", t:"Neues Design", items:[
+    "Routine: Strichmännchen immer sichtbar, Zeit-Ring um den Timer, Vorschau auf die nächste Übung, Fortschritt pro Übung.",
+    "Heute: eine Karte „Heute dran“, Streak als Zeile im Kopf, Ort Zuhause/Box als kleiner Umschalter.",
+    "Streak-Schutz: Jedes erreichte Wochenziel bringt einen Schutz (höchstens 2), er rettet einen verpassten Werktag.",
+    "Übungsliste mit Mini-Figuren, Favoriten stehen oben.",
+    "Selbsttest mit Figur zu jedem Test, Stufen mit Balken-Symbol, Einstellungen in Gruppen."]},
+  {v:"2.3", d:"16. Dez. 2026", t:"Lob und Abzeichen", items:[
+    "Erfolgs-Bildschirm mit Lob, Konfetti und Statistik nach jeder Routine.",
+    "20 neue Abzeichen, insgesamt 36.",
+    "10 Sekunden Vorbereitung auch vor der ersten Übung.",
+    "Knöpfe unten rechts werden nicht mehr vom Ton-Knopf verdeckt."]},
+  {v:"2.2", d:"12. Dez. 2026", t:"Zuhause und Box", items:[
+    "Umschalter Zuhause/Box: Zuhause nur Übungen ohne Gym-Ausrüstung und ohne freie Wand.",
+    "Neue Ersatzübungen für Zuhause, etwa Dehnung am Türrahmen.",
+    "10 Sekunden Pause bei jedem Übungs- und Seitenwechsel, ohne Hinschauen 15 Sekunden."]},
+  {v:"2.1", d:"12. Dez. 2026", t:"Großes Funktions-Update", items:[
+    "Morgenroutine, Kurzversion und Ruhetag-Einheit wechseln täglich.",
+    "Check-in „Was ist heute steif?“, eigene Routinen, Favoriten und gesperrte Übungen.",
+    "16 Programme über 6 Wochen.",
+    "Gelenkkreise, Anspannen in der Endposition und Atem-Abschluss.",
+    "Modus „Ohne Hinschauen“ mit Sprachansagen, Dehnminuten pro Bereich, Einführung beim ersten Start."]},
+  {v:"2.0", d:"Dez. 2026", t:"Dranbleiben", items:[
+    "Streak, Wochenziel und Abzeichen.",
+    "Eine Routine zählt nur, wenn alle Übungen bis zum Ende laufen.",
+    "Helles und dunkles Design, Einstellungen-Seite.",
+    "Sicherung als Datei oder Text, schnelleres Laden."]},
+  {v:"1.1", d:"Dez. 2026", t:"Workout und Selbsttest", items:[
+    "Warm-up und Cool-down passend zum WOD, Suche über die Übungen von crossfit.com.",
+    "Selbsttest mit 11 Tests für den ganzen Körper.",
+    "3 Stufen pro Übung und mehr Dehnungen."]},
+  {v:"1.0", d:"Dez. 2026", t:"Erste Version", items:[
+    "Geführte Routinen mit Timer und Seitenwechsel-Ansage.",
+    "Übungen mit Beschreibung, Strichfiguren und Video-Link.",
+    "Bildschirm bleibt während der Routine an."]}
+];
+var APPVER = CHANGELOG[0].v;

@@ -1,0 +1,64 @@
+/* js/backup.js – Sicherung als Datei oder Text und Einlesen (backupObj, mergeBackup). Format nicht ändern, alte Sicherungen müssen einlesbar bleiben. */
+
+/* ---------- Sicherung: Export und Import ---------- */
+var bakMsg = "", bakText = "";
+function backupObj(){
+  return {app:"mobility-routine", v:2, created:new Date().toISOString(),
+    data:{done:done, tests:tests, lvl:lvlOv, goal:goal, voice:voiceOn, theme:theme, badges:seenBadges, log:mlog, prog:prog, progHist:progHist, eyes:eyesFree, pause:pauses, focusMan:focusMan}};
+}
+function backupJSON(){ return JSON.stringify(backupObj()); }
+function markExport(){ store.set("mob.lastExport", dayKey()); }
+function doDownload(){
+  var fname = "Mobility-Sicherung-"+dayKey()+".json", data = JSON.stringify(backupObj(),null,1);
+  try{
+    var blob = new Blob([data],{type:"application/json"}), url = URL.createObjectURL(blob);
+    var a = document.createElement("a"); a.href = url; a.download = fname; document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 1500);
+    markExport(); bakMsg = "Sicherungsdatei erstellt. Falls kein Download erscheint, nutze „Als Text kopieren“.";
+  }catch(e){ bakMsg = "Download hat nicht geklappt. Nutze „Als Text kopieren“."; }
+  keepScroll(render);
+}
+function doCopy(){
+  var txt = backupJSON();
+  function fallback(){ bakText = txt; bakMsg = "Kopieren ging nicht automatisch. Markiere den Text unten und kopiere ihn selbst."; keepScroll(render); var ta = document.getElementById("baktext"); if(ta){ ta.focus(); ta.select(); } }
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ markExport(); bakText = ""; bakMsg = "Sicherung kopiert. Füge sie z. B. in eine Notiz oder E-Mail an dich ein."; keepScroll(render); toast("Sicherung kopiert"); }, fallback);
+    } else { fallback(); }
+  }catch(e){ fallback(); }
+  markExport();
+}
+function mergeBackup(raw){
+  var obj;
+  try{ obj = JSON.parse(String(raw).trim()); }catch(e){ return "Das ist keine gültige Sicherung. Bitte den ganzen Text einfügen."; }
+  if(!obj || obj.app!=="mobility-routine" || !obj.data){ return "Diese Datei ist keine Sicherung der Mobility-App."; }
+  var d = obj.data, nDays = 0, nTests = 0, nLv = 0;
+  if(d.done && typeof d.done==="object"){
+    for(var k in d.done){ if(!/^\d{4}-\d{2}-\d{2}$/.test(k)) continue; var src = d.done[k]||{}; var had = anyDone(k); done[k] = done[k]||{}; for(var p in src){ if(src[p]===true){ done[k][p] = true; } } if(!had && anyDone(k)) nDays++; }
+    store.set("mob.done",done);
+  }
+  if(Array.isArray(d.tests)){
+    var ids = {}; tests.forEach(function(t){ ids[t.id] = 1; });
+    d.tests.forEach(function(t){ if(t && t.id && t.date && t.scores && !ids[t.id]){ tests.push(t); ids[t.id] = 1; nTests++; } });
+    migrateTests(tests); store.set("mob.tests",tests);
+  }
+  if(d.lvl && typeof d.lvl==="object"){ for(var x in d.lvl){ var lvv = (obj.v||1)<2 && [0,1,2].indexOf(d.lvl[x])>=0 ? d.lvl[x]+1 : d.lvl[x]; if(EX[x] && lvlOv[x]==null && [0,1,2,3,4].indexOf(lvv)>=0){ lvlOv[x] = lvv; nLv++; } } store.set("mob.lvl",lvlOv); }
+  if(d.log && typeof d.log==="object"){ for(var lk2 in d.log){ var dl = d.log[lk2]||{}; mlog[lk2] = mlog[lk2]||{}; for(var rg in dl){ if(typeof dl[rg]==="number"){ mlog[lk2][rg] = Math.max(mlog[lk2][rg]||0, dl[rg]); } } } store.set("mob.log",mlog); }
+  if(Array.isArray(d.pause)){ d.pause.forEach(function(x){ if(x && /^\d{4}-\d{2}-\d{2}$/.test(x.from) && /^\d{4}-\d{2}-\d{2}$/.test(x.to) && !pauses.some(function(y){ return y.from===x.from && y.to===x.to; })){ pauses.push({from:x.from, to:x.to}); } }); store.set("mob.pause",pauses); }
+  if(!focusMan && d.focusMan && d.focusMan.test && Array.isArray(d.focusMan.regs)){ focusMan = {test:d.focusMan.test, regs:d.focusMan.regs.filter(function(r){ return REG[r]; }).slice(0,2)}; store.set("mob.focusMan",focusMan); }
+  if(Array.isArray(d.progHist)){ var ph = {}; progHist.forEach(function(x){ ph[x.id+"|"+x.start] = 1; }); d.progHist.forEach(function(x){ if(x && x.id && x.start && !ph[x.id+"|"+x.start]){ progHist.push(x); } }); store.set("mob.progHist",progHist); }
+  if(!prog && d.prog && d.prog.id && PLAN[d.prog.id] && Array.isArray(d.prog.sessions)){ prog = d.prog; store.set("mob.prog",prog); }
+  if(Array.isArray(d.badges)){ d.badges.forEach(function(b){ if(seenBadges.indexOf(b)<0) seenBadges.push(b); }); store.set("mob.badges",seenBadges); }
+  return "Sicherung vom "+(obj.created?fmt(obj.created.slice(0,10)):"unbekannten Datum")+" eingelesen: "+nDays+(nDays===1?" neuer Tag, ":" neue Tage, ")+nTests+(nTests===1?" neuer Test":" neue Tests")+(nLv?", "+nLv+(nLv===1?" Stufe":" Stufen"):"")+" übernommen. Dein bisheriger Stand bleibt erhalten.";
+}
+function backupCard(){
+  var last = store.get("mob.lastExport",null);
+  var h = '<div class="card"><h3>Daten sichern</h3><p class="muted small" style="margin:4px 0 10px">Sichert Verlauf, Tests, Streak, Minuten, Stufen und Abzeichen. '+(last?'Letzte Sicherung: '+esc(fmt(last))+'.':'Noch keine Sicherung erstellt.')+'</p>';
+  h += '<div class="seg"><button data-act="bakfile">Als Datei</button><button data-act="bakcopy">Als Text kopieren</button></div>';
+  if(bakText){ h += '<label class="small muted" for="baktext" style="display:block;margin-top:10px">Sicherung zum Kopieren</label><textarea id="baktext" readonly rows="4" style="width:100%;margin-top:4px">'+esc(bakText)+'</textarea>'; }
+  h += '<h3 style="margin-top:16px">Sicherung einlesen</h3><p class="muted small" style="margin:4px 0 10px">Wird mit deinem aktuellen Stand zusammengeführt, es geht nichts verloren.</p>';
+  h += '<label class="btn" for="impfile" style="width:100%">Datei auswählen</label><input type="file" id="impfile" accept=".json,application/json,text/plain" class="vh">';
+  h += '<details class="peek"'+op("imptext")+'><summary>Oder Text einfügen</summary><label class="vh" for="imptext">Sicherungstext</label><textarea id="imptext" rows="4" style="width:100%" placeholder="Kopierten Sicherungstext hier einfügen"></textarea><button class="primary" data-act="bakpaste" style="width:100%;margin-top:8px">Text einlesen</button></details>';
+  if(bakMsg){ h += '<p class="small" role="status" style="margin:10px 0 0"><b>'+esc(bakMsg)+'</b></p>'; }
+  return h + '</div>';
+}

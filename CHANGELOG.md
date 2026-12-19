@@ -7,6 +7,34 @@ Hinweis zu den Daten: Für die Versionen ab 12. Dezember 2026 stammen die Daten 
 
 ---
 
+## 5.1 – Umbau im Hintergrund (19. Dez. 2026)
+
+**In der App**
+- Der Code der App ist jetzt auf mehrere Dateien verteilt. Das macht neue Funktionen leichter.
+- Für dich ändert sich nichts: Aussehen, Routinen und deine Daten bleiben gleich.
+
+**Was geändert wurde und warum**
+- Die eine `index.html` mit rund 3.150 Zeilen wurde auf Themen-Dateien verteilt, **ohne Build-Schritt** (Entscheidung des Nutzers). `index.html` ist nur noch das Gerüst (51 Zeilen) und lädt `css/app.css` und 16 Skripte als normale `<script src>`, keine ES-Module. So läuft der Klicktest weiter direkt mit der Datei (`file://`), und alle Skripte teilen sich wie bisher den globalen Namensraum.
+- Dateien: `css/app.css`, `js/core.js`, `data/figures.js`, `data/exercises.js`, `data/tests.js`, `data/wod.js`, `data/programs.js`, `data/changelog.js`, `js/routine.js`, `js/selftest.js`, `js/progress.js`, `js/programs.js`, `js/views.js`, `js/backup.js`, `js/guide.js`, `js/events.js`, `js/pwa.js`. Grund für etwa 16 statt 10 Dateien: Neue Funktionen wie Skill-Leitern oder Trainingstagebuch sollen eigene Dateien bekommen und nicht in eine große Datei wachsen.
+- Der Code selbst ist unverändert. Ein Skript hat jede Anweisung einzeln verschoben und dabei die Ladereihenfolge geprüft: Funktionen dürfen überall stehen, Anweisungen, die beim Laden laufen, brauchen alles aus früher geladenen Dateien. Drei Stellen hängen von der Reihenfolge ab und sind in den Dateiköpfen vermerkt:
+  - Die Skill-Programme (`PLANS`) rechnen mit den Bereichsprofilen vor dem Nachtrag aus 3.6. Der Nachtrag steht deshalb am Ende von `data/programs.js`.
+  - Beim allerersten Start werden die Abzeichen gezählt, bevor `BADGES.push` die Abzeichen aus 2.3 ergänzt (`js/progress.js`).
+  - `tfig` wird für die Test-Figuren aus 3.6 überschrieben, das muss nach der Funktion stehen (`js/selftest.js`).
+- Nachträge zu Übungen und Figuren (3.2, 3.6, 4.2) stehen jetzt bei den Grunddaten, in der Reihenfolge ihrer Versionen. Die Reihenfolge der Einträge in `EX`/`META` beeinflusst die Auswahl in Routinen und bleibt deshalb gleich.
+- `sw.js`: `VERSION` 5.1, alle neuen Dateien in `FILES` (35 Dateien im Offline-Speicher). Schriftpfade im CSS lauten jetzt `../fonts/`.
+- Neuer Test `vergleichstest.js` (Node-Playwright) für Umbauten ohne sichtbare Änderung. `pwatest.py` prüft zusätzlich ein echtes Update von der zuletzt veröffentlichten Version aus git, ob jede Datei aus `index.html` im Offline-Speicher liegt, und dass der Code keine fremden Adressen lädt.
+- CLAUDE.md: Datei-Karte statt Zeilen-Karte, Regeln zur Ladereihenfolge, nächste Ziele.
+
+**Tests**
+- Syntax: `node --check` für alle 16 Skripte und `sw.js`, ohne Fehler.
+- Vergleichstest 5.0 gegen 5.1 (vor dem Changelog-Eintrag): 417 Einträge, **0 Unterschiede**. Verglichen wurden 112 globale Variablen (alle Übungen, Stufen, Figuren, Tests, Programme, Bewegungen, Abzeichen), der Quelltext aller 202 Funktionen, die Routinen und die Empfehlung auf „Heute“ für 2 Datenstände (leer und mit Verlauf) zu 3 Zeitpunkten, das HTML von 12 Ansichten, der geführte Ablauf und der Speicher nach dem Start. Keine JavaScript-Fehler, auch nicht beim ersten Start ohne Daten.
+- Bildvergleich 5.0 gegen 5.1 (Heute hell und dunkel, Workout, Übungen, Selbsttest, Programme, Einstellungen, geführter Ablauf): pixelgleich bis auf „Version 5.1“ in den Einstellungen.
+- `python3 pwatest.py`: ALLE TESTS OK, darunter das echte Update 5.0 → 5.1. Danach liegt nur noch der Speicher `mobility-5.1` vor, alle Daten sind erhalten, die App startet offline vollständig.
+- Klicktest: 1138 Knöpfe, 762 mit Änderung, `errors: []`. Von den 25 „NO CHANGE“ sind 24 dieselben wie bei 5.0. Getauscht haben „Text einlesen“ und „Design: Automatisch“. Einzeln je dreimal in 5.0 und 5.1 nachgeprüft, verhalten sich beide Knöpfe in beiden Fassungen gleich. Die Abweichung kommt vom Timing im langen Testlauf (50 ms Wartezeit).
+- Nicht getestet: das Update auf dem Pixel selbst. Erwartet: Beim ersten Öffnen nach der Veröffentlichung lädt die App 5.1 im Hintergrund, beim nächsten Öffnen oder bei der Rückkehr aus dem Hintergrund erscheint „Was ist neu“ mit Version 5.1.
+
+---
+
 ## 5.0 – Als App installierbar (19. Dez. 2026)
 
 **In der App**

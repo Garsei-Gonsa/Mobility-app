@@ -1,13 +1,30 @@
 /* Service Worker der Mobility Routine.
    Hält alle Dateien der App im Speicher, damit sie komplett offline läuft.
-   Bei jeder neuen Version VERSION erhöhen (gleich wie APPVER in index.html),
+   Bei jeder neuen Version VERSION erhöhen (gleich wie APPVER in data/changelog.js),
    sonst bleibt auf dem Handy die alte Fassung. */
-var VERSION = "5.0";
+var VERSION = "5.1";
 var CACHE = "mobility-" + VERSION;
 var FILES = [
   "./",
   "index.html",
   "manifest.webmanifest",
+  "css/app.css",
+  "js/core.js",
+  "data/figures.js",
+  "data/exercises.js",
+  "data/tests.js",
+  "data/wod.js",
+  "data/programs.js",
+  "data/changelog.js",
+  "js/routine.js",
+  "js/selftest.js",
+  "js/progress.js",
+  "js/programs.js",
+  "js/views.js",
+  "js/backup.js",
+  "js/guide.js",
+  "js/events.js",
+  "js/pwa.js",
   "vendor/NoSleep.min.js",
   "icons/icon-192.png",
   "icons/icon-512.png",

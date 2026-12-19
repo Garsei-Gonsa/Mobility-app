@@ -1,6 +1,7 @@
-# PWA-Test für die Mobility-App (ab Version 5.0)
+# PWA-Test für die Mobility-App (ab Version 5.0, Stand 5.1)
 # Prüft: keine Zugriffe ins Internet, Offline-Start, Update einer alten auf eine neue Version
-# (nie während einer Routine), Übernahme der Daten aus einer Version ohne Service Worker,
+# (nie während einer Routine), echtes Update von der letzten veröffentlichten Version (aus git),
+# Übernahme der Daten aus einer Version ohne Service Worker,
 # Sicherung als Datei speichern und einlesen, dauerhafter Speicher in den Einstellungen.
 # Aufruf:  python3 pwatest.py              (im Ordner mit index.html)
 #          python3 pwatest.py <alte_index.html>   (optional: alte Fassung für den Datentest,
@@ -12,7 +13,8 @@ import sys, os, json, shutil, subprocess, tempfile, threading, re, functools, ht
 from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FILES = ["index.html", "sw.js", "manifest.webmanifest", "fonts", "vendor", "icons"]
+FILES = ["index.html", "sw.js", "manifest.webmanifest", "css", "js", "data", "fonts", "vendor", "icons"]
+CHANGELOG_FILE = "data/changelog.js"
 fails = []
 
 def check(ok, msg):
@@ -24,7 +26,7 @@ def old_index():
     rev = subprocess.run(["git", "-C", HERE, "log", "--format=%H", "-S", "var APPVER", "--", "index.html"], capture_output=True, text=True).stdout.split()
     for r in rev:
         txt = subprocess.run(["git", "-C", HERE, "show", r + ":index.html"], capture_output=True, text=True).stdout
-        if "serviceWorker" not in txt: return txt
+        if "var APPVER" in txt and "serviceWorker" not in txt: return txt
     raise SystemExit("Keine alte Fassung ohne Service Worker gefunden. Pfad als Argument angeben.")
 
 # ---------- Testserver: Ordner tmp/mobility-app ----------
@@ -38,11 +40,25 @@ def deploy(patch=None):
         s = os.path.join(HERE, f)
         (shutil.copytree if os.path.isdir(s) else shutil.copy)(s, os.path.join(app, f))
     if patch:
-        for f in ("index.html", "sw.js"):
+        for f in (CHANGELOG_FILE, "sw.js"):
             p = os.path.join(app, f); t = open(p, encoding="utf-8").read()
-            t = t.replace('var CHANGELOG = [\n', 'var CHANGELOG = [\n  {v:"%s", d:"Test", t:"Testversion", items:["Testversion %s"]},\n' % (patch, patch), 1) if f == "index.html" \
+            t = t.replace('var CHANGELOG = [\n', 'var CHANGELOG = [\n  {v:"%s", d:"Test", t:"Testversion", items:["Testversion %s"]},\n' % (patch, patch), 1) if f == CHANGELOG_FILE \
                 else re.sub(r'var VERSION = "[^"]+";', 'var VERSION = "%s";' % patch, t, count=1)
             open(p, "w", encoding="utf-8").write(t)
+def git(*a):
+    return subprocess.run(["git", "-C", HERE] + list(a), capture_output=True, text=True).stdout
+def prev_release():
+    """Letzter Commit, dessen sw.js eine andere VERSION hat als jetzt: die zuletzt veröffentlichte Fassung."""
+    cur = re.search(r'var VERSION = "([^"]+)"', open(os.path.join(HERE, "sw.js"), encoding="utf-8").read()).group(1)
+    for r in git("log", "--format=%H", "--", "sw.js").split():
+        m = re.search(r'var VERSION = "([^"]+)"', git("show", r + ":sw.js"))
+        if m and m.group(1) != cur: return r, m.group(1)
+    return None, None
+def deploy_rev(rev):
+    if os.path.exists(app): shutil.rmtree(app)
+    os.makedirs(app)
+    tar = subprocess.run(["git", "-C", HERE, "archive", rev], capture_output=True).stdout
+    subprocess.run(["tar", "-x", "-C", app], input=tar, check=True)
 def deploy_old(html):
     if os.path.exists(app): shutil.rmtree(app)
     os.makedirs(app); open(os.path.join(app, "index.html"), "w", encoding="utf-8").write(html)
@@ -58,7 +74,12 @@ URL = "http://localhost:%d/mobility-app/" % srv.server_address[1]
 
 # Konsistenz: Version im Service Worker = Version in der App
 idx = open(os.path.join(HERE, "index.html"), encoding="utf-8").read()
-appver = re.search(r'\{v:"([^"]+)"', idx[idx.index("var CHANGELOG"):]).group(1)
+clog = open(os.path.join(HERE, CHANGELOG_FILE), encoding="utf-8").read()
+appver = re.search(r'\{v:"([^"]+)"', clog[clog.index("var CHANGELOG"):]).group(1)
+code = "".join(open(os.path.join(HERE, d, f), encoding="utf-8").read() for d in ("js", "data") for f in sorted(os.listdir(os.path.join(HERE, d))))
+css = open(os.path.join(HERE, "css/app.css"), encoding="utf-8").read()
+for f in re.findall(r'<script src="([^"]+)"', idx) + re.findall(r'<link rel="stylesheet" href="([^"]+)"', idx):
+    check(('"%s"' % f) in open(os.path.join(HERE, "sw.js"), encoding="utf-8").read(), "Datei aus index.html im Offline-Speicher: " + f)
 swver = re.search(r'var VERSION = "([^"]+)"', open(os.path.join(HERE, "sw.js"), encoding="utf-8").read()).group(1)
 check(appver == swver, "Version in sw.js (%s) = APPVER (%s)" % (swver, appver))
 sw = open(os.path.join(HERE, "sw.js"), encoding="utf-8").read()
@@ -67,7 +88,9 @@ for f in re.findall(r'"((?:fonts|vendor|icons)/[^"]+)"', sw):
 for f in os.listdir(os.path.join(HERE, "fonts")):
     if f.endswith(".woff2"): check(("fonts/" + f) in sw, "Schrift im Offline-Speicher: " + f)
 check(not re.search(r'(src|href)="/', idx), "keine absoluten Pfade in index.html")
-check("claude.use" not in idx, "kein claude.use mehr")
+check(not re.search(r'url\(/', css), "keine absoluten Pfade in css/app.css")
+check("claude.use" not in code, "kein claude.use mehr")
+check(not re.search(r'https?://(?!www\.youtube\.com|www\.crossfit\.com)', code), "keine Adressen im Internet im Code (außer Video- und Bewegungs-Links)")
 
 SEED = """()=>{ localStorage.clear();
  localStorage.setItem('mob.done',JSON.stringify({'2026-12-07':{A:true},'2026-12-08':{A:true,W:true},'2026-12-09':{K:true}}));
@@ -91,7 +114,7 @@ with sync_playwright() as p:
         pg = c.new_page(); pg.on("pageerror", lambda e: errs.append(str(e))); return pg
 
     # ---------- 1. Daten aus der alten App (ohne Service Worker) bleiben erhalten ----------
-    print("\n1. Alte Fassung ohne Service Worker -> 5.0")
+    print("\n1. Alte Fassung ohne Service Worker -> %s" % appver)
     c = ctx_new(); pg = page(c)
     old = old_index(); oldver = re.search(r'\{v:"([^"]+)"', old[old.index("var CHANGELOG"):]).group(1)
     deploy_old(old); pg.goto(URL); pg.evaluate(SEED); pg.reload()
@@ -143,7 +166,7 @@ with sync_playwright() as p:
     check(not c.external, "keine Zugriffe ins Internet (%s)" % c.external[:3])
 
     # ---------- 3. Update: nie während einer Routine, danach automatisch ----------
-    print("\n3. Update 5.0 -> Testversion")
+    print("\n3. Update %s -> Testversion" % appver)
     pg.goto(URL); pg.wait_for_function("()=>navigator.serviceWorker.controller")
     pg.evaluate("()=>startGuide('A')")
     pg.wait_for_function("()=>g && g.phase==='run'", timeout=20000)   # nach 10 Sek. Vorbereitung läuft die erste Übung
@@ -180,6 +203,29 @@ with sync_playwright() as p:
     after = pg.evaluate(MOB)
     check(json.loads(after["mob.done"]).get("2026-12-08") == {"A": True, "W": True}, "Daten nach den Updates erhalten")
     c.close()
+
+    # ---------- 3c. Echtes Update von der letzten veröffentlichten Version ----------
+    rev, prevver = prev_release()
+    if rev and prevver != appver:
+        print("\n3c. Update %s (git %s) -> %s" % (prevver, rev[:7], appver))
+        c = ctx_new(); pg = page(c); deploy_rev(rev)
+        pg.goto(URL); pg.evaluate(SEED); pg.reload()
+        pg.wait_for_function("()=>navigator.serviceWorker.controller && APPVER===%r" % prevver, timeout=15000)
+        before = pg.evaluate(MOB)
+        deploy()
+        pg.evaluate("()=>swReg.update()"); pg.wait_for_function("()=>swReg.waiting", timeout=15000)
+        pg.evaluate("()=>document.dispatchEvent(new Event('visibilitychange'))")
+        pg.wait_for_function("()=>typeof APPVER!=='undefined' && APPVER===%r" % appver, timeout=15000)
+        check(True, "%s läuft nach dem Update" % appver)
+        check(pg.evaluate("()=>caches.keys()") == ["mobility-" + appver], "nur noch der Offline-Speicher von %s" % appver)
+        after = pg.evaluate(MOB)
+        check(all(after.get(k) == v for k, v in before.items() if k != "mob.ver"), "alle mob.*-Daten nach dem Update unverändert")
+        c.set_offline(True); pg.reload(); pg.wait_for_timeout(1500)
+        check(pg.evaluate("()=>APPVER") == appver and pg.evaluate("()=>document.getElementById('view').innerHTML.length>500") and pg.evaluate("()=>!!window.NoSleep"), "nach dem Update offline vollständig")
+        c.set_offline(False); check(not c.external, "keine Zugriffe ins Internet")
+        c.close()
+    else:
+        print("\n3c. übersprungen: keine frühere veröffentlichte Version in git gefunden")
 
     # ---------- 4. Sicherung speichern und einlesen ----------
     print("\n4. Sicherung")
