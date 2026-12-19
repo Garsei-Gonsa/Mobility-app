@@ -177,7 +177,7 @@ function renderGuide(){
   var pct = Math.round(g.i / g.flat.length * 100), e = EX[s.ex], sl = sideLine(s,e), sm = g.how ? " sm" : "";
   var h = '<div class="wrap"><div class="row between"><span class="muted small">'+esc(P.name)+' · Übung '+(s.exi+1)+' von '+s.exn+'</span><button class="small ghost" data-act="close">Beenden</button></div>';
   h += segBar(s,pct);
-  h += '<div class="grow center"><h1 class="gname">'+esc(e.name)+'</h1><p class="muted glabel">'+esc(s.label)+(s.sn>1?' · '+(s.si+1)+' von '+s.sn:'')+(s.lv!=null && LV[s.ex] && s.ex!=="breath" ? ' · '+lvIcon(s.lv)+' '+LVN[s.lv] : '')+'</p>';
+  h += '<div class="grow center"><h1 class="gname">'+esc(e.name)+'</h1><p class="muted glabel">'+esc(s.label)+(s.sn>1 && s.bk==null?' · '+(s.si+1)+' von '+s.sn:'')+(s.lv!=null && LV[s.ex] && s.ex!=="breath" ? ' · '+lvIcon(s.lv)+' '+LVN[s.lv] : '')+'</p>';
   if(sl){ h += '<p class="small" style="margin:2px 0 0"><b>'+esc(sl)+'</b></p>'; }
   var showFig = !g.how && FIG[s.ex] && !(g.phase==="run" && s.ex==="breath");
   h += '<div class="gstage">';

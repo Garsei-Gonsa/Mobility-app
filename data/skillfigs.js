@@ -106,3 +106,141 @@ Object.assign(FIG, {
   ]
 });
 FIGNOTE.sk_cartwheel = "Seitenansicht vereinfacht: Beim Ausstieg drehst du die Hüfte zur Seite der gelösten Hand und landest seitlich.";
+
+/* ---------- Figuren für Toes-to-Bar, Bar Muscle-Up, Rope Climb, Overhead Squat und Snatch ---------- */
+var SKBAR = function(y){ return '<line class="prop" x1="40" y1="'+y+'" x2="140" y2="'+y+'"/><line class="prop" x1="40" y1="'+y+'" x2="40" y2="'+(y+8)+'"/><line class="prop" x1="140" y1="'+y+'" x2="140" y2="'+(y+8)+'"/>'; };
+var SKPB = '<line class="prop" x1="62" y1="60" x2="122" y2="60"/><line class="prop" x1="66" y1="60" x2="66" y2="110"/><line class="prop" x1="118" y1="60" x2="118" y2="110"/><line class="prop" x1="8" y1="110" x2="152" y2="110"/>';
+var SKROPE = '<path class="prop" d="M92 0 C 93 40, 91 80, 92 112"/>';
+var SKROPEG = SKROPE+'<line class="prop" x1="8" y1="110" x2="152" y2="110"/>';
+var SKBB = function(x,y){ return '<circle class="prop" cx="'+x+'" cy="'+y+'" r="8"/>'; };
+var SKPVC = function(x,y){ return '<circle class="prop" cx="'+x+'" cy="'+y+'" r="2.5"/>'; };
+function skHang(o){ o = o || {}; var hx = o.hx||90, hy = o.hy||10;
+  return skBody({hip:o.hip||[hx,68], neck:o.neck||[hx,40], hand:[hx,hy], hand2:[hx-2,hy], ad:o.ad==null?1:o.ad, ad2:o.ad==null?1:o.ad, foot:o.foot||[hx,116], foot2:o.foot2||[(o.foot||[hx,116])[0]-2,(o.foot||[hx,116])[1]], kd:o.kd==null?1:o.kd, kd2:o.kd==null?1:o.kd, leg:o.leg||25, bg:(o.bg||SKBAR(hy)), alt:o.alt, hl:o.hl}); }
+/* Kniebeuge mit Stange über dem Kopf: d 0 (stehen) bis 1 (ganz unten) */
+function skOhs(d, o){ o = o || {};
+  var foot = [92,110], hip = [92-d*24, 64+d*30], neck = [hip[0]+4+d*14, hip[1]-26+d*2], hand = o.hand || [neck[0]-7, neck[1]-31];
+  var bg = (o.bg || GROUND) + (o.pvc ? SKPVC(hand[0],hand[1]) : SKBB(hand[0],hand[1]));
+  return skBody({hip:hip, neck:neck, head:[neck[0]+5, neck[1]-10], foot:foot, foot2:[foot[0]-3,110], kd:-1, kd2:-1, hand:hand, hand2:[hand[0]-1,hand[1]], ad:-1, ad2:-1, leg:24, bg:bg, alt:o.alt, hl:o.hl});
+}
+/* Stand oder Hang-Position mit Stange auf Höhe der Oberschenkel */
+function skHangBar(o){ o = o || {}; var hip = o.hip || [84,58], neck = o.neck || [96,32], hand = o.hand || [93,62];
+  return skBody({hip:hip, neck:neck, foot:[90,110], foot2:[87,110], kd:-1, kd2:-1, hand:hand, hand2:[hand[0]-1,hand[1]], ad:1, ad2:1, leg:27, bg:GROUND+(o.pvc?SKPVC(hand[0],hand[1]):SKBB(hand[0],hand[1])), alt:o.alt});
+}
+Object.assign(FIG, {
+  sk_hollow:[{cap:"Hohlkörper, Rücken am Boden", p:skBody({hip:[84,104], neck:[58,98], hand:[30,90], hand2:[32,92], ad:-1, ad2:-1, foot:[132,96], foot2:[132,98], kd:1, kd2:1, leg:25, bg:GROUND, alt:"Rückenlage, Schultern, Arme und Beine leicht angehoben, der untere Rücken bleibt am Boden"})}],
+  sk_hollowrock:[
+    {cap:"Nach hinten schaukeln", p:skBody({hip:[86,100], neck:[60,104], hand:[32,100], hand2:[34,102], ad:-1, ad2:-1, foot:[132,86], foot2:[132,88], kd:1, kd2:1, leg:25, bg:GROUND, alt:"Hohlkörper, auf den oberen Rücken geschaukelt"})},
+    {cap:"Nach vorn schaukeln", p:skBody({hip:[80,104], neck:[56,92], hand:[30,82], hand2:[32,84], ad:-1, ad2:-1, foot:[128,104], foot2:[128,106], kd:1, kd2:1, leg:25, bg:GROUND, alt:"Hohlkörper, aufs Gesäß geschaukelt"})}
+  ],
+  sk_kipswing:[
+    {cap:"Bogen: Brust durch die Arme", p:skHang({neck:[96,40], hip:[86,66], foot:[70,112], alt:"Hang an der Stange im Bogen, Brust vor, Beine hinten"})},
+    {cap:"Hohlkörper: Stange nach unten drücken", p:skHang({neck:[82,40], hip:[90,68], foot:[112,110], alt:"Hang an der Stange im Hohlkörper, die Füße zeigen nach vorn"})}
+  ],
+  sk_barhang:[{cap:"Aktiv hängen", p:skHang({alt:"Gestreckter Hang an der Stange"})}],
+  sk_kneeraise:[
+    {cap:"Hohlkörper", p:skHang({neck:[84,40], hip:[90,68], foot:[108,112], alt:"Hang im Hohlkörper"})},
+    {cap:"Knie zur Brust", p:skHang({neck:[82,40], hip:[86,66], foot:[100,82], kd:-1, alt:"Die Knie sind bis zur Brust gezogen"})}
+  ],
+  sk_t2b:[
+    {cap:"Hohlkörper", p:skHang({neck:[84,40], hip:[90,68], foot:[108,112], alt:"Hang im Hohlkörper"})},
+    {cap:"Füße an die Stange", p:skHang({neck:[78,38], hip:[82,62], foot:[100,12], alt:"Beide Füße berühren die Stange zwischen den Händen"})}
+  ],
+  sk_c2bstrict:[
+    {cap:"Gestreckter Hang", p:skHang({alt:"Ruhiger, gestreckter Hang"})},
+    {cap:"Brust an der Stange", p:skHang({neck:[96,14], hip:[94,42], foot:[96,90], ad:-1, alt:"Die Brust berührt die Stange, die Ellbogen zeigen nach hinten unten"})}
+  ],
+  sk_dip:[
+    {cap:"Stütz", p:skBody({hip:[90,56], neck:[94,28], hand:[94,60], hand2:[92,60], ad:-1, ad2:-1, foot:[86,100], foot2:[84,100], kd:1, kd2:1, leg:24, bg:SKPB, alt:"Stütz am Barren mit gestreckten Armen"})},
+    {cap:"Unten: Schultern unter den Ellbogen", p:skBody({hip:[86,76], neck:[100,52], hand:[94,60], hand2:[92,60], ad:-1, ad2:-1, foot:[80,106], foot2:[78,106], kd:1, kd2:1, leg:22, bg:SKPB, alt:"Tiefe Position, die Schultern sind etwas unter den Ellbogen"})}
+  ],
+  sk_pullneg:[
+    {cap:"Oben starten", p:skHang({neck:[96,14], hip:[94,42], foot:[96,90], ad:-1, alt:"Oben mit der Brust an der Stange"})},
+    {cap:"Langsam absenken", p:skHang({neck:[94,28], hip:[93,56], foot:[94,104], ad:-1, alt:"Auf halbem Weg nach unten"})}
+  ],
+  sk_c2bkip:[
+    {cap:"Bogen", p:skHang({neck:[96,40], hip:[86,66], foot:[70,112], alt:"Kip-Schwung im Bogen"})},
+    {cap:"Brust an der Stange", p:skHang({neck:[96,14], hip:[90,42], foot:[100,88], ad:-1, alt:"Die Brust berührt die Stange"})}
+  ],
+  sk_hippull:[
+    {cap:"Bogen", p:skHang({neck:[96,40], hip:[86,66], foot:[70,112], alt:"Kip-Schwung im Bogen"})},
+    {cap:"Hüfte an der Stange", p:skHang({neck:[118,30], hip:[94,16], foot:[52,24], kd:-1, alt:"Die Hüfte ist an der Stange, der Körper liegt fast waagerecht"})}
+  ],
+  sk_boxtrans:[
+    {cap:"Stange an der Brust", p:skBody({hip:[80,84], neck:[90,56], hand:[94,56], hand2:[92,56], ad:-1, ad2:-1, foot:[64,104], foot2:[62,104], kd:-1, kd2:-1, leg:22, bg:SKBOX(50,6)+'<line class="prop" x1="60" y1="56" x2="140" y2="56"/>', alt:"Füße auf der Box, die Hände an der brusthohen Stange"})},
+    {cap:"Über die Stange in den Stütz", p:skBody({hip:[92,62], neck:[96,32], hand:[95,56], hand2:[93,56], ad:-1, ad2:-1, foot:[82,104], foot2:[80,104], kd:1, kd2:1, leg:22, bg:SKBOX(50,6)+'<line class="prop" x1="60" y1="56" x2="140" y2="56"/>', alt:"Stütz über der Stange"})}
+  ],
+  sk_bmuband:[
+    {cap:"Hüfte zur Stange, Band hilft", p:skHang({neck:[118,30], hip:[94,16], foot:[52,24], kd:-1, bg:SKBAR(10)+'<path class="prop" d="M84 10 L 70 40 L 66 28"/>', alt:"Hüfte an der Stange, ein Band unter dem Knie hilft"})},
+    {cap:"Stütz auf der Stange", p:skBody({hip:[90,60], neck:[94,30], hand:[94,62], hand2:[92,62], ad:-1, ad2:-1, foot:[84,108], foot2:[82,108], kd:1, kd2:1, leg:25, bg:SKBAR(62), alt:"Stütz auf der Stange mit gestreckten Armen"})}
+  ],
+  sk_bmuneg:[
+    {cap:"Stütz", p:skBody({hip:[90,60], neck:[94,30], hand:[94,62], hand2:[92,62], ad:-1, ad2:-1, foot:[84,108], foot2:[82,108], kd:1, kd2:1, leg:25, bg:SKBAR(62), alt:"Stütz auf der Stange"})},
+    {cap:"Brust auf Stangenhöhe", p:skBody({hip:[84,76], neck:[102,58], hand:[94,62], hand2:[92,62], ad:-1, ad2:-1, foot:[78,118], foot2:[76,118], kd:1, kd2:1, leg:25, bg:SKBAR(62), alt:"Langsam abgesenkt, die Brust ist auf Höhe der Stange"})}
+  ],
+  sk_bmu:[
+    {cap:"Hüfte zur Stange", p:skHang({neck:[118,30], hip:[94,16], foot:[52,24], kd:-1, alt:"Die Hüfte ist an der Stange"})},
+    {cap:"Stütz auf der Stange", p:skBody({hip:[90,60], neck:[94,30], hand:[94,62], hand2:[92,62], ad:-1, ad2:-1, foot:[84,108], foot2:[82,108], kd:1, kd2:1, leg:25, bg:SKBAR(62), alt:"Stütz auf der Stange mit gestreckten Armen"})}
+  ],
+  sk_support:[{cap:"Stütz halten", p:skBody({hip:[90,60], neck:[94,30], hand:[94,62], hand2:[92,62], ad:-1, ad2:-1, foot:[84,108], foot2:[82,108], kd:1, kd2:1, leg:25, bg:SKBAR(62), alt:"Stütz auf der Stange, Schultern weg von den Ohren"})}],
+  sk_ropeclamp:[
+    {cap:"Knie hoch, Seil über den Fuß", p:skBody({hip:[84,62], neck:[86,34], hand:[92,6], hand2:[92,14], ad:-1, ad2:-1, foot:[92,82], kd:-1, foot2:[84,110], kd2:-1, leg:25, bg:SKROPEG, alt:"Stand am Seil, ein Knie ist hoch, das Seil läuft über den Fuß"})},
+    {cap:"Festtreten und aufstehen", p:skBody({hip:[86,56], neck:[88,28], hand:[92,4], hand2:[92,12], ad:-1, ad2:-1, foot:[92,96], kd:-1, foot2:[90,98], kd2:-1, leg:22, bg:SKROPEG, alt:"Auf der Beinklemme stehen"})}
+  ],
+  sk_ropehalf:[
+    {cap:"Klemmen", p:skBody({hip:[82,72], neck:[86,44], hand:[92,14], hand2:[92,24], ad:-1, ad2:-1, foot:[92,92], kd:-1, foot2:[90,94], kd2:-1, leg:20, bg:SKROPEG, alt:"Am Seil, die Knie sind hoch, die Füße klemmen"})},
+    {cap:"Aufstehen, nachgreifen", p:skBody({hip:[88,52], neck:[90,24], hand:[92,0], hand2:[92,8], ad:-1, ad2:-1, foot:[92,94], kd:-1, foot2:[90,96], kd2:-1, leg:22, bg:SKROPEG, alt:"Auf der Klemme aufgestanden, die Hände greifen höher"})}
+  ],
+  sk_ropepull:[
+    {cap:"Rückenlage, Seil greifen", p:skBody({hip:[62,104], neck:[80,92], hand:[92,70], hand2:[92,76], ad:1, ad2:1, foot:[24,108], foot2:[24,110], kd:1, kd2:1, leg:20, bg:SKROPEG, alt:"Rückenlage unter dem Seil, die Hände greifen das Seil"})},
+    {cap:"Hand über Hand bis in den Stand", p:skBody({hip:[60,78], neck:[78,58], hand:[92,30], hand2:[92,40], ad:1, ad2:1, foot:[26,108], foot2:[26,110], kd:1, kd2:1, leg:24, bg:SKROPEG, alt:"Halb aufgerichtet, gestreckter Körper, die Fersen bleiben am Boden"})}
+  ],
+  sk_rope:[
+    {cap:"Klemmen", p:skBody({hip:[82,72], neck:[86,44], hand:[92,14], hand2:[92,24], ad:-1, ad2:-1, foot:[92,92], kd:-1, foot2:[90,94], kd2:-1, leg:20, bg:SKROPE, alt:"Am Seil, die Knie sind hoch, die Füße klemmen"})},
+    {cap:"Aufstehen, oben anschlagen", p:skBody({hip:[88,52], neck:[90,24], hand:[92,0], hand2:[92,8], ad:-1, ad2:-1, foot:[92,94], kd:-1, foot2:[90,96], kd2:-1, leg:22, bg:SKROPE, alt:"Aufgestanden, die Hände greifen weit oben"})}
+  ],
+  sk_ropehang:[{cap:"Am Seil hängen", p:skHang({hx:92, bg:SKROPE, alt:"Gestreckter Hang am Seil, die Hände übereinander"})}],
+  sk_lpull:[
+    {cap:"Hang im L", p:skHang({neck:[88,40], hip:[88,68], foot:[136,68], kd:-1, alt:"Hang an der Stange, die Beine waagerecht nach vorn"})},
+    {cap:"Kinn über der Stange", p:skHang({neck:[92,14], hip:[92,42], foot:[140,42], kd:-1, ad:-1, alt:"Hochgezogen, das Kinn ist über der Stange, die Beine bleiben waagerecht"})}
+  ],
+  sk_leglesshalf:[
+    {cap:"Aus dem Sitzen", p:skBody({hip:[88,104], neck:[88,76], hand:[92,46], hand2:[92,56], ad:-1, ad2:-1, foot:[136,106], foot2:[136,108], kd:1, kd2:1, leg:24, bg:SKROPEG, alt:"Sitz unter dem Seil, die Hände greifen hoch"})},
+    {cap:"Nur mit den Armen", p:skBody({hip:[88,62], neck:[90,34], hand:[92,6], hand2:[92,18], ad:-1, ad2:-1, foot:[104,108], foot2:[106,110], kd:1, kd2:1, leg:25, bg:SKROPEG, alt:"Ohne Beine am Seil hochgezogen"})}
+  ],
+  sk_legless:[
+    {cap:"Hand über Hand", p:skBody({hip:[88,64], neck:[90,36], hand:[92,8], hand2:[92,20], ad:-1, ad2:-1, foot:[100,112], foot2:[102,113], kd:1, kd2:1, leg:25, bg:SKROPE, alt:"Ohne Beine am Seil, Hand über Hand"})},
+    {cap:"Oben anschlagen", p:skBody({hip:[88,52], neck:[90,24], hand:[92,0], hand2:[92,10], ad:-1, ad2:-1, foot:[100,100], foot2:[102,101], kd:1, kd2:1, leg:25, bg:SKROPE, alt:"Oben am Seil, die Beine hängen locker"})}
+  ],
+  sk_ohspvc:[
+    {cap:"Stab über dem Kopf", p:skOhs(0, {pvc:true, alt:"Stand, Stab im breiten Griff über dem Kopf"})},
+    {cap:"Unten: 3 Sek. halten", p:skOhs(1, {pvc:true, alt:"Tiefe Kniebeuge, der Stab bleibt über dem Mittelfuß"})}
+  ],
+  sk_musclesnatch:[
+    {cap:"Hang: Stab an den Oberschenkeln", p:skHangBar({pvc:true, alt:"Stand, Stab im Snatch-Griff an den Oberschenkeln"})},
+    {cap:"Über den Kopf, ohne Abtauchen", p:skOhs(0, {pvc:true, alt:"Stab gestreckt über dem Kopf, die Beine bleiben gestreckt"})}
+  ],
+  sk_snbal:[
+    {cap:"Stange im Nacken", p:skBody({hip:[90,58], neck:[92,30], head:[95,19], hand:[80,30], hand2:[79,30], ad:1, ad2:1, foot:[92,110], foot2:[89,110], kd:-1, kd2:-1, leg:27, bg:GROUND+SKBB(80,30), alt:"Stand, die Stange liegt im Nacken"})},
+    {cap:"Tief unter die Stange", p:skOhs(1, {alt:"Tief in der Kniebeuge, die Stange gestreckt über dem Kopf"})}
+  ],
+  sk_ohs:[
+    {cap:"Stange über dem Kopf", p:skOhs(0, {alt:"Stand, die Stange im Snatch-Griff über dem Kopf"})},
+    {cap:"Unten kurz halten", p:skOhs(1, {alt:"Tiefe Kniebeuge, die Stange bleibt über dem Mittelfuß"})}
+  ],
+  sk_sgpress:[
+    {cap:"Stange im Nacken", p:skBody({hip:[90,58], neck:[92,30], head:[95,19], hand:[80,30], hand2:[79,30], ad:1, ad2:1, foot:[92,110], foot2:[89,110], kd:-1, kd2:-1, leg:27, bg:GROUND+SKBB(80,30), alt:"Stand, die Stange liegt im Nacken"})},
+    {cap:"Gerade nach oben drücken", p:skOhs(0, {alt:"Die Stange ist gestreckt über dem Kopf"})}
+  ],
+  sk_hps:[
+    {cap:"Hang: Stange am Oberschenkel", p:skHangBar({alt:"Leicht vorgebeugt, die Stange am Oberschenkel"})},
+    {cap:"Fang in der Viertel-Kniebeuge", p:skOhs(0.35, {alt:"Fang mit gestreckten Armen in der Viertel-Kniebeuge"})}
+  ],
+  sk_hss:[
+    {cap:"Hang: Stange am Oberschenkel", p:skHangBar({alt:"Leicht vorgebeugt, die Stange am Oberschenkel"})},
+    {cap:"Fang in voller Tiefe", p:skOhs(1, {alt:"Fang in voller Kniebeuge, die Stange gestreckt über dem Kopf"})}
+  ],
+  sk_snatch:[
+    {cap:"Start: Stange am Boden", p:skBody({hip:[70,82], neck:[96,66], hand:[98,96], hand2:[97,96], ad:1, ad2:1, foot:[92,110], foot2:[89,110], kd:-1, kd2:-1, leg:22, bg:GROUND+SKBB(98,99), alt:"Startposition, die Stange am Boden über dem Mittelfuß, Rücken gerade"})},
+    {cap:"Fang in voller Tiefe", p:skOhs(1, {alt:"Fang in voller Kniebeuge, die Stange gestreckt über dem Kopf"})}
+  ]
+});

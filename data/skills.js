@@ -23,7 +23,7 @@ var SKCHECK = 28; /* Check spätestens alle 4 Wochen */
    Einheit: Liste von Bausteinen {ex, sets, r (Wdh./Versuche) oder s (Sek.), side (pro Seite), rest (Sek. Pause vor Satz 2 ff.),
    q (Frage zum Zählen), crit (zählt für „bereit für den Check“), lab (Zusatz im Namen), bonus (nur wenn Zeit übrig)}. */
 var SKILLS = {
-  hsw:{n:"Handstand Walk", grp:"push", prep:["wrist","wristpu"], q:"handstand walk progression",
+  hsw:{n:"Handstand Walk", s:"Handstand Walk", s2:"HS Walk", grp:"push", prep:["wrist","wristpu"], q:"handstand walk progression",
     mob:{reg:"wrist", t:"Handgelenke"},
     st:[
       {n:"Wand und Ausstieg", c:"30 Sek. Brust zur Wand mit gerader Linie, dazu die Radwende auf beide Seiten.", sess:[
@@ -54,7 +54,7 @@ var SKILLS = {
         {ex:"sk_hswalk", sets:2, r:2, rest:90, lab:"7,5 m", q:"Wie viele Versuche mit 7,5 m am Stück?", crit:true},
         {ex:"sk_walkstop", sets:1, r:3, q:"Wie oft konntest du anhalten und weitergehen?"}]}
     ]},
-  pistol:{n:"Pistol", grp:"legs", prep:["ankrock"], q:"pistol squat progression",
+  pistol:{n:"Pistol", s:"Pistol", s2:"Pistol", grp:"legs", prep:["ankrock"], q:"pistol squat progression",
     mob:{reg:"ankle", reg2:"hipflex", t:"Sprunggelenk und Hüftbeuger"},
     st:[
       {n:"Box hoch", c:"5 pro Seite auf eine Box in Kniehöhe, 3 Sek. runter.", side:true, sess:[
@@ -79,12 +79,122 @@ var SKILLS = {
       {n:"WOD-tauglich", c:"10 im Wechsel am Stück, beide Seiten gleich sauber.", sess:[
         {ex:"sk_pistol", sets:3, r:3, side:true, rest:75, q:"Wie viele waren sauber?"},
         {ex:"sk_pistol", sets:2, r:6, rest:120, lab:"im Wechsel", q:"Wie viele waren sauber?", crit:true}]}
+    ]},
+  t2b:{n:"Toes-to-Bar", s:"Toes-to-Bar", s2:"T2B", grp:"pull", prep:["scappull","hang"], q:"toes to bar progression",
+    mob:{reg:"post", reg2:"shoulder", t:"hintere Kette und Schultern"},
+    st:[
+      {n:"Kip-Schwung", c:"3 × 10 kontrollierte Kip-Schwünge zwischen Bogen und Hohlkörper.", sess:[
+        {ex:"sk_hollow", sets:3, s:20, rest:30},
+        {ex:"sk_kipswing", sets:3, r:8, rest:60, q:"Wie viele Schwünge waren ruhig und kontrolliert?", crit:true},
+        {ex:"sk_barhang", sets:2, s:20, rest:45, lab:"aktiv"}]},
+      {n:"Knie hoch", c:"10 Knie zur Brust am Stück, im Rhythmus des Kip-Schwungs.", sess:[
+        {ex:"sk_kipswing", sets:2, r:8, rest:45},
+        {ex:"sk_kneeraise", sets:3, r:6, rest:75, q:"Wie viele kamen sauber bis zur Brust?", crit:true},
+        {ex:"sk_hollowrock", sets:2, r:10, rest:30}]},
+      {n:"Erste T2B", c:"5 einzelne Toes-to-Bar, beide Füße berühren die Stange.", sess:[
+        {ex:"sk_kneeraise", sets:2, r:6, rest:45},
+        {ex:"sk_t2b", sets:4, r:3, rest:75, lab:"Singles", q:"Wie oft haben beide Füße die Stange berührt?", crit:true},
+        {ex:"sk_hollow", sets:2, s:20, rest:30}]},
+      {n:"Am Stück", c:"10 Toes-to-Bar unbroken.", sess:[
+        {ex:"sk_t2b", sets:4, r:5, rest:90, lab:"unbroken", q:"Wie viele sauber am Stück?", crit:true},
+        {ex:"sk_barhang", sets:2, s:30, rest:45, lab:"Griff"}]},
+      {n:"Länger", c:"15 Toes-to-Bar unbroken.", sess:[
+        {ex:"sk_t2b", sets:3, r:8, rest:90, lab:"unbroken", q:"Wie viele sauber am Stück?", crit:true},
+        {ex:"sk_t2b", sets:1, r:15, lab:"so viele wie möglich", q:"Wie viele am Stück?"},
+        {ex:"sk_barhang", sets:2, s:40, rest:45, lab:"Griff"}]},
+      {n:"WOD-tauglich", c:"3 × 12 unbroken mit 60 Sek. Pause.", sess:[
+        {ex:"sk_t2b", sets:3, r:10, rest:60, lab:"unbroken", q:"Wie viele sauber am Stück?", crit:true},
+        {ex:"sk_t2b", sets:4, r:6, rest:45, lab:"jede Minute", q:"Wie viele waren sauber?", crit:true}]}
+    ]},
+  bmu:{n:"Bar Muscle-Up", s:"Bar Muscle-Up", s2:"Bar MU", grp:"pull", prep:["scappull","hang"], q:"bar muscle up progression",
+    mob:{reg:"shoulder", reg2:"tspine", t:"Schultern und Brustwirbelsäule"},
+    st:[
+      {n:"Grundlage", c:"8 strikte Chest-to-Bar-Klimmzüge und 10 Dips am Barren.", sess:[
+        {ex:"sk_c2bstrict", sets:4, r:3, rest:90, q:"Wie viele kamen mit der Brust an die Stange?", crit:true},
+        {ex:"sk_dip", sets:3, r:5, rest:60, q:"Wie viele in voller Tiefe?", crit:true},
+        {ex:"sk_pullneg", sets:2, r:3, rest:60}]},
+      {n:"Kip und Chest-to-Bar", c:"3 × 5 Kipping Chest-to-Bar mit kleinem, kontrolliertem Kip.", sess:[
+        {ex:"sk_kipswing", sets:2, r:8, rest:45},
+        {ex:"sk_c2bkip", sets:4, r:3, rest:90, q:"Wie viele kamen mit der Brust an die Stange?", crit:true},
+        {ex:"sk_dip", sets:2, r:6, rest:60}]},
+      {n:"Hüfte zur Stange", c:"3 × 5 Kip-Züge mit der Hüfte an der Stange und 3 × 5 Übergänge von der Box.", sess:[
+        {ex:"sk_c2bkip", sets:2, r:3, rest:60},
+        {ex:"sk_hippull", sets:3, r:4, rest:90, q:"Wie oft hat die Hüfte die Stange berührt?", crit:true},
+        {ex:"sk_boxtrans", sets:3, r:5, rest:60, q:"Wie viele Übergänge waren sauber?", crit:true}]},
+      {n:"Mit Hilfe", c:"3 × 3 Bar Muscle-Ups mit Band oder aus dem Sprung, beide Arme gleichzeitig über die Stange.", sess:[
+        {ex:"sk_hippull", sets:2, r:3, rest:60},
+        {ex:"sk_bmuband", sets:4, r:2, rest:120, rt:10, q:"Wie viele waren sauber, beide Arme gleichzeitig?", crit:true},
+        {ex:"sk_bmuneg", sets:2, r:2, rest:60}]},
+      {n:"Frei", c:"3 saubere Bar Muscle-Ups als Singles in 5 Versuchen.", sess:[
+        {ex:"sk_hippull", sets:2, r:2, rest:60},
+        {ex:"sk_bmu", sets:6, r:1, rest:90, rt:10, lab:"Single", q:"Hat er sauber geklappt?", crit:true},
+        {ex:"sk_support", sets:2, s:15, rest:45}]},
+      {n:"WOD-tauglich", c:"3 Bar Muscle-Ups am Stück.", sess:[
+        {ex:"sk_bmu", sets:3, r:2, rest:120, rt:10, lab:"am Stück", q:"Wie viele am Stück?", crit:true},
+        {ex:"sk_bmu", sets:5, r:1, rest:50, rt:10, lab:"jede Minute", q:"Hat er sauber geklappt?", crit:true}]}
+    ]},
+  rope:{n:"Rope Climb", s:"Rope Climb", s2:"Rope", grp:"pull", prep:["scappull","hang"], q:"rope climb technique",
+    mob:{reg:"shoulder", t:"Schultern"},
+    st:[
+      {n:"Beinklemme", c:"Sichere Beinklemme (J-Hook oder S-Wrap), halbes Seil hoch und kontrolliert wieder runter.", sess:[
+        {ex:"sk_ropeclamp", sets:3, r:5, rest:45},
+        {ex:"sk_ropehalf", sets:3, r:1, rest:90, rt:30, q:"War der Weg nach unten kontrolliert?", crit:true},
+        {ex:"sk_ropepull", sets:2, r:3, rest:60}]},
+      {n:"Rx sicher", c:"3 Rope Climbs auf 4,5 m in 3 Min.", sess:[
+        {ex:"sk_ropehalf", sets:2, r:1, rest:60, rt:30},
+        {ex:"sk_rope", sets:4, r:1, rest:90, rt:40, lab:"4,5 m", q:"Hast du oben angeschlagen und bist kontrolliert runter?", crit:true}]},
+      {n:"Effizient", c:"3 Rope Climbs direkt hintereinander, mit wenigen langen Zügen.", sess:[
+        {ex:"sk_rope", sets:4, r:1, rest:90, rt:40, lab:"wenige Züge", q:"Mit höchstens 4 Zügen oben?", crit:true},
+        {ex:"sk_rope", sets:1, r:3, rt:40, lab:"hintereinander", q:"Wie viele ohne Absetzen?", crit:true},
+        {ex:"sk_ropehang", sets:2, s:30, rest:45}]},
+      {n:"Griff und Zug", c:"5 strikte L-Sit-Klimmzüge und 45 Sek. am Seil hängen.", sess:[
+        {ex:"sk_lpull", sets:4, r:3, rest:90, q:"Wie viele strikt mit Beinen in der Waagerechten?", crit:true},
+        {ex:"sk_ropehang", sets:3, s:40, rest:60},
+        {ex:"sk_rope", sets:2, r:1, rest:90, rt:40}]},
+      {n:"Halb Legless", c:"1 Kletterzug ohne Beine bis zur halben Höhe.", sess:[
+        {ex:"sk_leglesshalf", sets:4, r:1, rest:120, rt:40, q:"Bis zur halben Höhe geschafft?", crit:true},
+        {ex:"sk_lpull", sets:3, r:3, rest:75},
+        {ex:"sk_ropehang", sets:2, s:45, rest:60}]},
+      {n:"Legless", c:"1 Rope Climb ohne Beine bis 4,5 m.", sess:[
+        {ex:"sk_legless", sets:4, r:1, rest:150, rt:50, lab:"4,5 m", q:"Ohne Beine oben angeschlagen?", crit:true},
+        {ex:"sk_leglesshalf", sets:2, r:1, rest:90, rt:40},
+        {ex:"sk_lpull", sets:2, r:3, rest:60}]}
+    ]},
+  ohs:{n:"Overhead Squat und Snatch", s:"OHS/Snatch", s2:"Snatch", grp:"bar", prep:["passthru","carshoulder"], q:"overhead squat snatch progression",
+    mob:{reg:"shoulder", reg2:"tspine", t:"Schultern und Brustwirbelsäule"}, best:true,
+    st:[
+      {n:"Position mit Stab", c:"5 Overhead Squats mit Stab und 3 Sek. Pause unten, der Stab bleibt über dem Mittelfuß.", sess:[
+        {ex:"passthru", sets:2, r:10, rest:30, lab:"mit Stab"},
+        {ex:"sk_ohspvc", sets:4, r:5, rest:45, rt:7, q:"Wie viele mit Stab über dem Mittelfuß und Pause unten?", crit:true},
+        {ex:"sk_musclesnatch", sets:2, r:5, rest:45, lab:"mit Stab"}]},
+      {n:"Leere Stange", c:"5 saubere Snatch Balance und 5 Overhead Squats mit Pause, leere Stange.", sess:[
+        {ex:"sk_snbal", sets:4, r:3, rest:60, rt:7, lab:"leere Stange", q:"Wie viele sauber gefangen?", crit:true},
+        {ex:"sk_ohs", sets:3, r:5, rest:60, rt:7, lab:"leere Stange", q:"Wie viele mit Pause und stabiler Stange?", crit:true},
+        {ex:"sk_sgpress", sets:2, r:6, rest:45}]},
+      {n:"Technik", c:"5 × 2 Hang Squat Snatch leicht, Fang in voller Tiefe.", sess:[
+        {ex:"sk_hps", sets:3, r:3, rest:60, rt:7, lab:"leicht"},
+        {ex:"sk_hss", sets:5, r:2, rest:75, rt:8, lab:"leicht", q:"Wie viele in voller Tiefe gefangen?", crit:true},
+        {ex:"sk_ohs", sets:2, r:3, rest:60, rt:7}]},
+      {n:"OHS mit Last", c:"3 × 3 Overhead Squats mit Pause bei 75 % deines OHS-Bestwerts.", sess:[
+        {ex:"sk_ohs", sets:2, r:3, rest:60, rt:7, lab:"Aufwärmen, leicht ansteigend"},
+        {ex:"sk_ohs", sets:4, r:3, rest:120, rt:8, pct:75, q:"Wie viele mit Pause und stabiler Stange?", crit:true},
+        {ex:"sk_snbal", sets:3, r:2, rest:75, rt:7, lab:"mittelschwer"}]},
+      {n:"Open-Rx leicht", c:"25 Squat Snatches mit 40 kg in höchstens 5 Sätzen.", sess:[
+        {ex:"sk_snatch", sets:2, r:3, rest:60, rt:7, lab:"Aufwärmen bis 40 kg"},
+        {ex:"sk_snatch", sets:5, r:3, rest:90, rt:8, kg:40, q:"Wie viele sauber in voller Tiefe gefangen?", crit:true},
+        {ex:"sk_ohs", sets:3, r:3, rest:60, rt:8, kg:40}]},
+      {n:"Open-Rx schwer", c:"10 Squat Snatches mit 60 kg, jeder sauber gefangen.", sess:[
+        {ex:"sk_snatch", sets:3, r:2, rest:60, rt:8, lab:"Aufwärmen, ansteigend"},
+        {ex:"sk_snatch", sets:6, r:1, rest:120, rt:12, lab:"ansteigend bis 60 kg", q:"Sauber gefangen?", crit:true},
+        {ex:"sk_snatch", sets:3, r:3, rest:90, rt:8, kg:40, lab:"touch and go"}]}
     ]}
+
 };
-var SKORDER = ["hsw","pistol"];
-/* Weitere Skills: kommen später ins Paar (Inhalte folgen in späteren Versionen) */
-var SKLATER = [["Toes-to-Bar","pull"],["Muscle-Up","pull"],["Rope Climb","pull"],["Overhead Squat und Snatch","bar"]];
+var SKORDER = ["hsw","pistol","t2b","bmu","rope","ohs"]; /* Reihenfolge; die ersten zwei sind das Startpaar */
+/* Weitere Skills: kommen später (Inhalte folgen in späteren Versionen) */
+var SKLATER = [["Ring Muscle-Up","pull"]];
 var SKWT = [2.5, 5, 7.5, 10]; /* wählbares Gegengewicht beim Pistol in kg */
+var SKPAIRWK = 6; /* nach so vielen Wochen schlägt die App ein neues Paar vor */
 
 /* ---------- Übungen der Skill-Einheiten (gleicher Aufbau wie EX) ---------- */
 var SKEX = {
@@ -234,3 +344,168 @@ var SKEX = {
     easier:"Mit kleinem Gegengewicht.", q:"pistol squat technique" }
 };
 Object.assign(EX, SKEX);
+
+/* ---------- Übungen für Toes-to-Bar, Bar Muscle-Up, Rope Climb, Overhead Squat und Snatch ---------- */
+var SKEX2 = {
+  sk_hollow:{ name:"Hollow Hold", area:"Rumpf, Hohlkörper für Kip und Hang",
+    cue:"Unterer Rücken am Boden, Arme und Beine lang, nur so tief, wie der Rücken unten bleibt.", side:null,
+    start:"Rückenlage, Arme über dem Kopf, Beine gestreckt.",
+    how:["Drück den unteren Rücken fest in den Boden.","Heb Schultern, Arme und Beine ein paar Zentimeter an.","Halte die Spannung, atme flach weiter.","Wird der Rücken hohl, Beine höher oder Knie beugen."],
+    feel:"Bauch und vordere Hüfte arbeiten.", mistake:"Der untere Rücken hebt ab. Korrektur: Beine höher halten.", easier:"Knie anziehen, Arme neben dem Körper.", q:"hollow body hold" },
+  sk_hollowrock:{ name:"Hollow Rocks", area:"Rumpf, Hohlkörper in Bewegung",
+    cue:"Hohlkörper halten und als Ganzes vor und zurück schaukeln.", side:null,
+    start:"Hollow Hold am Boden.",
+    how:["Geh in den Hollow Hold.","Schaukle vom oberen Rücken zum Gesäß und zurück.","Die Form bleibt dabei gleich, nichts knickt.","Eine Schaukel vor und zurück zählt als eine Wiederholung."],
+    feel:"Spannung im ganzen Rumpf.", mistake:"Mit Armen und Beinen Schwung holen. Korrektur: kleinere Bewegung, Form halten.", easier:"Kürzere Hebel: Arme vorn, Knie leicht gebeugt.", q:"hollow rocks" },
+  sk_kipswing:{ name:"Kip-Schwung", area:"Stange, Grundlage für T2B und Muscle-Up",
+    cue:"Der Schwung kommt aus den Schultern: Brust durch die Arme, dann Stange nach unten drücken.", side:null,
+    start:"Hang an der Stange, Hände etwas breiter als schulterbreit, Beine geschlossen.",
+    how:["Schieb die Brust nach vorn durch die Arme in den Bogen.","Drück die Stange mit gestreckten Armen nach unten, so kommst du in den Hohlkörper, die Füße zeigen nach vorn.","Wechsle ruhig zwischen Bogen und Hohlkörper.","Die Beine bleiben geschlossen und fast gestreckt."],
+    feel:"Lat und Rumpf arbeiten, der Schwung bleibt klein und rhythmisch.", mistake:"Mit den Beinen strampeln oder die Knie beugen. Korrektur: Schwung aus den Schultern, Beine zusammen.", easier:"Kleinere Schwünge, kurz an den Füßen stoppen.", q:"kip swing pull up bar" },
+  sk_barhang:{ name:"Hängen an der Stange", area:"Griffkraft",
+    cue:"Aktiv hängen: Schultern leicht weg von den Ohren, fest greifen.", side:null,
+    start:"Hang an der Stange, Daumen um die Stange.",
+    how:["Greif die Stange fest.","Zieh die Schultern leicht nach unten, die Arme bleiben gestreckt.","Halte die Zeit.","Ruhig atmen."],
+    feel:"Unterarme und Griff arbeiten.", mistake:"Ganz passiv in den Schultern hängen. Korrektur: leicht aktiv halten.", easier:"Kürzer halten, Füße auf eine Box.", q:"active hang grip" },
+  sk_kneeraise:{ name:"Knie zur Brust", area:"Toes-to-Bar, Vorstufe",
+    cue:"Im Hohlkörper die Knie zur Brust ziehen, dabei die Stange nach unten drücken.", side:null,
+    start:"Hang an der Stange, Kip-Schwung.",
+    how:["Aus dem Bogen in den Hohlkörper schwingen.","Im Hohlkörper die Knie hoch zur Brust ziehen.","Beine wieder strecken und zurück in den Bogen.","Im Rhythmus des Schwungs wiederholen."],
+    feel:"Bauch und Hüftbeuger arbeiten.", mistake:"Die Knie hochziehen, ohne den Schwung zu nutzen. Korrektur: Knie heben, wenn du vorn im Hohlkörper bist.", easier:"Knie nur bis Hüfthöhe.", q:"kipping knee raises" },
+  sk_t2b:{ name:"Toes-to-Bar", area:"Toes-to-Bar",
+    cue:"Knie hoch, dann die Füße zur Stange schnappen, Stange dabei nach unten drücken.", side:null,
+    start:"Hang an der Stange, Kip-Schwung.",
+    how:["Aus dem Bogen in den Hohlkörper schwingen.","Knie hoch zu den Ellbogen, dann die Beine strecken, bis beide Füße die Stange berühren.","Kontrolliert zurück in den Bogen, der Schwung bleibt klein.","Für Wiederholungen am Stück direkt in die nächste."],
+    feel:"Bauch, Lat und Griff arbeiten zusammen.", mistake:"Nach der Wiederholung weit nach hinten schwingen. Korrektur: Stange nach unten drücken, Schwung bremsen.", easier:"Singles mit neuem Schwung oder Knie zur Brust.", q:"toes to bar technique crossfit" },
+  sk_c2bstrict:{ name:"Strikter Chest-to-Bar-Klimmzug", area:"Bar Muscle-Up, Zugkraft",
+    cue:"Ohne Schwung, die Brust zieht zur Stange, Ellbogen nach hinten unten.", side:null,
+    start:"Hang an der Stange, Hände schulterbreit, Körper ruhig.",
+    how:["Zieh die Schulterblätter nach unten.","Zieh dich hoch, bis die Brust die Stange berührt.","Langsam bis zur Streckung absenken.","Kein Schwung aus den Beinen."],
+    feel:"Lat und obere Rückenmuskeln arbeiten.", mistake:"Nur das Kinn über die Stange. Korrektur: höher ziehen, Ellbogen weit nach hinten.", easier:"Mit Band oder nur bis Kinn über der Stange.", q:"strict chest to bar pull up" },
+  sk_dip:{ name:"Dips am Barren", area:"Bar Muscle-Up, Druckkraft",
+    cue:"Schultern hinten unten, bis die Schultern unter den Ellbogen sind, dann ganz strecken.", side:null,
+    start:"Stütz am Barren, Arme gestreckt.",
+    how:["Senk dich ab, die Ellbogen zeigen nach hinten.","Geh so tief, bis die Schultern etwas unter den Ellbogen sind.","Drück dich bis zur vollen Streckung hoch.","Der Oberkörper neigt sich leicht nach vorn."],
+    feel:"Trizeps, Brust und vordere Schulter arbeiten.", mistake:"Die Schultern rollen nach vorn. Korrektur: Brust raus, weniger tief.", easier:"Mit Band oder Füßen auf einer Box.", q:"parallel bar dips technique" },
+  sk_pullneg:{ name:"Klimmzug-Negative", area:"Zugkraft, langsam absenken",
+    cue:"Oben starten, in 5 Sekunden gleichmäßig absenken.", side:null,
+    start:"Von einer Box mit der Brust an die Stange springen.",
+    how:["Starte oben mit der Brust an der Stange.","Senk dich in 5 Sekunden gleichmäßig ab.","Unten kurz hängen, wieder auf die Box steigen.","Wiederholen."],
+    feel:"Lat und Arme arbeiten nachgebend.", mistake:"Unten fallen lassen. Korrektur: Tempo gleichmäßig halten.", easier:"3 statt 5 Sekunden.", q:"negative pull up" },
+  sk_c2bkip:{ name:"Kipping Chest-to-Bar", area:"Bar Muscle-Up, Zug mit Schwung",
+    cue:"Kleiner Kip, aus dem Hohlkörper die Hüfte öffnen und die Brust zur Stange ziehen.", side:null,
+    start:"Hang an der Stange, Kip-Schwung.",
+    how:["Schwing in den Bogen und dann in den Hohlkörper.","Öffne kräftig die Hüfte und zieh die Brust an die Stange.","Drück dich von der Stange weg zurück in den Bogen.","Der Kip bleibt klein und sauber."],
+    feel:"Lat und Rumpf arbeiten, die Hüfte gibt den Schub.", mistake:"Ein riesiger Kip, der fehlende Kraft verdeckt. Korrektur: kleinerer Schwung.", easier:"Singles mit Pause unten.", q:"kipping chest to bar" },
+  sk_hippull:{ name:"Hüfte zur Stange", area:"Bar Muscle-Up, Hüftschub",
+    cue:"Aus dem Bogen die Hüfte zur Stange stoßen, Arme fast gestreckt, Schultern nach hinten.", side:null,
+    start:"Hang an der Stange, Kip-Schwung.",
+    how:["Schwing kräftig in den Bogen.","Stoß die Hüfte nach vorn oben zur Stange, die Arme ziehen die Stange zur Hüfte.","Die Schultern gehen dabei nach hinten, der Körper liegt fast waagerecht.","Kontrolliert zurück in den Hang."],
+    feel:"Die Hüfte macht die Höhe, nicht die Arme.", mistake:"Zu früh mit den Armen ziehen. Korrektur: erst Hüfte, dann Arme.", easier:"Hüfte nur bis knapp unter die Stange.", q:"bar muscle up hip to bar drill" },
+  sk_boxtrans:{ name:"Übergang von der Box", area:"Bar Muscle-Up, Übergang",
+    cue:"Knöchel über die Stange, Brust schnell über die Stange kippen.", side:null,
+    start:"Box unter einer brusthohen Stange, die Hände greifen die Stange, die Füße stehen auf der Box.",
+    how:["Halt die Stange nah an der Brust.","Kipp die Brust schnell über die Stange, die Handgelenke drehen mit.","Komm in den Stütz und streck die Arme.","Beide Arme kommen gleichzeitig über die Stange."],
+    feel:"Gefühl für den Moment, in dem die Brust über die Stange geht.", mistake:"Ein Arm nach dem anderen (Chicken Wing). Korrektur: langsamer, beide Arme zusammen.", easier:"Stange tiefer, mehr Hilfe von den Beinen.", q:"bar muscle up transition drill box" },
+  sk_bmuband:{ name:"Bar Muscle-Up mit Hilfe", area:"Bar Muscle-Up mit Band oder Sprung",
+    cue:"Hüfte zur Stange, schnell über die Stange, das Band hilft nur so viel wie nötig.", side:null,
+    start:"Band über der Stange, ein Knie oder Fuß im Band, oder Sprung von einer Box.",
+    how:["Kip-Schwung wie beim freien Muscle-Up.","Hüfte zur Stange, dann die Brust schnell über die Stange.","Beide Arme gleichzeitig, dann in den Stütz drücken.","Mit der Zeit ein dünneres Band wählen."],
+    feel:"Ablauf des ganzen Muscle-Ups mit weniger Last.", mistake:"Ein Arm nach dem anderen (Chicken Wing). Korrektur: Bei einseitigem Zug eine Stufe zurück.", easier:"Stärkeres Band.", q:"band assisted bar muscle up" },
+  sk_bmuneg:{ name:"Langsam aus dem Stütz absenken", area:"Bar Muscle-Up, Kontrolle im Übergang",
+    cue:"Aus dem Stütz langsam über den Übergang zurück in den Hang.", side:null,
+    start:"Stütz auf der Stange, von einer Box aus.",
+    how:["Starte im Stütz, Arme gestreckt.","Senk dich langsam ab, bis die Brust auf Höhe der Stange ist.","Kipp kontrolliert unter die Stange in den Hang.","Wieder auf die Box steigen."],
+    feel:"Arme, Brust und Schultern arbeiten nachgebend.", mistake:"Durch den Übergang fallen. Korrektur: langsamer, kürzerer Weg.", easier:"Nur bis zur Brusthöhe absenken.", q:"bar muscle up negative" },
+  sk_bmu:{ name:"Bar Muscle-Up", area:"Bar Muscle-Up",
+    cue:"Kleiner Kip, Hüfte zur Stange, Brust schnell über die Stange, in den Stütz drücken.", side:null,
+    start:"Hang an der Stange, Hände etwa schulterbreit.",
+    how:["Kip-Schwung in den Bogen.","Hüfte kräftig zur Stange, die Arme ziehen die Stange zur Hüfte.","Brust schnell über die Stange kippen, beide Arme gleichzeitig.","In den Stütz drücken, kontrolliert zurück in den Hang."],
+    feel:"Hüfte, Zug und Druck in einem Ablauf.", mistake:"Ein Arm nach dem anderen (Chicken Wing), das belastet Schulter und Ellbogen. Korrektur: eine Stufe zurück zur Hilfe mit Band.", easier:"Mit Band oder aus dem Sprung.", q:"bar muscle up technique" },
+  sk_support:{ name:"Stütz auf der Stange halten", area:"Bar Muscle-Up, Kraft oben",
+    cue:"Arme gestreckt, Schultern runter, Körper leicht hohl.", side:null,
+    start:"Von einer Box in den Stütz auf der Stange.",
+    how:["Drück dich mit gestreckten Armen über die Stange.","Zieh die Schultern weg von den Ohren.","Die Stange liegt an der Hüfte, der Körper ist leicht hohl.","Halte die Zeit."],
+    feel:"Trizeps, Brust und Schultern arbeiten.", mistake:"Die Schultern sinken zu den Ohren. Korrektur: aktiv nach unten drücken.", easier:"Kürzer halten.", q:"straight bar support hold" },
+  sk_ropeclamp:{ name:"Beinklemme üben", area:"Rope Climb, Technik der Füße",
+    cue:"Seil außen am Bein, über den einen Fuß, mit dem anderen Fuß festtreten.", side:null,
+    start:"Stand neben dem Seil, die Hände greifen das Seil über dem Kopf.",
+    how:["Knie hoch, das Seil läuft außen am Bein entlang.","Das Seil liegt über dem Spann des einen Fußes (J-Hook) oder ist um den Fuß gewickelt (S-Wrap).","Mit der Sohle des anderen Fußes das Seil festtreten.","Steh auf der Klemme auf, lass los, wiederhole."],
+    feel:"Die Beine tragen das Gewicht, nicht die Arme.", mistake:"Das Seil zwischen den Knien klemmen. Korrektur: Seil über den Fuß führen und festtreten.", easier:"Erst nur im Sitzen auf einer Box üben.", q:"rope climb j hook s wrap foot lock" },
+  sk_ropehalf:{ name:"Halbes Seil", area:"Rope Climb, Hoch und kontrolliert runter",
+    cue:"Klemmen, aufstehen, umgreifen, nach halber Höhe kontrolliert zurück.", side:null,
+    start:"Am Seil stehen, Hände über dem Kopf.",
+    how:["Knie hoch, Beinklemme setzen.","Auf der Klemme aufstehen, die Hände greifen höher.","Bis zur halben Höhe wiederholen.","Hand unter Hand und mit lockerer Klemme kontrolliert runter, nicht rutschen."],
+    feel:"Sicherheit am Seil.", mistake:"Am Seil herunterrutschen, Hände verbrennen. Korrektur: Hand unter Hand, Klemme bremst.", easier:"Nur bis Kopfhöhe.", q:"rope climb technique beginner" },
+  sk_ropepull:{ name:"Vom Liegen in den Stand am Seil", area:"Rope Climb, Zug und Griff",
+    cue:"Nur mit den Armen Hand über Hand vom Liegen bis in den Stand ziehen.", side:null,
+    start:"Rückenlage unter dem Seil, die Fersen am Boden, die Hände greifen das Seil.",
+    how:["Greif das Seil so hoch wie möglich.","Zieh dich Hand über Hand nach oben.","Die Fersen bleiben am Boden, der Körper bleibt gestreckt.","Oben stehst du, dann wieder ablegen."],
+    feel:"Arme, Lat und Griff arbeiten.", mistake:"Mit den Beinen abdrücken. Korrektur: Fersen nur als Drehpunkt.", easier:"Knie leicht beugen.", q:"lying to standing rope pull" },
+  sk_rope:{ name:"Rope Climb", area:"Rope Climb, 4,5 m",
+    cue:"Große Züge: Knie hoch, klemmen, aufstehen, oben anschlagen.", side:null,
+    start:"Am Seil stehen, die Hände greifen über dem Kopf.",
+    how:["Zieh die Knie hoch und setz die Beinklemme.","Steh auf der Klemme auf und greif mit den Händen hoch.","Je weniger Züge, desto weniger kostet es: Knie jedes Mal weit hoch.","Oben anschlagen, kontrolliert Hand unter Hand runter."],
+    feel:"Die Beine machen die Arbeit, die Arme halten.", mistake:"Kleine Züge nur mit den Armen. Korrektur: Knie weit hoch, aufstehen.", easier:"Halbes Seil.", q:"efficient rope climb crossfit" },
+  sk_ropehang:{ name:"Am Seil hängen", area:"Rope Climb, Griffkraft",
+    cue:"Fest greifen, Arme gestreckt, Schultern aktiv.", side:null,
+    start:"Hang am Seil, die Hände übereinander.",
+    how:["Greif das Seil mit beiden Händen übereinander.","Heb die Füße vom Boden, die Arme bleiben gestreckt.","Halte die Zeit.","Abwechselnd die obere Hand wechseln, wenn es länger dauert."],
+    feel:"Unterarme und Griff arbeiten.", mistake:"Die Füße heimlich am Boden. Korrektur: Knie anwinkeln.", easier:"Kürzer halten.", q:"rope hang grip strength" },
+  sk_lpull:{ name:"Strikter L-Sit-Klimmzug", area:"Rope Climb, Vorstufe zum Legless",
+    cue:"Beine waagerecht halten und ohne Schwung hochziehen.", side:null,
+    start:"Hang an der Stange, die Beine gestreckt nach vorn in der Waagerechten.",
+    how:["Heb die gestreckten Beine nach vorn bis in die Waagerechte.","Zieh dich ohne Schwung hoch, bis das Kinn über der Stange ist.","Langsam absenken, die Beine bleiben oben.","Sinken die Beine, Knie beugen."],
+    feel:"Lat, Arme und Bauch arbeiten.", mistake:"Die Beine fallen beim Ziehen. Korrektur: Knie beugen, dafür strikt.", easier:"Knie angezogen (Tuck).", q:"strict l sit pull up" },
+  sk_leglesshalf:{ name:"Halb Legless", area:"Rope Climb ohne Beine, halbe Höhe",
+    cue:"Aus dem Sitzen nur mit den Armen Hand über Hand bis zur halben Höhe.", side:null,
+    start:"Sitz am Boden unter dem Seil, die Hände greifen hoch.",
+    how:["Zieh dich aus dem Sitzen hoch, die Beine helfen nicht.","Hand über Hand, kurze Züge, der Körper bleibt ruhig.","Bis zur halben Höhe.","Kontrolliert Hand unter Hand runter, Beine dürfen beim Abstieg klemmen."],
+    feel:"Arme, Lat und Griff arbeiten.", mistake:"Große Züge, bei denen der Körper schwingt. Korrektur: kürzere Züge, ruhiger Körper.", easier:"Nur ein paar Züge, dann mit Beinen weiter.", q:"seated legless rope climb" },
+  sk_legless:{ name:"Legless Rope Climb", area:"Rope Climb ohne Beine",
+    cue:"Nur mit den Armen, ruhige Hand-über-Hand-Züge, der Körper bleibt hohl.", side:null,
+    start:"Am Seil stehen oder sitzen, die Hände greifen hoch.",
+    how:["Zieh dich mit den Armen hoch, die Beine hängen locker oder im leichten L.","Hand über Hand, jede Hand greift knapp über der anderen.","Bis 4,5 m und oben anschlagen.","Für den Abstieg darfst du die Beine klemmen."],
+    feel:"Griff, Lat und Arme arbeiten bis zum Ende.", mistake:"Den Abstieg ohne Klemme, die Arme sind dann leer. Korrektur: Beim Runtergehen klemmen.", easier:"Halbe Höhe.", q:"legless rope climb technique" },
+  sk_ohspvc:{ name:"Overhead Squat mit Stab", area:"Overhead Squat, Position",
+    cue:"Stab über dem Mittelfuß, Arme aktiv nach oben, 3 Sekunden unten halten.", side:null,
+    start:"Stand hüftbreit, ein Stab im Snatch-Griff über dem Kopf.",
+    how:["Drück den Stab aktiv nach oben, die Achseln zeigen nach vorn.","Geh in die tiefe Kniebeuge, der Stab bleibt über dem Mittelfuß.","Halte unten 3 Sekunden.","Steh auf, der Stab bleibt an seinem Platz."],
+    feel:"Schultern, Brustwirbelsäule und Hüfte arbeiten zusammen.", mistake:"Der Stab wandert nach vorn. Korrektur: Griff breiter, weniger tief, Brust aufrecht.", easier:"Fersen auf eine kleine Scheibe.", q:"pvc overhead squat" },
+  sk_musclesnatch:{ name:"Muscle Snatch aus dem Hang", area:"Snatch, Zugweg",
+    cue:"Aus dem Hang strecken, Ellbogen hoch und außen, ohne Abtauchen über den Kopf.", side:null,
+    start:"Stand, Stab oder Stange im Snatch-Griff auf Höhe der Oberschenkel.",
+    how:["Streck Beine und Hüfte.","Zieh die Ellbogen hoch und nach außen, die Stange bleibt nah am Körper.","Dreh die Arme unter der Stange durch, ohne in die Knie zu gehen.","Oben gestreckt halten."],
+    feel:"Schultern und oberer Rücken, gerader Weg der Stange.", mistake:"Die Stange schwingt vom Körper weg. Korrektur: Ellbogen hoch, nah am Körper.", easier:"Nur mit Stab.", q:"hang muscle snatch" },
+  sk_snbal:{ name:"Snatch Balance", area:"Snatch, Abtauchen unter die Stange",
+    cue:"Kurz dippen, unter die Stange drücken, tief fangen.", side:null,
+    start:"Stand, die Stange im Snatch-Griff im Nacken.",
+    how:["Kurz in die Knie gehen.","Drück dich schnell unter die Stange, die Füße setzen sich in die Kniebeugenstellung.","Fang die Stange mit gestreckten Armen tief in der Kniebeuge.","Stabil werden und aufstehen."],
+    feel:"Schnelligkeit und Vertrauen in die tiefe Position.", mistake:"Die Stange nach oben drücken statt unter die Stange zu tauchen. Korrektur: Körper bewegt sich, die Stange bleibt.", easier:"Erst Drop Snatch nur mit Stab.", q:"snatch balance" },
+  sk_ohs:{ name:"Overhead Squat mit Pause", area:"Overhead Squat",
+    cue:"Stange über dem Mittelfuß, Arme aktiv, unten kurz halten.", side:null,
+    start:"Stand, die Stange im Snatch-Griff über dem Kopf (aus dem Rack per Push Jerk oder Snatch).",
+    how:["Drück die Stange aktiv nach oben.","Geh in die tiefe Kniebeuge, die Stange bleibt über dem Mittelfuß.","Halte unten 2 bis 3 Sekunden.","Steh kontrolliert auf."],
+    feel:"Schultern, Rumpf und Beine halten die Stange.", mistake:"Die Stange kippt nach vorn. Korrektur: weniger Gewicht, Brust aufrecht, Arme aktiv.", easier:"Leichter oder mit Stab.", q:"pause overhead squat" },
+  sk_sgpress:{ name:"Snatch-Grip-Press hinter dem Nacken", area:"Snatch, Schultern über Kopf",
+    cue:"Breiter Griff, die Stange gerade nach oben drücken.", side:null,
+    start:"Stand, die Stange im Snatch-Griff im Nacken.",
+    how:["Drück die Stange gerade nach oben, ohne Schwung aus den Beinen.","Oben die Arme ganz strecken, die Achseln zeigen nach vorn.","Langsam zurück in den Nacken.","Leichtes Gewicht, sauberer Weg."],
+    feel:"Schultern und Trizeps arbeiten.", mistake:"Ins Hohlkreuz drücken. Korrektur: Rumpf fest, weniger Gewicht.", easier:"Mit Stab.", q:"snatch grip behind the neck press" },
+  sk_hps:{ name:"Hang Power Snatch", area:"Snatch, Technik",
+    cue:"Aus dem Hang explosiv strecken, schnell unter die Stange, Fang in der Viertel-Kniebeuge.", side:null,
+    start:"Stand, die Stange im Snatch-Griff auf Höhe der Oberschenkel.",
+    how:["Schieb die Hüfte leicht zurück, die Stange gleitet zum mittleren Oberschenkel.","Streck Beine und Hüfte explosiv.","Zieh dich unter die Stange und fang sie mit gestreckten Armen in der Viertel-Kniebeuge.","Stabil aufstehen."],
+    feel:"Explosivität aus Beinen und Hüfte.", mistake:"Mit den Armen ziehen, bevor Beine und Hüfte gestreckt sind. Korrektur: erst strecken, dann ziehen.", easier:"Leichter oder Muscle Snatch.", q:"hang power snatch technique" },
+  sk_hss:{ name:"Hang Squat Snatch", area:"Snatch, Fang in voller Tiefe",
+    cue:"Aus dem Hang strecken und tief unter die Stange, Fang in voller Kniebeuge.", side:null,
+    start:"Stand, die Stange im Snatch-Griff auf Höhe der Oberschenkel.",
+    how:["Hüfte leicht zurück, die Stange gleitet zum mittleren Oberschenkel.","Explosiv strecken.","Tief unter die Stange tauchen und sie in voller Kniebeuge mit gestreckten Armen fangen.","Stabil werden und aufstehen."],
+    feel:"Vertrauen in die tiefe Position unter Last.", mistake:"Halb fangen und dann nachrutschen. Korrektur: entschlossen tief, leichter wählen.", easier:"Hang Power Snatch plus Overhead Squat.", q:"hang squat snatch technique" },
+  sk_snatch:{ name:"Squat Snatch", area:"Snatch",
+    cue:"Vom Boden ruhig ziehen, am Oberschenkel explosiv strecken, tief fangen.", side:null,
+    start:"Stange am Boden über dem Mittelfuß, Snatch-Griff, Hüfte höher als die Knie, Rücken gerade.",
+    how:["Zieh die Stange ruhig vom Boden, die Schultern bleiben über der Stange.","Am Oberschenkel explosiv Beine und Hüfte strecken.","Tief unter die Stange tauchen und sie in voller Kniebeuge fangen.","Aufstehen. Touch and go: Stange kurz absetzen und direkt weiter."],
+    feel:"Ganzkörper, Schnelligkeit und Position.", mistake:"Die Stange schwingt vom Körper weg. Korrektur: Stange nah, Lat aktiv.", easier:"Aus dem Hang oder leichter.", q:"squat snatch technique" }
+};
+Object.assign(EX, SKEX2);

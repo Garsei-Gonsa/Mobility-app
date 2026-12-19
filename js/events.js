@@ -70,6 +70,11 @@ document.addEventListener("click", function(ev){
   else if(a==="skback"){ skView=null; skChk={}; render(); window.scrollTo(0,0); }
   else if(a==="skck"){ var ckv=b.getAttribute("data-v"); if(ckv==="l"||ckv==="r"){ skChk[ckv]=!skChk[ckv]; } else { skChk.y = ckv==="y"; } keepScroll(render); }
   else if(a==="sksave"){ saveCheck(b.getAttribute("data-v")); render(); window.scrollTo(0,0); }
+  else if(a==="skpairedit"){ skPairEdit=true; skPairSel=skills.pair.slice(); keepScroll(render); }
+  else if(a==="skpaircancel"){ skPairEdit=false; skPairSel=[]; keepScroll(render); }
+  else if(a==="skpairtog"){ skPairToggle(b.getAttribute("data-v")); keepScroll(render); }
+  else if(a==="skpairset"){ var pids=(b.getAttribute("data-v")||"").split(","); if(skPairSet(pids)){ render(); window.scrollTo(0,0); toast("Neues Paar: "+SKILLS[pids[0]].s+" und "+SKILLS[pids[1]].s); } }
+  else if(a==="skpairkeep"){ skills.pairSince=dayKey(); saveSkills(); keepScroll(render); toast("Weiter mit diesem Paar"); }
   else if(a==="gotab"){ tab=b.getAttribute("data-v"); render(); window.scrollTo(0,0); }
   else if(a==="wmode"){ wod.mode=b.getAttribute("data-v"); saveWod(); keepScroll(render); }
   else if(a==="wmin"){ wod.mins=wod.mins||{w:wod.min,c:wod.min}; wod.mins[wod.mode]=parseInt(b.getAttribute("data-v"),10); saveWod(); keepScroll(render); }
@@ -126,6 +131,8 @@ document.addEventListener("input", function(ev){ var id = ev.target.getAttribute
 document.addEventListener("change", function(ev){
   var fi = ev.target && ev.target.getAttribute && ev.target.getAttribute("data-foc");
   if(fi!=null && latestTest()){ var fa2 = focusRegs().slice(); fa2[+fi] = ev.target.value; fa2 = [fa2[0],fa2[1]].filter(Boolean); focusMan = {test:latestTest().id, regs:fa2}; store.set("mob.focusMan",focusMan); keepScroll(render); toast(fa2.length ? "Schwerpunkte: "+focusNames() : "Keine Schwerpunkte"); return; }
+  var bk = ev.target && ev.target.getAttribute && ev.target.getAttribute("data-best");
+  if(bk){ var bv = parseFloat(String(ev.target.value).replace(",",".")); if(bv>0 && bv<400){ skills.best[bk] = Math.round(bv*10)/10; } else { delete skills.best[bk]; } saveSkills(); keepScroll(render); toast("Bestwert gespeichert"); return; }
   if(ev.target && ev.target.id==="ttime" && /^\d{2}:\d{2}$/.test(ev.target.value)){ train.time = ev.target.value; saveTrain(); keepScroll(render); toast("Beginn der Stunde: "+timeTxt()); return; }
   if(ev.target && ev.target.id==="impfile" && ev.target.files && ev.target.files[0]){
     var fr = new FileReader(); fr.onload = function(){ bakMsg = mergeBackup(fr.result); keepScroll(render); }; fr.onerror = function(){ bakMsg = "Die Datei konnte nicht gelesen werden."; keepScroll(render); }; fr.readAsText(ev.target.files[0]); return;

@@ -11,7 +11,8 @@ if(!train.ovr || typeof train.ovr!=="object") train.ovr = {};
 /* mob.skills: pair = aktive Skills, st[id] = Stufe 0–5 (6 = Leiter geschafft), since[id] = seit wann auf dieser Stufe,
    wt[id:stufe] = gewähltes Gegengewicht, checks = [{id, st, date, ok, l, r}], log = [{id, st, date, wt, c, n, all}] */
 var skills = store.get("mob.skills",null) || {};
-if(!Array.isArray(skills.pair) || skills.pair.length!==2) skills.pair = SKORDER.slice();
+if(!Array.isArray(skills.pair) || skills.pair.length!==2 || !SKILLS[skills.pair[0]] || !SKILLS[skills.pair[1]]) skills.pair = SKORDER.slice(0,2);
+if(!skills.best || typeof skills.best!=="object") skills.best = {}; /* ab 5.3: eigene Bestwerte in kg, nur auf diesem Gerät: ohs, sn */
 ["st","since","wt"].forEach(function(k){ if(!skills[k] || typeof skills[k]!=="object") skills[k] = {}; });
 ["checks","log"].forEach(function(k){ if(!Array.isArray(skills[k])) skills[k] = []; });
 if(!skills.pairSince) skills.pairSince = null;
@@ -81,6 +82,12 @@ function kg(w){ return String(w).replace(".",",")+" kg"; }
 /* ---------- Skill-Einheit als Ablauf (PROGS.X) ---------- */
 function prepSteps(ex){ return EX[ex].side ? [{l:"Links", s:30},{l:"Rechts", s:30}] : [{l:"Zum Aufwärmen", s:45}]; }
 function buildSkill(id){ PROGS.X = skillProg(id); return PROGS.X; }
+/* Gewicht eines Bausteins: feste kg (Open-Rx) oder Prozent vom eigenen OHS-Bestwert, auf 2,5 kg gerundet */
+function blockKg(b){
+  if(b.kg) return kg(b.kg);
+  if(b.pct){ var bw = skills.best.ohs; return bw ? kg(Math.round(bw*b.pct/100/2.5)*2.5) : b.pct+" % vom OHS-Bestwert"; }
+  return "";
+}
 function skillProg(id){
   var S = SKILLS[id], st = skStage(id), L = S.st[Math.min(st==null?0:st,5)], items = [], w = skWeight(id), secs = 0;
   S.prep.forEach(function(ex){ var steps = prepSteps(ex); items.push({ex:ex, lv:null, steps:steps}); steps.forEach(function(x){ secs += x.s + 10; }); });
@@ -88,17 +95,17 @@ function skillProg(id){
     var steps = [], sides = b.side ? ["Links","Rechts"] : [""];
     for(var n=1;n<=b.sets;n++){
       sides.forEach(function(sd,si){
-        var lab = (sd ? sd+(b.sets>1?" · ":"") : "")+(b.sets>1 ? "Satz "+n+" von "+b.sets : (sd?"":(b.r?"Versuche":"Halten")));
-        if(b.lab) lab += " · "+b.lab;
-        if(b.ex==="sk_pistolcw" && w) lab += " · "+kg(w);
-        var x = {l:lab, bk:bi, q:b.q||null}; if(b.s){ x.s = b.s; secs += b.s + 10; } else { x.r = b.r; secs += 15 + b.r*(b.ex==="sk_kickup"||b.ex==="sk_freehs"||b.ex==="sk_hswalk"||b.ex==="sk_walkstop"?12:5); }
+        var parts = [sd, b.sets>1 ? "Satz "+n+" von "+b.sets : "", b.lab||"", blockKg(b)].filter(Boolean);
+        if(b.ex==="sk_pistolcw" && w) parts.push(kg(w));
+        var lab = parts.length ? parts.join(" · ") : (b.r ? (b.r>1?"Am Stück":"Versuch") : "Halten");
+        var x = {l:lab, bk:bi, q:b.q||null}; if(b.s){ x.s = b.s; secs += b.s + 10; } else { x.r = b.r; secs += 15 + b.r*(b.rt || (b.ex==="sk_kickup"||b.ex==="sk_freehs"||b.ex==="sk_hswalk"||b.ex==="sk_walkstop"?12:5)); }
         if(n>1 && si===0 && b.rest){ x.rest = b.rest; secs += b.rest; }
         steps.push(x);
       });
     }
     items.push({ex:b.ex, lv:null, steps:steps, bonus:!!b.bonus});
   });
-  return {name:S.n+"-Einheit", min:Math.max(5,Math.round(secs/60)), items:items, sk:id, st:st, wt:w, home:false};
+  return {name:S.s+"-Einheit", min:Math.max(5,Math.round(secs/60)), items:items, sk:id, st:st, wt:w, home:false};
 }
 function startSkill(id){ buildSkill(id); startGuide("X"); }
 /* Ende der Einheit: Zählung speichern (einmal), kein Eintrag in mob.done, keine Streak */
@@ -132,7 +139,7 @@ function recRow(ic, title, meta, act, v, ok){ return '<button class="recrow" dat
 function skRow(ts){
   var id = ts.id, st = skStage(id), ok = skDoneToday(id);
   var meta = ok ? "heute geschafft" : st==null ? "Startstufe wählen, ca. 10 Min." : st>=6 ? "Leiter geschafft" : "ca. "+skillProg(id).min+" Min. · Stufe "+(st+1)+" von 6";
-  return recRow("skill", SKILLS[id].n+"-Einheit", meta, "goskill", id, ok);
+  return recRow("skill", SKILLS[id].s+"-Einheit", meta, "goskill", id, ok);
 }
 function trainHero(ph){
   var k = dayKey(), ts = todaySkill(), wOk = isDone(k,"W");
@@ -170,7 +177,7 @@ function skTag(id){
 function trainView(){
   var ids = skills.pair.slice(), cur = sub.train;
   if(cur!=="all" && ids.indexOf(cur)<0){ cur = isTrainDay() ? todaySkill().id : ids[0]; }
-  var h = topnav("train", ids.map(function(id){ return [id, SKILLS[id].n]; }).concat([["all","Alle Skills"]]), cur, "Training");
+  var h = topnav("train", ids.map(function(id){ return [id, SKILLS[id].s]; }).concat([["all","Alle Skills"]]), cur, "Training");
   if(cur==="all") return h + allSkillsView();
   if(skView && skView.id===cur){ return h + (skView.k==="chk" ? checkView(cur) : skExView(cur)); }
   return h + pathView(cur);
@@ -217,6 +224,7 @@ function pathView(id){
   if(st>=6){ h += '<div class="card good"><h3>Leiter geschafft</h3><p style="margin:4px 0 0">Alle 6 Stufen erreicht. Halte den Skill mit Laufversuchen oder Wiederholungen im WOD frisch.</p></div>'; }
   var cd = skCheckDate(id);
   h += mobHint(id);
+  h += bestCard(id);
   if(st<6) h += '<p class="muted small" style="margin:8px 0 0">'+(cd && !skCheckDue(id) ? 'Nächster Check spätestens '+esc(fmt(cd))+'. ' : '')+'Stufe antippen zeigt das Ziel.</p>';
   return h;
 }
@@ -271,20 +279,66 @@ function weekPlan(){
   });
   return out;
 }
-var SKSHORT = {hsw:"HS Walk", pistol:"Pistol"};
 function allSkillsView(){
   var today = dayKey(), wp = weekPlan();
   var h = '<div class="stack"><div class="card" style="padding:12px"><p class="eyebrow" style="margin:0 0 8px">Diese Woche</p><div class="week">';
-  wp.forEach(function(d){ var dt = keyToDate(d.k); h += '<div class="'+(d.tr?'tr ':'')+(d.k===today?'today':'')+'">'+DAYS[dt.getDay()].slice(0,2)+'<br>'+dt.getDate()+'.<i>'+(d.id?(d.done?'✓ ':'')+esc(SKSHORT[d.id]||SKILLS[d.id].n):'')+'</i></div>'; });
+  wp.forEach(function(d){ var dt = keyToDate(d.k); h += '<div class="'+(d.tr?'tr ':'')+(d.k===today?'today':'')+'">'+DAYS[dt.getDay()].slice(0,2)+'<br>'+dt.getDate()+'.<i>'+(d.id?(d.done?'✓ ':'')+esc(SKILLS[d.id].s2):'')+'</i></div>'; });
   h += '</div><p class="muted small" style="margin:8px 0 0">Im Wechsel, eine Einheit pro Training. Belastet das WOD die Gruppe des geplanten Skills, tauscht die App. Trainingstage in den Einstellungen.</p></div>';
   h += '<div class="card" style="padding-bottom:4px"><h3>Aktives Paar</h3>';
   skills.pair.forEach(function(id){ var st = skStage(id); h += '<button class="recrow" data-act="sub" data-k="train" data-v="'+id+'"><span class="mt"><b>'+esc(SKILLS[id].n)+'</b> <span class="muted small">· '+(st==null?'Startstufe wählen':st>=6?'geschafft':'Stufe '+(st+1)+' von 6')+(skReady(id)||skCheckDue(id)?' · Check':'')+'</span><span style="display:block;margin-top:6px">'+segbar6(id)+'</span></span><span class="go" aria-hidden="true">›</span></button>'; });
   h += '</div>';
-  var ps = skills.pairSince, done6 = skills.pair.some(function(id){ return skStage(id)>=6; });
-  if(done6 || (ps && daysFrom(ps)>=42)){ h += '<div class="hint">'+(done6?'Ein Skill ist geschafft.':'Das Paar läuft seit 6 Wochen.')+' Normalerweise käme jetzt ein Wechsel. Die weiteren Skills kommen mit einer späteren Version, bis dahin geht es mit diesem Paar weiter.</div>'; }
-  h += '<div class="card"><h3>Weitere Skills</h3><p class="muted small" style="margin:4px 0 2px">Kommen ins Paar, wenn ein Skill geschafft ist oder nach 6 Wochen. Immer zwei aus verschiedenen Gruppen, damit sich die Belastung verteilt.</p>';
-  SKLATER.forEach(function(l){ h += '<div class="crow"><span>'+esc(l[0])+'</span><span class="tag grp">'+esc(SKGRP[l[1]])+'</span></div>'; });
+  if(skPairEdit) return h + pairEditCard() + '</div>';
+  var due = skPairDue(), sg = due ? skSuggest() : null;
+  if(due){
+    h += '<div class="card"><p class="eyebrow" style="margin:0">'+esc(due)+'</p><h3 style="margin:2px 0 4px">Zeit für ein neues Paar?</h3>';
+    if(sg){ h += '<p class="small" style="margin:0">Vorschlag: <b>'+esc(SKILLS[sg[0]].n)+'</b> und <b>'+esc(SKILLS[sg[1]].n)+'</b>, zwei Gruppen, die zuletzt am längsten nicht dran waren.</p><button class="primary big-btn" data-act="skpairset" data-v="'+sg.join(",")+'" style="margin-top:10px">Vorschlag übernehmen</button>'; }
+    h += '<div class="row" style="margin-top:8px"><button class="small" data-act="skpairedit">Selbst wählen</button><button class="small ghost" data-act="skpairkeep">Weiter wie bisher</button></div></div>';
+  }
+  h += '<div class="card"><div class="row between"><h3>Weitere Skills</h3>'+(due?'':'<button class="small ghost" data-act="skpairedit">Paar wählen</button>')+'</div><p class="muted small" style="margin:4px 0 2px">Kommen ins Paar, wenn ein Skill geschafft ist oder nach '+SKPAIRWK+' Wochen. Immer zwei aus verschiedenen Gruppen, damit sich die Belastung verteilt.</p>';
+  SKORDER.filter(function(id){ return skills.pair.indexOf(id)<0; }).forEach(function(id){ var st = skStage(id); h += '<div class="crow"><span>'+esc(SKILLS[id].n)+(st!=null?' <span class="small muted">· '+(st>=6?'geschafft':'Stufe '+(st+1))+'</span>':'')+'</span><span class="tag grp">'+esc(SKGRP[SKILLS[id].grp])+'</span></div>'; });
+  SKLATER.forEach(function(l){ h += '<div class="crow"><span class="muted">'+esc(l[0])+' <span class="small">· kommt später</span></span><span class="tag grp">'+esc(SKGRP[l[1]])+'</span></div>'; });
   return h + '</div></div>';
+}
+
+/* ---------- Paarwechsel: Vorschlag, selbst wählen oder weiter wie bisher ---------- */
+var skPairEdit = false, skPairSel = [];
+function skLastAct(id){ for(var i=skills.log.length-1;i>=0;i--){ if(skills.log[i].id===id) return skills.log[i].date; } return ""; }
+function skPairDue(){
+  var done6 = skills.pair.filter(function(id){ return skStage(id)>=6; })[0];
+  if(done6) return SKILLS[done6].n+" ist geschafft";
+  var ps = skills.pairSince; if(ps && daysFrom(ps) >= SKPAIRWK*7) return "Das Paar läuft seit "+SKPAIRWK+" Wochen";
+  return "";
+}
+/* Zwei noch nicht geschaffte Skills aus verschiedenen Gruppen, die am längsten nicht dran waren (nie geübt zuerst) */
+function skSuggest(){
+  var c = SKORDER.filter(function(id){ return (skStage(id)||0) < 6; }).sort(function(a,b){ var x = skLastAct(a), y = skLastAct(b); return x===y ? SKORDER.indexOf(a)-SKORDER.indexOf(b) : (x<y?-1:1); });
+  var a = c[0]; if(!a) return null;
+  var b = c.filter(function(id){ return SKILLS[id].grp!==SKILLS[a].grp; })[0];
+  return b ? [a,b] : null;
+}
+function pairEditCard(){
+  var h = '<div class="card"><h3>Paar wählen</h3><p class="muted small" style="margin:4px 0 8px">Zwei Skills aus verschiedenen Gruppen. Wählst du einen aus derselben Gruppe, ersetzt er den anderen.</p>';
+  SKORDER.forEach(function(id){ var on = skPairSel.indexOf(id)>=0, st = skStage(id); h += '<button class="recrow" data-act="skpairtog" data-v="'+id+'" aria-pressed="'+on+'"><span class="pdot" style="flex:0 0 36px;'+(on?'background:var(--accent);border-color:var(--accent);color:var(--accent-ink)':'')+'">'+(on?'✓':'')+'</span><span class="mt"><b>'+esc(SKILLS[id].n)+'</b><br><span class="small muted">'+esc(SKGRP[SKILLS[id].grp])+(st!=null?' · '+(st>=6?'geschafft':'Stufe '+(st+1)+' von 6'):'')+'</span></span></button>'; });
+  h += '<div class="ctrl two" style="margin-top:12px"><button data-act="skpaircancel">Abbrechen</button><button class="primary" data-act="skpairset" data-v="'+skPairSel.join(",")+'"'+(skPairSel.length===2?'':' disabled')+'>Paar übernehmen</button></div>';
+  return h + '</div>';
+}
+function skPairToggle(id){
+  var i = skPairSel.indexOf(id);
+  if(i>=0){ skPairSel.splice(i,1); return; }
+  skPairSel = skPairSel.filter(function(x){ return SKILLS[x].grp!==SKILLS[id].grp; });
+  skPairSel.push(id); if(skPairSel.length>2) skPairSel.shift();
+}
+function skPairSet(ids){
+  if(ids.length!==2 || !SKILLS[ids[0]] || !SKILLS[ids[1]] || SKILLS[ids[0]].grp===SKILLS[ids[1]].grp) return false;
+  skills.pair = ids; skills.pairSince = dayKey(); saveSkills(); skPairEdit = false; skPairSel = []; sub.train = ids[0]; store.set("mob.sub",sub);
+  return true;
+}
+
+/* ---------- Eigene Bestwerte (OHS und Snatch), nur auf diesem Gerät ---------- */
+function bestCard(id){
+  if(!SKILLS[id].best) return '';
+  var b = skills.best;
+  return '<div class="card"><h3>Deine Bestwerte</h3><p class="muted small" style="margin:4px 0 8px">Für die Gewichte in den Einheiten. Darf geschätzt sein, bleibt nur auf diesem Handy.</p><div class="row between"><label for="skb-ohs">Overhead Squat</label><span><input type="number" id="skb-ohs" data-best="ohs" inputmode="decimal" min="0" max="400" step="2.5" value="'+(b.ohs||'')+'" style="width:90px"> kg</span></div><div class="row between" style="margin-top:8px"><label for="skb-sn">Snatch</label><span><input type="number" id="skb-sn" data-best="sn" inputmode="decimal" min="0" max="400" step="2.5" value="'+(b.sn||'')+'" style="width:90px"> kg</span></div></div>';
 }
 
 /* ---------- Einstellungen: Trainingstage ---------- */
