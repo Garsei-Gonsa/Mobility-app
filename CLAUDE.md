@@ -1,6 +1,6 @@
 # Mobility Routine – Projektkontext für Claude Code
 
-**Stand: Version 5.0 (19. Dez. 2026).** Diese Datei wird bei jeder neuen Version mit aktualisiert (Versionsnummer, Kurzstand, Code-Karte). Das Repository ist öffentlich: keine persönlichen Daten hier eintragen (siehe Regel 9).
+**Stand: Version 5.1 (19. Dez. 2026).** Diese Datei wird bei jeder neuen Version mit aktualisiert (Versionsnummer, Kurzstand, Datei-Karte). Das Repository ist öffentlich: keine persönlichen Daten hier eintragen (siehe Regel 9).
 
 ## 1. Was, wer, wo
 - Persönliche Mobility-App, Ersatz für **GOWOD** (zu teuer). Der Nutzer trainiert 3× pro Woche CrossFit (Mo/Mi/Fr). Sprache Deutsch, Anrede mit „du“. Er spricht oft per Sprache ein, Transkriptionsfehler sind möglich (z. B. „Jeffrey“ statt „jedes“).
@@ -11,11 +11,11 @@
 ## 2. Arbeitsregeln (immer einhalten)
 1. **Vor dem Bauen Fragen stellen.** Bei jeder neuen Funktion, größeren Änderung oder Unsicherheit erst Rückfragen (gebündelt, mit Empfehlung und Begründung), dann ein kurzer Plan, dann Umsetzung nach Okay. Keine eigenmächtigen Entscheidungen, besonders bei Plattform, Hosting und Architektur.
 2. **Jede Änderung an der App bekommt eine neue Versionsnummer** und einen Changelog an zwei Stellen:
-   - in der App: neuer Eintrag ganz oben in `var CHANGELOG` (2 bis 5 kurze Punkte, nur was der Nutzer merkt). `APPVER` wird aus dem obersten Eintrag gelesen, die App zeigt danach einmal „Was ist neu“.
+   - in der App: neuer Eintrag ganz oben in `var CHANGELOG` in `data/changelog.js` (2 bis 5 kurze Punkte, nur was der Nutzer merkt). `APPVER` wird aus dem obersten Eintrag gelesen, die App zeigt danach einmal „Was ist neu“.
    - in `CHANGELOG.md`: ausführlich, mit Gründen, Tests und Quellen.
 3. **Gespeicherte Daten dürfen nie verloren gehen.** Schlüssel `mob.*` im `localStorage` nicht umbenennen oder löschen, Speicherformat nur mit Migration ändern. Ältere Sicherungsdateien müssen einlesbar bleiben. Neue Felder auch in `backupObj` und `mergeBackup` aufnehmen (außer reinen Geräte-Einstellungen wie `mob.lastExport`, `mob.persistAsked`).
-4. Nach jeder Version die Cache-Version im Service Worker erhöhen (`VERSION` in `sw.js`, gleich wie `APPVER`), sonst bleibt auf dem Handy die alte Fassung. Neue Dateien auch in `FILES` in `sw.js` eintragen.
-5. Nach jeder Version diese Datei aktualisieren (Stand, Kurzstand, Code-Karte), dann committen.
+4. Nach jeder Version die Cache-Version im Service Worker erhöhen (`VERSION` in `sw.js`, gleich wie `APPVER`), sonst bleibt auf dem Handy die alte Fassung. Neue Dateien auch in `FILES` in `sw.js` eintragen, neue Skripte zusätzlich als `<script src>` in `index.html` an der passenden Stelle der Ladereihenfolge (siehe Abschnitt 8).
+5. Nach jeder Version diese Datei aktualisieren (Stand, Kurzstand, Datei-Karte), dann committen.
 6. Neue Übungen oder Tests vorher recherchieren (Technik, Stufen, Normwerte) und Quellen nennen.
 7. Zuhause gibt es: Matte, Handtuch, Stuhl/Sofa/Bett, Türrahmen, Treppenstufe, Besenstiel oder Band. **Keine freie Wand, keine Stange, keine Faszienrolle.** In der Box gibt es alles inkl. Stab, Band, Faszienrolle; keine Kettlebell in Mobility-Übungen.
 8. Keine Takt-Töne. Ansagen nur für Dauer und „Seite wechseln“, im Modus „Ohne Hinschauen“ mehr.
@@ -23,8 +23,8 @@
 10. **Entfernt in 4.0, nicht ohne Nachfrage wieder einbauen:** eigene Routinen, Squat-Videos, Favoriten, gesperrte Übungen.
 11. Knappe, konkrete Antworten ohne Füllsätze. Annahmen offen nennen. Was nicht auf dem echten Gerät getestet werden konnte, ausdrücklich sagen.
 
-## 3. Was die App heute kann (Kurzstand 5.0)
-- **App:** installierbare PWA, läuft komplett offline. Updates kommen im Hintergrund und werden nur übernommen, wenn keine Routine und kein Selbsttest läuft. Dauerhafter Speicher (`navigator.storage.persist()`) wird beim ersten Start angefragt, Status in Einstellungen → Daten.
+## 3. Was die App heute kann (Kurzstand 5.1)
+- **App:** installierbare PWA, läuft komplett offline. Seit 5.1 ist der Code auf Themen-Dateien verteilt (ohne Build), für den Nutzer ohne sichtbare Änderung. Updates kommen im Hintergrund und werden nur übernommen, wenn keine Routine und kein Selbsttest läuft. Dauerhafter Speicher (`navigator.storage.persist()`) wird beim ersten Start angefragt, Status in Einstellungen → Daten.
 - **Heute:** eine Empfehlung je nach Lage (nach einem Warm-up immer zuerst der Cool-down; werktags bis 11 Uhr Morgenroutine; Wochenende Ruhetag-Einheit; danach Programm-Einheit, sonst Kurzversion, sonst „Training heute?“ zum WOD, sonst „erledigt“). Unterbrochene Routinen lassen sich am selben Tag fortsetzen.
 - **Zwei Schwerpunkte** = die zwei schwächsten Bereiche des letzten Selbsttests (unter Stufe 4, Gleichstand nach CrossFit-Nutzen). Ohne Test offen. In den Einstellungen änderbar bis zum nächsten Test. Feste Haltezeit in Morgenroutine, Cool-down und Ruhetag-Einheit, bis 8 Min. pro Seite und Woche erreicht sind. Dehnminuten zählen pro Seite.
 - **Kraft in der Dehnung:** RDL mit Langhantel in der Box, 4 × 8 langsam, Ziel 2-mal pro Woche. Alles andere unter „Mehr“. Check-in „Was ist heute steif?“ über eine Körperkarte (12 Bereiche). Hinweis, wenn der Selbsttest fällig ist (alle 4 Wochen).
@@ -39,27 +39,32 @@
 - **Auf dem Pixel bestätigt (19. Dez. 2026):** Installation, dauerhafter Speicher (Firefox fragt, danach „Aktiv“), Bildschirm bleibt an, deutsche Sprachansage, Offline-Start.
 
 ## 4. Offene Entscheidungen und Ideen
-- **Code-Struktur:** Der Nutzer will die Datei aufteilen, **ohne Build-Schritt**. Plan noch nicht freigegeben.
-- **Neue Funktionen:** Richtung CrossFit-Trainingsbegleiter: neue Skills freischalten (Ziele: Handstand Walk, Muscle-Up, Pistol Squat), KI einbinden, Fortschritt mit Garmin verfolgen, Weiteres. Noch nichts entschieden: erst fragen, was genau gewünscht ist.
+- **Neue Funktionen (Richtung CrossFit-Trainingsbegleiter), Priorität:**
+  1. **Skill-Leitern** für Handstand Walk, Muscle-Up, Pistol Squat (Stufen mit Kriterien, Versuche eintragen, nächste Stufe freischalten, passende Übungen).
+  2. **Trainingstagebuch und PRs** (Lifts, Benchmark-WODs, Prozentrechner, Ziel-Verhältnisse).
+  Für beide vor dem Bauen Fragen stellen und die Inhalte recherchieren.
+- **Wartet auf externe Klärung durch den Nutzer:** KI-Coach (API-Schlüssel, Kosten, nur online) und Garmin-Daten (keine offene Schnittstelle für Privatpersonen; in der PWA nur Datei-Import, automatisch nur per APK über Health Connect).
 - **Verworfen (19. Dez. 2026), nicht wieder vorschlagen:** nur 4 Reiter / Programme unter „Mehr“, Stufenwahl hinter „Stufe ändern“, Streak/Wochenziel/Schutz bündeln, Programme- und Übungen-Seite kürzen, weniger Abzeichen, Dehnminuten zugeklappt, Routine zählt ab 80 %, Erinnerungen (Sicherung, täglich).
-- Erledigt in 5.0: PWA statt APK, Hosting GitHub Pages, dauerhafter Speicher, Schriften und NoSleep lokal, `claude.use` entfernt.
+- Erledigt: 5.0 PWA statt APK, Hosting GitHub Pages, dauerhafter Speicher, Schriften und NoSleep lokal, `claude.use` entfernt. 5.1 Aufteilen in Dateien ohne Build.
 
 ## 5. Technik (PWA)
-- `index.html`: die App (CSS Zeilen 1–414 inkl. `@font-face`, Skript ab 415). Kein Build, keine Abhängigkeiten aus dem Internet.
+- `index.html`: nur das Gerüst (ca. 50 Zeilen), lädt `css/app.css` und die Skripte in fester Reihenfolge (Abschnitt 8). Normale `<script src>`, keine Module, kein Build, keine Abhängigkeiten aus dem Internet. Alle Skripte teilen sich den globalen Namensraum (`var`, `function`).
 - `sw.js`: Service Worker. Legt alle Dateien aus `FILES` in den Speicher `mobility-<VERSION>`, liefert immer zuerst aus dem Speicher. Kein automatisches `skipWaiting`: Die Seite schickt `"skipWaiting"`, wenn `appIdle()` stimmt (keine Routine offen, kein angefangener Selbsttest, kein eingetippter Sicherungstext). Das prüft sie beim Öffnen und bei Rückkehr aus dem Hintergrund, danach lädt sie einmal neu.
 - `manifest.webmanifest` (`standalone`, Leiste #1F4E79, Start #F2F4F3), `icons/` (weißes M auf #1F4E79, auch maskable), `fonts/` (Barlow, Barlow Condensed, OFL), `vendor/NoSleep.min.js` (0.12.0, MIT), `.nojekyll`.
 - Ansagen über `speechSynthesis` (de-DE), Sicherung als Blob-Download, Bildschirm anlassen über `navigator.wakeLock` mit NoSleep als Rückfall.
 - GitHub Pages liefert Dateien mit 10 Minuten Cache aus. Eine neue Version kommt meist beim zweiten Öffnen an.
 
 ## 6. So arbeitest du im Repo (Tokens sparen)
-1. **`index.html` nie ganz lesen.** Mit der Code-Karte unten gezielt Zeilen lesen (`sed -n 'von,bisp' index.html` oder Read mit offset/limit), mit `grep -n` suchen. Abschnitte: `grep -n "^/\* -----" index.html`, Funktionen: `grep -n "^function name" index.html`.
-2. Alle Knöpfe laufen über `data-act` im Abschnitt „Events“.
-3. Änderungen mit dem Edit-Werkzeug oder Python-Ersetzungen. Danach Syntax prüfen: letzten `<script>`-Block herausziehen und `node --check`, ebenso `node --check sw.js`.
-4. Testen vor jedem Abschluss:
+1. **Große Dateien nie ganz lesen** (`data/exercises.js`, `data/figures.js`, `data/changelog.js`). Mit der Datei-Karte unten die richtige Datei wählen, dann mit `grep -n` suchen (`grep -n "^function name" js/*.js`, Abschnitte: `grep -n "^/\* -----" js/*.js data/*.js`) und gezielt lesen.
+2. Alle Knöpfe laufen über `data-act` in `js/events.js`.
+3. **Ladereihenfolge beachten:** Funktionen dürfen in beliebigen Dateien stehen. Anweisungen, die beim Laden laufen (Variablen mit Inhalt, `Object.assign`, Migrationen), brauchen alles, was sie benutzen, aus einer früher geladenen Datei. Eine Funktion aus einer später geladenen Datei ist beim Laden noch nicht da.
+4. Änderungen mit dem Edit-Werkzeug oder Python-Ersetzungen. Danach Syntax prüfen: `for f in js/*.js data/*.js sw.js; do node --check $f; done`.
+5. Testen vor jedem Abschluss:
    - Klicktest: `python3 klicktest.py index.html`, braucht Playwright mit Chromium (`pip install playwright --break-system-packages`), etwa 5 bis 8 Minuten. Erwartet wird `errors: []`. „NO CHANGE“ bei bereits gewählten Knöpfen, Kreisen in zugeklappten Bereichen, `pzadd` und `persist` ist normal.
-   - PWA-Test: `python3 pwatest.py`, etwa 1 Minute. Prüft Offline-Start, Update ohne Unterbrechung einer Routine, Datenübernahme aus der letzten Version ohne Service Worker und das Einlesen einer Sicherung. Erwartet wird „ALLE TESTS OK“.
+   - PWA-Test: `python3 pwatest.py`, etwa 1,5 Minuten. Prüft Offline-Start, Update ohne Unterbrechung einer Routine, echtes Update von der letzten veröffentlichten Version (aus git), Datenübernahme aus der letzten Version ohne Service Worker und das Einlesen einer Sicherung. Erwartet wird „ALLE TESTS OK“.
+   - Vergleichstest für Umbauten ohne sichtbare Änderung: `node vergleichstest.js <alter-ordner> alt.json`, `node vergleichstest.js . neu.json`, `node vergleichstest.js --diff alt.json neu.json` (braucht Node-Playwright). Vergleicht alle Inhalte, den Quelltext jeder Funktion, Routinen zu festen Zeiten und das HTML jeder Ansicht. Erwartet: „0 Unterschiede“ (bis auf gewollte, z. B. `IGNORE=var.CHANGELOG,var.APPVER`).
    - Für Uhrzeiten `page.clock.install(time=...)`. In Testdaten `mob.ver` auf `APPVER` setzen, sonst verdeckt das „Was ist neu“-Fenster die Knöpfe.
-5. Nach jeder Version: `var CHANGELOG`, `CHANGELOG.md`, `VERSION` in `sw.js`, diese Datei. Dann committen.
+6. Nach jeder Version: `var CHANGELOG`, `CHANGELOG.md`, `VERSION` in `sw.js`, diese Datei. Dann committen.
 
 ## 7. Datenmodell
 - Alles im Browser (`localStorage`), Schlüssel `mob.*`: done (erledigte Routinen pro Tag, z. B. `{"2026-12-14":{"A":true}}`), tests, lvl (eigene Stufen), check, prog, progHist, wod, place, goal, theme, voice, eyes, stats, badges, log (Dehnsekunden, ab 4.2 pro Seite), ver (gesehene Version), lv5 (Migration erledigt), focusMan (Schwerpunkte von Hand, `{test:id, regs:[..]}`, nur gültig, solange dieser Test der letzte ist; `focus` aus 4.2 wird ignoriert), pause (Streak-Pausen als `[{from,to}]`), resume (unterbrochene Routine, nur am selben Tag gültig), sub (gewählte Unterreiter), intro, lastExport, persistAsked (ab 5.0, ob persist schon einmal angefragt wurde).
@@ -74,35 +79,25 @@
 - WOD-Bewegungen: `MOVELIST` → `MV`, Bereichsgewichte über Profile `PROF`.
 - Programme: `PLANS` (id, g, n, d, f = Bereichsgewichte).
 
-## 8. Code-Karte `index.html` (Zeilennummern Stand 5.0; CSS Zeilen 1–414, Skript ab 415)
-- 416 Hilfen: esc, dayKey, fmt, mmss, RAMP, scCls
-- 429 Figuren: pose, fig, GROUND, WALL, FIG (474), figsHtml
-- 517 Daten: EX (518), PROGS (584), TESTS (586), STEPS/stepOf/subsOf (601)
-- 606–909 weitere Übungen (EX-Ergänzungen), FLOOR (774)
-- 910 LV (alle Stufentexte), 984 LVN
-- 986 Speicher, migrateTests (993)
-- 999 Workout-Logik: REG (1000), META (1002), ORDW/ORDC/ORDM (1039), TESTREG (1042), PROF (1047), MOVELIST (1076), MV (1114), searchMoves, weakness (1151), autoLevel/levelOf (1171), **buildRoutine (1173, mit Schwerpunkt-Block)**, wodMin (1262), buildWod, buildDaily (1269), lvlRow
-- 1282 Test-Logik: isRated, scoreOf, pctOf, isDone
-- 1290 Streak/Wochenziel/Abzeichen: pauses/pausedOn (1298), streakInfo (1301), weekDays, BADGES (1350), motivationCard, testDueCard
-- 1400 Diagramme: lineChart, heatTable
-- 1432 Selbsttest-Ansicht: ratingButtons, testView (1440)
-- 1488 Ansichten: toast (1495), subnav, itemList, streakLine, todayView (1518), wodView (1544), exCard (1584), exView, tfig (1613), testStep (1626), settingsView (1658)
-- 1682 Sicherung: backupObj (1684), doDownload (1690), mergeBackup (1710), backupCard (1733)
-- 1745 Wochenminuten und **Schwerpunkte (1747: FOCUS_T, FOCUS_ORD, focusAuto, focusRegs, focusCard)**, HOLD_EXTRA, logStep, weekSecs, regTarget, minutesCard (1786)
-- 1797 Verlauf pro Bereich
-- 1823 Aktive Mobility: CARS (1897), PAILS (1899)
-- 1927 Check-in: todayCheck/setCheck, BODYZ (1930), nearestZone, bodyMap, checkCard
-- 1957 Heute-Logik: MORNING_END, progDue, **heroPick (1963)**, infoHero, moreList, bigCard
-- 2006 Programme: PLANS (2008), progSession, progView
-- 2100 Einführung (INTRO)
-- 2109 Versionshistorie: **CHANGELOG (2110)**, APPVER (2198), renderWhatsNew (2208)
-- 2223 Zuhause: EQ, HOMENOTE, placeOf, placeChip
-- 2276 Übungen aus 3.2, 2419 Bereiche/Übungen/Test-Figuren aus 3.6 (TFIG2 2536)
-- 2543 Lob/Abzeichen-Erweiterung: praiseFor (2582), celebrateHtml
-- 2619 Neu in 4.2: EX.rdl, Bewegungsfiguren, buildStrength (2675), pauseCard (2683), saveResume/resumeCard (2711), resumeGuide
-- 2726 render (2727), 2742 Sprachansage (canSpeak, say, sayStop), 2777 geführter Ablauf (startGuide 2783, openGuide, enter, onTick 2812, tickOne, ringHtml, renderGuide 2871)
-- 2924 Bildschirm anlassen (wakeOn 2944), 2967 Events (alle Knöpfe über `data-act`)
-- 3085 Offline und Updates (appIdle, swApply, Registrierung von `sw.js`), 3111 Dauerhafter Speicher (persistCard, persistAsk), 3144 Nachladen von NoSleep
+## 8. Datei-Karte (Stand 5.1, in Ladereihenfolge)
+Jede Datei beginnt mit einem Kopfkommentar, der sagt, was drinsteht. Die alten Abschnittsmarken `/* ---------- … ---------- */` sind erhalten.
+- `css/app.css` – Design, Farben, helles/dunkles Design, `@font-face` (Pfade `../fonts/`)
+- `js/core.js` – esc, dayKey, fmt, mmss, RAMP, `store` (localStorage), done, tests, migrateTests, gemeinsamer Zustand (draft, vals, tab)
+- `data/figures.js` – Zeichenhilfen pose, fig, frontPose, frontBody, Requisiten (GROUND, WALL, FLOOR, CHAIR, …), **FIG** mit allen Nachträgen, FIGNOTE, figsHtml, TFIG2 (Test-Figuren)
+- `data/exercises.js` – **EX**, **LV**, LVN, REG, **META**, ORDW/ORDC/ORDM, DUR, MINS, HOLD_EXTRA, CARS, PAILS, EQ, HOMENOTE, jeweils mit Nachträgen aus 3.2, 3.6 und 4.2 (EX.rdl)
+- `data/tests.js` – **TESTS**, STEPS, stepOf, subsOf, TESTREG
+- `data/wod.js` – PROF, MOVELIST, AUTOALIAS, normS, MV/MOVES, searchMoves, POPULAR
+- `data/programs.js` – mixF, **PLANS**, PLAN, PSESS; danach Nachtrag 3.6 (Profile und META-Gewichte ergänzen, muss nach PLANS laufen)
+- `data/changelog.js` – **CHANGELOG**, APPVER
+- `js/routine.js` – wod-Zustand, weakness, autoLevel/levelOf, **buildRoutine** (mit Schwerpunkt-Block), wodMin, buildWod, **buildDaily**, Schwerpunkte (FOCUS_T, focusAuto, focusRegs, focusCard), Wochenminuten (logStep, weekSecs, regTarget, minutesCard), regScores, PAILS-Phasen, Check-in (BODYZ, bodyMap, checkCard), **heroPick**, infoHero, moreList, Zuhause/Box (placeOf, placeChip), Kraft in der Dehnung (buildStrength, strengthDue), Migration `mob.lv5`
+- `js/selftest.js` – isRated, scoreOf, pctOf, testView, testStep, tfig (wird für TFIG2 überschrieben), regionHistoryCard
+- `js/progress.js` – Streak (pausedOn, **streakInfo**, bestStreak), Wochenziel, **BADGES** und Abzeichen-Start, motivationCard, testDueCard, lineChart, heatTable, Lob (recordStats, praiseFor, celebrateHtml), Streak-Pause (pauseCard, addPause)
+- `js/programs.js` – progWeek, progSession, planCard, progView, plansView, progOnTestSaved
+- `js/views.js` – applyTheme, toast, subnav, todayView, wodView, exView, **settingsView**, Einführung (INTRO, renderIntro), „Was ist neu“ (changesView, renderWhatsNew), **render**
+- `js/backup.js` – **backupObj**, doDownload, doCopy, **mergeBackup**, backupCard
+- `js/guide.js` – Fortsetzen (saveResume, resumeGuide), Sprachansage (canSpeak, say, announce), geführter Ablauf (**startGuide**, openGuide, enter, **onTick**, tickOne, closeGuide, **renderGuide**), Bildschirm anlassen (wakeOn, wakeOff)
+- `js/events.js` – alle `data-act`-Knöpfe, Eingaben, Start (render, renderIntro, renderWhatsNew)
+- `js/pwa.js` – appIdle, swApply, Registrierung von `sw.js`, dauerhafter Speicher (persistCard, persistAsk), Nachladen von NoSleep
 
 ## 9. Bekannte Eigenheiten
 - Unten im Ablauf ist Platz frei gelassen, weil der Ton-Knopf der Artifact-Ansicht sonst einen Knopf verdeckt. In der PWA könnte das entfallen, aber erst fragen.
@@ -118,7 +113,7 @@
 - **Wissenschaftliche Grundlagen** (Details im `CHANGELOG.md`): Ingram u. a. 2025 (kein Zusatznutzen über 10 Min. Dehnen pro Muskelgruppe und Woche), Konrad u. a. 2022 (Rollen nur für Oberschenkel, nicht Wade), Studie PMC11212372 (Straight-Leg Deadlift und Jefferson Curl), Carlisle u. a. 2021 (Wahlmöglichkeit und Dranbleiben).
 
 ## 11. Dateien
-- `index.html` – App-Code
+- `index.html` – Gerüst, `css/`, `js/`, `data/` – App-Code (siehe Abschnitt 8)
 - `sw.js`, `manifest.webmanifest`, `icons/`, `fonts/`, `vendor/`, `.nojekyll` – PWA (siehe Abschnitt 5)
-- `klicktest.py` – automatischer Klicktest, `pwatest.py` – PWA-Test (beide Playwright)
+- `klicktest.py` – automatischer Klicktest, `pwatest.py` – PWA-Test (beide Python-Playwright), `vergleichstest.js` – Vergleich zweier Fassungen (Node-Playwright)
 - `CHANGELOG.md` – ausführlicher Changelog mit allen Entscheidungen und Begründungen (bei „warum ist das so?“ dort nachsehen)
