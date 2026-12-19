@@ -85,7 +85,7 @@ function buildSkill(id){ PROGS.X = skillProg(id); return PROGS.X; }
 /* Gewicht eines Bausteins: feste kg (Open-Rx) oder Prozent vom eigenen OHS-Bestwert, auf 2,5 kg gerundet */
 function blockKg(b){
   if(b.kg) return kg(b.kg);
-  if(b.pct){ var bw = skills.best.ohs; return bw ? kg(Math.round(bw*b.pct/100/2.5)*2.5) : b.pct+" % vom OHS-Bestwert"; }
+  if(b.pct){ var bw = skills.best[b.ref||"ohs"]; return bw ? kg(Math.round(bw*b.pct/100/2.5)*2.5) : b.pct+" % vom "+(b.ref==="sn"?"Snatch":"OHS")+"-Bestwert"; }
   return "";
 }
 function skillProg(id){

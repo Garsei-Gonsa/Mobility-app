@@ -171,9 +171,9 @@ var SKILLS = {
         {ex:"sk_snbal", sets:4, r:3, rest:60, rt:7, lab:"leere Stange", q:"Wie viele sauber gefangen?", crit:true},
         {ex:"sk_ohs", sets:3, r:5, rest:60, rt:7, lab:"leere Stange", q:"Wie viele mit Pause und stabiler Stange?", crit:true},
         {ex:"sk_sgpress", sets:2, r:6, rest:45}]},
-      {n:"Technik", c:"5 × 2 Hang Squat Snatch leicht, Fang in voller Tiefe.", sess:[
+      {n:"Technik", c:"5 × 2 Hang Squat Snatch bei 50 % deines Snatch-Bestwerts, Fang in voller Tiefe.", sess:[
         {ex:"sk_hps", sets:3, r:3, rest:60, rt:7, lab:"leicht"},
-        {ex:"sk_hss", sets:5, r:2, rest:75, rt:8, lab:"leicht", q:"Wie viele in voller Tiefe gefangen?", crit:true},
+        {ex:"sk_hss", sets:5, r:2, rest:75, rt:8, pct:50, ref:"sn", q:"Wie viele in voller Tiefe gefangen?", crit:true},
         {ex:"sk_ohs", sets:2, r:3, rest:60, rt:7}]},
       {n:"OHS mit Last", c:"3 × 3 Overhead Squats mit Pause bei 75 % deines OHS-Bestwerts.", sess:[
         {ex:"sk_ohs", sets:2, r:3, rest:60, rt:7, lab:"Aufwärmen, leicht ansteigend"},
