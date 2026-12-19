@@ -1,0 +1,297 @@
+/* js/training.js – Reiter Training (ab 5.3): Trainingstage, Wahl des Skills (mit Tausch nach WOD), Pfad je Skill, Check,
+   Skill-Einheit für den geführten Ablauf (PROGS.X), Karte „Vor der Stunde“ für Heute, Trainingstage in den Einstellungen.
+   Skill-Einheiten zählen nicht für Streak und Wochenziel und landen nicht in mob.done. */
+
+/* ---------- Zustand ---------- */
+/* mob.train: days = Wochentage (0 = Sonntag), time = Beginn der Stunde, ovr[Tag] = "off" (kein Training) oder "extra" (zusätzlich) */
+var train = store.get("mob.train",null) || {};
+if(!Array.isArray(train.days)) train.days = [1,3,5];
+if(!/^\d{2}:\d{2}$/.test(train.time||"")) train.time = "17:00";
+if(!train.ovr || typeof train.ovr!=="object") train.ovr = {};
+/* mob.skills: pair = aktive Skills, st[id] = Stufe 0–5 (6 = Leiter geschafft), since[id] = seit wann auf dieser Stufe,
+   wt[id:stufe] = gewähltes Gegengewicht, checks = [{id, st, date, ok, l, r}], log = [{id, st, date, wt, c, n, all}] */
+var skills = store.get("mob.skills",null) || {};
+if(!Array.isArray(skills.pair) || skills.pair.length!==2) skills.pair = SKORDER.slice();
+["st","since","wt"].forEach(function(k){ if(!skills[k] || typeof skills[k]!=="object") skills[k] = {}; });
+["checks","log"].forEach(function(k){ if(!Array.isArray(skills[k])) skills[k] = []; });
+if(!skills.pairSince) skills.pairSince = null;
+function saveTrain(){ store.set("mob.train",train); }
+function saveSkills(){ store.set("mob.skills",skills); }
+var skView = null, skOpen = "", skChk = {}, skMsg = null, wodOpen = false;
+var TRAIN_LEN = 60, TRAIN_PRE = 60;
+
+/* ---------- Trainingstage ---------- */
+function isRegDay(k){ return train.days.indexOf(keyToDate(k||dayKey()).getDay())>=0; }
+function isTrainDay(k){ k = k||dayKey(); var o = train.ovr[k]; if(o==="off") return false; if(o==="extra") return true; return isRegDay(k); }
+function trainOffToday(){ return isRegDay(dayKey()) && train.ovr[dayKey()]==="off"; }
+function trainMin(){ var p = train.time.split(":"); return parseInt(p[0],10)*60 + parseInt(p[1],10); }
+function timeTxt(){ var p = train.time.split(":"); return parseInt(p[0],10)+(p[1]!=="00"?":"+p[1]:"")+" Uhr"; }
+/* null = keine Trainings-Empfehlung, "pre" = ab 1 Std. vor der Stunde, "post" = nach der Stunde bis zum Cool-down */
+function trainPhase(){
+  var k = dayKey(); if(!isTrainDay(k) || isDone(k,"C")) return null;
+  if(train.ovr[k]==="extra") return isDone(k,"W") ? "post" : "pre"; /* zusätzliches Training: Uhrzeit offen */
+  var now = new Date(), m = now.getHours()*60 + now.getMinutes(), t0 = trainMin();
+  if(isDone(k,"W") || m >= t0 + TRAIN_LEN) return "post";
+  if(m >= t0 - TRAIN_PRE) return "pre";
+  return null;
+}
+function nextTrainDay(){ var d = new Date(); for(var i=1;i<=7;i++){ var x = new Date(d); x.setDate(d.getDate()+i); if(isTrainDay(dayKey(x))) return x; } return null; }
+
+/* ---------- Welcher Skill heute ---------- */
+function skStage(id){ var v = skills.st[id]; return typeof v==="number" ? v : null; }
+function skLogsToday(id){ var k = dayKey(); return skills.log.filter(function(l){ return l.date===k && (!id || l.id===id); }); }
+function skDoneToday(id){ return skLogsToday(id).length>0; }
+function skOther(id){ return skills.pair[0]===id ? skills.pair[1] : skills.pair[0]; }
+/* Im Wechsel: der Skill, der zuletzt nicht dran war */
+function skPlanned(){
+  var last = null;
+  for(var i=skills.log.length-1;i>=0;i--){ var l = skills.log[i]; if(l.date!==dayKey() && skills.pair.indexOf(l.id)>=0){ last = l.id; break; } }
+  return last ? skOther(last) : skills.pair[0];
+}
+function wodLoad(grp){ var s = 0; wod.mv.forEach(function(id){ var m = MV[id], lp = m && LOADP[m.p]; if(lp && lp[grp]) s += lp[grp]; }); return s; }
+function wodLoaders(grp){ return wod.mv.filter(function(id){ var m = MV[id], lp = m && LOADP[m.p]; return lp && (lp[grp]||0)>=2; }).map(function(id){ return MV[id].n; }); }
+/* {id, swapped, why}: heute schon gemacht hat Vorrang, sonst Plan, getauscht wenn das WOD die Gruppe stark belastet */
+function todaySkill(){
+  var dl = skLogsToday(); if(dl.length) return {id:dl[dl.length-1].id, swapped:false};
+  var p = skPlanned(), o = skOther(p), gp = SKILLS[p].grp, go = SKILLS[o].grp, lp = wodLoad(gp);
+  if(lp >= SKSWAP && wodLoad(go) < lp){ return {id:o, swapped:true, planned:p, why:wodLoaders(gp)}; }
+  return {id:p, swapped:false};
+}
+function swapHint(ts){
+  if(!ts.swapped) return "";
+  var nd = nextTrainDay(), w = ts.why.slice(0,2).join(" und ");
+  return '<div class="hint">Getauscht: Im WOD '+(ts.why.length>1?'sind ':'ist ')+esc(w||SKGRP[SKILLS[ts.planned].grp])+', deshalb heute '+esc(SKILLS[ts.id].n)+'. '+esc(SKILLS[ts.planned].n)+' kommt '+(nd?'am '+DAYS[nd.getDay()]:'beim nächsten Training')+'.</div>';
+}
+
+/* ---------- Bereitschaft und Check ---------- */
+function skSince(id){ return skills.since[id] || null; }
+function daysFrom(k){ return k ? Math.floor((keyToDate(dayKey())-keyToDate(k))/86400000) : 0; }
+function skCheckDue(id){ var s = skSince(id); return skStage(id)!=null && skStage(id)<6 && !!s && daysFrom(s) >= SKCHECK; }
+function skCheckDate(id){ var s = skSince(id); if(!s) return null; var d = keyToDate(s); d.setDate(d.getDate()+SKCHECK); return dayKey(d); }
+/* Bereit, wenn in der letzten Einheit auf dieser Stufe mindestens 90 % der gezählten Wiederholungen in den Ziel-Übungen sauber waren */
+function skRatio(l){ var c = 0, n = 0, st = SKILLS[l.id].st[l.st]; if(!st) return 0; st.sess.forEach(function(b,bi){ if(b.crit && l.n && l.n[bi]){ c += l.c[bi]||0; n += l.n[bi]; } }); return n ? c/n : 0; }
+function skReady(id){
+  var st = skStage(id); if(st==null || st>=6) return false;
+  var ls = skills.log.filter(function(l){ return l.id===id && l.st===st; });
+  return ls.length>0 && skRatio(ls[ls.length-1]) >= 0.9;
+}
+function skWeight(id){ var st = skStage(id), S = SKILLS[id].st[st]; if(!S || !S.wt) return null; var w = skills.wt[id+":"+st]; return typeof w==="number" ? w : S.wt; }
+function kg(w){ return String(w).replace(".",",")+" kg"; }
+
+/* ---------- Skill-Einheit als Ablauf (PROGS.X) ---------- */
+function prepSteps(ex){ return EX[ex].side ? [{l:"Links", s:30},{l:"Rechts", s:30}] : [{l:"Zum Aufwärmen", s:45}]; }
+function buildSkill(id){ PROGS.X = skillProg(id); return PROGS.X; }
+function skillProg(id){
+  var S = SKILLS[id], st = skStage(id), L = S.st[Math.min(st==null?0:st,5)], items = [], w = skWeight(id), secs = 0;
+  S.prep.forEach(function(ex){ var steps = prepSteps(ex); items.push({ex:ex, lv:null, steps:steps}); steps.forEach(function(x){ secs += x.s + 10; }); });
+  L.sess.forEach(function(b,bi){
+    var steps = [], sides = b.side ? ["Links","Rechts"] : [""];
+    for(var n=1;n<=b.sets;n++){
+      sides.forEach(function(sd,si){
+        var lab = (sd ? sd+(b.sets>1?" · ":"") : "")+(b.sets>1 ? "Satz "+n+" von "+b.sets : (sd?"":(b.r?"Versuche":"Halten")));
+        if(b.lab) lab += " · "+b.lab;
+        if(b.ex==="sk_pistolcw" && w) lab += " · "+kg(w);
+        var x = {l:lab, bk:bi, q:b.q||null}; if(b.s){ x.s = b.s; secs += b.s + 10; } else { x.r = b.r; secs += 15 + b.r*(b.ex==="sk_kickup"||b.ex==="sk_freehs"||b.ex==="sk_hswalk"||b.ex==="sk_walkstop"?12:5); }
+        if(n>1 && si===0 && b.rest){ x.rest = b.rest; secs += b.rest; }
+        steps.push(x);
+      });
+    }
+    items.push({ex:b.ex, lv:null, steps:steps, bonus:!!b.bonus});
+  });
+  return {name:S.n+"-Einheit", min:Math.max(5,Math.round(secs/60)), items:items, sk:id, st:st, wt:w, home:false};
+}
+function startSkill(id){ buildSkill(id); startGuide("X"); }
+/* Ende der Einheit: Zählung speichern (einmal), kein Eintrag in mob.done, keine Streak */
+function saveSkillLog(){
+  var P = PROGS.X, c = {}, n = {};
+  g.flat.forEach(function(s,i){ if(s.bk==null || !s.q) return; if(g.cnt && g.cnt[i]!=null){ c[s.bk] = (c[s.bk]||0) + g.cnt[i]; n[s.bk] = (n[s.bk]||0) + s.r; } });
+  var all = g.flat.every(function(x,ix){ return g.ok[ix]; });
+  var l = {id:P.sk, st:P.st, date:dayKey(), c:c, n:n, all:all}; if(P.wt) l.wt = P.wt;
+  skills.log.push(l); if(skills.log.length>400) skills.log = skills.log.slice(-400);
+  if(!skills.pairSince) skills.pairSince = dayKey();
+  saveSkills();
+  return l;
+}
+function skillFinHtml(){
+  var P = PROGS.X, S = SKILLS[P.sk], L = S.st[P.st];
+  if(!g.saved){ g.log = saveSkillLog(); g.saved = true; }
+  var l = g.log, h = '<div class="wrap"><div class="grow center"><p class="eyebrow" style="margin:0">'+esc(S.n)+' · Stufe '+(P.st+1)+' von 6</p><h1>Einheit geschafft</h1>';
+  var rows = L.sess.map(function(b,bi){ if(!l.n[bi]) return ''; return '<div class="crow"><span>'+esc(EX[b.ex].name)+'</span><b>'+l.c[bi]+' von '+l.n[bi]+'</b></div>'; }).join('');
+  h += rows ? '<div class="card" style="text-align:left;margin-top:14px"><h3>Sauber gezählt</h3>'+rows+'</div>' : '<p class="muted" style="margin-top:8px">Ohne Zählung gespeichert.</p>';
+  var ready = skReady(P.sk);
+  if(ready){ h += '<div class="hint" style="text-align:left;margin-top:12px">Du hast das Ziel der Stufe heute fast oder ganz erreicht. Mach den Check, wenn du frisch bist, gern gleich beim nächsten Mal vor der Stunde.</div>'; }
+  h += '<p class="muted small" style="margin-top:12px">Skill-Einheiten zählen nicht für Streak und Wochenziel.</p></div>';
+  h += '<div class="herobtns">'+(ready?'<button class="primary big-btn" data-act="skchkgo" data-v="'+P.sk+'">Check ansehen</button>':'')+'<button class="'+(ready?'':'primary big-btn')+'" data-act="finish">Schließen</button></div></div>';
+  return h;
+}
+
+/* ---------- Heute: Karte vor und nach der Stunde ---------- */
+var ICO = {skill:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg>',
+  mob:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M4 9l8 2 8-2M12 11v4l-4 6M12 15l4 6"/></svg>'};
+function recRow(ic, title, meta, act, v, ok){ return '<button class="recrow" data-act="'+act+'" data-v="'+v+'"><span class="ic">'+ICO[ic]+'</span><span class="mt"><b>'+esc(title)+'</b><br><span class="muted small">'+esc(meta)+'</span></span>'+(ok?'<span class="tag ok">Geschafft</span>':'<span class="go" aria-hidden="true">›</span>')+'</button>'; }
+function skRow(ts){
+  var id = ts.id, st = skStage(id), ok = skDoneToday(id);
+  var meta = ok ? "heute geschafft" : st==null ? "Startstufe wählen, ca. 10 Min." : st>=6 ? "Leiter geschafft" : "ca. "+skillProg(id).min+" Min. · Stufe "+(st+1)+" von 6";
+  return recRow("skill", SKILLS[id].n+"-Einheit", meta, "goskill", id, ok);
+}
+function trainHero(ph){
+  var k = dayKey(), ts = todaySkill(), wOk = isDone(k,"W");
+  var h = '<div class="card hero" style="padding-bottom:4px">';
+  if(ph==="pre"){
+    h += '<p class="eyebrow" style="margin:0">'+(train.ovr[k]==="extra"?'Zusätzliches Training':'Vor der Stunde · '+timeTxt())+'</p><h2 style="margin:2px 0 4px">Skill und Warm-up</h2>';
+    h += skRow(ts);
+    h += recRow("mob","Warm-up zum WOD", wodMinOf("w")+" Min. · danach in die Stunde"+(wod.mv.length?"":" · WOD oben eintragen"), "gowod", "w", wOk);
+  } else {
+    h += '<p class="eyebrow" style="margin:0">Nach der Stunde</p><h2 style="margin:2px 0 4px">Cool-down</h2>';
+    h += recRow("mob","Cool-down zum WOD", wodMinOf("c")+" Min."+(wod.mv.length?" · passend zu "+wod.mv.slice(0,3).map(function(id){ return MV[id].n; }).join(", "):" · WOD oben eintragen"), "gowod", "c", false);
+    if(skDoneToday()) h += recRow("skill", SKILLS[ts.id].n+"-Einheit", "heute geschafft", "goskill", ts.id, true);
+    if(wOk) h += recRow("mob","Warm-up","heute geschafft","gowod","w",true);
+  }
+  h += '</div>';
+  if(ph==="pre" && !skDoneToday()) h += swapHint(ts);
+  return h;
+}
+function wodMinOf(m){ return (wod.mins && wod.mins[m]) || wod.min || 10; }
+/* Hinweis auf Trainingstagen ohne Training und auf anderen Tagen */
+function trainNote(){
+  var k = dayKey();
+  if(trainOffToday()){ var nd = nextTrainDay(); return '<div class="card"><div class="row between" style="flex-wrap:nowrap"><p class="small" style="margin:0"><b>Heute kein Training.</b> '+esc(SKILLS[todaySkill().id].n)+' kommt '+(nd?'am '+DAYS[nd.getDay()]:'beim nächsten Training')+'.</p><button class="small ghost" data-act="trainon">Doch Training</button></div></div>'; }
+  return "";
+}
+
+/* ---------- Reiter Training ---------- */
+function segbar6(id){ var st = skStage(id)||0, h = '<div class="segbar" aria-hidden="true">'; for(var i=0;i<6;i++){ h += '<i'+(i===st?' class="cur"':'')+'><b style="width:'+(i<st?100:0)+'%"></b></i>'; } return h+'</div>'; }
+function skTag(id){
+  var ts = todaySkill();
+  if(isTrainDay() && ts.id===id) return skDoneToday(id) ? '<span class="tag ok">heute geschafft</span>' : '<span class="tag">heute dran</span>';
+  var wk = weekPlan().filter(function(d){ return d.k>dayKey() && d.id===id; })[0];
+  return wk ? '<span class="tag grp">'+DAYS[keyToDate(wk.k).getDay()]+'</span>' : '';
+}
+function trainView(){
+  var ids = skills.pair.slice(), cur = sub.train;
+  if(cur!=="all" && ids.indexOf(cur)<0){ cur = isTrainDay() ? todaySkill().id : ids[0]; }
+  var h = topnav("train", ids.map(function(id){ return [id, SKILLS[id].n]; }).concat([["all","Alle Skills"]]), cur, "Training");
+  if(cur==="all") return h + allSkillsView();
+  if(skView && skView.id===cur){ return h + (skView.k==="chk" ? checkView(cur) : skExView(cur)); }
+  return h + pathView(cur);
+}
+function pickStageView(id){
+  var S = SKILLS[id], h = '<div class="stack"><div class="card"><p class="eyebrow" style="margin:0">'+esc(SKGRP[S.grp])+'</p><h3 style="margin:2px 0 4px">Wo stehst du gerade?</h3><p class="muted small" style="margin:0">Wähl die erste Stufe, deren Ziel du noch nicht sicher schaffst. Du kannst das später am Pfad ändern.</p></div><div class="card" style="padding-top:6px;padding-bottom:6px">';
+  S.st.forEach(function(s,i){ h += '<button class="recrow" data-act="skpick" data-k="'+id+'" data-v="'+i+'"><span class="pdot" style="flex:0 0 36px">'+(i+1)+'</span><span class="mt"><b>'+esc(s.n)+'</b><br><span class="small muted">'+esc(s.c)+'</span></span><span class="go" aria-hidden="true">›</span></button>'; });
+  return h + '</div></div>';
+}
+function mobHint(id){
+  var S = SKILLS[id], t = latestTest(); if(!t) return '';
+  var sc = regScores(t), regs = [S.mob.reg, S.mob.reg2].filter(Boolean), low = regs.filter(function(r){ return sc[r]!=null && sc[r]<3; });
+  if(!low.length) return '';
+  return '<div class="hint">'+esc(S.n)+' braucht '+esc(S.mob.t)+'. Im letzten Selbsttest: '+low.map(function(r){ return esc(REG[r])+' '+RAMP[sc[r]]; }).join(', ')+'. Das kann bremsen. Die Schwerpunkte legt weiter der Selbsttest fest.</div>';
+}
+function pathView(id){
+  var S = SKILLS[id], st = skStage(id);
+  if(st==null) return pickStageView(id);
+  var ts = todaySkill(), isToday = isTrainDay() && ts.id===id, okToday = skDoneToday(id);
+  var h = '<div class="row between" style="margin:-4px 0 8px"><span class="muted small">'+esc(SKGRP[S.grp])+'</span>'+skTag(id)+'</div>';
+  if(skMsg && skMsg.id===id){ h += '<div class="card good" style="margin-bottom:12px">'+skMsg.h+'</div>'; skMsg = null; }
+  h += '<div class="path">';
+  S.st.forEach(function(s,i){
+    var c = i<st ? 'done' : i===st ? 'cur' : 'lock';
+    h += '<div class="pnode '+c+'"><span class="pdot" aria-hidden="true">'+(i<st?'✓':i+1)+'</span><div class="pbody">';
+    if(c==='cur'){
+      h += '<div class="card" style="padding:12px 14px"><p class="eyebrow" style="margin:0">Stufe '+(i+1)+' · jetzt</p><h3 style="margin:2px 0 4px">'+esc(s.n)+'</h3><p class="small" style="margin:0"><b>Ziel:</b> '+esc(s.c)+'</p>';
+      if(s.wt){ var w = skWeight(id); h += '<div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap"><span class="small muted">Gegengewicht</span>'+SKWT.map(function(x){ return '<button class="chip" data-act="skwt" data-k="'+id+'" data-v="'+x+'" aria-pressed="'+(w===x)+'" style="min-height:40px;padding:4px 10px">'+kg(x)+'</button>'; }).join('')+'</div>'; }
+      var P = skillProg(id);
+      if(okToday){ h += '<p class="small" style="margin:10px 0 0"><span class="tag ok">Heute geschafft</span></p><button class="big-btn" data-act="skstart" data-v="'+id+'" style="margin-top:8px">Nochmal starten</button>'; }
+      else { h += '<button class="'+(isToday?'primary ':'')+'big-btn" data-act="skstart" data-v="'+id+'" style="margin-top:10px">'+(isToday?'Einheit starten':'Einheit trotzdem starten')+' · ca. '+P.min+' Min.</button>'; }
+      var rd = skReady(id), due = skCheckDue(id);
+      if(rd){ h += '<p class="small" style="margin:10px 0 0"><b>Bereit für den Check:</b> Die letzte Einheit lag am Ziel.</p>'; }
+      else if(due){ h += '<p class="small" style="margin:10px 0 0"><b>Check fällig:</b> 4 Wochen auf dieser Stufe.</p>'; }
+      h += '<div class="row" style="margin-top:8px"><button class="small'+(rd||due?' primary':'')+'" data-act="skchkgo" data-v="'+id+'">Check machen</button><button class="small ghost" data-act="skexgo" data-v="'+id+'">Übungen</button></div></div>';
+    } else {
+      var open = skOpen===id+":"+i;
+      h += '<button class="pnt" data-act="sknode" data-v="'+id+':'+i+'" aria-expanded="'+open+'"><b'+(c==='lock'?' class="muted"':'')+'>'+esc(s.n)+'</b>'+(open?'<span class="small muted" style="display:block;margin-top:2px">Ziel: '+esc(s.c)+'</span>':'')+'</button>';
+      if(open){ h += '<button class="small ghost" data-act="skpick" data-k="'+id+'" data-v="'+i+'" style="margin:4px 0 6px">Hier weitermachen</button>'; }
+    }
+    h += '</div></div>';
+  });
+  h += '</div>';
+  if(st>=6){ h += '<div class="card good"><h3>Leiter geschafft</h3><p style="margin:4px 0 0">Alle 6 Stufen erreicht. Halte den Skill mit Laufversuchen oder Wiederholungen im WOD frisch.</p></div>'; }
+  var cd = skCheckDate(id);
+  h += mobHint(id);
+  if(st<6) h += '<p class="muted small" style="margin:8px 0 0">'+(cd && !skCheckDue(id) ? 'Nächster Check spätestens '+esc(fmt(cd))+'. ' : '')+'Stufe antippen zeigt das Ziel.</p>';
+  return h;
+}
+function skExView(id){
+  var S = SKILLS[id], st = Math.min(skStage(id)||0,5), L = S.st[st], wk = weakness();
+  var h = '<div class="stack"><div class="row between"><button class="small ghost" data-act="skback">‹ Zurück</button><span class="tag grp">Stufe '+(st+1)+' von 6</span></div>';
+  h += '<div class="card"><h3>'+esc(L.n)+'</h3><p class="small" style="margin:4px 0 0"><b>Ziel:</b> '+esc(L.c)+'</p></div>';
+  h += '<p class="eyebrow" style="margin:4px 0 0">Aufwärmen</p>'+S.prep.map(function(ex){ return exCard(ex,wk); }).join('');
+  h += '<p class="eyebrow" style="margin:8px 0 0">Einheit</p>';
+  L.sess.forEach(function(b){ h += '<p class="small muted" style="margin:6px 0 -4px">'+b.sets+' × '+(b.s?b.s+' Sek.':b.r+(b.r===1?' Wdh.':' Wdh.'))+(b.side?' pro Seite':'')+(b.rest?' · '+b.rest+' Sek. Pause':'')+(b.bonus?' · nur wenn Zeit ist':'')+'</p>'+exCard(b.ex,wk); });
+  var ch = skills.checks.filter(function(c){ return c.id===id; }).slice(-5).reverse();
+  var ls = skills.log.filter(function(l){ return l.id===id; }).slice(-5).reverse();
+  if(ch.length || ls.length){
+    h += '<div class="card"><h3>Verlauf</h3>';
+    ch.forEach(function(c){ h += '<div class="crow"><span>Check Stufe '+(c.st+1)+'</span><span class="small '+(c.ok?'':'muted')+'">'+esc(fmt(c.date))+' · '+(c.ok?'geschafft':'noch nicht')+'</span></div>'; });
+    ls.forEach(function(l){ var r = skRatio(l); h += '<div class="crow"><span>Einheit Stufe '+(l.st+1)+(l.wt?' · '+kg(l.wt):'')+'</span><span class="small muted">'+esc(fmt(l.date))+(r?' · '+Math.round(r*100)+' % sauber':'')+'</span></div>'; });
+    h += '</div>';
+  }
+  return h + '</div>';
+}
+function checkView(id){
+  var S = SKILLS[id], st = skStage(id), L = S.st[st], two = !!L.side;
+  var h = '<div class="stack"><div class="row between"><button class="small ghost" data-act="skback">‹ Zurück</button><span class="tag grp">Check</span></div>';
+  h += '<div class="card"><p class="eyebrow" style="margin:0">Stufe '+(st+1)+' von 6</p><h3 style="margin:2px 0 6px">'+esc(L.n)+'</h3><p style="margin:0"><b>Kriterium:</b> '+esc(L.c)+'</p><p class="muted small" style="margin:8px 0 0">Aufgewärmt und frisch testen, am besten vor der Stunde. Zählt nur, was sauber war.</p></div>';
+  h += '<div class="card"><h3>Geschafft?</h3>';
+  if(two){ h += '<div class="seg" style="margin-top:10px"><button data-act="skck" data-v="l" aria-pressed="'+!!skChk.l+'">Linkes Bein</button><button data-act="skck" data-v="r" aria-pressed="'+!!skChk.r+'">Rechtes Bein</button></div><p class="muted small" style="margin:8px 0 0">Beide Beine müssen es schaffen.</p>'; }
+  else { h += '<div class="seg" style="margin-top:10px"><button data-act="skck" data-v="y" aria-pressed="'+(skChk.y===true)+'">Ja, geschafft</button><button data-act="skck" data-v="n" aria-pressed="'+(skChk.y===false)+'">Noch nicht</button></div>'; }
+  var can = two || skChk.y!=null;
+  h += '<button class="primary big-btn" data-act="sksave" data-v="'+id+'" style="margin-top:12px"'+(can?'':' disabled')+'>Ergebnis speichern</button></div>';
+  return h + '</div>';
+}
+function saveCheck(id){
+  var st = skStage(id), L = SKILLS[id].st[st], ok = L.side ? !!(skChk.l && skChk.r) : skChk.y===true;
+  var c = {id:id, st:st, date:dayKey(), ok:ok}; if(L.side){ c.l = !!skChk.l; c.r = !!skChk.r; }
+  skills.checks.push(c);
+  if(ok){ skills.st[id] = st+1; skills.since[id] = dayKey(); var N = SKILLS[id].st[st+1];
+    skMsg = {id:id, h: N ? '<p class="eyebrow" style="margin:0">Stufe '+(st+2)+' freigeschaltet</p><h3 style="margin:2px 0 4px">'+esc(N.n)+'</h3><p style="margin:0">Ab der nächsten Einheit gelten die neuen Übungen.</p>' : '<h3>Leiter geschafft</h3><p style="margin:4px 0 0">Alle 6 Stufen von '+esc(SKILLS[id].n)+' erreicht.</p>'}; }
+  else { skills.since[id] = dayKey(); skMsg = {id:id, h:'<h3>Noch nicht</h3><p style="margin:4px 0 0">Du bleibst auf Stufe '+(st+1)+'. Nächster Check spätestens in 4 Wochen, früher, wenn die Einheiten am Ziel liegen.</p>'}; }
+  saveSkills(); skChk = {}; skView = null;
+}
+/* Wochenplan: erledigte Einheiten, heute, danach im Wechsel */
+function weekPlan(){
+  var days = weekDays(0), out = [], today = dayKey(), nxt = null;
+  days.forEach(function(k){
+    var d = {k:k, tr:isTrainDay(k), id:null};
+    var l = skills.log.filter(function(x){ return x.date===k; });
+    if(l.length){ d.id = l[l.length-1].id; d.done = true; }
+    else if(k===today && d.tr){ d.id = todaySkill().id; }
+    else if(k>today && d.tr){ if(!nxt){ nxt = skPlanned(); } d.id = nxt; nxt = skOther(nxt); }
+    if(k===today && d.id){ nxt = skOther(d.id); }
+    out.push(d);
+  });
+  return out;
+}
+var SKSHORT = {hsw:"HS Walk", pistol:"Pistol"};
+function allSkillsView(){
+  var today = dayKey(), wp = weekPlan();
+  var h = '<div class="stack"><div class="card" style="padding:12px"><p class="eyebrow" style="margin:0 0 8px">Diese Woche</p><div class="week">';
+  wp.forEach(function(d){ var dt = keyToDate(d.k); h += '<div class="'+(d.tr?'tr ':'')+(d.k===today?'today':'')+'">'+DAYS[dt.getDay()].slice(0,2)+'<br>'+dt.getDate()+'.<i>'+(d.id?(d.done?'✓ ':'')+esc(SKSHORT[d.id]||SKILLS[d.id].n):'')+'</i></div>'; });
+  h += '</div><p class="muted small" style="margin:8px 0 0">Im Wechsel, eine Einheit pro Training. Belastet das WOD die Gruppe des geplanten Skills, tauscht die App. Trainingstage in den Einstellungen.</p></div>';
+  h += '<div class="card" style="padding-bottom:4px"><h3>Aktives Paar</h3>';
+  skills.pair.forEach(function(id){ var st = skStage(id); h += '<button class="recrow" data-act="sub" data-k="train" data-v="'+id+'"><span class="mt"><b>'+esc(SKILLS[id].n)+'</b> <span class="muted small">· '+(st==null?'Startstufe wählen':st>=6?'geschafft':'Stufe '+(st+1)+' von 6')+(skReady(id)||skCheckDue(id)?' · Check':'')+'</span><span style="display:block;margin-top:6px">'+segbar6(id)+'</span></span><span class="go" aria-hidden="true">›</span></button>'; });
+  h += '</div>';
+  var ps = skills.pairSince, done6 = skills.pair.some(function(id){ return skStage(id)>=6; });
+  if(done6 || (ps && daysFrom(ps)>=42)){ h += '<div class="hint">'+(done6?'Ein Skill ist geschafft.':'Das Paar läuft seit 6 Wochen.')+' Normalerweise käme jetzt ein Wechsel. Die weiteren Skills kommen mit einer späteren Version, bis dahin geht es mit diesem Paar weiter.</div>'; }
+  h += '<div class="card"><h3>Weitere Skills</h3><p class="muted small" style="margin:4px 0 2px">Kommen ins Paar, wenn ein Skill geschafft ist oder nach 6 Wochen. Immer zwei aus verschiedenen Gruppen, damit sich die Belastung verteilt.</p>';
+  SKLATER.forEach(function(l){ h += '<div class="crow"><span>'+esc(l[0])+'</span><span class="tag grp">'+esc(SKGRP[l[1]])+'</span></div>'; });
+  return h + '</div></div>';
+}
+
+/* ---------- Einstellungen: Trainingstage ---------- */
+function trainDaysCard(){
+  var ord = [1,2,3,4,5,6,0];
+  var h = '<div class="card"><h3>Trainingstage</h3><div class="daygrid" style="margin-top:10px">';
+  ord.forEach(function(d){ h += '<button class="chip" data-act="tday" data-v="'+d+'" aria-pressed="'+(train.days.indexOf(d)>=0)+'" aria-label="'+DAYS[d]+'">'+DAYS[d].slice(0,2)+'</button>'; });
+  h += '</div><div class="row between" style="margin-top:12px"><label for="ttime">Beginn der Stunde</label><input type="time" id="ttime" value="'+esc(train.time)+'" step="300" style="width:auto"></div>';
+  return h + '<p class="muted small" style="margin:8px 0 0">Ab 1 Std. vorher empfiehlt „Heute“ Skill und Warm-up, nach der Stunde (60 Min.) den Cool-down. Einzelne Tage änderst du auf „Heute“.</p></div>';
+}

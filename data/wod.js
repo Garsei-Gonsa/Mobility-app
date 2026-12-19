@@ -73,7 +73,7 @@ MOVELIST.forEach(function(x){
   var id = normS(x[0]); while(MV[id]){ id += "x"; }
   var al = x[2] || "";
   AUTOALIAS.forEach(function(a){ if(a[0].test(x[0])) al += " "+a[1]; });
-  var m = {id:id, n:x[0], r:PROF[x[1]], hay:normS(x[0]), al:al.toLowerCase().split(/\s+/).map(normS).filter(Boolean)};
+  var m = {id:id, n:x[0], p:x[1], r:PROF[x[1]], hay:normS(x[0]), al:al.toLowerCase().split(/\s+/).map(normS).filter(Boolean)};
   MV[id] = m; MOVES.push(m);
 });
 function searchMoves(q){

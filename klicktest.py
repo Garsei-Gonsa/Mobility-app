@@ -1,4 +1,4 @@
-# Klicktest für die Mobility-App (Stand 4.3)
+# Klicktest für die Mobility-App (Stand 5.3)
 # Tippt jeden Knopf in jeder Ansicht einmal an und meldet JavaScript-Fehler.
 # Aufruf:  python3 klicktest.py /pfad/zur/index.html
 # Braucht: pip install playwright --break-system-packages && python3 -m playwright install chromium
@@ -17,12 +17,17 @@ SEED = """()=>{ localStorage.clear(); localStorage.setItem('mob.ver',JSON.string
  localStorage.setItem('mob.pause',JSON.stringify([{from:'2026-12-10',to:'2026-12-11'}]));
  buildDaily(); var P=PROGS.A, fl=[]; P.items.forEach((it,ei)=>it.steps.forEach((st,si)=>fl.push({ex:it.ex,lv:it.lv,exi:ei,exn:P.items.length,label:st.l,s:st.s,si:si,sn:it.steps.length})));
  localStorage.setItem('mob.resume',JSON.stringify({day:dayKey(),P:P,g:{p:'A',key:'A',flat:fl,i:1,ok:{0:true},skipped:false,home:true}}));
- localStorage.setItem('mob.wod',JSON.stringify({mode:'w',min:10,mv:['snatch','kippingpullup'],date:'2026-12-10'})); }"""
+ localStorage.setItem('mob.wod',JSON.stringify({mode:'w',min:10,mv:['snatch','kippingpullup'],date:'2026-12-10'}));
+ localStorage.setItem('mob.skills',JSON.stringify({pair:['hsw','pistol'],st:{hsw:1,pistol:3},since:{hsw:'2026-11-01',pistol:'2026-12-01'},wt:{},checks:[{id:'pistol',st:2,date:'2026-12-01',ok:true,l:true,r:true}],log:[{id:'hsw',st:1,date:'2026-12-09',c:{0:10},n:{0:10},all:true}],pairSince:'2026-11-01'})); }"""
 
 # (tab, Unternavigation, Wert)
 VIEWS = [("today","today","heute"),("today","today","fort"),("wod","wod","w"),("wod","wod","c"),
          ("plans",None,None),("ex","ex","all"),("ex","ex","w"),("ex","ex","c"),
-         ("test","test","test"),("test","test","hist"),("settings",None,None)]
+         ("test","test","test"),("test","test","hist"),("settings","set","training"),("settings","set","app"),("settings","set","daten"),
+         ("mob","mob","progs"),("train","train","hsw"),("train","train","pistol"),("train","train","all"),
+         ("train","train","pistol","skView={k:'ex',id:'pistol'};"),("train","train","hsw","skView={k:'chk',id:'hsw'};"),
+         ("train","train","pistol","skills.st={};"),("today","today","heute","train.ovr[dayKey()]='extra';"),
+         ("today","today","heute","train.days=[0,1,2,3,4,5,6];train.ovr={};")]
 
 with sync_playwright() as p:
     b = p.chromium.launch(args=["--no-sandbox"])
@@ -34,8 +39,9 @@ with sync_playwright() as p:
     pg = newpage(); pg.evaluate(SEED); pg.reload()
 
     def goto(v):
-        tab, k, val = v
+        tab, k, val = v[:3]
         extra = "" if not k else (f"wod.mode={val!r};" if k == "wod" else f"sub[{k!r}]={val!r};")
+        if len(v) > 3: extra += v[3]
         pg.evaluate(f"()=>{{ tab={tab!r}; {extra} render(); }}")
     def state():
         return hashlib.md5(pg.evaluate("document.getElementById('view').innerHTML+'|'+tab+'|'+!document.getElementById('guide').hidden").encode()).hexdigest()

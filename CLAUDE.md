@@ -1,12 +1,12 @@
 # Mobility Routine – Projektkontext für Claude Code
 
-**Stand: Version 5.2 (19. Dez. 2026).** Diese Datei wird bei jeder neuen Version mit aktualisiert (Versionsnummer, Kurzstand, Datei-Karte). Das Repository ist öffentlich: keine persönlichen Daten hier eintragen (siehe Regel 9).
+**Stand: Version 5.3 (19. Dez. 2026, noch nicht gemergt, wartet auf UX-Durchsicht).** Diese Datei wird bei jeder neuen Version mit aktualisiert (Versionsnummer, Kurzstand, Datei-Karte). Das Repository ist öffentlich: keine persönlichen Daten hier eintragen (siehe Regel 9).
 
 ## 1. Was, wer, wo
 - Persönliche Mobility-App, Ersatz für **GOWOD** (zu teuer). Der Nutzer trainiert 3× pro Woche CrossFit (Mo/Mi/Fr, jeweils 17 Uhr; er ist vorher in der Box und arbeitet an Skills). Sprache Deutsch, Anrede mit „du“. Er spricht oft per Sprache ein, Transkriptionsfehler sind möglich (z. B. „Jeffrey“ statt „jedes“).
 - Gerät: **Google Pixel 10 Pro**, App als **installierte PWA in Firefox**. Veröffentlicht über **GitHub Pages** aus `main`, `/ (root)`, unter `/mobility-app/`. Deshalb sind alle Pfade relativ.
 - Bis 4.3 lief die App als claude.ai-Artifact. Seit 5.0 nutzt der Nutzer nur noch die PWA und hat dort frisch angefangen (keine Daten aus dem Artifact übernommen).
-- **Nächstes Ziel:** die App über Mobility hinaus zum Trainingsbegleiter für CrossFit ausbauen (neue Skills, KI, Garmin-Daten). Noch nichts entschieden, siehe Abschnitt 4.
+- **Ziel:** die App über Mobility hinaus zum Trainingsbegleiter für CrossFit ausbauen. 5.3 bringt den Reiter Training mit Skills; KI und Garmin warten auf Klärung, siehe Abschnitt 4.
 
 ## 2. Arbeitsregeln (immer einhalten)
 1. **Vor dem Bauen Fragen stellen.** Bei jeder neuen Funktion, größeren Änderung oder Unsicherheit erst Rückfragen (gebündelt, mit Empfehlung und Begründung), dann ein kurzer Plan, dann Umsetzung nach Okay. Keine eigenmächtigen Entscheidungen, besonders bei Plattform, Hosting und Architektur.
@@ -23,15 +23,17 @@
 10. **Entfernt in 4.0, nicht ohne Nachfrage wieder einbauen:** eigene Routinen, Squat-Videos, Favoriten, gesperrte Übungen.
 11. Knappe, konkrete Antworten ohne Füllsätze. Annahmen offen nennen. Was nicht auf dem echten Gerät getestet werden konnte, ausdrücklich sagen.
 
-## 3. Was die App heute kann (Kurzstand 5.2)
+## 3. Was die App heute kann (Kurzstand 5.3)
 - **App:** installierbare PWA, läuft komplett offline. Seit 5.1 ist der Code auf Themen-Dateien verteilt (ohne Build), für den Nutzer ohne sichtbare Änderung. Updates kommen im Hintergrund und werden nur übernommen, wenn keine Routine und kein Selbsttest läuft. Dauerhafter Speicher (`navigator.storage.persist()`) wird beim ersten Start angefragt, Status in Einstellungen → Daten.
-- **Navigation (seit 5.2):** unten zwei Reiter, **Heute** (Unterreiter Heute/Fortschritt) und **Mobility** mit drei Unterreitern oben: **Routinen** (Warm-up/Cool-down zum WOD, darunter die 6-Wochen-Programme), **Übungen**, **Selbsttest**. Zuletzt gewählter Unterreiter wird gemerkt (`sub.mob`). Einstellungen am Zahnrad. Ein dritter Reiter **Training** kommt mit 5.3. Alte Ziele (`tab` = wod/plans/ex/test) lenkt `render()` über `MOBT` auf `tab="mob"` um, `plans` springt zu `#progs`.
+- **Navigation (seit 5.3):** unten drei Reiter. **Heute** (Unterreiter Heute/Fortschritt), **Mobility** mit vier Unterreitern oben (**Routinen** = Warm-up/Cool-down zum WOD, **Programme**, **Übungen**, **Selbsttest**, `sub.mob`), **Training** mit einem Unterreiter je aktivem Skill plus „Alle Skills“ (`sub.train`). Einstellungen am Zahnrad mit Unterreitern Training/App/Daten (`sub.set`). Alle Unterreiter oben über `topnav()` (Linie unter dem gewählten). Alte Ziele (`tab` = wod/plans/ex/test) lenkt `render()` über `MOBT` auf `tab="mob"` um.
+- **Training (seit 5.3):** 2 Skills gleichzeitig aus verschiedenen Belastungsgruppen (`SKGRP`), Start Handstand Walk + Pistol, je 6 Stufen mit Kriterium. Eine Einheit pro Trainingstag im Wechsel; belastet das WOD die Gruppe des geplanten Skills (≥ `SKSWAP` Punkte über `LOADP` je WOD-Profil), tauscht die App („Getauscht“). Startstufe wählt der Nutzer selbst, „Hier weitermachen“ am Pfad. Geführte Einheit mit Sätzen, Pausen und Zählen sauberer Wiederholungen; zählt nicht für Streak/Wochenziel, nicht in `mob.done`. Check spätestens nach 28 Tagen, früher vorgeschlagen, wenn die letzte Einheit ≥ 90 % sauber war. Pistol-Gegengewicht wählbar (2,5–10 kg). Weitere Skills (T2B, Muscle-Up, Rope Climb, OHS/Snatch) nur als Liste, Inhalte folgen.
+- **Heute an Trainingstagen:** WOD-Eingabe steht auf Heute (über der Empfehlung, außerhalb der Trainingszeit unter ihr). Ab 1 Std. vor der Stunde Karte „Vor der Stunde“ mit Zeilen Skill → Training und Warm-up → Mobility; nach der Stunde (60 Min.) oder nach dem Warm-up „Nach der Stunde“ mit Cool-down. „Kein Training“ / „Doch Training“, an anderen Tagen „Heute zusätzlich Training“ (dann ohne Uhrzeit sofort „Vor der Stunde“).
 - **Heute:** eine Empfehlung je nach Lage (nach einem Warm-up immer zuerst der Cool-down; werktags bis 11 Uhr Morgenroutine; Wochenende Ruhetag-Einheit; danach Programm-Einheit, sonst Kurzversion, sonst „Training heute?“ zum WOD, sonst „erledigt“). Unterbrochene Routinen lassen sich am selben Tag fortsetzen.
 - **Zwei Schwerpunkte** = die zwei schwächsten Bereiche des letzten Selbsttests (unter Stufe 4, Gleichstand nach CrossFit-Nutzen). Ohne Test offen. In den Einstellungen änderbar bis zum nächsten Test. Feste Haltezeit in Morgenroutine, Cool-down und Ruhetag-Einheit, bis 8 Min. pro Seite und Woche erreicht sind. Dehnminuten zählen pro Seite.
 - **Kraft in der Dehnung:** RDL mit Langhantel in der Box, 4 × 8 langsam, Ziel 2-mal pro Woche. Alles andere unter „Mehr“. Check-in „Was ist heute steif?“ über eine Körperkarte (12 Bereiche). Hinweis, wenn der Selbsttest fällig ist (alle 4 Wochen).
 - **Routinen** werden täglich neu zusammengestellt (Schwachstellen aus dem Selbsttest, Check-in, Wochenminuten pro Bereich, Abwechslung: Übungen der letzten 3 Tage seltener). Gelenkkreise (CARs), Anspannen in der Endposition (PAILs/RAILs ab Stufe 4), Atem-Abschluss flexibel 1–2 Min.
 - **Geführter Ablauf:** Strichfigur, Zeit-Ring, „Als Nächstes“, bewegte Figur bei Bewegungsübungen, Timer nach der Uhr, Rückfrage beim Beenden, 10 Sek. Vorbereitung vor jeder Übung und jedem Seitenwechsel (Ohne Hinschauen: 15 Sek.), Bildschirm bleibt an. Eine Routine zählt nur, wenn alle Übungen bis zum Ende laufen.
-- **Workout:** Warm-up oder Cool-down passend zum WOD (118 Bewegungen von crossfit.com plus Laufen, Bike, SkiErg), 5/10/15 Min.
+- **Workout:** Warm-up oder Cool-down passend zum WOD (118 Bewegungen von crossfit.com plus Laufen, Bike, SkiErg), 5/10/15 Min. Eingabe des WOD seit 5.3 auf Heute (`wodCard`).
 - **Programme:** 20 Programme über 6 Wochen (3 Einheiten pro Woche), Stufe steigt in Woche 3–4 und 5–6.
 - **Übungen:** 73 Übungen, jede mit Figur, Anleitung, typischem Fehler, Video-Suche und 5 Stufen. Filter Warm-up/Cool-down/Bereich, Suche.
 - **Selbsttest:** 11 Schritte, 13 Bewertungen in 5 Stufen (Thomas-Test liest Hüftbeuger + Oberschenkel vorn, 90/90 liest Hüftrotation + Gesäß). Verlauf als Prozent und Tabelle, Verlauf pro Bereich.
@@ -41,11 +43,12 @@
 
 ## 4. Offene Entscheidungen und Ideen
 - **Neue Funktionen (Richtung CrossFit-Trainingsbegleiter), Priorität:**
-  1. **5.3: Reiter Training mit Skills.** Kombination aus Leiter (wo stehe ich, Stufen mit Kriterien, Check alle 3–4 Wochen) und Plan (Einheit aus der aktuellen Stufe, Wechsel zwischen den Skills, steigender Umfang). Kurze Skill-Einheit (~10 Min., geführter Ablauf mit Sätzen und Pausen) vor der Stunde, als Empfehlung auf „Heute“. Trainingstage mit Uhrzeit in den Einstellungen (Standard Mo/Mi/Fr 17 Uhr) plus „heute doch kein / zusätzlich Training“. Erste Leiter: Pistol, danach Handstand Walk, Muscle-Up, Snatch. Deutet ein Skill auf einen Mobility-Engpass, gibt es nur einen Hinweis, die Schwerpunkte bleiben beim Selbsttest. Vorher Fragen stellen und die Stufen recherchieren (Quellen).
+  1. **5.3 gebaut (Reiter Training, siehe Abschnitt 3).** Wartet auf UX-Durchsicht mit Bildschirmfotos vor dem Merge. Offen danach: Leitern für die weiteren Skills und echter Paarwechsel.
+  1a. **Idee des Nutzers (19. Dez. 2026), noch nicht besprochen:** freiwillige Zusatzübungen für Gesundheit, Langlebigkeit und Verletzungsprävention zum Anhängen. Erst Fragen stellen und recherchieren, klären ob Teil von 5.3 oder eigene Version.
   2. **Trainingstagebuch und PRs** zurückgestellt: Die Box nutzt Octiv, PRs sammelt der Nutzer in einem eigenen Dokument. Kalender-/Octiv-Anbindung nicht jetzt (keine bekannte Octiv-Schnittstelle für Mitglieder; Google-Kalender bräuchte OAuth und eigenes Cloud-Projekt).
 - **Wartet auf externe Klärung durch den Nutzer:** KI-Coach (API-Schlüssel, Kosten, nur online) und Garmin-Daten (keine offene Schnittstelle für Privatpersonen; in der PWA nur Datei-Import, automatisch nur per APK über Health Connect).
 - **Verworfen (19. Dez. 2026), nicht wieder vorschlagen:** nur 4 Reiter / Programme unter „Mehr“, Stufenwahl hinter „Stufe ändern“, Streak/Wochenziel/Schutz bündeln, Programme- und Übungen-Seite kürzen, weniger Abzeichen, Dehnminuten zugeklappt, Routine zählt ab 80 %, Erinnerungen (Sicherung, täglich).
-- Erledigt: 5.0 PWA statt APK, Hosting GitHub Pages, dauerhafter Speicher, Schriften und NoSleep lokal, `claude.use` entfernt. 5.1 Aufteilen in Dateien ohne Build. 5.2 Navigation Heute/Mobility.
+- Erledigt: 5.0 PWA statt APK, Hosting GitHub Pages, dauerhafter Speicher, Schriften und NoSleep lokal, `claude.use` entfernt. 5.1 Aufteilen in Dateien ohne Build. 5.2 Navigation Heute/Mobility. 5.3 Reiter Training.
 
 ## 5. Technik (PWA)
 - `index.html`: nur das Gerüst (ca. 50 Zeilen), lädt `css/app.css` und die Skripte in fester Reihenfolge (Abschnitt 8). Normale `<script src>`, keine Module, kein Build, keine Abhängigkeiten aus dem Internet. Alle Skripte teilen sich den globalen Namensraum (`var`, `function`).
@@ -67,19 +70,20 @@
 6. Nach jeder Version: `var CHANGELOG`, `CHANGELOG.md`, `VERSION` in `sw.js`, diese Datei. Dann committen.
 
 ## 7. Datenmodell
-- Alles im Browser (`localStorage`), Schlüssel `mob.*`: done (erledigte Routinen pro Tag, z. B. `{"2026-12-14":{"A":true}}`), tests, lvl (eigene Stufen), check, prog, progHist, wod, place, goal, theme, voice, eyes, stats, badges, log (Dehnsekunden, ab 4.2 pro Seite), ver (gesehene Version), lv5 (Migration erledigt), focusMan (Schwerpunkte von Hand, `{test:id, regs:[..]}`, nur gültig, solange dieser Test der letzte ist; `focus` aus 4.2 wird ignoriert), pause (Streak-Pausen als `[{from,to}]`), resume (unterbrochene Routine, nur am selben Tag gültig), sub (gewählte Unterreiter, ab 5.2 auch `mob`: routines/ex/test), intro, lastExport, persistAsked (ab 5.0, ob persist schon einmal angefragt wurde).
-- Sicherung (`backupObj`): `{app:"mobility-routine", v:2, created, data:{done, tests, lvl, goal, voice, theme, badges, log, prog, progHist, eyes, pause, focusMan}}`.
-- Routinen-Kürzel in `done`: A Morgenroutine, K Kurzversion, R Ruhetag, W Warm-up, C Cool-down (bis 4.1 ebenfalls W), P Programm-Einheit, S Kraft in der Dehnung. Im Code läuft der Cool-down als `PROGS.W` mit `wod.mode==="c"`, gespeichert wird `g.key`.
+- Alles im Browser (`localStorage`), Schlüssel `mob.*`: done (erledigte Routinen pro Tag, z. B. `{"2026-12-14":{"A":true}}`), tests, lvl (eigene Stufen), check, prog, progHist, wod, place, goal, theme, voice, eyes, stats, badges, log (Dehnsekunden, ab 4.2 pro Seite), ver (gesehene Version), lv5 (Migration erledigt), focusMan (Schwerpunkte von Hand, `{test:id, regs:[..]}`, nur gültig, solange dieser Test der letzte ist; `focus` aus 4.2 wird ignoriert), pause (Streak-Pausen als `[{from,to}]`), resume (unterbrochene Routine, nur am selben Tag gültig), sub (gewählte Unterreiter, ab 5.2 auch `mob`: routines/ex/test), intro, lastExport, persistAsked (ab 5.0, ob persist schon einmal angefragt wurde), **train** (ab 5.3: `{days:[1,3,5], time:"17:00", ovr:{Tag:"off"|"extra"}}`, days = getDay), **skills** (ab 5.3: `{pair, st:{id:0–6}, since:{id:Tag}, wt:{"id:stufe":kg}, checks:[{id,st,date,ok,l,r}], log:[{id,st,date,wt,c:{block:sauber},n:{block:möglich},all}], pairSince}`).
+- Sicherung (`backupObj`): `{app:"mobility-routine", v:2, created, data:{done, tests, lvl, goal, voice, theme, badges, log, prog, progHist, eyes, pause, focusMan, train, skills}}`. Beim Einlesen: höhere Skill-Stufe gewinnt, Logs/Checks nach id|st|date ohne Dubletten, Trainingstage nur, wenn auf dem Gerät noch keine gesetzt sind.
+- Routinen-Kürzel in `done`: A Morgenroutine, K Kurzversion, R Ruhetag, W Warm-up, C Cool-down (bis 4.1 ebenfalls W), P Programm-Einheit, S Kraft in der Dehnung. Skill-Einheiten laufen als `PROGS.X` (`key` "X"), werden aber nie in `done` gespeichert. Im Code läuft der Cool-down als `PROGS.W` mit `wod.mode==="c"`, gespeichert wird `g.key`.
 - `wod.mins` = Dauer getrennt für w und c, gelesen über `wodMin()`.
-- Schritte einer Übung: `{l, s}`, optional `rest` (Pause davor in Sek.) und `set` (Satznummer).
+- Schritte einer Übung: `{l, s}` oder `{l, r}`, optional `rest` (Pause davor in Sek., ab 5.3 auch vor Wiederholungs-Schritten), `set` (Satznummer, nur RDL), ab 5.3 `bk` (Baustein der Skill-Einheit) und `q` (Frage zum Zählen).
 - **Stufen:** intern 0–4, angezeigt als Stufe 1–5 (`LVN`). Teststufen ebenfalls 0–4 (`RAMP`), Prozent = Summe / (4 × Anzahl).
 - **Bereiche (`REG`, 12):** post, lback, glute, add, hipflex, quad, hiprot, ankle, tspine, neck, shoulder, wrist.
 - **Eine Übung** besteht aus: `EX[id]` (name, area, cue, side, start, how, feel, mistake, easier, q), `META[id]` (m: w/c/b für Warm-up/Cool-down/beides, r: Gewicht pro Bereich, optional cap), `LV[id]` (5 Texte), `FIG[id]` (1–2 Figuren), dazu `ORDW`/`ORDC` (Reihenfolge), optional `HOMENOTE`, `EQ` (bar/roll/bb = nicht zuhause), `PAILS`, `HOLD_EXTRA`.
 - **Ein Test:** Eintrag in `TESTS` (id, name, area, sides, how, unit, q, lv[5], optional join = Teil-Ablesung eines anderen Tests, part = Überschrift), `TESTREG[id]` = Bereiche. `STEPS` = Tests ohne join.
-- WOD-Bewegungen: `MOVELIST` → `MV`, Bereichsgewichte über Profile `PROF`.
+- WOD-Bewegungen: `MOVELIST` → `MV` (ab 5.3 mit `p` = Profilname), Bereichsgewichte über Profile `PROF`, Belastung für Skills über `LOADP[p]`.
+- Skills: `SKILLS[id]` (n, grp, prep = Aufwärm-Übungen aus EX, q, mob = Bereiche für den Hinweis, st[6] = {n, c = Kriterium, side, wt, sess:[{ex, sets, r|s, side, rest, q, crit, lab, bonus}]}), Übungen `SKEX` (in EX übernommen), Figuren in `data/skillfigs.js`.
 - Programme: `PLANS` (id, g, n, d, f = Bereichsgewichte).
 
-## 8. Datei-Karte (Stand 5.2, in Ladereihenfolge)
+## 8. Datei-Karte (Stand 5.3, in Ladereihenfolge)
 Jede Datei beginnt mit einem Kopfkommentar, der sagt, was drinsteht. Die alten Abschnittsmarken `/* ---------- … ---------- */` sind erhalten.
 - `css/app.css` – Design, Farben, helles/dunkles Design, `@font-face` (Pfade `../fonts/`)
 - `js/core.js` – esc, dayKey, fmt, mmss, RAMP, `store` (localStorage), done, tests, migrateTests, gemeinsamer Zustand (draft, vals, tab)
@@ -88,12 +92,15 @@ Jede Datei beginnt mit einem Kopfkommentar, der sagt, was drinsteht. Die alten A
 - `data/tests.js` – **TESTS**, STEPS, stepOf, subsOf, TESTREG
 - `data/wod.js` – PROF, MOVELIST, AUTOALIAS, normS, MV/MOVES, searchMoves, POPULAR
 - `data/programs.js` – mixF, **PLANS**, PLAN, PSESS; danach Nachtrag 3.6 (Profile und META-Gewichte ergänzen, muss nach PLANS laufen)
+- `data/skills.js` – SKGRP, LOADP, SKSWAP, SKCHECK, **SKILLS** (Leitern, Einheiten), SKORDER, SKLATER, SKWT, **SKEX** (→ EX)
+- `data/skillfigs.js` – Zeichenhilfen skIk, skBody, skHs, skPistol, Requisiten SKW/SKBOX/SKPLATE/SKRING, FIG für alle `sk_`-Übungen
 - `data/changelog.js` – **CHANGELOG**, APPVER
 - `js/routine.js` – wod-Zustand, weakness, autoLevel/levelOf, **buildRoutine** (mit Schwerpunkt-Block), wodMin, buildWod, **buildDaily**, Schwerpunkte (FOCUS_T, focusAuto, focusRegs, focusCard), Wochenminuten (logStep, weekSecs, regTarget, minutesCard), regScores, PAILS-Phasen, Check-in (BODYZ, bodyMap, checkCard), **heroPick**, infoHero, moreList, Zuhause/Box (placeOf, placeChip), Kraft in der Dehnung (buildStrength, strengthDue), Migration `mob.lv5`
 - `js/selftest.js` – isRated, scoreOf, pctOf, testView, testStep, tfig (wird für TFIG2 überschrieben), regionHistoryCard
 - `js/progress.js` – Streak (pausedOn, **streakInfo**, bestStreak), Wochenziel, **BADGES** und Abzeichen-Start, motivationCard, testDueCard, lineChart, heatTable, Lob (recordStats, praiseFor, celebrateHtml), Streak-Pause (pauseCard, addPause)
 - `js/programs.js` – progWeek, progSession, planCard, progView, plansView, progOnTestSaved
-- `js/views.js` – applyTheme, toast, subnav, Mobility (MOBT, **mobView**), todayView, wodView, exView, **settingsView**, Einführung (INTRO, renderIntro), „Was ist neu“ (changesView, renderWhatsNew), **render**
+- `js/training.js` – Zustand train/skills, Trainingstage (isTrainDay, **trainPhase**), Wahl des Skills (skPlanned, **todaySkill** mit Tausch, swapHint), Bereitschaft/Check (skReady, skCheckDue, saveCheck), **skillProg**/buildSkill/startSkill, saveSkillLog, skillFinHtml, Heute (**trainHero**, recRow, trainNote), **trainView** (pathView, pickStageView, skExView, checkView, weekPlan, allSkillsView), trainDaysCard
+- `js/views.js` – applyTheme, toast, subnav, topnav, Mobility (MOBT, **mobView**), todayView, wodView, **wodCard**, exView, **settingsView**, Einführung (INTRO, renderIntro), „Was ist neu“ (changesView, renderWhatsNew), **render**
 - `js/backup.js` – **backupObj**, doDownload, doCopy, **mergeBackup**, backupCard
 - `js/guide.js` – Fortsetzen (saveResume, resumeGuide), Sprachansage (canSpeak, say, announce), geführter Ablauf (**startGuide**, openGuide, enter, **onTick**, tickOne, closeGuide, **renderGuide**), Bildschirm anlassen (wakeOn, wakeOff)
 - `js/events.js` – alle `data-act`-Knöpfe, Eingaben, Start (render, renderIntro, renderWhatsNew)

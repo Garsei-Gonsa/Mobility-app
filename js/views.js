@@ -13,15 +13,22 @@ applyTheme();
 function subnav(key, opts, cur){
   return '<div class="subnav" role="tablist">'+opts.map(function(o){ return '<button role="tab" data-act="sub" data-k="'+key+'" data-v="'+o[0]+'" aria-selected="'+(cur===o[0])+'">'+o[1]+'</button>'; }).join('')+'</div>';
 }
-/* ---------- Mobility: Routinen, Übungen, Selbsttest (ab 5.2) ---------- */
-var MOBT = {wod:"routines", plans:"routines", ex:"ex", test:"test"};
+/* ---------- Unterreiter oben (Mobility, Training, Einstellungen; ab 5.2/5.3) ---------- */
+function topnav(key, opts, cur, label){
+  return '<div class="mobnav'+(opts.length>3?' four':'')+'" role="tablist" aria-label="'+esc(label)+'">'+opts.map(function(o){ return '<button role="tab" data-act="sub" data-k="'+key+'" data-v="'+o[0]+'" aria-selected="'+(cur===o[0])+'">'+esc(o[1])+'</button>'; }).join('')+'</div>';
+}
+/* ---------- Mobility: Routinen, Programme, Übungen, Selbsttest ---------- */
+var MOBT = {wod:"routines", plans:"progs", ex:"ex", test:"test"};
 if(!sub.mob) sub.mob = "routines";
+if(!sub.set) sub.set = "training";
 function mobView(){
-  var opts = [["routines","Routinen"],["ex","Übungen"],["test","Selbsttest"]], cur = sub.mob;
-  var h = '<div class="mobnav" role="tablist" aria-label="Mobility">'+opts.map(function(o){ return '<button role="tab" data-act="sub" data-k="mob" data-v="'+o[0]+'" aria-selected="'+(cur===o[0])+'">'+o[1]+'</button>'; }).join('')+'</div>';
+  var cur = sub.mob;
+  if(["routines","progs","ex","test"].indexOf(cur)<0){ cur = "routines"; }
+  var h = topnav("mob",[["routines","Routinen"],["progs","Programme"],["ex","Übungen"],["test","Selbsttest"]],cur,"Mobility");
   if(cur==="ex") return h + exView();
   if(cur==="test") return h + testView();
-  return h + '<section class="mobsec">'+wodView()+'</section><h2 class="mobh" id="progs">Programme</h2>'+plansView();
+  if(cur==="progs") return h + plansView();
+  return h + wodView();
 }
 function itemList(P,ctx){
   var h = '<div class="ilist">';
@@ -54,12 +61,19 @@ function todayView(){
     html += '</div></div></details><p class="muted small" style="margin:0">Insgesamt '+totalRoutines()+' Routinen geschafft.</p>';
     return html + '</div>';
   }
-  var pick = heroPick();
+  var pick = heroPick(), ph = trainPhase();
   html += resumeCard();
+  /* ab 5.3: an Trainingstagen vor und nach der Stunde steht die WOD-Eingabe über der Empfehlung */
+  var wodTop = !!ph || wodOpen || pick.kind==="cool" || (pick.kind==="wod" && wod.mv.length>0);
+  var wodLow = !wodTop && (isTrainDay() || wod.mv.length>0);
+  if(wodTop){ html += wodCard(); }
   var rs = getResume(), same = rs && (pick.kind==="cool" ? rs.g.key==="C" : rs.g.p===pick.p);
-  if(same){ /* die Fortsetzen-Karte ersetzt die Empfehlung */ }
+  if(ph){ html += trainHero(ph); }
+  else if(same){ /* die Fortsetzen-Karte ersetzt die Empfehlung */ }
   else if(pick.p){ html += bigCard(pick.p, pick.eye, pick.title); }
   else { html += infoHero(pick); }
+  html += trainNote();
+  if(wodLow){ html += wodCard(); }
   html += testDueCard();
   html += checkCard();
   html += moreList(pick);
@@ -71,18 +85,10 @@ function wodView(){
   html += '<div class="card"><div class="row between"><h3>Dauer</h3><div class="seg three tight">';
   MINS.forEach(function(m){ html += '<button data-act="wmin" data-v="'+m+'" aria-pressed="'+(wodMin()===m)+'">'+m+' Min.</button>'; });
   html += '</div></div>';
-  html += '<div class="row between" style="margin-top:14px"><h3>Was kommt im Workout dran?</h3>'+(wod.mv.length?'<button class="small ghost" data-act="wclear">Alle entfernen</button>':'')+'</div>';
-  if(wod.mv.length){
-    html += '<p class="small muted" style="margin:6px 0 6px">'+wod.mv.length+' ausgewählt, zum Entfernen antippen</p><div class="chips" id="wsel">';
-    wod.mv.forEach(function(id){ html += '<button class="chip" data-act="wmv" data-v="'+id+'" aria-label="'+esc(MV[id].n)+' entfernen">'+esc(MV[id].n)+' <span aria-hidden="true">×</span></button>'; });
-    html += '</div>';
-  }
-  html += '<label class="vh" for="wsearch">Übung suchen</label><input type="search" id="wsearch" placeholder="'+(wod.mv.length?'Weitere Übung suchen':'Suchen, z. B. Snatch, Klimmzug, Rudern')+'" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" value="'+esc(wq)+'" style="margin-top:10px">';
-  html += '<div id="wsugg" class="suggs">'+suggHtml()+'</div>';
-  if(!wod.mv.length){ html += '<p class="small muted" style="margin:8px 0 0">'+MOVES.length+' Übungen von crossfit.com, Suche auf Englisch oder Deutsch.</p>'; }
+  html += '<div class="row between" style="margin-top:14px;flex-wrap:nowrap"><div><p class="eyebrow" style="margin:0">WOD heute</p><p style="margin:2px 0 0">'+(wod.mv.length ? wod.mv.map(function(id){ return esc(MV[id].n); }).join(', ') : '<span class="muted">Noch nichts eingetragen</span>')+'</p></div><button class="small ghost" data-act="wodedit">'+(wod.mv.length?'Ändern':'Eintragen')+'</button></div>';
   html += '</div>';
   if(!wod.mv.length){
-    html += '<div class="card"><p class="muted" style="margin:0">Such oben die Übungen aus dem heutigen Workout. Dann erscheint hier dein '+(wod.mode==="w"?"Warm-up":"Cool-down")+'.</p></div>';
+    html += '<div class="card"><p class="muted" style="margin:0">Trag auf „Heute“ ein, was im Workout drankommt. Dann erscheint hier dein '+(wod.mode==="w"?"Warm-up":"Cool-down")+'.</p><button class="primary" data-act="wodedit" style="margin-top:12px">WOD eintragen</button></div>';
   } else if(!P.items.length){
     html += '<div class="card"><p class="muted" style="margin:0">Für diese Auswahl gibt es keine passende Übung. Wähle mehr Übungen oder eine längere Dauer.</p></div>';
   } else {
@@ -95,6 +101,20 @@ function wodView(){
   else if(wl.length){ html += '<p class="muted small" style="margin:10px 0 8px">Aus dem Selbsttest vom '+esc(fmt(wk.test.date))+'.</p><div class="chips">'+wl.map(function(r){ return '<span class="tag '+scCls(wk.sc[r])+'">'+esc(REG[r])+': '+RAMP[wk.sc[r]]+'</span>'; }).join('')+'</div>'; }
   else { html += '<p class="muted small" style="margin:10px 0 0">Selbsttest vom '+esc(fmt(wk.test.date))+': alles ab Stufe 4.</p>'; }
   html += '</div></details>';
+  return html + '</div>';
+}
+/* WOD-Eingabe (ab 5.3 auf „Heute“): gilt für Warm-up, Cool-down und die Wahl des Skills */
+function wodCard(){
+  var html = '<div class="card" id="wodcard"><div class="row between"><h3>WOD heute</h3><span class="row" style="gap:6px">'+(wod.mv.length?'<button class="small ghost" data-act="wclear">Alle entfernen</button>':'')+(isTrainDay()?'<button class="small ghost" data-act="trainoff">Kein Training</button>':'')+'</span></div>';
+  if(wod.mv.length){
+    html += '<p class="small muted" style="margin:6px 0 6px">'+wod.mv.length+' ausgewählt, zum Entfernen antippen</p><div class="chips" id="wsel">';
+    wod.mv.forEach(function(id){ html += '<button class="chip" data-act="wmv" data-v="'+id+'" aria-label="'+esc(MV[id].n)+' entfernen">'+esc(MV[id].n)+' <span aria-hidden="true">×</span></button>'; });
+    html += '</div>';
+  }
+  html += '<label class="vh" for="wsearch">Übung suchen</label><input type="search" id="wsearch" placeholder="'+(wod.mv.length?'Weitere Übung suchen':'Suchen, z. B. Snatch, Klimmzug, Rudern')+'" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" value="'+esc(wq)+'" style="margin-top:10px">';
+  html += '<div id="wsugg" class="suggs">'+suggHtml()+'</div>';
+  if(!wod.mv.length){ html += '<p class="small muted" style="margin:8px 0 0">'+MOVES.length+' Übungen von crossfit.com, Suche auf Englisch oder Deutsch.</p>'; }
+  html += '<p class="small muted" style="margin:8px 0 0">Gilt für Warm-up, Cool-down und die Wahl des Skills.</p>';
   return html + '</div>';
 }
 function exMatches(id){
@@ -135,26 +155,27 @@ function exView(){
   return html + '</div>';
 }
 function settingsView(){
-  var html = '<div class="stack">';
-  html += '<h3 class="sect sg">Training</h3>';
+  var cur = sub.set; if(["training","app","daten"].indexOf(cur)<0){ cur = "training"; }
+  var html = topnav("set",[["training","Training"],["app","App"],["daten","Daten"]],cur,"Einstellungen")+'<div class="stack">';
+  if(cur==="training"){
+    html += trainDaysCard();
   html += '<div class="card"><div class="row between"><div><h3>Wochenziel</h3><span class="muted small">Tage pro Woche mit einer Routine</span></div><span class="row" style="gap:6px"><button class="small ghost" data-act="goal" data-v="-1" aria-label="Wochenziel verringern"'+(goal<=2?' disabled':'')+'>−</button><b style="min-width:2ch;text-align:center">'+goal+'</b><button class="small ghost" data-act="goal" data-v="1" aria-label="Wochenziel erhöhen"'+(goal>=7?' disabled':'')+'>+</button></span></div></div>';
-  html += focusCard();
+    html += focusCard();
   html += '<div class="card"><h3>Ansagen</h3><p class="muted small" style="margin:4px 0 10px">'+(canSpeak()?'Zeit: Dauer und Seitenwechsel. Ohne Hinschauen: zusätzlich Übung, Merksatz, Anspannen und Atmung, mit 15 Sek. zwischen den Übungen.':'Auf diesem Gerät nicht verfügbar.')+'</p><div class="seg three">';
   ["off","time","eyes"].forEach(function(m){ html += '<button data-act="vmset" data-v="'+m+'" aria-pressed="'+(vmode()===m)+'"'+(canSpeak()?'':' disabled')+'>'+VMN[m]+'</button>'; });
   html += '</div></div>';
-  html += '<h3 class="sect sg">Anzeige</h3>';
+  } else if(cur==="app"){
   html += '<div class="card"><h3>Design</h3><p class="muted small" style="margin:4px 0 10px">Automatisch folgt der Einstellung deines Geräts.</p><div class="seg three">';
   [["auto","Automatisch"],["light","Hell"],["dark","Dunkel"]].forEach(function(o){ html += '<button data-act="theme" data-v="'+o[0]+'" aria-pressed="'+(theme===o[0])+'">'+o[1]+'</button>'; });
   html += '</div></div>';
-  html += '<h3 class="sect sg">Daten</h3>';
+  html += '<button class="card mini" data-act="changes"><span class="mt"><b>Was ist neu</b><br><span class="small muted">Version '+esc(APPVER)+' vom '+esc(CHANGELOG[0].d)+' · alle Versionen und Änderungen</span></span><span class="chev" aria-hidden="true" style="font-size:24px;color:var(--muted)">›</span></button>';
+  html += '<button class="ghost" data-act="introshow" style="width:100%">Einführung ansehen</button>';
+  html += '<div class="card"><h3>So zählt die Streak</h3><ul class="plain muted small" style="margin-top:6px"><li>Eine Routine zählt nur, wenn alle Übungen bis zum Ende laufen. Überspringen macht sie ungültig.</li><li>Montag bis Freitag muss jeden Tag eine Routine gemacht werden. Samstag und Sonntag unterbrechen die Streak nicht.</li><li>Jedes erreichte Wochenziel bringt einen Streak-Schutz, du kannst höchstens 2 sammeln. Verpasst du einen Werktag, rettet ein Schutz die Streak automatisch.</li><li>Für Ferien und Krankheit trägst du unter Heute, Fortschritt eine Streak-Pause ein, auch im Voraus oder nachträglich. Diese Tage unterbrechen die Streak nicht.</li><li>Skill-Einheiten unter Training zählen nicht für Streak und Wochenziel.</li><li>Die Übungen wechseln täglich und richten sich nach deinen Schwachstellen aus dem Selbsttest.</li><li>Abzeichen für Verbesserungen im Selbsttest gibt es nur, wenn zwischen zwei Tests mindestens 3 Wochen liegen.</li></ul></div>';
+  } else {
   html += backupCard();
   html += persistCard();
   html += '<p class="muted small" style="margin:0">Alle Daten liegen nur in diesem Browser auf diesem Gerät. Eine Sicherung schützt sie, falls der Browser-Speicher gelöscht wird.</p>';
-  html += '<button class="ghost" data-act="introshow" style="width:100%">Einführung ansehen</button>';
-  html += '<h3 class="sect sg">Über die App</h3>';
-  html += '<button class="card mini" data-act="changes"><span class="mt"><b>Was ist neu</b><br><span class="small muted">Version '+esc(APPVER)+' vom '+esc(CHANGELOG[0].d)+' · alle Versionen und Änderungen</span></span><span class="chev" aria-hidden="true" style="font-size:24px;color:var(--muted)">›</span></button>';
-  html += '<h3 class="sect sg">Regeln</h3>';
-  html += '<div class="card"><h3>So zählt die Streak</h3><ul class="plain muted small" style="margin-top:6px"><li>Eine Routine zählt nur, wenn alle Übungen bis zum Ende laufen. Überspringen macht sie ungültig.</li><li>Montag bis Freitag muss jeden Tag eine Routine gemacht werden. Samstag und Sonntag unterbrechen die Streak nicht.</li><li>Jedes erreichte Wochenziel bringt einen Streak-Schutz, du kannst höchstens 2 sammeln. Verpasst du einen Werktag, rettet ein Schutz die Streak automatisch.</li><li>Für Ferien und Krankheit trägst du unter Heute, Fortschritt eine Streak-Pause ein, auch im Voraus oder nachträglich. Diese Tage unterbrechen die Streak nicht.</li><li>Die Übungen wechseln täglich und richten sich nach deinen Schwachstellen aus dem Selbsttest.</li><li>Abzeichen für Verbesserungen im Selbsttest gibt es nur, wenn zwischen zwei Tests mindestens 3 Wochen liegen.</li></ul></div>';
+  }
   return html + '</div>';
 }
 
@@ -162,8 +183,9 @@ function settingsView(){
 var INTRO = [
   {t:"Willkommen", b:"Die App stellt dir jeden Tag eine kurze Mobility-Routine zusammen, passend zu deinen Schwachstellen und deinem Workout."},
   {t:"1. Selbsttest", b:"11 kurze Tests, etwa 10 Minuten. Sie zeigen für jeden Bereich eine Stufe von 1 bis 5. Die zwei schwächsten werden deine Schwerpunkte. Wiederhole ihn alle 4 Wochen."},
-  {t:"2. Jeden Tag", b:"Morgens die Morgenroutine (7 Min.) oder die Kurzversion (3 Min.). Vor und nach dem WOD: Warm-up und Cool-down unter Mobility, Routinen. In der Box 2-mal pro Woche: Kraft in der Dehnung. Für gezielten Fortschritt: ein 6-Wochen-Programm, ebenfalls unter Mobility, Routinen."},
-  {t:"3. Dranbleiben", b:"Jede vollständig durchlaufene Routine zählt für Streak und Wochenziel. Am Wochenende und in einer Streak-Pause kannst du die Streak nicht verlieren."}
+  {t:"2. Jeden Tag", b:"Morgens die Morgenroutine (7 Min.) oder die Kurzversion (3 Min.). Das WOD trägst du auf „Heute“ ein, Warm-up und Cool-down dazu findest du unter Mobility, Routinen. In der Box 2-mal pro Woche: Kraft in der Dehnung. Für gezielten Fortschritt: ein 6-Wochen-Programm unter Mobility, Programme."},
+  {t:"3. Training", b:"Unter Training übst du zwei Skills im Wechsel, Stufe für Stufe, je etwa 10 Minuten vor der Stunde. An deinen Trainingstagen (Einstellungen) zeigt „Heute“ ab 1 Std. vorher Skill und Warm-up. Skill-Einheiten zählen nicht für die Streak."},
+  {t:"4. Dranbleiben", b:"Jede vollständig durchlaufene Routine zählt für Streak und Wochenziel. Am Wochenende und in einer Streak-Pause kannst du die Streak nicht verlieren."}
 ];
 var introStep = 0, introOn = !store.get("mob.intro",false);
 if(introOn && (tests.length || allDoneKeys().length)){ introOn = false; store.set("mob.intro",true); }
@@ -199,17 +221,15 @@ function render(){
   var now = new Date();
   document.getElementById("dateline").textContent = DAYS[now.getDay()]+", "+fmt(dayKey(now));
   /* Ab 5.2: Workout, Programme, Übungen und Selbsttest liegen unter „Mobility“. Alte Ziele werden hier umgelenkt. */
-  var jump = false;
-  if(MOBT[tab]){ jump = tab==="plans"; sub.mob = MOBT[tab]; tab = "mob"; store.set("mob.sub",sub); }
-  var titles = {today:"Mobility Routine", mob:"Mobility", settings:"Einstellungen", changes:"Was ist neu"};
+  if(MOBT[tab]){ sub.mob = MOBT[tab]; tab = "mob"; store.set("mob.sub",sub); }
+  var titles = {today:"Mobility Routine", mob:"Mobility", train:"Training", settings:"Einstellungen", changes:"Was ist neu"};
   document.getElementById("title").textContent = titles[tab];
   document.getElementById("app").setAttribute("data-tab",tab);
   document.getElementById("hdrx").innerHTML = tab==="today" ? streakLine() : "";
   var v = document.getElementById("view");
-  v.innerHTML = tab==="today" ? todayView() : tab==="mob" ? mobView() : tab==="settings" ? settingsView() : changesView();
+  v.innerHTML = tab==="today" ? todayView() : tab==="mob" ? mobView() : tab==="train" ? trainView() : tab==="settings" ? settingsView() : changesView();
   var gb = document.getElementById("gear"); if(gb){ if(tab==="settings"||tab==="changes"){ gb.setAttribute("aria-current","page"); } else { gb.removeAttribute("aria-current"); } }
   var bs = document.querySelectorAll("#tabs button");
   for(var i=0;i<bs.length;i++){ if(bs[i].getAttribute("data-tab")===tab){ bs[i].setAttribute("aria-current","page"); } else { bs[i].removeAttribute("aria-current"); } }
-  if(jump){ setTimeout(function(){ var pe = document.getElementById("progs"); if(pe) pe.scrollIntoView(); }, 0); }
 }
 function keepScroll(fn){ var y = window.scrollY; fn(); window.scrollTo(0,y); }

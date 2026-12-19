@@ -383,3 +383,36 @@ input[type=date]{font:inherit;width:100%;min-width:0;border:1px solid var(--line
 .mobnav button{flex:1;min-height:48px;border:0;border-radius:0;background:transparent;color:var(--muted);font-size:15px;font-weight:700;padding:6px 4px;border-bottom:3px solid transparent;margin-bottom:-1px}
 .mobnav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
 .mobh{margin:26px 0 12px;scroll-margin-top:12px}
+
+/* ---------- 5.3: Training (Skills), Empfehlungszeilen, Einstellungen ---------- */
+.mobnav.four button{font-size:14px;padding:6px 2px}
+.recrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-weight:400;padding:12px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;min-height:60px;color:var(--ink)}
+.recrow .ic{flex:0 0 40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.recrow .mt{flex:1;line-height:1.25}
+.recrow .go{color:var(--accent);font-weight:700}
+.card.mini{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-weight:400;padding:12px 16px;min-height:64px}
+.card.mini .mt{flex:1;line-height:1.25}
+.crow{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
+.hint{font-size:14px;border-left:4px solid var(--accent);background:var(--accent-soft);padding:8px 12px;border-radius:0 10px 10px 0}
+.tag.grp{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.path{position:relative;padding:6px 0}
+.pnode{display:flex;gap:14px;align-items:flex-start;position:relative;padding-bottom:10px}
+.pnode:before{content:"";position:absolute;left:17px;top:36px;bottom:0;width:3px;background:var(--line)}
+.pnode:last-child:before{display:none}
+.pnode.done:before{background:var(--good)}
+.pdot{flex:0 0 36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:18px;font-weight:700;border:2px solid var(--line);background:var(--surface);color:var(--muted);z-index:1}
+.pnode.done .pdot{background:var(--good);border-color:var(--good);color:#fff}
+.pnode.cur .pdot{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 0 0 6px var(--accent-soft)}
+.pbody{flex:1;padding-top:6px;min-width:0}
+.pnode.cur .pbody{padding-top:0}
+.pbody button.pnt{display:block;width:100%;min-height:36px;padding:2px 0;border:0;background:transparent;text-align:left;font-weight:400;color:var(--ink)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.week div{border-radius:10px;padding:6px 0;font-size:12px;color:var(--muted);background:var(--surface);border:1px solid var(--line)}
+.week div.tr{color:var(--ink);font-weight:600}
+.week div.today{outline:2px solid var(--accent);outline-offset:1px}
+.week div i{display:block;font-style:normal;font-size:11px;font-weight:600;color:var(--accent);margin-top:2px;min-height:14px}
+.cnt{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.cnt button{min-width:48px;min-height:48px;padding:4px 8px;font-size:18px}
+.cnt button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.daygrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.daygrid .chip{min-width:0;padding:8px 0;justify-content:center}

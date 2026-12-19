@@ -4,7 +4,7 @@
 var bakMsg = "", bakText = "";
 function backupObj(){
   return {app:"mobility-routine", v:2, created:new Date().toISOString(),
-    data:{done:done, tests:tests, lvl:lvlOv, goal:goal, voice:voiceOn, theme:theme, badges:seenBadges, log:mlog, prog:prog, progHist:progHist, eyes:eyesFree, pause:pauses, focusMan:focusMan}};
+    data:{done:done, tests:tests, lvl:lvlOv, goal:goal, voice:voiceOn, theme:theme, badges:seenBadges, log:mlog, prog:prog, progHist:progHist, eyes:eyesFree, pause:pauses, focusMan:focusMan, train:train, skills:skills}};
 }
 function backupJSON(){ return JSON.stringify(backupObj()); }
 function markExport(){ store.set("mob.lastExport", dayKey()); }
@@ -48,12 +48,27 @@ function mergeBackup(raw){
   if(!focusMan && d.focusMan && d.focusMan.test && Array.isArray(d.focusMan.regs)){ focusMan = {test:d.focusMan.test, regs:d.focusMan.regs.filter(function(r){ return REG[r]; }).slice(0,2)}; store.set("mob.focusMan",focusMan); }
   if(Array.isArray(d.progHist)){ var ph = {}; progHist.forEach(function(x){ ph[x.id+"|"+x.start] = 1; }); d.progHist.forEach(function(x){ if(x && x.id && x.start && !ph[x.id+"|"+x.start]){ progHist.push(x); } }); store.set("mob.progHist",progHist); }
   if(!prog && d.prog && d.prog.id && PLAN[d.prog.id] && Array.isArray(d.prog.sessions)){ prog = d.prog; store.set("mob.prog",prog); }
+  /* ab 5.3: Trainingstage und Skills. Eigene Einstellungen auf diesem Gerät haben Vorrang, Verläufe werden zusammengeführt. */
+  if(d.train && typeof d.train==="object" && !store.get("mob.train",null)){
+    if(Array.isArray(d.train.days)){ train.days = d.train.days.filter(function(x){ return [0,1,2,3,4,5,6].indexOf(x)>=0; }); }
+    if(/^\d{2}:\d{2}$/.test(d.train.time||"")){ train.time = d.train.time; }
+    saveTrain();
+  }
+  if(d.skills && typeof d.skills==="object"){
+    var ds = d.skills;
+    if(ds.st && typeof ds.st==="object"){ for(var sid in ds.st){ if(SKILLS[sid] && typeof ds.st[sid]==="number" && ds.st[sid]>=0 && ds.st[sid]<=6 && (skStage(sid)==null || ds.st[sid]>skStage(sid))){ skills.st[sid] = ds.st[sid]; if(ds.since && ds.since[sid]){ skills.since[sid] = ds.since[sid]; } } } }
+    if(ds.wt && typeof ds.wt==="object"){ for(var wk2 in ds.wt){ if(skills.wt[wk2]==null && typeof ds.wt[wk2]==="number"){ skills.wt[wk2] = ds.wt[wk2]; } } }
+    if(Array.isArray(ds.checks)){ var ck = {}; skills.checks.forEach(function(c){ ck[c.id+"|"+c.st+"|"+c.date] = 1; }); ds.checks.forEach(function(c){ if(c && SKILLS[c.id] && c.date && !ck[c.id+"|"+c.st+"|"+c.date]){ skills.checks.push(c); } }); skills.checks.sort(function(x,y){ return x.date<y.date?-1:x.date>y.date?1:0; }); }
+    if(Array.isArray(ds.log)){ var lk = {}; skills.log.forEach(function(l){ lk[l.id+"|"+l.st+"|"+l.date] = 1; }); ds.log.forEach(function(l){ if(l && SKILLS[l.id] && l.date && !lk[l.id+"|"+l.st+"|"+l.date]){ skills.log.push(l); } }); skills.log.sort(function(x,y){ return x.date<y.date?-1:x.date>y.date?1:0; }); }
+    if(!skills.pairSince && ds.pairSince){ skills.pairSince = ds.pairSince; }
+    saveSkills();
+  }
   if(Array.isArray(d.badges)){ d.badges.forEach(function(b){ if(seenBadges.indexOf(b)<0) seenBadges.push(b); }); store.set("mob.badges",seenBadges); }
   return "Sicherung vom "+(obj.created?fmt(obj.created.slice(0,10)):"unbekannten Datum")+" eingelesen: "+nDays+(nDays===1?" neuer Tag, ":" neue Tage, ")+nTests+(nTests===1?" neuer Test":" neue Tests")+(nLv?", "+nLv+(nLv===1?" Stufe":" Stufen"):"")+" übernommen. Dein bisheriger Stand bleibt erhalten.";
 }
 function backupCard(){
   var last = store.get("mob.lastExport",null);
-  var h = '<div class="card"><h3>Daten sichern</h3><p class="muted small" style="margin:4px 0 10px">Sichert Verlauf, Tests, Streak, Minuten, Stufen und Abzeichen. '+(last?'Letzte Sicherung: '+esc(fmt(last))+'.':'Noch keine Sicherung erstellt.')+'</p>';
+  var h = '<div class="card"><h3>Daten sichern</h3><p class="muted small" style="margin:4px 0 10px">Sichert Verlauf, Tests, Streak, Minuten, Stufen, Abzeichen und Skills. '+(last?'Letzte Sicherung: '+esc(fmt(last))+'.':'Noch keine Sicherung erstellt.')+'</p>';
   h += '<div class="seg"><button data-act="bakfile">Als Datei</button><button data-act="bakcopy">Als Text kopieren</button></div>';
   if(bakText){ h += '<label class="small muted" for="baktext" style="display:block;margin-top:10px">Sicherung zum Kopieren</label><textarea id="baktext" readonly rows="4" style="width:100%;margin-top:4px">'+esc(bakText)+'</textarea>'; }
   h += '<h3 style="margin-top:16px">Sicherung einlesen</h3><p class="muted small" style="margin:4px 0 10px">Wird mit deinem aktuellen Stand zusammengeführt, es geht nichts verloren.</p>';
