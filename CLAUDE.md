@@ -1,9 +1,9 @@
 # Mobility Routine – Projektkontext für Claude Code
 
-**Stand: Version 5.1 (19. Dez. 2026).** Diese Datei wird bei jeder neuen Version mit aktualisiert (Versionsnummer, Kurzstand, Datei-Karte). Das Repository ist öffentlich: keine persönlichen Daten hier eintragen (siehe Regel 9).
+**Stand: Version 5.2 (19. Dez. 2026).** Diese Datei wird bei jeder neuen Version mit aktualisiert (Versionsnummer, Kurzstand, Datei-Karte). Das Repository ist öffentlich: keine persönlichen Daten hier eintragen (siehe Regel 9).
 
 ## 1. Was, wer, wo
-- Persönliche Mobility-App, Ersatz für **GOWOD** (zu teuer). Der Nutzer trainiert 3× pro Woche CrossFit (Mo/Mi/Fr). Sprache Deutsch, Anrede mit „du“. Er spricht oft per Sprache ein, Transkriptionsfehler sind möglich (z. B. „Jeffrey“ statt „jedes“).
+- Persönliche Mobility-App, Ersatz für **GOWOD** (zu teuer). Der Nutzer trainiert 3× pro Woche CrossFit (Mo/Mi/Fr, jeweils 17 Uhr; er ist vorher in der Box und arbeitet an Skills). Sprache Deutsch, Anrede mit „du“. Er spricht oft per Sprache ein, Transkriptionsfehler sind möglich (z. B. „Jeffrey“ statt „jedes“).
 - Gerät: **Google Pixel 10 Pro**, App als **installierte PWA in Firefox**. Veröffentlicht über **GitHub Pages** aus `main`, `/ (root)`, unter `/mobility-app/`. Deshalb sind alle Pfade relativ.
 - Bis 4.3 lief die App als claude.ai-Artifact. Seit 5.0 nutzt der Nutzer nur noch die PWA und hat dort frisch angefangen (keine Daten aus dem Artifact übernommen).
 - **Nächstes Ziel:** die App über Mobility hinaus zum Trainingsbegleiter für CrossFit ausbauen (neue Skills, KI, Garmin-Daten). Noch nichts entschieden, siehe Abschnitt 4.
@@ -23,8 +23,9 @@
 10. **Entfernt in 4.0, nicht ohne Nachfrage wieder einbauen:** eigene Routinen, Squat-Videos, Favoriten, gesperrte Übungen.
 11. Knappe, konkrete Antworten ohne Füllsätze. Annahmen offen nennen. Was nicht auf dem echten Gerät getestet werden konnte, ausdrücklich sagen.
 
-## 3. Was die App heute kann (Kurzstand 5.1)
+## 3. Was die App heute kann (Kurzstand 5.2)
 - **App:** installierbare PWA, läuft komplett offline. Seit 5.1 ist der Code auf Themen-Dateien verteilt (ohne Build), für den Nutzer ohne sichtbare Änderung. Updates kommen im Hintergrund und werden nur übernommen, wenn keine Routine und kein Selbsttest läuft. Dauerhafter Speicher (`navigator.storage.persist()`) wird beim ersten Start angefragt, Status in Einstellungen → Daten.
+- **Navigation (seit 5.2):** unten zwei Reiter, **Heute** (Unterreiter Heute/Fortschritt) und **Mobility** mit drei Unterreitern oben: **Routinen** (Warm-up/Cool-down zum WOD, darunter die 6-Wochen-Programme), **Übungen**, **Selbsttest**. Zuletzt gewählter Unterreiter wird gemerkt (`sub.mob`). Einstellungen am Zahnrad. Ein dritter Reiter **Training** kommt mit 5.3. Alte Ziele (`tab` = wod/plans/ex/test) lenkt `render()` über `MOBT` auf `tab="mob"` um, `plans` springt zu `#progs`.
 - **Heute:** eine Empfehlung je nach Lage (nach einem Warm-up immer zuerst der Cool-down; werktags bis 11 Uhr Morgenroutine; Wochenende Ruhetag-Einheit; danach Programm-Einheit, sonst Kurzversion, sonst „Training heute?“ zum WOD, sonst „erledigt“). Unterbrochene Routinen lassen sich am selben Tag fortsetzen.
 - **Zwei Schwerpunkte** = die zwei schwächsten Bereiche des letzten Selbsttests (unter Stufe 4, Gleichstand nach CrossFit-Nutzen). Ohne Test offen. In den Einstellungen änderbar bis zum nächsten Test. Feste Haltezeit in Morgenroutine, Cool-down und Ruhetag-Einheit, bis 8 Min. pro Seite und Woche erreicht sind. Dehnminuten zählen pro Seite.
 - **Kraft in der Dehnung:** RDL mit Langhantel in der Box, 4 × 8 langsam, Ziel 2-mal pro Woche. Alles andere unter „Mehr“. Check-in „Was ist heute steif?“ über eine Körperkarte (12 Bereiche). Hinweis, wenn der Selbsttest fällig ist (alle 4 Wochen).
@@ -40,12 +41,11 @@
 
 ## 4. Offene Entscheidungen und Ideen
 - **Neue Funktionen (Richtung CrossFit-Trainingsbegleiter), Priorität:**
-  1. **Skill-Leitern** für Handstand Walk, Muscle-Up, Pistol Squat (Stufen mit Kriterien, Versuche eintragen, nächste Stufe freischalten, passende Übungen).
-  2. **Trainingstagebuch und PRs** (Lifts, Benchmark-WODs, Prozentrechner, Ziel-Verhältnisse).
-  Für beide vor dem Bauen Fragen stellen und die Inhalte recherchieren.
+  1. **5.3: Reiter Training mit Skills.** Kombination aus Leiter (wo stehe ich, Stufen mit Kriterien, Check alle 3–4 Wochen) und Plan (Einheit aus der aktuellen Stufe, Wechsel zwischen den Skills, steigender Umfang). Kurze Skill-Einheit (~10 Min., geführter Ablauf mit Sätzen und Pausen) vor der Stunde, als Empfehlung auf „Heute“. Trainingstage mit Uhrzeit in den Einstellungen (Standard Mo/Mi/Fr 17 Uhr) plus „heute doch kein / zusätzlich Training“. Erste Leiter: Pistol, danach Handstand Walk, Muscle-Up, Snatch. Deutet ein Skill auf einen Mobility-Engpass, gibt es nur einen Hinweis, die Schwerpunkte bleiben beim Selbsttest. Vorher Fragen stellen und die Stufen recherchieren (Quellen).
+  2. **Trainingstagebuch und PRs** zurückgestellt: Die Box nutzt Octiv, PRs sammelt der Nutzer in einem eigenen Dokument. Kalender-/Octiv-Anbindung nicht jetzt (keine bekannte Octiv-Schnittstelle für Mitglieder; Google-Kalender bräuchte OAuth und eigenes Cloud-Projekt).
 - **Wartet auf externe Klärung durch den Nutzer:** KI-Coach (API-Schlüssel, Kosten, nur online) und Garmin-Daten (keine offene Schnittstelle für Privatpersonen; in der PWA nur Datei-Import, automatisch nur per APK über Health Connect).
 - **Verworfen (19. Dez. 2026), nicht wieder vorschlagen:** nur 4 Reiter / Programme unter „Mehr“, Stufenwahl hinter „Stufe ändern“, Streak/Wochenziel/Schutz bündeln, Programme- und Übungen-Seite kürzen, weniger Abzeichen, Dehnminuten zugeklappt, Routine zählt ab 80 %, Erinnerungen (Sicherung, täglich).
-- Erledigt: 5.0 PWA statt APK, Hosting GitHub Pages, dauerhafter Speicher, Schriften und NoSleep lokal, `claude.use` entfernt. 5.1 Aufteilen in Dateien ohne Build.
+- Erledigt: 5.0 PWA statt APK, Hosting GitHub Pages, dauerhafter Speicher, Schriften und NoSleep lokal, `claude.use` entfernt. 5.1 Aufteilen in Dateien ohne Build. 5.2 Navigation Heute/Mobility.
 
 ## 5. Technik (PWA)
 - `index.html`: nur das Gerüst (ca. 50 Zeilen), lädt `css/app.css` und die Skripte in fester Reihenfolge (Abschnitt 8). Normale `<script src>`, keine Module, kein Build, keine Abhängigkeiten aus dem Internet. Alle Skripte teilen sich den globalen Namensraum (`var`, `function`).
@@ -67,7 +67,7 @@
 6. Nach jeder Version: `var CHANGELOG`, `CHANGELOG.md`, `VERSION` in `sw.js`, diese Datei. Dann committen.
 
 ## 7. Datenmodell
-- Alles im Browser (`localStorage`), Schlüssel `mob.*`: done (erledigte Routinen pro Tag, z. B. `{"2026-12-14":{"A":true}}`), tests, lvl (eigene Stufen), check, prog, progHist, wod, place, goal, theme, voice, eyes, stats, badges, log (Dehnsekunden, ab 4.2 pro Seite), ver (gesehene Version), lv5 (Migration erledigt), focusMan (Schwerpunkte von Hand, `{test:id, regs:[..]}`, nur gültig, solange dieser Test der letzte ist; `focus` aus 4.2 wird ignoriert), pause (Streak-Pausen als `[{from,to}]`), resume (unterbrochene Routine, nur am selben Tag gültig), sub (gewählte Unterreiter), intro, lastExport, persistAsked (ab 5.0, ob persist schon einmal angefragt wurde).
+- Alles im Browser (`localStorage`), Schlüssel `mob.*`: done (erledigte Routinen pro Tag, z. B. `{"2026-12-14":{"A":true}}`), tests, lvl (eigene Stufen), check, prog, progHist, wod, place, goal, theme, voice, eyes, stats, badges, log (Dehnsekunden, ab 4.2 pro Seite), ver (gesehene Version), lv5 (Migration erledigt), focusMan (Schwerpunkte von Hand, `{test:id, regs:[..]}`, nur gültig, solange dieser Test der letzte ist; `focus` aus 4.2 wird ignoriert), pause (Streak-Pausen als `[{from,to}]`), resume (unterbrochene Routine, nur am selben Tag gültig), sub (gewählte Unterreiter, ab 5.2 auch `mob`: routines/ex/test), intro, lastExport, persistAsked (ab 5.0, ob persist schon einmal angefragt wurde).
 - Sicherung (`backupObj`): `{app:"mobility-routine", v:2, created, data:{done, tests, lvl, goal, voice, theme, badges, log, prog, progHist, eyes, pause, focusMan}}`.
 - Routinen-Kürzel in `done`: A Morgenroutine, K Kurzversion, R Ruhetag, W Warm-up, C Cool-down (bis 4.1 ebenfalls W), P Programm-Einheit, S Kraft in der Dehnung. Im Code läuft der Cool-down als `PROGS.W` mit `wod.mode==="c"`, gespeichert wird `g.key`.
 - `wod.mins` = Dauer getrennt für w und c, gelesen über `wodMin()`.
@@ -79,7 +79,7 @@
 - WOD-Bewegungen: `MOVELIST` → `MV`, Bereichsgewichte über Profile `PROF`.
 - Programme: `PLANS` (id, g, n, d, f = Bereichsgewichte).
 
-## 8. Datei-Karte (Stand 5.1, in Ladereihenfolge)
+## 8. Datei-Karte (Stand 5.2, in Ladereihenfolge)
 Jede Datei beginnt mit einem Kopfkommentar, der sagt, was drinsteht. Die alten Abschnittsmarken `/* ---------- … ---------- */` sind erhalten.
 - `css/app.css` – Design, Farben, helles/dunkles Design, `@font-face` (Pfade `../fonts/`)
 - `js/core.js` – esc, dayKey, fmt, mmss, RAMP, `store` (localStorage), done, tests, migrateTests, gemeinsamer Zustand (draft, vals, tab)
@@ -93,7 +93,7 @@ Jede Datei beginnt mit einem Kopfkommentar, der sagt, was drinsteht. Die alten A
 - `js/selftest.js` – isRated, scoreOf, pctOf, testView, testStep, tfig (wird für TFIG2 überschrieben), regionHistoryCard
 - `js/progress.js` – Streak (pausedOn, **streakInfo**, bestStreak), Wochenziel, **BADGES** und Abzeichen-Start, motivationCard, testDueCard, lineChart, heatTable, Lob (recordStats, praiseFor, celebrateHtml), Streak-Pause (pauseCard, addPause)
 - `js/programs.js` – progWeek, progSession, planCard, progView, plansView, progOnTestSaved
-- `js/views.js` – applyTheme, toast, subnav, todayView, wodView, exView, **settingsView**, Einführung (INTRO, renderIntro), „Was ist neu“ (changesView, renderWhatsNew), **render**
+- `js/views.js` – applyTheme, toast, subnav, Mobility (MOBT, **mobView**), todayView, wodView, exView, **settingsView**, Einführung (INTRO, renderIntro), „Was ist neu“ (changesView, renderWhatsNew), **render**
 - `js/backup.js` – **backupObj**, doDownload, doCopy, **mergeBackup**, backupCard
 - `js/guide.js` – Fortsetzen (saveResume, resumeGuide), Sprachansage (canSpeak, say, announce), geführter Ablauf (**startGuide**, openGuide, enter, **onTick**, tickOne, closeGuide, **renderGuide**), Bildschirm anlassen (wakeOn, wakeOff)
 - `js/events.js` – alle `data-act`-Knöpfe, Eingaben, Start (render, renderIntro, renderWhatsNew)

@@ -1,9 +1,38 @@
 # Mobility Routine – Versionshistorie und Changelog
 
 App: über GitHub Pages unter `/mobility-app/`, installiert als PWA in Firefox (ab 5.0). Bis 4.3 lief sie als claude.ai-Artifact.
-Diese Datei ist die ausführliche Fassung. In der App steht unter Einstellungen → Über die App → „Was ist neu“ eine Kurzfassung (`var CHANGELOG` in `index.html`).
+Diese Datei ist die ausführliche Fassung. In der App steht unter Einstellungen → Über die App → „Was ist neu“ eine Kurzfassung (`var CHANGELOG` in `data/changelog.js`, bis 5.0 in `index.html`).
 
 Hinweis zu den Daten: Für die Versionen ab 12. Dezember 2026 stammen die Daten aus der Veröffentlichungshistorie der App. Die Versionen 1.0 bis 2.0 wurden nachträglich zusammengefasst; der genaue Tag ist dort nicht mehr bekannt.
+
+---
+
+## 5.2 – Neue Aufteilung (19. Dez. 2026)
+
+**In der App**
+- Unten gibt es jetzt nur noch zwei Reiter: Heute und Mobility.
+- Unter Mobility findest du oben Routinen (Warm-up, Cool-down und die 6-Wochen-Programme), Übungen und Selbsttest.
+- Die App merkt sich, welchen Bereich unter Mobility du zuletzt offen hattest.
+- Bald kommt ein dritter Reiter dazu: Training mit Skills für die Box.
+
+**Was geändert wurde und warum**
+- Vorbereitung für den Ausbau zum CrossFit-Trainingsbegleiter. Struktur nach Vorschlag des Nutzers: **Heute** (alles, was heute ansteht), **Mobility** (alles Bisherige), **Training** (Skills, später PRs). Mit fünf Reitern wäre für Training kein Platz mehr gewesen. Variante a gewählt: Bis 5.3 nur zwei Reiter, der Reiter Training kommt erst mit Inhalt.
+- Mobility hat drei Unterreiter: **Routinen** (Warm-up/Cool-down zum WOD wie bisher, darunter die 6-Wochen-Programme), **Übungen**, **Selbsttest**. Warm-up/Cool-down und Programme liegen zusammen, weil beides Routinen sind, die man startet. Die Unterreiter von Mobility sehen anders aus (Linie unter dem gewählten Reiter) als die Umschalter innerhalb einer Seite (z. B. Warm-up/Cool-down, Test machen/Verlauf), damit die zwei Ebenen nicht verwechselt werden.
+- Die Einstellungen bleiben am Zahnrad. „Heute“ mit dem Unterreiter „Fortschritt“ bleibt unverändert.
+- Alle Verweise in der App führen an die neue Stelle: „Mehr“ → Programm springt unter Mobility → Routinen direkt zu den Programmen, „Zum WOD“ öffnet Routinen, „Selbsttest fällig“ und die Einführung öffnen den Selbsttest. Technisch lenkt `render()` die alten Ziele (`wod`, `plans`, `ex`, `test`) auf `tab="mob"` mit dem passenden Unterreiter um. So blieben alle bestehenden Knöpfe unverändert.
+- Der Warm-up-Teil steht in einem eigenen Abschnitt, damit der klebende Umschalter Warm-up/Cool-down beim Weiterscrollen nicht über den Programmen stehen bleibt.
+- Texte der Einführung angepasst („unter Mobility, Routinen“ statt „unter Workout“ bzw. „unter Programme“).
+- Daten und Sicherung unverändert. Neu ist nur der Gerätewert `mob.sub.mob` (zuletzt gewählter Unterreiter), wie die anderen Unterreiter nicht in der Sicherung.
+- `sw.js`: `VERSION` 5.2. Keine neuen Dateien.
+- CLAUDE.md: Trainingszeit korrigiert (Mo/Mi/Fr jeweils 17 Uhr, Skills vorher in der Box), Navigation und Pläne für 5.3 eingetragen.
+
+**Tests**
+- Syntax: `node --check` für alle Skripte und `sw.js`, ohne Fehler.
+- Vergleichstest 5.1 gegen 5.2: 419 Einträge, 59 Unterschiede, alle gewollt: `sub` (neuer Wert `mob`), `INTRO` (Text), `render` (Umlenkung), der Speicher (`mob.sub` mit `mob`) und 48 Ansichten unter Mobility. Für jede dieser Ansichten steckt das HTML von 5.1 **unverändert** in der neuen Ansicht, nur die Unterreiter (und bei Routinen die Programme darunter) kommen dazu. Heute, Fortschritt, Einstellungen, Routinen-Inhalte, Empfehlung und geführter Ablauf: 0 Unterschiede. Keine JavaScript-Fehler.
+- Sichtprüfung per Bildschirmfoto (Pixel-Breite): Mobility → Routinen, Selbsttest, Sprung von „Mehr“ → Programm zu den Programmen, Weiterscrollen ohne klebenden Umschalter über den Programmen. Unterreiter wird nach Wechsel zu Heute und zurück gemerkt.
+- `python3 pwatest.py`: ALLE TESTS OK, darunter das echte Update 5.1 → 5.2 mit allen Daten.
+- Klicktest: 1207 Knöpfe, 808 mit Änderung, `errors: []`. Neue „NO CHANGE“ sind die schon gewählten Unterreiter (jetzt in jeder Mobility-Ansicht) und Knöpfe in zugeklappten Bereichen (Stufen, Körperkarte, Bewertung). Nachgeprüft: Der Test tippt bei unsichtbaren Knöpfen mit `force` auf eine Stelle, die in der unteren Leiste liegt. Bei 5.1 lag dort oft „Workout“ oder „Programme“ (zählte als Änderung), bei 5.2 liegt dort meist „Heute“ (keine Änderung). Kein Fehler der App.
+- Nicht getestet: auf dem Pixel (Darstellung der Unterreiter, Daumenreichweite). Erwartet: Nach dem Update erscheint „Was ist neu“ mit 5.2, der zuletzt gewählte Unterreiter ist zunächst Routinen.
 
 ---
 

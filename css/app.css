@@ -378,3 +378,8 @@ input[type=date]{font:inherit;width:100%;min-width:0;border:1px solid var(--line
 .herobtns{display:grid;gap:8px;margin-top:12px}
 .herobtns .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .subtest{margin:16px 0 0;font-size:19px;padding-top:12px;border-top:1px solid var(--line)}
+/* 5.2: Unterreiter unter „Mobility“ */
+.mobnav{display:flex;border-bottom:1px solid var(--line);margin:-4px 0 16px}
+.mobnav button{flex:1;min-height:48px;border:0;border-radius:0;background:transparent;color:var(--muted);font-size:15px;font-weight:700;padding:6px 4px;border-bottom:3px solid transparent;margin-bottom:-1px}
+.mobnav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.mobh{margin:26px 0 12px;scroll-margin-top:12px}
