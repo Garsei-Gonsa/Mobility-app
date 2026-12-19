@@ -1,9 +1,13 @@
-# Changelog
+# Mobility Routine – Versionshistorie und Changelog
 
-Alle Versionen der Mobility Routine. Die kurze Fassung für die App steht in `var CHANGELOG` in `index.html`. Hier steht die ausführliche, mit Gründen, Tests und Quellen.
-Die Einträge bis 4.3 sind aus `var CHANGELOG` übernommen. Ausführlichere Notizen gab es für diese Versionen noch nicht.
+App: über GitHub Pages unter `/mobility-app/`, installiert als PWA in Firefox (ab 5.0). Bis 4.3 lief sie als claude.ai-Artifact.
+Diese Datei ist die ausführliche Fassung. In der App steht unter Einstellungen → Über die App → „Was ist neu“ eine Kurzfassung (`var CHANGELOG` in `index.html`).
 
-## 5.0 · Als App installierbar (19. Dez. 2026)
+Hinweis zu den Daten: Für die Versionen ab 12. Dezember 2026 stammen die Daten aus der Veröffentlichungshistorie der App. Die Versionen 1.0 bis 2.0 wurden nachträglich zusammengefasst; der genaue Tag ist dort nicht mehr bekannt.
+
+---
+
+## 5.0 – Als App installierbar (19. Dez. 2026)
 
 **In der App**
 - Du kannst die App in Firefox auf dem Startbildschirm installieren. Sie startet dann mit eigenem Symbol und ohne Browserleiste.
@@ -41,7 +45,8 @@ Die Einträge bis 4.3 sind aus `var CHANGELOG` übernommen. Ausführlichere Noti
   - Update beim nächsten Öffnen, auch danach noch offline. Die Daten sind nach beiden Updates erhalten.
   - Sicherung als Datei gespeichert (Download `Mobility-Sicherung-<Datum>.json`). Die Sicherung aus 4.3 per Datei in die leere App eingelesen, dann noch einmal per Text eingefügt, ohne Doppelungen.
   - Die Karte für den dauerhaften Speicher wird angezeigt. Headless-Chromium lehnt ab und zeigt „Aus“.
-- Nicht getestet (kein Gerät, kein Firefox in der Testumgebung): Installation und Symbol auf dem Pixel 10 Pro, Verhalten von Firefox für Android (Rückfrage bei `persist()`, Download der Sicherungsdatei, Sprachansagen über die Android-Sprachausgabe, Wake Lock/NoSleep) und GitHub Pages selbst.
+- In der Testumgebung nicht testbar (kein Gerät, kein Firefox in der Testumgebung): Installation und Symbol auf dem Pixel 10 Pro, Verhalten von Firefox für Android (Rückfrage bei `persist()`, Download der Sicherungsdatei, Sprachansagen über die Android-Sprachausgabe, Wake Lock/NoSleep) und GitHub Pages selbst.
+- Nachgeprüft auf dem Pixel 10 Pro (19. Dez. 2026, durch den Nutzer): GitHub Pages läuft, Installation klappt, Firefox fragt nach dauerhaftem Speicher, danach „Aktiv“. Bildschirm bleibt an, deutsche Sprachansage, Offline-Start. Noch offen: Sicherung als Datei aus der installierten App.
 
 **Quellen**
 - Web App Manifest: https://developer.mozilla.org/de/docs/Web/Progressive_web_apps/Manifest
@@ -51,117 +56,267 @@ Die Einträge bis 4.3 sind aus `var CHANGELOG` übernommen. Ausführlichere Noti
 - Fontsource Barlow / Barlow Condensed (SIL Open Font License 1.1): https://fontsource.org/fonts/barlow
 - NoSleep.js 0.12.0 (MIT): https://github.com/richtr/NoSleep.js
 
-## 4.3 · Zwei Schwerpunkte aus dem Selbsttest (17. Dez. 2026)
+---
 
-- Die zwei schwächsten Bereiche aus deinem letzten Selbsttest bekommen feste Zeit in Morgenroutine, Cool-down und Ruhetag-Einheit, bis 8 Min. pro Seite und Woche erreicht sind.
-- Jeder neue Selbsttest legt sie neu fest. Bis zum ersten Test bleiben sie offen.
-- In den Einstellungen kannst du sie ändern. Das gilt bis zum nächsten Selbsttest.
-- Dehnungen für beide Seiten gleichzeitig kommen öfter dran, und Bereiche mit wenig Zeit rücken schneller nach. Die Routinen werden dadurch nicht länger.
+## 4.3 – Zwei Schwerpunkte aus dem Selbsttest (17. Dez. 2026)
+**Auswahl** (Entscheidungen des Nutzers)
+- Die zwei schwächsten Bereiche aus dem letzten Selbsttest werden Schwerpunkte. Nur der Test zählt, kein Bonus für die hintere Kette. Bis zum ersten Test bleiben sie offen. Die feste Voreinstellung „Hintere Kette“ aus 4.2 entfällt.
+- Lesen mehrere Tests denselben Bereich ab (Schulter, Brustwirbelsäule, Sprunggelenk über den Overhead Squat), zählt der Durchschnitt. Sonst würde ein schwacher Overhead Squat allein z. B. das Sprunggelenk zum Schwerpunkt machen.
+- Bereiche ab Stufe 4 werden kein Schwerpunkt, es können also auch nur einer oder keiner sein.
+- Gleichstand nach CrossFit-Nutzen: hintere Kette, Schulter, Hüftrotation, Hüftbeuger, BWS, Sprunggelenk, Adduktoren, Gesäß, Oberschenkel vorn, unterer Rücken, Handgelenke, Nacken. Die Reihenfolge ist eine Einschätzung, kein Studienwert.
+- Von Hand änderbar (Einstellungen), gilt bis zum nächsten Test. Gewünscht war eine Entscheidung nach Forschungslage: Eine Meta-Analyse (Carlisle u. a., Health Psychology Review 2021) fand mit Wahlmöglichkeit weniger Abbrüche und mehr Dranbleiben. Gegenbefund: Die kleine CHOICE-Studie (77 Personen) fand keinen Effekt auf die Motivation.
 
-## 4.2 · Mehr für die hintere Kette (17. Dez. 2026)
+**Zeitverteilung**
+- Ziel 8 Min. pro Seite und Woche je Schwerpunkt. Feste Dehnungen pro Einheit: Morgenroutine 1, Cool-down 1/3/4 (5/10/15 Min.), Ruhetag-Einheit 3, jeweils 60 Sek. pro Seite; zuerst der Bereich mit dem größeren Rückstand.
+- Anzeigeziele der übrigen Bereiche: 5 Min. (Stufe 1 bis 3) bzw. 3 Min. (Stufe 4 und 5) statt 10 und 5. Grund: 12 × 10 Min. passen nicht in rund 65 Min. Übungszeit pro Woche. Die Werte sind pragmatisch gewählt.
+- Dehnungen für beide Seiten gleichzeitig werden bevorzugt, Bereiche mit Rückstand rücken stärker nach.
+- Simulation (24 Wochen, 5 Morgenroutinen, 3 Cool-downs à 10 Min., 6 Testprofile): Schwerpunkte im Schnitt 5,9 bis 8,6 Min. pro Seite und Woche. Dauer unverändert: Morgenroutine ca. 8, Cool-down ca. 11 Min. mit Wechselpausen.
+- Folge: Bereiche ohne Schwerpunkt bekommen oft nur 0 bis 4 Min.
 
-- Schwerpunkt: Morgenroutine und Cool-down enthalten feste Haltezeit für die hintere Kette, bis 10 Min. pro Seite und Woche erreicht sind. Änderbar in den Einstellungen. Dehnminuten zählen jetzt pro Seite.
-- Neu: Kraft in der Dehnung. 4 Sätze langsame RDLs in der Box, 2-mal pro Woche, ca. 5 Min.
-- Nach dem Warm-up schlägt „Heute“ jetzt den Cool-down vor. Beide haben eine eigene Dauer.
-- Unterbrochene Routinen kannst du am selben Tag fortsetzen. Der Timer läuft richtig weiter, wenn das Handy die App kurz anhält.
-- Streak-Pause für Ferien und Krankheit, bewegte Figuren im Ablauf und größere Kreise auf der Körperkarte.
+**Anzeige:** Meldung nach dem Selbsttest nennt die Schwerpunkte, Markierung „Fokus“ bei den Dehnminuten, Hinweis in den Einstellungen, solange kein Test da ist. Die Sicherung enthält die Auswahl von Hand.
 
-## 4.1 · Kürzerer Selbsttest (17. Dez. 2026)
+**Geprüft:** 14 neue Funktionstests, Tests aus 4.2 wiederholt, Klicktest mit 1.085 Knöpfen ohne JavaScript-Fehler.
 
-- 13 Bewertungen in 11 Schritten statt 15 Tests: Thomas-Test liest Hüftbeuger und Oberschenkel vorn zugleich ab, der 90/90-Sitz Hüftrotation und Gesäß.
-- Couch Stretch, Ferse zum Gesäß, Figur 4 im Sitzen und Wand-Reach als eigene Tests entfallen; der Overhead Squat prüft die Arme über Kopf mit.
-- „Was ist heute steif?“ nur noch mit der Körperkarte, ohne die zusätzlichen Auswahlknöpfe.
+## 4.2 – Mehr für die hintere Kette (17. Dez. 2026)
+Umsetzung der Punkte 1, 2, 3, 5.1, 5.3, 6, 8 und 9 aus dem Review der Version 4.1. Nicht beauftragt und nicht gebaut: 4 (Datensicherung), 5.2 (Routine zählt ab 80 %), 7 (Erinnerungen), 10 (Entschlacken).
 
-## 4.0 · Entschlackt (17. Dez. 2026)
+**Schwerpunkt und Dosis**
+- Neue Einstellung „Schwerpunkt“ (Standard: Hintere Kette, auch „Keiner“ möglich). Feste Haltezeit pro Seite: Morgenroutine 1 Min., Cool-down ab 10 Min. und Ruhetag-Einheit 2 Min., Cool-down mit 5 Min. 1 Min. Entfällt, sobald in der Woche 10 Min. pro Seite erreicht sind. Für die hintere Kette sind das Stehende Vorbeuge und Liegende Beinrückseiten-Dehnung im Wechsel.
+- Dehnminuten zählen jetzt pro Seite. Vorher wurden links und rechts addiert, 10 angezeigte Minuten waren nur 5 pro Bein. Einträge vor 4.2 wurden nicht umgerechnet, die laufende Woche ist deshalb etwas zu hoch.
+- Grund: Simulation über 8 Wochen (5 Morgenroutinen, 3 Cool-downs) ergab vorher 3 bis 7,5 Min. mit beiden Seiten zusammen, jetzt 11 bis 12 Min. pro Seite. Annahme: Toe Touch Stufe 3, übrige Testwerte geschätzt.
+- Folge: weniger Zeit für andere Bereiche, z. B. Schulter 1,5 bis 6 Min. pro Seite und Woche.
+- Quelle: Ingram u. a., Sports Medicine 2025 (kein Zusatznutzen über 10 Min. pro Muskelgruppe und Woche).
 
-- Heute zeigt nur noch eine Empfehlung: morgens die Morgenroutine, danach das, was gerade passt (Programm-Einheit, Kurzversion, WOD oder „erledigt“).
-- Alles Weitere findest du unter „Mehr“ auf der Startseite.
-- Ein Schalter Zuhause/Box gilt jetzt für die ganze App.
-- Entfernt: Eigene Routinen, Squat-Videos, Favoriten und gesperrte Übungen.
-- Aufgeräumter Code: kleiner und schneller geladen, ohne sichtbare Änderungen.
+**Kraft in der Dehnung (neu, Kürzel S)**
+- RDL mit Langhantel, 4 Sätze × 8 Wdh., 3 Sek. runter, 1 Sek. hoch, 60 Sek. Pause, ca. 5 Min., Ziel 2-mal pro Woche, nur Box. Zählt für die Streak, wird getrennt von den Dehnminuten gezählt.
+- 5 Stufen nach Wiederholungen in Reserve. Das Einstiegsgewicht „etwa ein Viertel des Deadlift-Maximums“ ist eine vorsichtige Schätzung, kein Studienwert.
+- Quellen: Studie mit 18 Personen, PMC11212372 (Straight-Leg Deadlift und Jefferson Curl, 3-mal pro Woche, 4 bis 8 Sätze, RPE 8, +6,6 cm Sit and Reach nach 8 Wochen). Der Umfang in der App ist kleiner, der Effekt kann also kleiner ausfallen. Technik: NASM, NSCA, E3 Rehab.
 
-## 3.6 · 4 neue Körperbereiche (17. Dez. 2026)
+**Warm-up und Cool-down getrennt**
+- Der Cool-down wird als eigene Routine C gespeichert (vorher beide W). Nach dem Warm-up schlägt „Heute“ den Cool-down mit denselben Übungen vor. Beide merken sich ihre eigene Dauer. Nach einem Cool-down wird die Morgenroutine nicht mehr vorgeschlagen (Freitag 7 Uhr).
 
-- Neue Bereiche: Unterer Rücken, Gesäß, Oberschenkel vorn und Knie, Nacken – im Check-in, in der Körperkarte, bei den Dehnminuten und in den Workouts.
-- 12 neue Übungen, u. a. Knie zur Brust, Becken kippen, Sphinx, Nacken-Seitdehnung, Figur 4 im Sitzen, Hydrant, Fersensitz und Reverse Nordic.
-- 4 neue Selbsttests: Seitneigung im Stand, Nackenrotation, Figur 4 im Sitzen, Ferse zum Gesäß.
-- 4 neue 6-Wochen-Programme für die neuen Bereiche.
-- Im Check-in gewählte Bereiche bekommen jetzt mehr passende Übungen (im Schnitt 2 bis 3).
+**Ablauf**
+- „Beenden“ fragt nach, sobald ein Schritt geschafft ist: Weitermachen, Später fortsetzen, Verwerfen. Fortsetzen geht am selben Tag und beginnt am Anfang des aktuellen Schritts, auch wenn die App geschlossen wurde.
+- Der Timer läuft nach der Uhr. War die App eingefroren, wird höchstens die laufende Übung zu Ende gezählt, damit nichts ungesehen als geschafft gilt.
 
-## 3.5 · Flexible Atemübung (16. Dez. 2026)
+**Streak-Pause**
+- Unter Heute → Fortschritt: Zeitraum eintragen, im Voraus oder nachträglich, höchstens 90 Tage am Stück. Pausentage unterbrechen die Streak nicht und kosten keinen Schutz. „Beenden“ lässt vergangene Pausentage gültig.
 
-- Die Atemübung am Ende dauert zwischen 1 und 2 Minuten, je nachdem, wie viel Zeit in der Routine übrig ist.
-- Die Dauer wird in 10-Sekunden-Schritten angepasst, zum Beispiel 1:30 Min.
+**Figuren und Körperkarte**
+- Bewegungsübungen zeigen im Ablauf Start und Ende im Wechsel, gehaltene Dehnungen weiter nur die Endposition. Neue Figuren für Arme kreisen, Sprunggelenk-Kreise, Oberschenkel ausrollen, Fersen absenken, Split Squat, Kopf drehen, Gesäß ausrollen, Hydrant. Bei reduzierter Bewegung im System steht das Bild still.
+- Kreise auf der Körperkarte: 35 statt 23 px (29 px auf 360 px breiten Geräten). Tippt man daneben, zählt der nächste Bereich.
 
-## 3.4 · Längere Atemübung (16. Dez. 2026)
+**Sicherung:** enthält jetzt auch Streak-Pausen und Schwerpunkt.
 
-- Die Atemübung am Ende dauert 2 Minuten, wenn die Routine 10 Minuten oder länger ist (Ruhetag-Einheit, Cool-down ab 10 Min.).
-- Beim kurzen Cool-down mit 5 Minuten bleibt es bei 1 Minute.
+**Geprüft:** Funktionstests für alle Punkte, Klicktest mit 1.085 Knöpfen ohne JavaScript-Fehler, Hell und Dunkel, 360 und 412 px. Nicht auf dem echten Pixel getestet.
 
-## 3.3 · 5 Stufen (16. Dez. 2026)
+## 4.1 – Kürzerer Selbsttest (17. Dez. 2026)
+**Selbsttest: 11 Schritte statt 15 Tests**
+- Thomas-Test (an Bank oder Bettkante) liest jetzt zwei Dinge in einer Position ab: liegt der Oberschenkel auf (Hüftbeuger) und wie hängt der Unterschenkel (Oberschenkel vorn). Ersetzt Couch Stretch und Ferse zum Gesäß.
+- 90/90-Sitz liest das hintere Bein (Innenrotation, Hüftrotation) und das vordere Bein (Außenrotation, Gesäß) ab. Ersetzt Figur 4 im Sitzen.
+- Wand-Reach entfällt; der Overhead Squat prüft die Arme über Kopf mit (und zuhause gibt es keine freie Wand).
+- Overhead Squat bleibt als CrossFit-typischer Gesamttest.
+- Ergebnis: 11 Testschritte mit 13 Bewertungen, etwa 12 statt 15 Minuten. Alle 12 Bereiche sind weiter abgedeckt.
+- Neue Stufen-Kriterien für Thomas-Test (Oberschenkel bzw. Unterschenkel) und 90/90 (hinteres bzw. vorderes Bein).
+- Verlauf bleibt vergleichbar: Die beiden Ablesungen werden weiter getrennt pro Bereich gespeichert (wie bisher Hüftbeuger/Oberschenkel vorn bzw. Hüftrotation/Gesäß). Alte Ergebnisse von Couch Stretch und Wand-Reach bleiben gespeichert und zählen im alten Prozentwert mit, werden in der Tabelle aber nicht mehr als eigene Zeile gezeigt.
 
-- Jede Übung hat jetzt 5 Stufen statt 3. Deine bisherigen Stufen wurden übernommen (Leicht = Stufe 2, Mittel = 3, Schwer = 4).
-- Der Selbsttest bewertet jeden Test in 5 Stufen statt Rot, Gelb, Grün, mit genaueren Kriterien (z. B. Knee-to-Wall in cm).
-- Alte Testergebnisse wurden umgerechnet: Rot = Stufe 1, Gelb = Stufe 3, Grün = Stufe 4.
-- Die Stufe der Übungen folgt direkt deiner Teststufe im jeweiligen Bereich; Anspannen in der Endposition gibt es ab Stufe 4.
+**Check-in nur mit Körperkarte**
+- Die 12 Auswahlknöpfe unter der Körperkarte sind weg. Unter der Karte steht, was ausgewählt ist; beim Antippen nennt eine kurze Meldung den Bereich.
+- Die Kreise sind jetzt auch für Screenreader als Knöpfe mit Namen beschriftet.
 
-## 3.2 · 15 neue Übungen (16. Dez. 2026)
+## 4.0 – Entschlackt (17. Dez. 2026)
+**Startseite mit einer Empfehlung**
+- „Heute“ zeigt nur noch eine große Karte mit dem, was gerade dran ist:
+  - Werktags vor 11 Uhr: Morgenroutine (nur morgens).
+  - Wochenende: Ruhetag-Einheit, bis sie erledigt ist.
+  - Danach, wenn ein 6-Wochen-Programm läuft und diese Woche noch Einheiten offen sind (höchstens 3 pro Woche, 1 pro Tag): die nächste Programm-Einheit.
+  - Noch gar nichts gemacht: Kurzversion (3 Min.), damit die Streak hält.
+  - Routine erledigt, aber noch kein WOD-Warm-up/Cool-down: „Training heute?“ mit Knopf zum WOD.
+  - Alles erledigt: „Für heute erledigt“ mit Vorschau auf morgen.
+- Alles Weitere steht unter „Mehr“ (zugeklappt): Morgenroutine, Kurzversion, Ruhetag-Einheit, Zum WOD und Programme – jeweils ohne die Routine, die gerade oben steht.
+- Die vier Kacheln und die separate Programm-Karte sind dafür weggefallen.
+- Das Programm ersetzt die Morgenroutine nicht, sondern erscheint danach, weil die Programme für 3 Einheiten pro Woche gedacht sind.
 
-- Hüfte und Adduktoren: Frosch-Dehnung, Adduktoren-Wippen, Copenhagen Plank, Echse.
-- Schulter: Boden-Engel, Bauchlage-Schwimmer, Band-Außenrotation.
-- Sprunggelenk und Knie: Schienbein-Heben, Fersen absenken an der Stufe, Knie-über-Zeh Split Squat.
-- Rücken und Handgelenke: Jefferson Curl, Offenes Buch, Handballen-Lift-offs; neu mit Faszienrolle (nur Box): Brustwirbelsäule über die Rolle, Oberschenkel vorn ausrollen.
-- Mehr Abwechslung: Übungen der letzten 3 Tage werden seltener vorgeschlagen.
+**Ein Ort-Schalter**
+- Zuhause/Box gilt jetzt für die ganze App statt getrennt für Morgenroutine, Ruhetag, Workout und Programm. Übernommen wird die bisherige Einstellung der Morgenroutine.
 
-## 3.1 · Versionshistorie (16. Dez. 2026)
+**Entfernt** (wurden kaum genutzt)
+- Eigene Routinen (inkl. „Als eigene Routine speichern“ und Unterreiter „Eigene“ bei Programme; der Programme-Reiter zeigt jetzt direkt die 6-Wochen-Programme).
+- Squat-Videos im Selbsttest-Verlauf inkl. Video-Vergleich. Bereits gespeicherte Videos bleiben im Browser-Speicher, werden aber nicht mehr angezeigt.
+- Favoriten und gesperrte Übungen. Bisher gesperrte Übungen können wieder vorgeschlagen werden.
+- Abzeichen „Eigener Plan“ (jetzt 35 Abzeichen).
+- Sicherungen enthalten diese Daten nicht mehr; ältere Sicherungen lassen sich weiter einlesen, die Felder werden ignoriert.
 
-- Neu: Seite „Was ist neu“ mit allen Versionen, erreichbar über die Einstellungen.
-- Nach jedem Update zeigt die App einmal kurz, was sich geändert hat.
+**Aufgeräumter Code** (keine sichtbaren Änderungen)
+- Stufen-Texte, Selbsttests und Übungsreihenfolgen stehen jetzt direkt in ihrer endgültigen Form im Code, statt bei jedem Start aus mehreren Versions-Schichten zusammengesetzt zu werden (u. a. Umrechnung von 3 auf 5 Stufen, nachträgliches Einfügen neuer Übungen und Tests).
+- Entfernt: alte Rot/Gelb/Grün-Texte der Tests, ungenutzte Funktionen und CSS-Regeln, der komplette Video-Speicher.
+- Ergebnis: 3.082 → rund 2.840 Zeilen, trotz neuer Startseiten-Logik. Geprüft durch Vergleich aller Daten vor und nach dem Umbau (identisch) und automatischen Klicktest.
 
-## 3.0 · Neues Design (16. Dez. 2026)
+## 3.6 – 4 neue Körperbereiche (17. Dez. 2026)
+**Neue Bereiche**
+- Unterer Rücken, Gesäß, Oberschenkel vorn und Knie, Nacken – jetzt insgesamt 12 Bereiche.
+- Überall eingebaut: Check-in „Was ist heute steif?“ (Chips und Körperkarte mit neuen Punkten für Nacken, unteren Rücken, Gesäß und Oberschenkel), Dehnminuten pro Bereich, Übungsfilter, Verlauf pro Bereich im Selbsttest, Gelenkkreise (Rücken und Nacken → Wirbelsäulen-Kreise, Gesäß und Oberschenkel → Hüftkreise).
+- Workout-Zuordnung: Alle CrossFit-Bewegungsprofile wurden um die neuen Bereiche ergänzt, z. B. Deadlift, Good Morning, Kettlebell Swing und Rudern → unterer Rücken; Front Squat, Thruster, Wall Ball, Pistol und Bike → Oberschenkel vorn; Lunges, Step-ups und Box Jumps → Gesäß; Handstand, HSPU und Rollen → Nacken.
+- Bestehende Übungen zählen jetzt auch für die neuen Bereiche, wo es passt (z. B. Taube und Figur 4 → Gesäß, Cat-Cow und Liegende Drehung → unterer Rücken, Couch Stretch und Quad-Dehnung → Oberschenkel vorn).
 
-- Routine: Strichmännchen immer sichtbar, Zeit-Ring um den Timer, Vorschau auf die nächste Übung, Fortschritt pro Übung.
-- Heute: eine Karte „Heute dran“, Streak als Zeile im Kopf, Ort Zuhause/Box als kleiner Umschalter.
-- Streak-Schutz: Jedes erreichte Wochenziel bringt einen Schutz (höchstens 2), er rettet einen verpassten Werktag.
-- Übungsliste mit Mini-Figuren, Favoriten stehen oben.
-- Selbsttest mit Figur zu jedem Test, Stufen mit Balken-Symbol, Einstellungen in Gruppen.
+**12 neue Übungen** (alle mit Figur, Anleitung, typischem Fehler, Video-Suche und 5 Stufen)
+- Unterer Rücken, bewusst sanft: Knie zur Brust, Becken kippen, Kindhaltung zur Seite, Sphinx. Keine schweren Endpositionen; bei Schmerz abbrechen.
+- Nacken: Nacken-Seitdehnung, Kinn zurückschieben, Kopf drehen und Halbkreise (nur vorn, nicht nach hinten kreisen).
+- Gesäß: Figur 4 im Sitzen (Stuhl), Hydrant (Aktivierung), Gesäß ausrollen (Faszienrolle, nur Box).
+- Oberschenkel vorn und Knie: Fersensitz zurücklehnen, Reverse Nordic (Kraft in Dehnung, Stufe 1 mit Band oder Halt).
 
-## 2.3 · Lob und Abzeichen (16. Dez. 2026)
+**4 neue Selbsttests** (jeweils 5 Stufen, beide Seiten)
+- Seitneigung im Stand (unterer Rücken): Fingerspitzen von Mitte Oberschenkel bis deutlich unter das Knie.
+- Nackenrotation: von weniger als einer Vierteldrehung bis Kinn über der Schulter ohne Schulterbewegung. Kinn bis zur Schulter entspricht etwa 80° und gilt als normal.
+- Figur 4 im Sitzen (Gesäß): vom Knöchel, der nicht aufs Knie geht, bis waagerechter Unterschenkel mit weitem Vorlehnen.
+- Ferse zum Gesäß in Bauchlage (Oberschenkel vorn, angelehnt an den Ely-Test): von mehr als 20 cm Abstand bis Ferse am Gesäß, ohne dass die Hüfte abhebt.
+- Der Selbsttest hat damit 15 Tests (etwa 15 Minuten). Ältere Tests ohne diese Werte bleiben gültig; die neuen Bereiche gelten bis zum nächsten Test als „offen“.
 
-- Erfolgs-Bildschirm mit Lob, Konfetti und Statistik nach jeder Routine.
-- 20 neue Abzeichen, insgesamt 36.
+**Programme**
+- 4 neue 6-Wochen-Programme: Unterer Rücken, Gesäß, Oberschenkel vorn & Knie, Nacken (insgesamt 20).
+- Beschreibungen von „Hintere Kette“ und „Hüftrotation“ angepasst, weil Gesäß jetzt ein eigener Bereich ist.
+
+**Check-in wirkt stärker**
+- Ein im Check-in gewählter Bereich bekommt jetzt im Schnitt 2 bis 3 passende Übungen in der Morgenroutine (vorher oft nur 1).
+- Fix: Die Abwechslungs-Regel aus 3.2 hat die Übungen eines heute gewählten Bereichs fälschlich benachteiligt, weil auch die Vortage mit dem heutigen Check-in berechnet wurden.
+
+## 3.5 – Flexible Atemübung (16. Dez. 2026)
+- Die Atemübung am Ende dauert nicht mehr fest 1 oder 2 Minuten, sondern flexibel zwischen 1 und 2 Minuten.
+- Die App plant zuerst die Übungen und gibt die übrige Zeit der Routine an die Atemübung, in 10-Sekunden-Schritten (z. B. 1:20 oder 1:30 Min.).
+- Ist kaum Zeit übrig, bleibt es bei 1 Minute.
+- Gilt für alle Routinen mit Atem-Abschluss: Ruhetag-Einheit und Cool-down (5, 10 und 15 Min.). Ersetzt die feste Regel aus 3.4.
+- Test über 30 Tage: Beim Cool-down mit 10 Min. dauert die Atemübung je nach WOD 1:00 bis 2:00 Min.
+
+## 3.4 – Längere Atemübung (16. Dez. 2026)
+- Die Atemübung am Ende einer Routine dauert jetzt 2 Minuten statt 1, wenn die Routine 10 Minuten oder länger ist: Ruhetag-Einheit (15 Min.) sowie Cool-down mit 10 oder 15 Minuten.
+- Beim Cool-down mit 5 Minuten bleibt es bei 1 Minute, damit die Zeit für Dehnungen reicht.
+- Die zusätzliche Minute wird vom Zeitbudget der Routine abgezogen; die Gesamtdauer bleibt gleich.
+- Eigene Routinen behalten die Dauer, die du dort eingestellt hast.
+
+## 3.3 – 5 Stufen (16. Dez. 2026)
+**Übungen**
+- Alle 60 Übungen haben 5 Stufen statt 3. Die bisherigen Stufen Leicht, Mittel und Schwer sind jetzt Stufe 2, 3 und 4. Neu sind eine leichtere Stufe 1 (Einstieg, oft mit Stütze, Kissen oder kleinerer Bewegung) und eine schwerere Stufe 5 (längerer Halt, größerer Hebel, mehr Bewegungsumfang oder einbeinig).
+- Anspannen in der Endposition (PAILs/RAILs) gibt es jetzt auf Stufe 4 und 5 statt nur auf „Schwer“.
+- Stufen-Symbol mit 5 Balken; Stufenwahl als 5 Knöpfe (1 bis 5).
+- Deine selbst gewählten Stufen wurden übernommen und um eins verschoben (Leicht → 2, Mittel → 3, Schwer → 4).
+- 6-Wochen-Programme steigern jetzt bis Stufe 5 (Woche 3–4 eine Stufe höher, Woche 5–6 zwei Stufen höher).
+
+**Selbsttest**
+- Jeder der 11 Tests wird in 5 Stufen bewertet statt Rot, Gelb, Grün, mit eigenen Kriterien pro Stufe. Beispiele: Knee-to-Wall unter 4 / 4–6 / 7–9 / 10–12 / über 12 cm Fußabstand (10 cm gilt in der Literatur als normal, unter 4 cm als deutlich eingeschränkt); Toe Touch über 20 / 11–20 / 1–10 cm / Fingerspitzen am Boden / Handflächen am Boden; Overhead Squat nach Anzahl erfüllter Kriterien.
+- Farben: Stufe 1 rot, 2 orange, 3 gelb, 4 hellgrün, 5 grün.
+- Alte Ergebnisse wurden umgerechnet: Rot → Stufe 1, Gelb → Stufe 3, Grün → Stufe 4. Prozentwerte im Verlauf können sich dadurch leicht verschieben.
+- Die Startstufe jeder Übung folgt direkt der Teststufe ihres Hauptbereichs. Ohne Test ist es Stufe 3.
+- Als Schwachstelle zählen Bereiche mit Stufe 1 bis 3; Stufe 4 und 5 gelten als gut.
+- Abzeichen umbenannt: „Raus aus dem Keller“ (keine Stufe 1) und „Alles im grünen Bereich“ (nur Stufe 4 und 5).
+- Sicherungen aus älteren Versionen werden beim Einlesen automatisch umgerechnet.
+
+## 3.2 – 15 neue Übungen (16. Dez. 2026)
+**Neue Übungen** (alle mit Figur, Anleitung, typischem Fehler, Video-Suche und 5 Stufen)
+- Hüfte und Adduktoren: Frosch-Dehnung (Cool-down), Adduktoren-Wippen (Warm-up), Copenhagen Plank mit kurzem Hebel (Kraft, Zuhause mit Sofa oder Stuhl), Echse (Cool-down).
+- Schulter: Boden-Engel (Warm-up, ohne Wand machbar), Bauchlage-Schwimmer (Kraft in Endposition), Band-Außenrotation.
+- Sprunggelenk und Knie: Schienbein-Heben (Tibialis), Fersen absenken an der Stufe (exzentrisch), Knie-über-Zeh Split Squat.
+- Rücken und Handgelenke: Jefferson Curl mit Stab (langsam, ohne Gewicht), Offenes Buch, Handballen-Lift-offs.
+- Faszienrolle (nur Box): Brustwirbelsäule über die Rolle, Oberschenkel vorn ausrollen. Bewusst kein Waden-Ausrollen, weil eine Meta-Analyse (Konrad u. a., Sports Medicine 2022) nach mehrwöchigem Rollen nur für Oberschenkel, nicht aber für die Wade mehr Beweglichkeit fand.
+- Ausrüstung: Box mit Stab, Band, Faszienrolle; Zuhause nur Matte, Handtuch, Stuhl/Sofa, Türrahmen, Treppe, Besenstiel oder Band.
+
+**Mehr Abwechslung**
+- Übungen der letzten 3 Tage bekommen einen Abschlag (gestern stark, vorgestern mittel, vor 3 Tagen leicht).
+- Test über 28 Tage: In der Morgenroutine kamen 49 statt 34 verschiedene Übungen vor, Wiederholungen vom Vortag sanken.
+
+**Sonstiges**
+- Gehaltene Kraftübungen (z. B. Copenhagen Plank) heißen im Ablauf „Halten“.
+- Hinweis bei Rollen-Übungen: „Braucht eine Faszienrolle“.
+
+## 3.1 – Versionshistorie (16. Dez. 2026)
+**Neu**
+- Seite „Was ist neu“ mit allen Versionen und Änderungen, erreichbar über Einstellungen → Über die App.
+- Pop-up nach einem Update: Beim ersten Öffnen nach einer neuen Version zeigt die App die bis zu 3 neuesten Einträge seit deinem letzten Besuch. Knöpfe: „Alle Versionen“ und „Alles klar“.
+- Neue Nutzer sehen das Pop-up nicht, weil zuerst die Einführung kommt. Die aktuelle Version gilt dann als gesehen.
+
+**Technisch**
+- Gesehene Version wird lokal unter `mob.ver` gespeichert.
+- Versionsnummer kommt aus dem neuesten Changelog-Eintrag.
+
+## 3.0 – Neues Design (16. Dez. 2026)
+Umsetzung der UI/UX-Überprüfung (Abgleich mit Material Design 3, Apple-Richtlinien für Workouts, Nielsen Norman Group, pliability, Apple Fitness und Duolingo).
+
+**Routine-Bildschirm**
+- Strichmännchen der Endposition ist immer über dem Timer sichtbar.
+- Kreisförmiger Zeit-Ring um den Timer, läuft sekundengenau ab, im Countdown grau, während der Übung blau.
+- Leiste „Als Nächstes“ mit Übung oder Seite und Dauer, am Ende „Danach: geschafft!“.
+- Fortschrittsleiste in Abschnitte pro Übung geteilt, die aktuelle Übung ist umrandet.
+- Stufe steht mit Balken-Symbol in der Zeile unter dem Übungsnamen.
+- Bei wenig Bildschirmhöhe (unter 820 px) stehen Figur und Ring nebeneinander, damit nichts gescrollt werden muss; der Hinweis zur Bildschirmsperre wird dann ausgeblendet, solange die Sperre funktioniert.
+
+**Heute**
+- Streak als schmale Zeile im Kopf: Flamme, Tage, Streak-Schutz, Wochenpunkte und Wochenziel; antippen öffnet den Fortschritt.
+- Eine Karte „Heute dran“ mit Dauer, Anzahl der Übungen und großem Start-Knopf; die Übungsliste klappt darunter auf.
+- Ort Zuhause/Box als kleiner Umschalter mit Symbol statt zwei großer Knöpfe (auch bei Workout und Programmen).
+- Warnung „Heute noch offen“ steht in der Karte, mit Hinweis auf den Streak-Schutz.
+- Fälliger Selbsttest als schmaler Hinweisbalken.
+- Erklärtext am Ende der Seite entfernt, Inhalt jetzt unter Einstellungen → Regeln.
+
+**Navigation und Kopf**
+- Aktiver Reiter mit Pill-Markierung hinter dem Symbol und fetter Beschriftung (Material 3).
+- Kompakterer Kopf; Datum nur noch auf Heute, Seitentitel auf den anderen Reitern kleiner.
+
+**Übungen**
+- Mini-Strichmännchen links in jeder Zeile.
+- „Warm-up“ und „Cool-down“ ausgeschrieben statt W und C.
+- Favoriten stehen oben in der Liste.
+
+**Motivation**
+- Streak-Schutz: Jedes erreichte Wochenziel bringt einen Schutz, höchstens 2 auf Vorrat. Ein verpasster Werktag verbraucht automatisch einen Schutz, die Streak bleibt erhalten. Gerettete Tage sind im Wochenstreifen gestrichelt markiert. Bereits erreichte Wochenziele zählen rückwirkend.
+- Erfolgs-Bildschirm zeigt, was morgen dran ist, und erwähnt einen neu verdienten Streak-Schutz.
+
+**Feinschliff**
+- Stufen Leicht/Mittel/Schwer mit 1-, 2- oder 3-Balken-Symbol überall.
+- Deaktivierte Knöpfe und Warnzeile mit besserem Kontrast; dunkleres Gelb-Braun im hellen Design.
+- Jeder Selbsttest mit Strichmännchen; neu gezeichnet: Thomas-Test, Wand-Reach, Handgelenk-Test, Overhead Squat, Knee-to-Wall mit Wand.
+- Einstellungen in Gruppen: Training, Anzeige, Daten, Regeln.
+
+**Geprüft**: 835 Klicktests ohne Fehler, Hell- und Dunkelmodus, kleines Display (360 × 740).
+
+## 2.3 – Lob und Abzeichen (16. Dez. 2026)
+- Erfolgs-Bildschirm nach jeder vollständigen Routine: Medaille, Konfetti, Lob-Text, Statistik (Minuten, Streak, Wochenziel), neue Abzeichen, Abstand zum nächsten Streak-Meilenstein, Vibration und Töne.
+- Lob passt sich an: erste Routine, Streak-Meilenstein, Wochenziel erreicht, vor 8 Uhr, Wochenende, Anspannen in der Endposition.
+- 20 neue Abzeichen (insgesamt 36), u. a. Frühaufsteher, Nachteule, Doppelt hält besser, Volle Woche, Minuten-Meilensteine, Cool-down-Profi, Programm-Sammler.
 - 10 Sekunden Vorbereitung auch vor der ersten Übung.
-- Knöpfe unten rechts werden nicht mehr vom Ton-Knopf verdeckt.
+- Fix: Der Ton-Knopf der Ansicht verdeckte unten rechts einen App-Knopf; unten ist jetzt Platz reserviert.
 
-## 2.2 · Zuhause und Box (12. Dez. 2026)
+## 2.2 – Zuhause und Box (12. Dez. 2026)
+- Umschalter Zuhause/Box pro Routine (Morgenroutine, Kurzversion, Ruhetag, Workout, Programme).
+- Zuhause nur Übungen ohne Gym-Ausrüstung und ohne freie Wand; Ersatzübungen wie Overhead-Dehnung am Türrahmen und Scap Push-ups; Hinweise, wie Sofa, Stuhl oder Türrahmen genutzt werden.
+- 10 Sekunden Pause bei jedem Übungs- und Seitenwechsel, im Modus „Ohne Hinschauen“ 15 Sekunden.
+- Takt-Töne entfernt.
 
-- Umschalter Zuhause/Box: Zuhause nur Übungen ohne Gym-Ausrüstung und ohne freie Wand.
-- Neue Ersatzübungen für Zuhause, etwa Dehnung am Türrahmen.
-- 10 Sekunden Pause bei jedem Übungs- und Seitenwechsel, ohne Hinschauen 15 Sekunden.
+## 2.1 – Großes Funktions-Update (12. Dez. 2026)
+- Morgenroutine, Kurzversion und Ruhetag-Einheit wechseln täglich und berücksichtigen Schwachstellen und den Vortag.
+- Check-in „Was ist heute steif?“ mit Körperkarte.
+- Eigene Routinen, Favoriten, gesperrte Übungen.
+- 16 Programme über 6 Wochen mit Abschluss-Selbsttest.
+- Gelenkkreise (CARs), Anspannen in der Endposition (PAILs/RAILs) ab Stufe Schwer, Atem-Abschluss.
+- Modus „Ohne Hinschauen“ mit Sprachansagen für Übung, Merksatz, Anspannen und Atmung.
+- Dehnminuten pro Körperbereich pro Woche; Verlauf pro Bereich im Selbsttest.
+- Einführung beim ersten Start.
 
-## 2.1 · Großes Funktions-Update (12. Dez. 2026)
-
-- Morgenroutine, Kurzversion und Ruhetag-Einheit wechseln täglich.
-- Check-in „Was ist heute steif?“, eigene Routinen, Favoriten und gesperrte Übungen.
-- 16 Programme über 6 Wochen.
-- Gelenkkreise, Anspannen in der Endposition und Atem-Abschluss.
-- Modus „Ohne Hinschauen“ mit Sprachansagen, Dehnminuten pro Bereich, Einführung beim ersten Start.
-
-## 2.0 · Dranbleiben (Dez. 2026)
-
+## 2.0 – Dranbleiben (Dez. 2026)
 - Streak, Wochenziel und Abzeichen.
-- Eine Routine zählt nur, wenn alle Übungen bis zum Ende laufen.
-- Helles und dunkles Design, Einstellungen-Seite.
-- Sicherung als Datei oder Text, schnelleres Laden.
+- Anti-Schummeln: Eine Routine zählt nur, wenn alle Übungen bis zum Ende laufen.
+- Helles und dunkles Design mit Automatik, eigene Einstellungen-Seite.
+- Aufgeräumte Oberfläche mit Unterreitern gegen langes Scrollen.
+- Sicherung als Datei oder Text, Einlesen mit Zusammenführen.
+- Schnelleres Laden.
+- Fix: Entfernen ausgewählter Workout-Übungen per Antippen.
 
-## 1.1 · Workout und Selbsttest (Dez. 2026)
+## 1.1 – Workout und Selbsttest (Dez. 2026)
+- Warm-up und Cool-down passend zum WOD; Suche über die 118 Übungen von crossfit.com plus Laufen, Bike, SkiErg.
+- Selbsttest mit 11 Tests für den ganzen Körper, Ergebnis in Prozent.
+- 3 Stufen pro Übung; zusätzliche Dehnungen.
+- Programm „nach dem Workout“ (B) entfernt, ersetzt durch Cool-down.
 
-- Warm-up und Cool-down passend zum WOD, Suche über die Übungen von crossfit.com.
-- Selbsttest mit 11 Tests für den ganzen Körper.
-- 3 Stufen pro Übung und mehr Dehnungen.
-
-## 1.0 · Erste Version (Dez. 2026)
-
-- Geführte Routinen mit Timer und Seitenwechsel-Ansage.
-- Übungen mit Beschreibung, Strichfiguren und Video-Link.
+## 1.0 – Erste Version (Dez. 2026)
+- Kostenloser Ersatz für GOWOD: geführte Routinen mit Timer.
+- Sprachansage nur für Dauer und „Seite wechseln“.
+- Übungen mit Beschreibung, Strichfiguren und YouTube-Link; eigene Videos möglich.
 - Bildschirm bleibt während der Routine an.
