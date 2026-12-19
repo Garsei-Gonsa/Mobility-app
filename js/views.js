@@ -1,4 +1,4 @@
-/* js/views.js – Ansichten: Design, Heute, Workout, Übungen, Einstellungen, Einführung, „Was ist neu“, render. */
+/* js/views.js – Ansichten: Design, Heute, Mobility (Routinen mit Workout und Programmen, Übungen, Selbsttest), Einstellungen, Einführung, „Was ist neu“, render. */
 
 /* ---------- Unterbereiche, Design, Einstellungen ---------- */
 var sub = store.get("mob.sub",{today:"heute", ex:"all", test:"test"});
@@ -12,6 +12,16 @@ function applyTheme(){ var r = document.documentElement; if(theme==="auto"){ r.r
 applyTheme();
 function subnav(key, opts, cur){
   return '<div class="subnav" role="tablist">'+opts.map(function(o){ return '<button role="tab" data-act="sub" data-k="'+key+'" data-v="'+o[0]+'" aria-selected="'+(cur===o[0])+'">'+o[1]+'</button>'; }).join('')+'</div>';
+}
+/* ---------- Mobility: Routinen, Übungen, Selbsttest (ab 5.2) ---------- */
+var MOBT = {wod:"routines", plans:"routines", ex:"ex", test:"test"};
+if(!sub.mob) sub.mob = "routines";
+function mobView(){
+  var opts = [["routines","Routinen"],["ex","Übungen"],["test","Selbsttest"]], cur = sub.mob;
+  var h = '<div class="mobnav" role="tablist" aria-label="Mobility">'+opts.map(function(o){ return '<button role="tab" data-act="sub" data-k="mob" data-v="'+o[0]+'" aria-selected="'+(cur===o[0])+'">'+o[1]+'</button>'; }).join('')+'</div>';
+  if(cur==="ex") return h + exView();
+  if(cur==="test") return h + testView();
+  return h + '<section class="mobsec">'+wodView()+'</section><h2 class="mobh" id="progs">Programme</h2>'+plansView();
 }
 function itemList(P,ctx){
   var h = '<div class="ilist">';
@@ -152,7 +162,7 @@ function settingsView(){
 var INTRO = [
   {t:"Willkommen", b:"Die App stellt dir jeden Tag eine kurze Mobility-Routine zusammen, passend zu deinen Schwachstellen und deinem Workout."},
   {t:"1. Selbsttest", b:"11 kurze Tests, etwa 10 Minuten. Sie zeigen für jeden Bereich eine Stufe von 1 bis 5. Die zwei schwächsten werden deine Schwerpunkte. Wiederhole ihn alle 4 Wochen."},
-  {t:"2. Jeden Tag", b:"Morgens die Morgenroutine (7 Min.) oder die Kurzversion (3 Min.). Vor und nach dem WOD: Warm-up und Cool-down unter Workout. In der Box 2-mal pro Woche: Kraft in der Dehnung. Für gezielten Fortschritt: ein 6-Wochen-Programm unter Programme."},
+  {t:"2. Jeden Tag", b:"Morgens die Morgenroutine (7 Min.) oder die Kurzversion (3 Min.). Vor und nach dem WOD: Warm-up und Cool-down unter Mobility, Routinen. In der Box 2-mal pro Woche: Kraft in der Dehnung. Für gezielten Fortschritt: ein 6-Wochen-Programm, ebenfalls unter Mobility, Routinen."},
   {t:"3. Dranbleiben", b:"Jede vollständig durchlaufene Routine zählt für Streak und Wochenziel. Am Wochenende und in einer Streak-Pause kannst du die Streak nicht verlieren."}
 ];
 var introStep = 0, introOn = !store.get("mob.intro",false);
@@ -188,14 +198,18 @@ function renderIntro(){
 function render(){
   var now = new Date();
   document.getElementById("dateline").textContent = DAYS[now.getDay()]+", "+fmt(dayKey(now));
-  var titles = {today:"Mobility Routine", ex:"Übungen", wod:"Workout", test:"Selbsttest", settings:"Einstellungen", plans:"Programme", changes:"Was ist neu"};
+  /* Ab 5.2: Workout, Programme, Übungen und Selbsttest liegen unter „Mobility“. Alte Ziele werden hier umgelenkt. */
+  var jump = false;
+  if(MOBT[tab]){ jump = tab==="plans"; sub.mob = MOBT[tab]; tab = "mob"; store.set("mob.sub",sub); }
+  var titles = {today:"Mobility Routine", mob:"Mobility", settings:"Einstellungen", changes:"Was ist neu"};
   document.getElementById("title").textContent = titles[tab];
   document.getElementById("app").setAttribute("data-tab",tab);
   document.getElementById("hdrx").innerHTML = tab==="today" ? streakLine() : "";
   var v = document.getElementById("view");
-  v.innerHTML = tab==="today" ? todayView() : tab==="ex" ? exView() : tab==="wod" ? wodView() : tab==="settings" ? settingsView() : tab==="changes" ? changesView() : tab==="plans" ? plansView() : testView();
+  v.innerHTML = tab==="today" ? todayView() : tab==="mob" ? mobView() : tab==="settings" ? settingsView() : changesView();
   var gb = document.getElementById("gear"); if(gb){ if(tab==="settings"||tab==="changes"){ gb.setAttribute("aria-current","page"); } else { gb.removeAttribute("aria-current"); } }
   var bs = document.querySelectorAll("#tabs button");
   for(var i=0;i<bs.length;i++){ if(bs[i].getAttribute("data-tab")===tab){ bs[i].setAttribute("aria-current","page"); } else { bs[i].removeAttribute("aria-current"); } }
+  if(jump){ setTimeout(function(){ var pe = document.getElementById("progs"); if(pe) pe.scrollIntoView(); }, 0); }
 }
 function keepScroll(fn){ var y = window.scrollY; fn(); window.scrollTo(0,y); }

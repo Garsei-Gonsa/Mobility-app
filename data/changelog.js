@@ -2,6 +2,7 @@
 
 /* ---------- Versionshistorie ---------- */
 var CHANGELOG = [
+  {v:"5.2", d:"19. Dez. 2026", t:"Neue Aufteilung", items:["Unten gibt es jetzt nur noch zwei Reiter: Heute und Mobility.","Unter Mobility findest du oben Routinen (Warm-up, Cool-down und die 6-Wochen-Programme), Übungen und Selbsttest.","Die App merkt sich, welchen Bereich unter Mobility du zuletzt offen hattest.","Bald kommt ein dritter Reiter dazu: Training mit Skills für die Box."]},
   {v:"5.1", d:"19. Dez. 2026", t:"Umbau im Hintergrund", items:[
     "Der Code der App ist jetzt auf mehrere Dateien verteilt. Das macht neue Funktionen leichter.",
     "Für dich ändert sich nichts: Aussehen, Routinen und deine Daten bleiben gleich."]},
