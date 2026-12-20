@@ -204,11 +204,12 @@ function pathView(id){
     var c = i<st ? 'done' : i===st ? 'cur' : 'lock';
     h += '<div class="pnode '+c+'"><span class="pdot" aria-hidden="true">'+(i<st?'✓':i+1)+'</span><div class="pbody">';
     if(c==='cur'){
-      h += '<div class="card" style="padding:12px 14px"><p class="eyebrow" style="margin:0">Stufe '+(i+1)+' · jetzt</p><h3 style="margin:2px 0 4px">'+esc(s.n)+'</h3><p class="small" style="margin:0"><b>Ziel:</b> '+esc(s.c)+'</p>';
-      if(s.wt){ var w = skWeight(id); h += '<div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap"><span class="small muted">Gegengewicht</span>'+SKWT.map(function(x){ return '<button class="chip" data-act="skwt" data-k="'+id+'" data-v="'+x+'" aria-pressed="'+(w===x)+'" style="min-height:40px;padding:4px 10px">'+kg(x)+'</button>'; }).join('')+'</div>'; }
+      h += '<div class="card" style="padding:12px 14px"><p class="eyebrow" style="margin:0">Stufe '+(i+1)+' · jetzt · Einheit ca. '+skillProg(id).min+' Min.</p><h3 style="margin:2px 0 4px">'+esc(s.n)+'</h3><p class="small" style="margin:0"><b>Ziel:</b> '+esc(s.c)+'</p>';
+      h += bestCard(id, i);
+      if(s.wt){ var w = skWeight(id); h += '<div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap"><span class="small muted">Gegengewicht</span>'+SKWT.map(function(x){ return '<button class="chip" data-act="skwt" data-k="'+id+'" data-v="'+x+'" aria-pressed="'+(w===x)+'" style="padding:4px 12px">'+kg(x)+'</button>'; }).join('')+'</div>'; }
       var P = skillProg(id);
       if(okToday){ h += '<p class="small" style="margin:10px 0 0"><span class="tag ok">Heute geschafft</span></p><button class="big-btn" data-act="skstart" data-v="'+id+'" style="margin-top:8px">Nochmal starten</button>'; }
-      else { h += '<button class="'+(isToday?'primary ':'')+'big-btn" data-act="skstart" data-v="'+id+'" style="margin-top:10px">'+(isToday?'Einheit starten':'Einheit trotzdem starten')+' · ca. '+P.min+' Min.</button>'; }
+      else { h += '<button class="'+(isToday?'primary ':'')+'big-btn" data-act="skstart" data-v="'+id+'" style="margin-top:10px">'+(isToday?'Einheit starten':'Einheit jetzt starten')+'</button>'; }
       var rd = skReady(id), due = skCheckDue(id);
       if(rd){ h += '<p class="small" style="margin:10px 0 0"><b>Bereit für den Check:</b> Die letzte Einheit lag am Ziel.</p>'; }
       else if(due){ h += '<p class="small" style="margin:10px 0 0"><b>Check fällig:</b> 4 Wochen auf dieser Stufe.</p>'; }
@@ -224,7 +225,6 @@ function pathView(id){
   if(st>=6){ h += '<div class="card good"><h3>Leiter geschafft</h3><p style="margin:4px 0 0">Alle 6 Stufen erreicht. Halte den Skill mit Laufversuchen oder Wiederholungen im WOD frisch.</p></div>'; }
   var cd = skCheckDate(id);
   h += mobHint(id);
-  h += bestCard(id);
   if(st<6) h += '<p class="muted small" style="margin:8px 0 0">'+(cd && !skCheckDue(id) ? 'Nächster Check spätestens '+esc(fmt(cd))+'. ' : '')+'Stufe antippen zeigt das Ziel.</p>';
   return h;
 }
@@ -281,19 +281,20 @@ function weekPlan(){
 }
 function allSkillsView(){
   var today = dayKey(), wp = weekPlan();
-  var h = '<div class="stack"><div class="card" style="padding:12px"><p class="eyebrow" style="margin:0 0 8px">Diese Woche</p><div class="week">';
+  var h = '<div class="stack">';
+  var due = skPairEdit ? null : skPairDue(), sg = due ? skSuggest() : null;
+  if(due){
+    h += '<div class="card"><p class="eyebrow" style="margin:0">'+esc(due)+'</p><h3 style="margin:2px 0 4px">Zeit für ein neues Paar?</h3>';
+    if(sg){ h += '<p class="small" style="margin:0">Vorschlag: <b>'+esc(SKILLS[sg[0]].n)+'</b> und <b>'+esc(SKILLS[sg[1]].n)+'</b>, zwei Gruppen, die zuletzt am längsten nicht dran waren.</p><button class="primary big-btn" data-act="skpairset" data-v="'+sg.join(",")+'" style="margin-top:10px">Vorschlag übernehmen</button>'; }
+    h += '<div class="row" style="margin-top:8px"><button class="small" data-act="skpairedit">Selbst wählen</button><button class="small ghost" data-act="skpairkeep">Weiter wie bisher</button></div></div>';
+  }
+  h += '<div class="card" style="padding:12px"><p class="eyebrow" style="margin:0 0 8px">Diese Woche</p><div class="week">';
   wp.forEach(function(d){ var dt = keyToDate(d.k); h += '<div class="'+(d.tr?'tr ':'')+(d.k===today?'today':'')+'">'+DAYS[dt.getDay()].slice(0,2)+'<br>'+dt.getDate()+'.<i>'+(d.id?(d.done?'✓ ':'')+esc(SKILLS[d.id].s2):'')+'</i></div>'; });
   h += '</div><p class="muted small" style="margin:8px 0 0">Im Wechsel, eine Einheit pro Training. Belastet das WOD die Gruppe des geplanten Skills, tauscht die App. Trainingstage in den Einstellungen.</p></div>';
   h += '<div class="card" style="padding-bottom:4px"><h3>Aktives Paar</h3>';
   skills.pair.forEach(function(id){ var st = skStage(id); h += '<button class="recrow" data-act="sub" data-k="train" data-v="'+id+'"><span class="mt"><b>'+esc(SKILLS[id].n)+'</b> <span class="muted small">· '+(st==null?'Startstufe wählen':st>=6?'geschafft':'Stufe '+(st+1)+' von 6')+(skReady(id)||skCheckDue(id)?' · Check':'')+'</span><span style="display:block;margin-top:6px">'+segbar6(id)+'</span></span><span class="go" aria-hidden="true">›</span></button>'; });
   h += '</div>';
   if(skPairEdit) return h + pairEditCard() + '</div>';
-  var due = skPairDue(), sg = due ? skSuggest() : null;
-  if(due){
-    h += '<div class="card"><p class="eyebrow" style="margin:0">'+esc(due)+'</p><h3 style="margin:2px 0 4px">Zeit für ein neues Paar?</h3>';
-    if(sg){ h += '<p class="small" style="margin:0">Vorschlag: <b>'+esc(SKILLS[sg[0]].n)+'</b> und <b>'+esc(SKILLS[sg[1]].n)+'</b>, zwei Gruppen, die zuletzt am längsten nicht dran waren.</p><button class="primary big-btn" data-act="skpairset" data-v="'+sg.join(",")+'" style="margin-top:10px">Vorschlag übernehmen</button>'; }
-    h += '<div class="row" style="margin-top:8px"><button class="small" data-act="skpairedit">Selbst wählen</button><button class="small ghost" data-act="skpairkeep">Weiter wie bisher</button></div></div>';
-  }
   h += '<div class="card"><div class="row between"><h3>Weitere Skills</h3>'+(due?'':'<button class="small ghost" data-act="skpairedit">Paar wählen</button>')+'</div><p class="muted small" style="margin:4px 0 2px">Kommen ins Paar, wenn ein Skill geschafft ist oder nach '+SKPAIRWK+' Wochen. Immer zwei aus verschiedenen Gruppen, damit sich die Belastung verteilt.</p>';
   SKORDER.filter(function(id){ return skills.pair.indexOf(id)<0; }).forEach(function(id){ var st = skStage(id); h += '<div class="crow"><span>'+esc(SKILLS[id].n)+(st!=null?' <span class="small muted">· '+(st>=6?'geschafft':'Stufe '+(st+1))+'</span>':'')+'</span><span class="tag grp">'+esc(SKGRP[SKILLS[id].grp])+'</span></div>'; });
   SKLATER.forEach(function(l){ h += '<div class="crow"><span class="muted">'+esc(l[0])+' <span class="small">· kommt später</span></span><span class="tag grp">'+esc(SKGRP[l[1]])+'</span></div>'; });
@@ -335,10 +336,12 @@ function skPairSet(ids){
 }
 
 /* ---------- Eigene Bestwerte (OHS und Snatch), nur auf diesem Gerät ---------- */
-function bestCard(id){
+function bestCard(id, st){
   if(!SKILLS[id].best) return '';
-  var b = skills.best;
-  return '<div class="card"><h3>Deine Bestwerte</h3><p class="muted small" style="margin:4px 0 8px">Für die Gewichte in den Einheiten. Darf geschätzt sein, bleibt nur auf diesem Handy.</p><div class="row between"><label for="skb-ohs">Overhead Squat</label><span><input type="number" id="skb-ohs" data-best="ohs" inputmode="decimal" min="0" max="400" step="2.5" value="'+(b.ohs||'')+'" style="width:90px"> kg</span></div><div class="row between" style="margin-top:8px"><label for="skb-sn">Snatch</label><span><input type="number" id="skb-sn" data-best="sn" inputmode="decimal" min="0" max="400" step="2.5" value="'+(b.sn||'')+'" style="width:90px"> kg</span></div></div>';
+  var L = SKILLS[id].st[Math.min(st==null?0:st,5)], refs = [], b = skills.best, nm = {ohs:"Overhead Squat", sn:"Snatch"};
+  L.sess.forEach(function(x){ if(x.pct){ var r = x.ref||"ohs"; if(refs.indexOf(r)<0) refs.push(r); } });
+  if(!refs.length) return '';
+  return '<div class="best">'+refs.map(function(r){ return '<div class="row between"><label for="skb-'+r+'">Dein Bestwert '+nm[r]+'</label><span><input type="number" id="skb-'+r+'" data-best="'+r+'" inputmode="decimal" min="0" max="400" step="2.5" value="'+(b[r]||'')+'"> kg</span></div>'; }).join('')+'<p class="small muted" style="margin:4px 0 0">Daraus rechnet die App die Gewichte. Darf geschätzt sein, bleibt nur auf diesem Handy.</p></div>';
 }
 
 /* ---------- Einstellungen: Trainingstage ---------- */

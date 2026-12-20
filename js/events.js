@@ -83,8 +83,8 @@ document.addEventListener("click", function(ev){
   else if(a==="wclear"){ wod.mv=[]; saveWod(); keepScroll(render); toast("Auswahl geleert"); }
   else if(a==="close"){ if(!g.fin && hasProgress()){ g.ask=true; g.wasRun=g.running; g.running=false; sayStop(); saveResume(); renderGuide(); } else { closeGuide(); } }
   else if(a==="pause"){ g.running=!g.running; g.t=Date.now(); if(!g.running){ sayStop(); } renderGuide(); }
-  else if(a==="next"){ if(PROGS[g.p] && PROGS[g.p].sk && g.phase==="reps"){ g.ok[g.i] = true; } next(); }
-  else if(a==="cnt"){ g.cnt = g.cnt||{}; g.cnt[g.i] = parseInt(b.getAttribute("data-v"),10); saveResume(); renderGuide(); }
+  else if(a==="next"){ if(PROGS[g.p] && PROGS[g.p].sk && g.phase==="reps"){ g.ok[g.i] = true; var cs = g.flat[g.i]; if(cs && cs.q){ g.cnt = g.cnt||{}; if(g.cnt[g.i]==null) g.cnt[g.i] = cs.r; } } next(); }
+  else if(a==="cnt"){ g.cnt = g.cnt||{}; var cmax = g.flat[g.i].r; g.cnt[g.i] = Math.max(0, Math.min(cmax, parseInt(b.getAttribute("data-v"),10))); saveResume(); renderGuide(); }
   else if(a==="skip"){ if(!g.ok[g.i]){ g.skipped = true; } next(); }
   else if(a==="go"){ if(g.phase==="ready" && !g.flat[g.i].s){ g.phase="reps"; g.left=0; renderGuide(); } else if(g.phase==="ready"){ g.phase="run"; g.left=g.flat[g.i].s; g.t=Date.now(); beep(); renderGuide(); } }
   else if(a==="prev"){ prev(); }

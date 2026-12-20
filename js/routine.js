@@ -238,7 +238,7 @@ function nearestZone(svg, cx, cy){
 function bodyMap(sel){
   var h = '<svg class="bodymap" viewBox="0 0 320 304" role="group" aria-label="Körperkarte von vorn und hinten">'+bodyFig(80)+bodyFig(240);
   h += '<text x="80" y="300" text-anchor="middle" class="bml">Vorn</text><text x="240" y="300" text-anchor="middle" class="bml">Hinten</text>';
-  BODYZ.forEach(function(z){ h += '<circle class="bz'+(sel.indexOf(z[0])>=0?' on':'')+'" cx="'+z[1]+'" cy="'+z[2]+'" r="16" data-act="chk" data-v="'+z[0]+'" role="button" tabindex="0" aria-label="'+esc(REG[z[0]])+(sel.indexOf(z[0])>=0?', ausgewählt':'')+'"><title>'+esc(REG[z[0]])+'</title></circle>'; });
+  BODYZ.forEach(function(z){ h += '<circle class="bz'+(sel.indexOf(z[0])>=0?' on':'')+'" cx="'+z[1]+'" cy="'+z[2]+'" r="16" aria-hidden="true"/><circle class="bzh" cx="'+z[1]+'" cy="'+z[2]+'" r="21" data-act="chk" data-v="'+z[0]+'" role="button" tabindex="0" aria-label="'+esc(REG[z[0]])+(sel.indexOf(z[0])>=0?', ausgewählt':'')+'"><title>'+esc(REG[z[0]])+'</title></circle>'; });
   return h + '</svg>';
 }
 function checkCard(){

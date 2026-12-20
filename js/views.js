@@ -50,7 +50,7 @@ function todayView(){
   buildDaily();
   var key = dayKey(), wd = new Date().getDay(), cur = sub.today;
   if(cur!=="fort"){ cur = "heute"; }
-  var html = subnav("today",[["heute","Heute"],["fort","Fortschritt"]],cur)+'<div class="stack">';
+  var html = topnav("today",[["heute","Heute"],["fort","Fortschritt"]],cur,"Heute")+'<div class="stack">';
   if(badgeMsg){ html += '<div class="card good"><b>Neues Abzeichen:</b> '+esc(badgeMsg)+'</div>'; badgeMsg = ""; }
   if(cur==="fort"){
     html += motivationCard() + pauseCard() + minutesCard();
@@ -222,7 +222,7 @@ function render(){
   document.getElementById("dateline").textContent = DAYS[now.getDay()]+", "+fmt(dayKey(now));
   /* Ab 5.2: Workout, Programme, Übungen und Selbsttest liegen unter „Mobility“. Alte Ziele werden hier umgelenkt. */
   if(MOBT[tab]){ sub.mob = MOBT[tab]; tab = "mob"; store.set("mob.sub",sub); }
-  var titles = {today:"Mobility Routine", mob:"Mobility", train:"Training", settings:"Einstellungen", changes:"Was ist neu"};
+  var titles = {today:"Heute", mob:"Mobility", train:"Training", settings:"Einstellungen", changes:"Was ist neu"};
   document.getElementById("title").textContent = titles[tab];
   document.getElementById("app").setAttribute("data-tab",tab);
   document.getElementById("hdrx").innerHTML = tab==="today" ? streakLine() : "";
