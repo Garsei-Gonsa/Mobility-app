@@ -131,7 +131,8 @@ with sync_playwright() as p:
     check(set(new_keys) <= {"mob.persistAsked", "mob.sub"}, "nur erwartete neue Schlüssel")
     new_backup = json.loads(pg.evaluate("()=>backupJSON()"))
     check(sorted(new_backup) == sorted(old_backup) and new_backup["v"] == old_backup["v"] and new_backup["app"] == old_backup["app"], "Sicherungsformat gleich (Kopf)")
-    check(sorted(new_backup["data"]) == sorted(old_backup["data"]), "Sicherungsformat gleich (Felder: %s)" % sorted(new_backup["data"]))
+    added = set(new_backup["data"]) - set(old_backup["data"])   # ab 5.3: train, skills
+    check(set(old_backup["data"]) <= set(new_backup["data"]) and added <= {"train", "skills"}, "Sicherungsformat gleich, nur erwartete neue Felder (%s)" % sorted(added))
     for k in old_backup["data"]:
         check(new_backup["data"][k] == old_backup["data"][k], "Sicherung Feld %s gleicher Inhalt" % k)
     c.close()
@@ -231,7 +232,7 @@ with sync_playwright() as p:
     print("\n4. Sicherung")
     deploy(); c = ctx_new(); pg = page(c)
     pg.goto(URL); pg.evaluate(SEED); pg.reload()
-    pg.evaluate("()=>{ tab='settings'; render(); }")
+    pg.evaluate("()=>{ tab='settings'; sub.set='daten'; render(); }")
     with pg.expect_download() as dl:
         pg.click("[data-act=bakfile]")
     path = dl.value.path(); data = json.load(open(path, encoding="utf-8"))
@@ -240,7 +241,7 @@ with sync_playwright() as p:
     # leere App, Sicherung aus der alten Fassung einlesen
     tmpf = os.path.join(root, "alte-sicherung.json"); json.dump(old_backup, open(tmpf, "w", encoding="utf-8"))
     pg.evaluate("()=>{ localStorage.clear(); localStorage.setItem('mob.ver',JSON.stringify(APPVER)); localStorage.setItem('mob.intro',JSON.stringify(true)); }"); pg.reload()
-    pg.evaluate("()=>{ tab='settings'; render(); }")
+    pg.evaluate("()=>{ tab='settings'; sub.set='daten'; render(); }")
     pg.set_input_files("#impfile", tmpf); pg.wait_for_timeout(800)
     msg = pg.inner_text("#view")
     check("eingelesen: 3 neue Tage, 1 neuer Test" in msg, "Sicherung der alten App per Datei eingelesen")

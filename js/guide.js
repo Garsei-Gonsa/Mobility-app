@@ -4,7 +4,7 @@
 
 /* Unterbrochene Routine: gilt nur am selben Tag, setzt am Anfang des aktuellen Schritts wieder ein */
 function hasProgress(){ return !!g && (g.i>0 || Object.keys(g.ok).length>0); }
-function saveResume(){ if(!g || g.fin) return; store.set("mob.resume",{day:dayKey(), P:PROGS[g.p], g:{p:g.p, key:g.key, flat:g.flat, i:g.i, ok:g.ok, skipped:g.skipped, home:g.home}}); }
+function saveResume(){ if(!g || g.fin) return; store.set("mob.resume",{day:dayKey(), P:PROGS[g.p], g:{p:g.p, key:g.key, flat:g.flat, i:g.i, ok:g.ok, cnt:g.cnt||{}, skipped:g.skipped, home:g.home}}); }
 function clearResume(){ try{ localStorage.removeItem("mob.resume"); }catch(e){} }
 function getResume(){ var r = store.get("mob.resume",null); return r && r.day===dayKey() && r.g && r.P && r.g.flat[r.g.i] ? r : null; }
 function resumeCard(){
@@ -37,6 +37,13 @@ function setVmode(m){ voiceOn = m!=="off"; eyesFree = m==="eyes"; store.set("mob
 function eyesOn(){ return eyesFree && voiceOn && canSpeak(); }
 function announce(i){
   var s = g.flat[i], parts = [], e = EX[s.ex];
+  if(PROGS[g.p] && PROGS[g.p].sk){ /* Skill-Einheit: Dauer bzw. Wiederholungen, Pause und Seitenwechsel; ohne Hinschauen dazu Name und Hinweis */
+    if(eyesOn() && s.si===0){ parts.push(e.name+"."); parts.push(e.cue); }
+    if(s.rest){ parts.push("Pause."); } else if(g.sw){ parts.push("Seite wechseln."); }
+    if(eyesOn()){ var sl1 = sideLine(s,e); if(sl1){ parts.push(sl1+"."); } }
+    var am1 = amount(s); if(am1){ parts.push(am1+"."); }
+    say(parts.join(" ")); return;
+  }
   if(eyesOn()){
     var sl = sideLine(s,e);
     if(s.si===0){ parts.push(e.name+"."); parts.push(e.cue); if(g.home && HOMENOTE[s.ex]){ parts.push(HOMENOTE[s.ex]); } if(sl){ parts.push(sl+"."); } }
@@ -63,9 +70,9 @@ function beep(f,len){
 function startGuide(p){
   try{ var C = window.AudioContext||window.webkitAudioContext; if(C && !ac){ ac = new C(); } if(ac && ac.resume){ ac.resume(); } }catch(e){}
   var flat = [];
-  PROGS[p].items.forEach(function(it,ei){ it.steps.forEach(function(st,si){ flat.push({ex:it.ex, lv:it.lv, exi:ei, exn:PROGS[p].items.length, label:st.l, s:st.s, r:st.r, p:st.p, rest:st.rest, set:st.set, si:si, sn:it.steps.length}); }); });
+  PROGS[p].items.forEach(function(it,ei){ it.steps.forEach(function(st,si){ flat.push({ex:it.ex, lv:it.lv, exi:ei, exn:PROGS[p].items.length, label:st.l, s:st.s, r:st.r, p:st.p, rest:st.rest, set:st.set, si:si, sn:it.steps.length, bk:st.bk, q:st.q}); }); });
   clearResume();
-  openGuide({p:p, key:(p==="W" && wod.mode==="c") ? "C" : p, flat:flat, i:0, phase:"ready", left:3, running:true, fin:false, how:false, ok:{}, skipped:false, home:!!PROGS[p].home});
+  openGuide({p:p, key:(p==="W" && wod.mode==="c") ? "C" : p, flat:flat, i:0, phase:"ready", left:3, running:true, fin:false, how:false, ok:{}, cnt:{}, skipped:false, home:!!PROGS[p].home});
 }
 function openGuide(ng){
   g = ng; g.t = Date.now();
@@ -78,8 +85,8 @@ function openGuide(ng){
 }
 function enter(i){
   g.i = i; var s = g.flat[i], speak = voiceOn && canSpeak();
-  g.sw = s.si>0 && /^(Links|Rechts)/.test(s.label);
-  if(s.s){ g.phase = "ready"; g.left = s.rest ? s.rest : (eyesOn() && !g.sw ? 15 : 10); } else { g.phase = "reps"; g.left = 0; } g.ltot = g.left; g.t = Date.now();
+  g.sw = s.si>0 && /^(Links|Rechts)/.test(s.label) && !s.rest;
+  if(s.s){ g.phase = "ready"; g.left = s.rest ? s.rest : (eyesOn() && !g.sw ? 15 : 10); } else if(s.rest){ g.phase = "ready"; g.left = s.rest; } else { g.phase = "reps"; g.left = 0; } g.ltot = g.left; g.t = Date.now();
   if(hasProgress()){ saveResume(); }
   announce(i);
 }
@@ -99,7 +106,7 @@ function onTick(){
   while(n-- > 0 && g && !g.fin && g.i===i0 && g.phase===ph0){ tickOne(); }
 }
 function tickOne(){
-  if(g.phase==="ready"){ g.left--; if(g.left<=0){ g.phase="run"; g.t=Date.now(); g.left=g.flat[g.i].s; beep(); if(g.flat[g.i].ex==="breath" && eyesOn()){ say("Einatmen"); } renderGuide(); return; } }
+  if(g.phase==="ready"){ g.left--; if(g.left<=0 && !g.flat[g.i].s){ g.phase="reps"; g.left=0; beep(); renderGuide(); return; } if(g.left<=0){ g.phase="run"; g.t=Date.now(); g.left=g.flat[g.i].s; beep(); if(g.flat[g.i].ex==="breath" && eyesOn()){ say("Einatmen"); } renderGuide(); return; } }
   else if(g.phase==="run"){
     g.left--; if(g.left<=0){ g.ok[g.i] = true; try{ logStep(g.flat[g.i].ex, g.flat[g.i].s); }catch(e){} next(); return; }
     var st = g.flat[g.i], el = st.s - g.left;
@@ -150,6 +157,7 @@ function nextHtml(){
 function lvIcon(lv){ var s = '<svg class="lvi" viewBox="0 0 19 12" aria-hidden="true">'; for(var i=0;i<5;i++){ s += '<rect x="'+(i*4)+'" y="'+(10-i*2.5)+'" width="2.8" height="'+(2+i*2.5)+'" rx=".8"'+(i<=lv?'':' class="off"')+'/>'; } return s + '</svg>'; }
 function renderGuide(){
   var el = document.getElementById("guide"), s = g.flat[g.i], P = PROGS[g.p];
+  if(g.fin && P.sk){ clearResume(); el.innerHTML = skillFinHtml(); return; }
   if(g.fin){
     var valid = g.flat.every(function(x,ix){ return g.ok[ix]; });
     clearResume();
@@ -169,12 +177,13 @@ function renderGuide(){
   var pct = Math.round(g.i / g.flat.length * 100), e = EX[s.ex], sl = sideLine(s,e), sm = g.how ? " sm" : "";
   var h = '<div class="wrap"><div class="row between"><span class="muted small">'+esc(P.name)+' · Übung '+(s.exi+1)+' von '+s.exn+'</span><button class="small ghost" data-act="close">Beenden</button></div>';
   h += segBar(s,pct);
-  h += '<div class="grow center"><h1 class="gname">'+esc(e.name)+'</h1><p class="muted glabel">'+esc(s.label)+(s.sn>1?' · '+(s.si+1)+' von '+s.sn:'')+(s.lv!=null && LV[s.ex] && s.ex!=="breath" ? ' · '+lvIcon(s.lv)+' '+LVN[s.lv] : '')+'</p>';
+  h += '<div class="grow center"><h1 class="gname">'+esc(e.name)+'</h1><p class="muted glabel">'+esc(s.label)+(s.sn>1 && s.bk==null?' · '+(s.si+1)+' von '+s.sn:'')+(s.lv!=null && LV[s.ex] && s.ex!=="breath" ? ' · '+lvIcon(s.lv)+' '+LVN[s.lv] : '')+'</p>';
   if(sl){ h += '<p class="small" style="margin:2px 0 0"><b>'+esc(sl)+'</b></p>'; }
   var showFig = !g.how && FIG[s.ex] && !(g.phase==="run" && s.ex==="breath");
-  h += '<div class="gstage">';
+  h += '<div class="gstage'+(g.phase==="reps" && P.sk && s.q ? ' cntm' : '')+'">';
   if(showFig){ var fa = FIG[s.ex], mvg = !isHold(s.ex) && fa.length>1; h += mvg ? '<div class="gfig mv">'+fig(fa[0].p)+fig(fa[fa.length-1].p)+'</div>' : '<div class="gfig">'+fig(fa[fa.length-1].p)+'</div>'; }
   if(g.phase==="reps"){ h += '<div class="big'+sm+'">'+s.r+'<span style="font-size:36px"> Wdh.</span></div>'; }
+  if(g.phase==="reps" && P.sk && s.q){ var cv = g.cnt && g.cnt[g.i]!=null ? g.cnt[g.i] : s.r; h += '<p class="small" style="margin:8px 0 6px"><b>'+esc(s.q)+'</b></p><div class="cnt" role="group" aria-label="Sauber gezählt"><button data-act="cnt" data-v="'+(cv-1)+'" aria-label="Eine weniger"'+(cv<=0?' disabled':'')+'>−</button><output aria-live="polite"><b>'+cv+'</b> von '+s.r+'</output><button data-act="cnt" data-v="'+(cv+1)+'" aria-label="Eine mehr"'+(cv>=s.r?' disabled':'')+'>+</button></div><p class="small muted" style="margin:4px 0 0">Stimmt die Zahl, einfach „Fertig“.</p>'; }
   else { h += ringHtml(sm, g.phase==="ready" ? (g.sw?'Seite wechseln':s.rest?'Pause':'Gleich geht\'s los') : ''); }
   h += '</div>';
   if(s.p && e.paceNote){ h += '<p class="small" style="margin:6px 0 0"><b>'+esc(e.paceNote)+'</b></p>'; }
@@ -195,7 +204,7 @@ function renderGuide(){
     h += '<div class="ctrl"><button data-act="prev">Zurück</button><button class="primary" data-act="next">Fertig</button><button data-act="skip">Weiter</button></div>';
   } else {
     h += '<div class="ctrl"><button data-act="prev">Zurück</button><button class="primary" data-act="pause">'+(g.running?"Pause":"Weiter")+'</button>'+(g.phase==="ready"?'<button data-act="go">Jetzt starten</button>':'<button data-act="skip">Überspringen</button>')+'</div>';
-    if(g.skipped){ h += '<p class="small center" style="margin:0;color:var(--bad)">Übersprungen: Diese Routine zählt nicht für die Streak.</p>'; }
+    if(g.skipped && !P.sk){ h += '<p class="small center" style="margin:0;color:var(--bad)">Übersprungen: Diese Routine zählt nicht für die Streak.</p>'; }
   }
   h += '<p class="muted small center'+(wakeState==="api"||wakeState==="nosleep"?' wok':'')+'" id="gwake" style="margin:0">'+wakeText()+'</p></div>';
   el.innerHTML = h;
