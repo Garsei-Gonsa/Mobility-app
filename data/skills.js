@@ -367,7 +367,7 @@ var SKEX2 = {
     start:"Hang an der Stange, Daumen um die Stange.",
     how:["Greif die Stange fest.","Zieh die Schultern leicht nach unten, die Arme bleiben gestreckt.","Halte die Zeit.","Ruhig atmen."],
     feel:"Unterarme und Griff arbeiten.", mistake:"Ganz passiv in den Schultern hängen. Korrektur: leicht aktiv halten.", easier:"Kürzer halten, Füße auf eine Box.", q:"active hang grip" },
-  sk_kneeraise:{ name:"Knie zur Brust", area:"Toes-to-Bar, Vorstufe",
+  sk_kneeraise:{ name:"Knie heben im Hang", area:"Toes-to-Bar, Vorstufe",
     cue:"Im Hohlkörper die Knie zur Brust ziehen, dabei die Stange nach unten drücken.", side:null,
     start:"Hang an der Stange, Kip-Schwung.",
     how:["Aus dem Bogen in den Hohlkörper schwingen.","Im Hohlkörper die Knie hoch zur Brust ziehen.","Beine wieder strecken und zurück in den Bogen.","Im Rhythmus des Schwungs wiederholen."],

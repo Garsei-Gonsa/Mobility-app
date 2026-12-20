@@ -288,7 +288,7 @@ function allSkillsView(){
     if(sg){ h += '<p class="small" style="margin:0">Vorschlag: <b>'+esc(SKILLS[sg[0]].n)+'</b> und <b>'+esc(SKILLS[sg[1]].n)+'</b>, zwei Gruppen, die zuletzt am längsten nicht dran waren.</p><button class="primary big-btn" data-act="skpairset" data-v="'+sg.join(",")+'" style="margin-top:10px">Vorschlag übernehmen</button>'; }
     h += '<div class="row" style="margin-top:8px"><button class="small" data-act="skpairedit">Selbst wählen</button><button class="small ghost" data-act="skpairkeep">Weiter wie bisher</button></div></div>';
   }
-  h += '<div class="card" style="padding:12px"><p class="eyebrow" style="margin:0 0 8px">Diese Woche</p><div class="week">';
+  h += '<div class="card" style="padding:12px"><p class="eyebrow" style="margin:0 0 8px">Diese Woche</p><div class="skweek">';
   wp.forEach(function(d){ var dt = keyToDate(d.k); h += '<div class="'+(d.tr?'tr ':'')+(d.k===today?'today':'')+'">'+DAYS[dt.getDay()].slice(0,2)+'<br>'+dt.getDate()+'.<i>'+(d.id?(d.done?'✓ ':'')+esc(SKILLS[d.id].s2):'')+'</i></div>'; });
   h += '</div><p class="muted small" style="margin:8px 0 0">Im Wechsel, eine Einheit pro Training. Belastet das WOD die Gruppe des geplanten Skills, tauscht die App. Trainingstage in den Einstellungen.</p></div>';
   h += '<div class="card" style="padding-bottom:4px"><h3>Aktives Paar</h3>';

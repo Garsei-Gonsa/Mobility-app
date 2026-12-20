@@ -30,6 +30,7 @@ document.addEventListener("click", function(ev){
   else if(a==="theme"){ theme=b.getAttribute("data-v"); store.set("mob.theme",theme); applyTheme(); keepScroll(render); toast("Design: "+b.textContent); }
   else if(a==="place"){ placeOv = {all:b.getAttribute("data-v")}; store.set("mob.place",placeOv); keepScroll(render); toast(b.getAttribute("data-v")==="home" ? "Überall Zuhause: ohne Gym-Ausrüstung" : "Überall Box: alle Übungen"); }
   else if(a==="vmset"){ setVmode(b.getAttribute("data-v")); keepScroll(render); toast("Ansage: "+VMN[vmode()]); }
+  else if(a==="persist"){ persistAsk(true); }
   else if(a==="vmode"){ var nm2 = {off:"time", time:"eyes", eyes:"off"}[vmode()]; setVmode(nm2); renderGuide(); if(nm2==="eyes" && g){ announce(g.i); } }
   else if(a==="goplan"){ tab="plans"; sub.plans=b.getAttribute("data-v"); store.set("mob.sub",sub); render(); window.scrollTo(0,0); }
   else if(a==="intronext"){ introStep++; renderIntro(); }
@@ -39,8 +40,6 @@ document.addEventListener("click", function(ev){
   else if(a==="wnclose"){ seeVer(); }
   else if(a==="wnall"){ seeVer(); tab="changes"; render(); window.scrollTo(0,0); }
   else if(a==="changes"){ tab="changes"; render(); window.scrollTo(0,0); }
-  else if(a==="eyesset"){ eyesFree = b.getAttribute("data-v")==="1"; if(eyesFree){ voiceOn=true; store.set("mob.voice",true); } store.set("mob.eyes",eyesFree); keepScroll(render); toast(eyesFree?"Ohne Hinschauen: an":"Ohne Hinschauen: aus"); }
-  else if(a==="voiceset"){ voiceOn = b.getAttribute("data-v")==="1"; store.set("mob.voice",voiceOn); keepScroll(render); }
   else if(a==="exreg"){ exreg=b.getAttribute("data-v"); var el2=document.getElementById("exlist"); keepScroll(render); }
   else if(a==="tstep"){ tstep=Math.max(0,Math.min(STEPS.length,tstep+parseInt(b.getAttribute("data-v"),10))); render(); window.scrollTo(0,0); }
   else if(a==="tgo"){ tstep=parseInt(b.getAttribute("data-v"),10); render(); window.scrollTo(0,0); }
@@ -76,7 +75,6 @@ document.addEventListener("click", function(ev){
   else if(a==="skpairset"){ var pids=(b.getAttribute("data-v")||"").split(","); if(skPairSet(pids)){ render(); window.scrollTo(0,0); toast("Neues Paar: "+SKILLS[pids[0]].s+" und "+SKILLS[pids[1]].s); } }
   else if(a==="skpairkeep"){ skills.pairSince=dayKey(); saveSkills(); keepScroll(render); toast("Weiter mit diesem Paar"); }
   else if(a==="gotab"){ tab=b.getAttribute("data-v"); render(); window.scrollTo(0,0); }
-  else if(a==="wmode"){ wod.mode=b.getAttribute("data-v"); saveWod(); keepScroll(render); }
   else if(a==="wmin"){ wod.mins=wod.mins||{w:wod.min,c:wod.min}; wod.mins[wod.mode]=parseInt(b.getAttribute("data-v"),10); saveWod(); keepScroll(render); }
   else if(a==="wmv"){ var mid=b.getAttribute("data-v"), ix=wod.mv.indexOf(mid); if(ix>=0){ wod.mv.splice(ix,1); toast(MV[mid].n+" entfernt"); } else { wod.mv.push(mid); } saveWod(); keepScroll(render); }
   else if(a==="wadd"){ var aid=b.getAttribute("data-v"); if(wod.mv.indexOf(aid)<0){ wod.mv.push(aid); } wq=""; saveWod(); try{ if(document.activeElement){ document.activeElement.blur(); } }catch(e){} keepScroll(render); toast(MV[aid].n+" hinzugefügt"); var ws=document.getElementById("wsel"); if(ws && ws.scrollIntoView){ try{ ws.scrollIntoView({block:"nearest"}); }catch(e){} } }
@@ -89,8 +87,6 @@ document.addEventListener("click", function(ev){
   else if(a==="go"){ if(g.phase==="ready" && !g.flat[g.i].s){ g.phase="reps"; g.left=0; renderGuide(); } else if(g.phase==="ready"){ g.phase="run"; g.left=g.flat[g.i].s; g.t=Date.now(); beep(); renderGuide(); } }
   else if(a==="prev"){ prev(); }
   else if(a==="how"){ g.how=!g.how; renderGuide(); }
-  else if(a==="voice"){ voiceOn=!voiceOn; store.set("mob.voice",voiceOn); if(!voiceOn){ sayStop(); } renderGuide(); }
-  else if(a==="eyes"){ eyesFree=!eyesOn(); if(eyesFree){ voiceOn=true; store.set("mob.voice",true); } store.set("mob.eyes",eyesFree); if(g){ renderGuide(); if(eyesFree){ announce(g.i); } } else { keepScroll(render); } }
   else if(a==="finish"){ closeGuide(); render(); }
   else if(a==="goal"){ goal=Math.max(2,Math.min(7,goal+parseInt(b.getAttribute("data-v"),10))); store.set("mob.goal",goal); keepScroll(render); toast("Wochenziel: "+goal+" Tage"); }
   else if(a==="rate"){

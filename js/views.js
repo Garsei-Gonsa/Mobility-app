@@ -85,7 +85,7 @@ function wodView(){
   html += '<div class="card"><div class="row between"><h3>Dauer</h3><div class="seg three tight">';
   MINS.forEach(function(m){ html += '<button data-act="wmin" data-v="'+m+'" aria-pressed="'+(wodMin()===m)+'">'+m+' Min.</button>'; });
   html += '</div></div>';
-  html += '<div class="row between" style="margin-top:14px;flex-wrap:nowrap"><div><p class="eyebrow" style="margin:0">WOD heute</p><p style="margin:2px 0 0">'+(wod.mv.length ? wod.mv.map(function(id){ return esc(MV[id].n); }).join(', ') : '<span class="muted">Noch nichts eingetragen</span>')+'</p></div><button class="small ghost" data-act="wodedit">'+(wod.mv.length?'Ändern':'Eintragen')+'</button></div>';
+  html += '<div class="row between" style="margin-top:14px;flex-wrap:nowrap"><div><p class="eyebrow" style="margin:0">WOD heute</p><p style="margin:2px 0 0">'+(wod.mv.length ? wod.mv.map(function(id){ return esc(MV[id].n); }).join(', ') : '<span class="muted">Noch nichts eingetragen</span>')+'</p></div>'+(wod.mv.length?'<button class="small ghost" data-act="wodedit">Ändern</button>':'')+'</div>';
   html += '</div>';
   if(!wod.mv.length){
     html += '<div class="card"><p class="muted" style="margin:0">Trag auf „Heute“ ein, was im Workout drankommt. Dann erscheint hier dein '+(wod.mode==="w"?"Warm-up":"Cool-down")+'.</p><button class="primary" data-act="wodedit" style="margin-top:12px">WOD eintragen</button></div>';
