@@ -59,6 +59,8 @@ document.addEventListener("click", function(ev){
   else if(a==="trainon"){ delete train.ovr[dayKey()]; saveTrain(); keepScroll(render); toast("Heute Training"); }
   else if(a==="trainextra"){ train.ovr[dayKey()]="extra"; saveTrain(); wodOpen=true; render(); window.scrollTo(0,0); toast("Heute zusätzlich Training"); }
   else if(a==="tday"){ var td=parseInt(b.getAttribute("data-v"),10), ti=train.days.indexOf(td); if(ti>=0){ train.days.splice(ti,1); } else { train.days.push(td); train.days.sort(); } saveTrain(); keepScroll(render); toast(DAYS[td]+(ti>=0?": kein Trainingstag":": Trainingstag")); }
+  else if(a==="xstart"){ if(g){ closeGuide(); } startExtra(b.getAttribute("data-v")); }
+  else if(a==="xgo"){ tab="train"; sub.train="extra"; store.set("mob.sub",sub); skView=null; render(); window.scrollTo(0,0); }
   else if(a==="goskill"){ tab="train"; sub.train=b.getAttribute("data-v"); store.set("mob.sub",sub); skView=null; render(); window.scrollTo(0,0); }
   else if(a==="skstart"){ startSkill(b.getAttribute("data-v")); }
   else if(a==="skpick"){ var spk=b.getAttribute("data-k"), spv=parseInt(b.getAttribute("data-v"),10); skills.st[spk]=spv; skills.since[spk]=dayKey(); if(!skills.pairSince){ skills.pairSince=dayKey(); } saveSkills(); skOpen=""; keepScroll(render); toast(SKILLS[spk].n+": Stufe "+(spv+1)); }
@@ -81,7 +83,7 @@ document.addEventListener("click", function(ev){
   else if(a==="wclear"){ wod.mv=[]; saveWod(); keepScroll(render); toast("Auswahl geleert"); }
   else if(a==="close"){ if(!g.fin && hasProgress()){ g.ask=true; g.wasRun=g.running; g.running=false; sayStop(); saveResume(); renderGuide(); } else { closeGuide(); } }
   else if(a==="pause"){ g.running=!g.running; g.t=Date.now(); if(!g.running){ sayStop(); } renderGuide(); }
-  else if(a==="next"){ if(PROGS[g.p] && PROGS[g.p].sk && g.phase==="reps"){ g.ok[g.i] = true; var cs = g.flat[g.i]; if(cs && cs.q){ g.cnt = g.cnt||{}; if(g.cnt[g.i]==null) g.cnt[g.i] = cs.r; } } next(); }
+  else if(a==="next"){ if(PROGS[g.p] && PROGS[g.p].xb && g.phase==="reps"){ g.ok[g.i] = true; } if(PROGS[g.p] && PROGS[g.p].sk && g.phase==="reps"){ g.ok[g.i] = true; var cs = g.flat[g.i]; if(cs && cs.q){ g.cnt = g.cnt||{}; if(g.cnt[g.i]==null) g.cnt[g.i] = cs.r; } } next(); }
   else if(a==="cnt"){ g.cnt = g.cnt||{}; var cmax = g.flat[g.i].r; g.cnt[g.i] = Math.max(0, Math.min(cmax, parseInt(b.getAttribute("data-v"),10))); saveResume(); renderGuide(); }
   else if(a==="skip"){ if(!g.ok[g.i]){ g.skipped = true; } next(); }
   else if(a==="go"){ if(g.phase==="ready" && !g.flat[g.i].s){ g.phase="reps"; g.left=0; renderGuide(); } else if(g.phase==="ready"){ g.phase="run"; g.left=g.flat[g.i].s; g.t=Date.now(); beep(); renderGuide(); } }
@@ -129,6 +131,7 @@ document.addEventListener("change", function(ev){
   if(fi!=null && latestTest()){ var fa2 = focusRegs().slice(); fa2[+fi] = ev.target.value; fa2 = [fa2[0],fa2[1]].filter(Boolean); focusMan = {test:latestTest().id, regs:fa2}; store.set("mob.focusMan",focusMan); keepScroll(render); toast(fa2.length ? "Schwerpunkte: "+focusNames() : "Keine Schwerpunkte"); return; }
   var bk = ev.target && ev.target.getAttribute && ev.target.getAttribute("data-best");
   if(bk){ var bv = parseFloat(String(ev.target.value).replace(",",".")); if(bv>0 && bv<400){ skills.best[bk] = Math.round(bv*10)/10; } else { delete skills.best[bk]; } saveSkills(); keepScroll(render); toast("Bestwert gespeichert"); return; }
+  if(ev.target && ev.target.id==="anchor"){ anchor = String(ev.target.value).trim().slice(0,90); store.set("mob.anchor",anchor); keepScroll(render); toast(anchor ? "Satz gespeichert" : "Satz ausgeblendet"); return; }
   if(ev.target && ev.target.id==="ttime" && /^\d{2}:\d{2}$/.test(ev.target.value)){ train.time = ev.target.value; saveTrain(); keepScroll(render); toast("Beginn der Stunde: "+timeTxt()); return; }
   if(ev.target && ev.target.id==="impfile" && ev.target.files && ev.target.files[0]){
     var fr = new FileReader(); fr.onload = function(){ bakMsg = mergeBackup(fr.result); keepScroll(render); }; fr.onerror = function(){ bakMsg = "Die Datei konnte nicht gelesen werden."; keepScroll(render); }; fr.readAsText(ev.target.files[0]); return;

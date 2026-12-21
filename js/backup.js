@@ -4,7 +4,7 @@
 var bakMsg = "", bakText = "";
 function backupObj(){
   return {app:"mobility-routine", v:2, created:new Date().toISOString(),
-    data:{done:done, tests:tests, lvl:lvlOv, goal:goal, voice:voiceOn, theme:theme, badges:seenBadges, log:mlog, prog:prog, progHist:progHist, eyes:eyesFree, pause:pauses, focusMan:focusMan, train:train, skills:skills}};
+    data:{done:done, tests:tests, lvl:lvlOv, goal:goal, voice:voiceOn, theme:theme, badges:seenBadges, log:mlog, prog:prog, progHist:progHist, eyes:eyesFree, pause:pauses, focusMan:focusMan, train:train, skills:skills, anchor:anchor, extra:extra}};
 }
 function backupJSON(){ return JSON.stringify(backupObj()); }
 function markExport(){ store.set("mob.lastExport", dayKey()); }
@@ -65,6 +65,9 @@ function mergeBackup(raw){
     if(Array.isArray(ds.pair) && ds.pair.length===2 && SKILLS[ds.pair[0]] && SKILLS[ds.pair[1]] && !store.get("mob.skills",null)){ skills.pair = ds.pair; }
     saveSkills();
   }
+  /* ab 5.4: Wenn-dann-Satz (nur, wenn hier noch keiner gesetzt ist) und Zusatzblöcke */
+  if(typeof d.anchor==="string" && anchor===null){ anchor = d.anchor.slice(0,90); store.set("mob.anchor",anchor); }
+  if(d.extra && typeof d.extra==="object"){ mergeExtra(d.extra); }
   if(Array.isArray(d.badges)){ d.badges.forEach(function(b){ if(seenBadges.indexOf(b)<0) seenBadges.push(b); }); store.set("mob.badges",seenBadges); }
   return "Sicherung vom "+(obj.created?fmt(obj.created.slice(0,10)):"unbekannten Datum")+" eingelesen: "+nDays+(nDays===1?" neuer Tag, ":" neue Tage, ")+nTests+(nTests===1?" neuer Test":" neue Tests")+(nLv?", "+nLv+(nLv===1?" Stufe":" Stufen"):"")+" übernommen. Dein bisheriger Stand bleibt erhalten.";
 }

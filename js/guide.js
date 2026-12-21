@@ -158,6 +158,7 @@ function lvIcon(lv){ var s = '<svg class="lvi" viewBox="0 0 19 12" aria-hidden="
 function renderGuide(){
   var el = document.getElementById("guide"), s = g.flat[g.i], P = PROGS[g.p];
   if(g.fin && P.sk){ clearResume(); el.innerHTML = skillFinHtml(); return; }
+  if(g.fin && P.xb){ clearResume(); el.innerHTML = extraFinHtml(); return; }
   if(g.fin){
     var valid = g.flat.every(function(x,ix){ return g.ok[ix]; });
     clearResume();
@@ -177,7 +178,7 @@ function renderGuide(){
   var pct = Math.round(g.i / g.flat.length * 100), e = EX[s.ex], sl = sideLine(s,e), sm = g.how ? " sm" : "";
   var h = '<div class="wrap"><div class="row between"><span class="muted small">'+esc(P.name)+' · Übung '+(s.exi+1)+' von '+s.exn+'</span><button class="small ghost" data-act="close">Beenden</button></div>';
   h += segBar(s,pct);
-  h += '<div class="grow center"><h1 class="gname">'+esc(e.name)+'</h1><p class="muted glabel">'+esc(s.label)+(s.sn>1 && s.bk==null?' · '+(s.si+1)+' von '+s.sn:'')+(s.lv!=null && LV[s.ex] && s.ex!=="breath" ? ' · '+lvIcon(s.lv)+' '+LVN[s.lv] : '')+'</p>';
+  h += '<div class="grow center"><h1 class="gname">'+esc(e.name)+'</h1><p class="muted glabel">'+esc(s.label)+(s.sn>1 && s.bk==null && !P.xb?' · '+(s.si+1)+' von '+s.sn:'')+(s.lv!=null && LV[s.ex] && s.ex!=="breath" ? ' · '+lvIcon(s.lv)+' '+LVN[s.lv] : '')+'</p>';
   if(sl){ h += '<p class="small" style="margin:2px 0 0"><b>'+esc(sl)+'</b></p>'; }
   var showFig = !g.how && FIG[s.ex] && !(g.phase==="run" && s.ex==="breath");
   h += '<div class="gstage'+(g.phase==="reps" && P.sk && s.q ? ' cntm' : '')+'">';
@@ -204,7 +205,7 @@ function renderGuide(){
     h += '<div class="ctrl"><button data-act="prev">Zurück</button><button class="primary" data-act="next">Fertig</button><button data-act="skip">Weiter</button></div>';
   } else {
     h += '<div class="ctrl"><button data-act="prev">Zurück</button><button class="primary" data-act="pause">'+(g.running?"Pause":"Weiter")+'</button>'+(g.phase==="ready"?'<button data-act="go">Jetzt starten</button>':'<button data-act="skip">Überspringen</button>')+'</div>';
-    if(g.skipped && !P.sk){ h += '<p class="small center" style="margin:0;color:var(--bad)">Übersprungen: Diese Routine zählt nicht für die Streak.</p>'; }
+    if(g.skipped && !P.sk && !P.xb){ h += '<p class="small center" style="margin:0;color:var(--bad)">Übersprungen: Diese Routine zählt nicht für die Streak.</p>'; }
   }
   h += '<p class="muted small center'+(wakeState==="api"||wakeState==="nosleep"?' wok':'')+'" id="gwake" style="margin:0">'+wakeText()+'</p></div>';
   el.innerHTML = h;

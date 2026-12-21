@@ -128,7 +128,7 @@ function skillFinHtml(){
   var ready = skReady(P.sk);
   if(ready){ h += '<div class="hint" style="text-align:left;margin-top:12px">Du hast das Ziel der Stufe heute fast oder ganz erreicht. Mach den Check, wenn du frisch bist, gern gleich beim nächsten Mal vor der Stunde.</div>'; }
   h += '<p class="muted small" style="margin-top:12px">Skill-Einheiten zählen nicht für Streak und Wochenziel.</p></div>';
-  h += '<div class="herobtns">'+(ready?'<button class="primary big-btn" data-act="skchkgo" data-v="'+P.sk+'">Check ansehen</button>':'')+'<button class="'+(ready?'':'primary big-btn')+'" data-act="finish">Schließen</button></div></div>';
+  h += '<div class="herobtns">'+(ready?'<button class="primary big-btn" data-act="skchkgo" data-v="'+P.sk+'">Check ansehen</button>':'')+xOfferBtn()+'<button class="'+(ready?'':'primary big-btn')+'" data-act="finish">Schließen</button></div></div>';
   return h;
 }
 
@@ -147,11 +147,13 @@ function trainHero(ph){
   if(ph==="pre"){
     h += '<p class="eyebrow" style="margin:0">'+(train.ovr[k]==="extra"?'Zusätzliches Training':'Vor der Stunde · '+timeTxt())+'</p><h2 style="margin:2px 0 4px">Skill und Warm-up</h2>';
     h += skRow(ts);
+    if(skDoneToday()) h += xRow();
     h += recRow("mob","Warm-up zum WOD", wodMinOf("w")+" Min. · danach in die Stunde"+(wod.mv.length?"":" · WOD oben eintragen"), "gowod", "w", wOk);
   } else {
     h += '<p class="eyebrow" style="margin:0">Nach der Stunde</p><h2 style="margin:2px 0 4px">Cool-down</h2>';
     h += recRow("mob","Cool-down zum WOD", wodMinOf("c")+" Min."+(wod.mv.length?" · passend zu "+wod.mv.slice(0,3).map(function(id){ return MV[id].n; }).join(", "):" · WOD oben eintragen"), "gowod", "c", false);
     if(skDoneToday()) h += recRow("skill", SKILLS[ts.id].n+"-Einheit", "heute geschafft", "goskill", ts.id, true);
+    if(skDoneToday() || xDoneToday()) h += xRow();
     if(wOk) h += recRow("mob","Warm-up","heute geschafft","gowod","w",true);
   }
   h += '</div>';
@@ -176,9 +178,10 @@ function skTag(id){
 }
 function trainView(){
   var ids = skills.pair.slice(), cur = sub.train;
-  if(cur!=="all" && ids.indexOf(cur)<0){ cur = isTrainDay() ? todaySkill().id : ids[0]; }
-  var h = topnav("train", ids.map(function(id){ return [id, SKILLS[id].s]; }).concat([["all","Alle Skills"]]), cur, "Training");
+  if(cur!=="all" && cur!=="extra" && ids.indexOf(cur)<0){ cur = isTrainDay() ? todaySkill().id : ids[0]; }
+  var h = topnav("train", ids.map(function(id){ return [id, SKILLS[id].s]; }).concat([["extra","Zusatz"],["all","Alle Skills"]]), cur, "Training");
   if(cur==="all") return h + allSkillsView();
+  if(cur==="extra") return h + extraView();
   if(skView && skView.id===cur){ return h + (skView.k==="chk" ? checkView(cur) : skExView(cur)); }
   return h + pathView(cur);
 }

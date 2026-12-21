@@ -1,4 +1,4 @@
-# Klicktest für die Mobility-App (Stand 5.3)
+# Klicktest für die Mobility-App (Stand 5.4)
 # Tippt jeden Knopf in jeder Ansicht einmal an und meldet JavaScript-Fehler.
 # Aufruf:  python3 klicktest.py /pfad/zur/index.html
 # Braucht: pip install playwright --break-system-packages && python3 -m playwright install chromium
@@ -29,6 +29,7 @@ VIEWS = [("today","today","heute"),("today","today","fort"),("wod","wod","w"),("
          ("train","train","pistol","skills.st={};"),
          ("train","train","all","skills.pairSince='2026-09-01';"),("train","train","all","skPairEdit=true;skPairSel=skills.pair.slice();"),
          ("train","train","ohs","skills.pair=['t2b','ohs'];skills.st.ohs=3;skills.st.t2b=2;"),("train","train","t2b","skills.pair=['t2b','ohs'];skills.st.t2b=2;skView={k:'ex',id:'t2b'};"),("today","today","heute","train.ovr[dayKey()]='extra';"),
+         ("train","train","extra"),("train","train","extra","extra.log=[{b:'A',date:'2026-12-01',lv:{}}];wod.mv=[];"),("today","today","fort","extra.log=[{b:'A',date:dayKey(),lv:{}}];"),
          ("today","today","heute","train.days=[0,1,2,3,4,5,6];train.ovr={};")]
 
 with sync_playwright() as p:

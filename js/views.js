@@ -53,7 +53,7 @@ function todayView(){
   var html = topnav("today",[["heute","Heute"],["fort","Fortschritt"]],cur,"Heute")+'<div class="stack">';
   if(badgeMsg){ html += '<div class="card good"><b>Neues Abzeichen:</b> '+esc(badgeMsg)+'</div>'; badgeMsg = ""; }
   if(cur==="fort"){
-    html += motivationCard() + pauseCard() + minutesCard();
+    html += motivationCard() + habitCard() + extraWeekCard() + pauseCard() + minutesCard();
     var e = earnedIds();
     var nextB = BADGES.filter(function(b){ return e.indexOf(b.id)<0; })[0];
     html += '<details class="ex"'+op("badges")+'><summary><span><h3>Abzeichen</h3><span class="muted small">'+e.length+' von '+BADGES.length+' erreicht'+(nextB?' · Nächstes: '+esc(nextB.n):'')+'</span></span></summary><div class="body"><div class="badges">';
@@ -160,6 +160,7 @@ function settingsView(){
   if(cur==="training"){
     html += trainDaysCard();
   html += '<div class="card"><div class="row between"><div><h3>Wochenziel</h3><span class="muted small">Tage pro Woche mit einer Routine</span></div><span class="row" style="gap:6px"><button class="small ghost" data-act="goal" data-v="-1" aria-label="Wochenziel verringern"'+(goal<=2?' disabled':'')+'>−</button><b style="min-width:2ch;text-align:center">'+goal+'</b><button class="small ghost" data-act="goal" data-v="1" aria-label="Wochenziel erhöhen"'+(goal>=7?' disabled':'')+'>+</button></span></div></div>';
+    html += '<div class="card"><h3>Morgenroutine</h3><label for="anchor" class="muted small" style="display:block;margin:4px 0 8px">Dein Wenn-dann-Satz, steht morgens auf „Heute“</label><input type="text" id="anchor" maxlength="90" value="'+esc(anchorTxt())+'" placeholder="'+esc(ANCHOR_DEF)+'"><p class="muted small" style="margin:8px 0 0">Ein fester Auslöser hilft, dass die Routine von allein läuft. Leer lassen, um den Satz auszublenden.</p></div>';
     html += focusCard();
   html += '<div class="card"><h3>Ansagen</h3><p class="muted small" style="margin:4px 0 10px">'+(canSpeak()?'Zeit: Dauer und Seitenwechsel. Ohne Hinschauen: zusätzlich Übung, Merksatz, Anspannen und Atmung, mit 15 Sek. zwischen den Übungen.':'Auf diesem Gerät nicht verfügbar.')+'</p><div class="seg three">';
   ["off","time","eyes"].forEach(function(m){ html += '<button data-act="vmset" data-v="'+m+'" aria-pressed="'+(vmode()===m)+'"'+(canSpeak()?'':' disabled')+'>'+VMN[m]+'</button>'; });

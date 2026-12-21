@@ -7,6 +7,37 @@ Hinweis zu den Daten: Für die Versionen ab 12. Dezember 2026 stammen die Daten 
 
 ---
 
+## 5.4 – Dranbleiben und Zusatzblöcke (21. Dez. 2026)
+
+**In der App**
+- Morgens steht dein Wenn-dann-Satz oben auf Heute, daneben die Kurzversion für Tage mit wenig Zeit. Den Satz änderst du unter Einstellungen, Training.
+- Verpasster Morgen: Nach 11 Uhr schlägt Heute vor, die Morgenroutine nachzuholen. Auch nachgeholt zählt sie als Morgen.
+- Neue Leiste „Gewohnheit Morgen“: zählt Werktage mit Morgenroutine oder Kurzversion bis 66. Ein ausgelassener Tag setzt nichts zurück. Dazu ein neues Abzeichen.
+- Nach der Skill-Einheit kannst du einen freiwilligen Zusatzblock anhängen (ca. 5 Min.): A Schulter und Griff, B Schulter, Rumpf, Handgelenk, C Schulter, Beine, Gleichgewicht. Alles unter Training, Zusatz.
+
+**Was geändert wurde und warum**
+- **Anlass:** Der Nutzer merkt, dass Motivation und Disziplin nachlassen (ein Grund für den Wechsel weg von GOWOD). Ziel: 5 Morgen pro Woche, dazu Skills und Mobility an Mo/Mi/Fr ans WOD angehängt. Hindernisse nach eigener Angabe: zu wenig Zeit und kein fester Auslöser. Das Wochenziel bleibt wie bisher (Entscheidung des Nutzers), Erinnerungen bleiben verworfen.
+- **Wenn-dann-Satz (Implementation Intention):** vorbelegt mit dem Satz des Nutzers „Nach dem Aufstehen: als Erstes die Morgenroutine.“, änderbar, leer = ausgeblendet. Steht nur bis 11 Uhr auf der Morgen-Karte. Grundlage: Gollwitzer & Sheeran 2006 (Meta-Analyse zu Wenn-dann-Plänen, mittlerer Effekt; die genaue Effektgröße wurde in dieser Sitzung nicht erneut geprüft). Neuer Schlüssel `mob.anchor` (String), in der Sicherung; beim Einlesen nur übernommen, wenn auf dem Gerät noch keiner gesetzt ist.
+- **Kurzversion gleichwertig neben der Morgenroutine:** Gegen „zu wenig Zeit“ hilft eine ausdrückliche Mini-Version, die voll zählt (die Kurzversion mit 3 Min. gab es schon, sie stand aber nur unter „Mehr“). Bewusst keine Regel „Routine zählt ab 80 %“ (verworfen am 19. Dez.). Ist die Kurzversion morgens gemacht, gilt der Morgen als erledigt.
+- **Nachholen:** Werktags nach 11 Uhr empfiehlt Heute „Morgenroutine nachholen“, solange weder Morgenroutine noch Kurzversion gemacht sind (nach Cool-down-Vorrang, Ruhetag und fälligem Programm; an Trainingstagen hat die Karte vor und nach der Stunde Vorrang). Wunsch des Nutzers.
+- **66-Tage-Leiste „Gewohnheit Morgen“:** zählt Werktage mit Morgenroutine (A) oder Kurzversion (K), egal zu welcher Uhrzeit, aus `mob.done` (kein neuer Speicher). Kein Zurücksetzen bei Ausfällen, Pausen spielen keine Rolle. Auf Heute als Zeile in der Morgen-Karte, unter Fortschritt als eigene Karte mit „Diese Woche: x von 5 Morgen“. Ab 66: Abzeichen „Gewohnheit gefestigt“ (`h66`), danach nur noch die Gesamtzahl (Entscheidung des Nutzers). Grundlage: Lally u. a. 2010 (European Journal of Social Psychology, doi 10.1002/ejsp.674): Bis eine Handlung automatisch läuft, dauert es im Mittel 66 Tage (18 bis 254); einzelne ausgelassene Gelegenheiten schaden kaum, sehr unregelmäßige Teilnehmer bildeten keine Gewohnheit. Harkin u. a. 2016 (Psychological Bulletin, 138 Studien): Fortschritt festhalten verbessert die Zielerreichung (d = 0,40), stärker, wenn er aufgezeichnet wird; das Messen des Verhaltens ändert das Verhalten. Deshalb zählt die Leiste das Verhalten (Morgen gemacht) und nicht ein Ergebnis. Die 66 sind Tage mit Wiederholung, hier nur Werktage, also etwa 13 Wochen.
+- **Zusatzblöcke (freiwillig, nach der Skill-Einheit):** Drei Blöcke, je etwa 5–6 Min. auf Stufe 1–3 (bis 9 Min. auf Stufe 4–5), im Wechsel A → B → C pro Trainingstag. Jeder beginnt mit einer Schulterübung, weil die Schulter in CrossFit am häufigsten betroffen ist (Übersicht Rodríguez u. a. 2020, PubMed 33322981: Schulter 6,7–40,6 %, unterer Rücken 12,9–36 %, Hand/Handgelenk 4–32,7 %, Knie 4,7–21,4 %).
+  - **A Schulter und Griff:** Band-Außenrotation (angelehnt an das Schulterprogramm aus dem Handball, Andersson u. a. 2017, BJSM), Totes Hängen, Farmer Hold (Halten statt Tragen ist eine Annahme, weil es in der Box weniger Platz braucht). Griffkraft hängt mit geringerer Sterblichkeit zusammen (Cooper u. a. 2010, BMJ, PubMed 20829298; Zusammenhang, kein Beleg für Ursache).
+  - **B Schulter, Rumpf, Handgelenk:** Band Pull-Apart, Seitstütz, Bird Dog (aus McGills „Big 3“, Belege schwach, aber einfach und sicher), Handgelenk-Curls mit Kurzhantel (Handgelenk-Belastung im Turnen, Übersicht PubMed 28902754).
+  - **C Schulter, Beine, Gleichgewicht:** Scap Push-up, Einbeinstand mit geschlossenen Augen (Araújo u. a. 2022, BJSM: wer 10 Sek. auf einem Bein nicht schafft, hatte ein höheres Sterberisiko; Zusammenhang), Aufstehen ohne Hände (angelehnt an den Sitting-Rising-Test; Studie dazu nicht im Original geprüft), Pogo-Sprünge um 50 Bodenkontakte (Sprungtraining und Knochendichte am Oberschenkelhals, PubMed 38305252).
+  - **Nicht drin:** Nordic Hamstring und Copenhagen Adduction (gut belegt, BJSM 2019 und Harøy u. a. 2019, aber vom Nutzer abgewählt), Waden- und Schienbeinheben (keine Belege für Vorbeugung).
+  - **Stufen:** jede Übung mit 5 Stufen wie bei Mobility (Text und Dosis in `XL`), Start auf Stufe 3, änderbar unter Training → Zusatz über die bekannten Stufenknöpfe (`mob.lvl`).
+  - **Tausch:** Block A fällt aus, wenn das WOD viel Zug hat (`wodLoad("pull")` ≥ 3) oder heute ein Zug-Skill dran ist; Block C fällt aus bei vielen Sprüngen im WOD (Punkte je Profil in `XJUMP` ≥ 2). Dann nimmt die App den nächsten passenden Block und sagt es („Getauscht: …“).
+  - **Angebot:** auf dem Abschluss der Skill-Einheit („+ Zusatz anhängen“) und als Zeile in der Karte vor/nach der Stunde, sobald der Skill erledigt ist. Eigener Unterreiter „Zusatz“ unter Training mit allen Übungen (Figur, Anleitung, Fehler, Stufen, Video).
+  - **Zählen:** nicht für Streak und Wochenziel, nicht in `mob.done`. Zählt nur, wenn alle Übungen bis zum Ende laufen. Karte „Zusatzblöcke“ unter Fortschritt (diese Woche, insgesamt), sobald einer gemacht ist.
+  - **Daten:** neuer Schlüssel `mob.extra` = `{log:[{b, date, lv:{Übung:Stufe}}]}`, in der Sicherung; beim Einlesen ohne Dubletten nach Block und Tag zusammengeführt.
+  - **11 neue Übungen** (`x_…` in `data/extra.js`), Figuren in `data/extrafigs.js`; Band-Außenrotation, Totes Hängen und Scap Push-up nutzen vorhandene Figuren.
+- **Kleinigkeiten:** Im Ablauf steht bei Zusatzblöcken kein doppelter Satzzähler; der Hinweis „Übersprungen: zählt nicht für die Streak“ entfällt dort.
+
+**Tests:** Syntaxprüfung aller Dateien, Rauchtest (Morgen-Karte 7 Uhr, Nachholen 13 Uhr, Fortschritt, Skill-Einheit mit anschließendem Zusatzblock A, Speicherung in `mob.extra`, Sicherung mit `anchor` und `extra`, Tausch A bei Zug-WOD und C bei Sprung-WOD, Wenn-dann-Satz ändern/ausblenden, Einlesen einer Sicherung mit `anchor` und `extra`). Klicktest: 1498 Bedienelemente, `errors: []`. PWA-Test: ALLE TESTS OK (Update 5.3 → 5.4 ohne Datenverlust). Nicht auf dem Pixel getestet.
+
+---
+
 ## 5.3 – Neuer Reiter Training (19. Dez. 2026)
 
 **In der App**
