@@ -1,6 +1,6 @@
 # Mobility Routine – Projektkontext für Claude Code
 
-**Stand: Version 5.4.1 (21. Dez. 2026, noch nicht gemergt). 5.4 ist gemergt.** Diese Datei wird bei jeder neuen Version mit aktualisiert (Versionsnummer, Kurzstand, Datei-Karte). Das Repository ist öffentlich: keine persönlichen Daten hier eintragen (siehe Regel 9).
+**Stand: Version 5.4.1 (21. Dez. 2026, gemergt). Nächste Version 5.4.2 sammelt Korrekturen in `SAMMELLISTE.md`.** Diese Datei wird bei jeder neuen Version mit aktualisiert (Versionsnummer, Kurzstand, Datei-Karte). Das Repository ist öffentlich: keine persönlichen Daten hier eintragen (siehe Regel 9).
 
 ## 1. Was, wer, wo
 - Persönliche Mobility-App, Ersatz für **GOWOD** (zu teuer). Der Nutzer trainiert 3× pro Woche CrossFit (Mo/Mi/Fr, jeweils 17 Uhr; er ist vorher in der Box und arbeitet an Skills). Sprache Deutsch, Anrede mit „du“. Er spricht oft per Sprache ein, Transkriptionsfehler sind möglich (z. B. „Jeffrey“ statt „jedes“).
@@ -46,7 +46,7 @@
 
 ## 4. Offene Entscheidungen und Ideen
 - **Neue Funktionen (Richtung CrossFit-Trainingsbegleiter), Priorität:**
-  1. **5.4 gemergt, 5.4.1 gebaut (Tagesplan „Dein Tag“, HSW).** Wartet auf Merge. Der Nutzer beobachtet 5.4 über die nächsten Tage. Später: Ring-Muscle-Up-Leiter.
+  1. **5.4.1 gemergt.** Der Nutzer sammelt 1–3 Wochen lang Beobachtungen in `SAMMELLISTE.md` (bei jedem Bericht ergänzen und pushen), danach alles gebündelt als 5.4.2. Später: Ring-Muscle-Up-Leiter.
   2. **Trainingstagebuch und PRs** zurückgestellt: Die Box nutzt Octiv, PRs sammelt der Nutzer in einem eigenen Dokument. Kalender-/Octiv-Anbindung nicht jetzt (keine bekannte Octiv-Schnittstelle für Mitglieder; Google-Kalender bräuchte OAuth und eigenes Cloud-Projekt).
 - **Wartet auf externe Klärung durch den Nutzer:** KI-Coach (API-Schlüssel, Kosten, nur online) und Garmin-Daten (keine offene Schnittstelle für Privatpersonen; in der PWA nur Datei-Import, automatisch nur per APK über Health Connect).
 - **Verworfen (19. Dez. 2026), nicht wieder vorschlagen:** nur 4 Reiter / Programme unter „Mehr“, Stufenwahl hinter „Stufe ändern“, Streak/Wochenziel/Schutz bündeln, Programme- und Übungen-Seite kürzen, weniger Abzeichen, Dehnminuten zugeklappt, Routine zählt ab 80 %, Erinnerungen (Sicherung, täglich).
@@ -127,4 +127,5 @@ Jede Datei beginnt mit einem Kopfkommentar, der sagt, was drinsteht. Die alten A
 - `index.html` – Gerüst, `css/`, `js/`, `data/` – App-Code (siehe Abschnitt 8)
 - `sw.js`, `manifest.webmanifest`, `icons/`, `fonts/`, `vendor/`, `.nojekyll` – PWA (siehe Abschnitt 5)
 - `klicktest.py` – automatischer Klicktest, `pwatest.py` – PWA-Test (beide Python-Playwright), `vergleichstest.js` – Vergleich zweier Fassungen (Node-Playwright)
+- `SAMMELLISTE.md` – gesammelte Beobachtungen des Nutzers für die nächste Version
 - `CHANGELOG.md` – ausführlicher Changelog mit allen Entscheidungen und Begründungen (bei „warum ist das so?“ dort nachsehen)
