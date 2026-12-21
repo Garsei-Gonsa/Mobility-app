@@ -258,8 +258,10 @@ function heroPick(){
   var now = new Date(), key = dayKey(), we = isWeekend(now), morning = now.getHours() < MORNING_END, any = anyDone(key);
   if(isDone(key,"W") && !isDone(key,"C")) return {kind:"cool"};
   if(we && !isDone(key,"R")) return {p:"R", eye:"Wochenende, freiwillig", title:"Ruhetag-Einheit"};
-  if(!we && morning && !isDone(key,"A") && !isDone(key,"C")) return {p:"A", eye:"Guten Morgen", title:"Morgenroutine"};
+  if(!we && morning && !isDone(key,"A") && !isDone(key,"K") && !isDone(key,"C")) return {p:"A", eye:"Guten Morgen", title:"Morgenroutine"};
   if(progDue()){ PROGS.P = progSession(); return {p:"P", eye:"6-Wochen-Programm · Einheit "+(prog.sessions.length+1)+" von "+PSESS, title:PLAN[prog.id].n}; }
+  /* ab 5.4: verpasster Morgen lässt sich am selben Tag nachholen */
+  if(!we && !morningDone(key)) return {p:"A", eye:"Morgen noch offen", title:"Morgenroutine nachholen", late:true};
   if(!any) return {p:"K", eye:"Heute noch nichts gemacht", title:"Kurzversion"};
   if(!isDone(key,"W") && !isDone(key,"C")) return {kind:"wod"};
   return {kind:"done"};
@@ -280,7 +282,7 @@ function moreList(pick){
   var key = dayKey(), rows = [];
   function row(act, p, title, meta){ return '<button class="mrowbtn" data-act="'+act+'" '+(act==="start"?'data-p="'+p+'"':'data-v="'+p+'"')+'><span><b>'+esc(title)+'</b><span class="small muted">'+meta+'</span></span><span class="chev" aria-hidden="true">›</span></button>'; }
   if(pick.p!=="A") rows.push(row("start","A","Morgenroutine","ca. "+PROGS.A.min+" Min."+(isDone(key,"A")?" · geschafft":"")));
-  if(pick.p!=="K") rows.push(row("start","K","Kurzversion","ca. "+PROGS.K.min+" Min."+(isDone(key,"K")?" · geschafft":"")));
+  if(pick.p!=="K" && pick.p!=="A") rows.push(row("start","K","Kurzversion","ca. "+PROGS.K.min+" Min."+(isDone(key,"K")?" · geschafft":"")));
   if(pick.p!=="R") rows.push(row("start","R","Ruhetag-Einheit","ca. "+PROGS.R.min+" Min."+(isDone(key,"R")?" · geschafft":"")));
   if(!isTrainDay() && !trainOffToday()) rows.push(row("trainextra","1","Heute zusätzlich Training","Skill-Einheit und Warm-up vor der Stunde"));
   if(pick.kind!=="wod") rows.push(row("gotab","wod","Zum WOD","Warm-up"+(isDone(key,"W")?" (geschafft)":"")+" und Cool-down"+(isDone(key,"C")?" (geschafft)":"")));
@@ -290,10 +292,11 @@ function moreList(pick){
 }
 function bigCard(p,eyebrow,title){
   var P = PROGS[p], ok = isDone(dayKey(),p), st = streakNow(), todayOk = anyDone(dayKey()), wkend = isWeekend(new Date());
-  var h = '<div class="card hero"><div class="row between" style="align-items:flex-start;flex-wrap:nowrap"><div><p class="eyebrow" style="margin:0">'+esc(eyebrow)+'</p><h2 style="margin:2px 0 0">'+esc(title)+'</h2><p class="muted small" style="margin:2px 0 0">'+(ok?'<span class="tag ok">Geschafft</span> ':'')+'ca. '+P.min+' Min. · '+P.items.length+' Übungen</p></div>'+placeChip(p)+'</div>';
+  var h = '<div class="card hero">'+(p==="A" && !ok && anchorTxt() && new Date().getHours() < MORNING_END ? '<p class="anchor">'+esc(anchorTxt())+'</p>' : '')+'<div class="row between" style="align-items:flex-start;flex-wrap:nowrap"><div><p class="eyebrow" style="margin:0">'+esc(eyebrow)+'</p><h2 style="margin:2px 0 0">'+esc(title)+'</h2><p class="muted small" style="margin:2px 0 0">'+(ok?'<span class="tag ok">Geschafft</span> ':'')+'ca. '+P.min+' Min. · '+P.items.length+' Übungen</p></div>'+placeChip(p)+'</div>';
   if(pausedOn(dayKey())){ h += '<p class="small muted" style="margin:10px 0 0">Streak-Pause bis '+esc(fmt(pauseEnd(dayKey())))+'. Heute ist alles freiwillig.</p>'; }
   else if(!todayOk && !wkend && st>0){ var sh = streakInfo().shields; h += '<p class="small warnline">'+(sh ? 'Heute noch offen. Ohne Routine kostet es einen Streak-Schutz.' : 'Heute noch offen. Ohne Routine ist die Streak morgen weg.')+'</p>'; }
-  h += '<button class="primary big-btn" data-act="start" data-p="'+p+'" style="margin-top:12px">'+(ok?'Nochmal starten':'Starten')+'</button>';
+  if(p==="A"){ var kOk = isDone(dayKey(),"K"); h += '<div class="two mk" style="margin-top:12px"><button class="primary big-btn stk" data-act="start" data-p="A">'+(ok?'Nochmal starten':'Starten')+'<span class="small">ca. '+P.min+' Min.</span></button><button class="big-btn stk" data-act="start" data-p="K">Kurzversion<span class="small">'+(kOk?'geschafft':'Wenig Zeit? ca. '+PROGS.K.min+' Min.')+'</span></button></div>'+(!wkend ? habitLine() : ''); }
+  else h += '<button class="primary big-btn" data-act="start" data-p="'+p+'" style="margin-top:12px">'+(ok?'Nochmal starten':'Starten')+'</button>';
   h += '<details class="peek"'+op("peek"+p)+' style="margin:8px 0 0"><summary>Übungen ansehen</summary>'+itemList(P,p)+'</details>';
   return h + '</div>';
 }

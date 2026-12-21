@@ -243,3 +243,27 @@ function delPause(i){
   else { pauses.splice(i,1); toast("Pause entfernt"); }
   store.set("mob.pause",pauses); keepScroll(render);
 }
+
+/* ---------- 5.4: Gewohnheit Morgen (66 Tage nach Lally u. a. 2010) und Wenn-dann-Satz ---------- */
+var HABIT_N = 66;
+var ANCHOR_DEF = "Nach dem Aufstehen: als Erstes die Morgenroutine.";
+var anchor = store.get("mob.anchor",null);
+function anchorTxt(){ return typeof anchor==="string" ? anchor : ANCHOR_DEF; }
+/* Ein Morgen zählt an Werktagen mit Morgenroutine oder Kurzversion, egal zu welcher Uhrzeit */
+function morningDone(k){ var d = done[k]; return !!d && !!(d.A || d.K) && !isWeekend(keyToDate(k)); }
+function habitDays(){ var n = 0; for(var k in done){ if(morningDone(k)) n++; } return n; }
+function weekMornings(){ return weekDays(0).filter(morningDone).length; }
+function habitBar(n){ return '<div class="hbar" role="progressbar" aria-label="Gewohnheit Morgen" aria-valuemin="0" aria-valuemax="'+HABIT_N+'" aria-valuenow="'+Math.min(n,HABIT_N)+'"><b style="width:'+Math.min(100,Math.round(n/HABIT_N*100))+'%"></b></div>'; }
+/* kurze Zeile für die Morgen-Karte auf Heute */
+function habitLine(){
+  var n = habitDays();
+  if(n>=HABIT_N) return '<p class="small muted hline">Gewohnheit gefestigt · '+n+' Morgen insgesamt</p>';
+  return '<div class="hline"><p class="small muted" style="margin:0">Gewohnheit Morgen: '+n+' von '+HABIT_N+' geschafft</p>'+habitBar(n)+'</div>';
+}
+function habitCard(){
+  var n = habitDays(), wm = weekMornings(), h = '<div class="card"><div class="row between"><h3>Gewohnheit Morgen</h3><span class="tag">'+(n>=HABIT_N?'gefestigt':n+' von '+HABIT_N)+'</span></div>';
+  h += n>=HABIT_N ? '<p class="small" style="margin:6px 0 0"><b>'+n+' Morgen insgesamt.</b> Die Morgenroutine ist jetzt Teil deines Tages.</p>' : habitBar(n);
+  h += '<p class="small muted" style="margin:8px 0 0">Diese Woche: '+wm+' von 5 Morgen. Es zählen Werktage mit Morgenroutine oder Kurzversion, auch nachgeholt. Ein ausgelassener Tag setzt nichts zurück. Im Mittel dauert es 66 Tage, bis etwas von allein läuft.</p>';
+  return h + '</div>';
+}
+BADGES.push({id:"h66", n:"Gewohnheit gefestigt", d:"66 Morgen mit Morgenroutine oder Kurzversion", ok:function(){ return habitDays()>=HABIT_N; }});
