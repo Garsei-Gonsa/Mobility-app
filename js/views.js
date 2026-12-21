@@ -73,6 +73,7 @@ function todayView(){
   else if(pick.p){ html += bigCard(pick.p, pick.eye, pick.title); }
   else { html += infoHero(pick); }
   html += trainNote();
+  html += dayPlanCard(pick, ph);
   if(wodLow){ html += wodCard(); }
   html += testDueCard();
   html += checkCard();

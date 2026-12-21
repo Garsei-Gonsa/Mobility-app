@@ -23,7 +23,7 @@ var SKCHECK = 28; /* Check spätestens alle 4 Wochen */
    Einheit: Liste von Bausteinen {ex, sets, r (Wdh./Versuche) oder s (Sek.), side (pro Seite), rest (Sek. Pause vor Satz 2 ff.),
    q (Frage zum Zählen), crit (zählt für „bereit für den Check“), lab (Zusatz im Namen), bonus (nur wenn Zeit übrig)}. */
 var SKILLS = {
-  hsw:{n:"Handstand Walk", s:"Handstand Walk", s2:"HS Walk", grp:"push", prep:["wrist","wristpu"], q:"handstand walk progression",
+  hsw:{n:"Handstand Walk", s:"HSW", s2:"HSW", grp:"push", prep:["wrist","wristpu"], q:"handstand walk progression",
     mob:{reg:"wrist", t:"Handgelenke"},
     st:[
       {n:"Wand und Ausstieg", c:"30 Sek. Brust zur Wand mit gerader Linie, dazu die Radwende auf beide Seiten.", sess:[
