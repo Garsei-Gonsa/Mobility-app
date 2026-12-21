@@ -7,6 +7,26 @@ Hinweis zu den Daten: Für die Versionen ab 12. Dezember 2026 stammen die Daten 
 
 ---
 
+## 5.4.1 – Dein Tag auf einen Blick (21. Dez. 2026)
+
+**In der App**
+- Unter der Empfehlung auf Heute steht jetzt „Dein Tag“: alles, was heute ansteht, mit Haken für Geschafftes und einer Markierung für das, was gerade dran ist. Antippen startet oder führt hin.
+- An Trainingstagen gehören Skill, Zusatz, Warm-up, die Stunde und der Cool-down dazu, sonst Morgenroutine bzw. Ruhetag-Einheit und eine fällige Programm-Einheit.
+- Handstand Walk heißt in Reitern und Zeilen kurz HSW.
+
+**Was geändert wurde und warum**
+- **Anlass:** Auf dem Handy zeigte Heute nur die aktuelle Empfehlung, der Rest des Tages war nicht zu sehen. Wunsch des Nutzers: oben das Aktuelle bzw. Nächste, darunter alles andere für den Tag.
+- **Karte „Dein Tag“** (`dayPlanCard`, Daten aus `dayPlan`): immer offen und kompakt (Entscheidung des Nutzers). Werktags die Morgenroutine (Morgenroutine oder Kurzversion zählt), am Wochenende die Ruhetag-Einheit; eine Programm-Einheit, wenn sie fällig ist oder heute gemacht wurde; an Trainingstagen Skill-Einheit, Zusatzblock (freiwillig), Warm-up, Stunde (nur Info, gilt nach Ende der Stunde oder nach dem Cool-down als vorbei) und Cool-down. Kraft in der Dehnung bleibt unter „Mehr“ (Entscheidung des Nutzers).
+- **Status:** ✓ geschafft, gefüllter Kreis mit „jetzt“ für das, was oben empfohlen wird (`dayNow`: vor der Stunde Skill, danach Warm-up; nach der Stunde Cool-down; sonst Morgenroutine, Ruhetag oder Programm), leerer Kreis offen. Zeilen mindestens 52 px hoch, Status zusätzlich als Text für Screenreader.
+- **Nur ab zwei Punkten:** An Tagen mit nur einem Punkt (Werktag ohne Training, Wochenende ohne Programm) erscheint die Karte nicht, weil die Empfehlung oben schon alles zeigt (Annahme).
+- **„Mehr“:** Morgenroutine (werktags) und Ruhetag-Einheit (am Wochenende) stehen dort nicht mehr, weil sie im Tagesplan stehen.
+- **Fehler vermieden:** Die Programm-Zeile baut die Einheit selbst (`PROGS.P`), weil die Empfehlung sie nicht immer vorher baut. Ist die Einheit heute schon gemacht, führt die Zeile zum Programm statt eine zweite Einheit zu starten.
+- **HSW:** Kurzname `s` und `s2` von Handstand Walk auf „HSW“ (Wunsch des Nutzers), damit der Reiter einzeilig bleibt. Der volle Name bleibt in Überschriften.
+
+**Tests:** Rauchtest zu fünf Zeitpunkten (Montag 7, 16:30 und 19 Uhr, Dienstag 13 Uhr, Samstag 10 Uhr) und mit laufendem Programm (Start aus der Zeile), Klicktest: 1513 Bedienelemente, `errors: []`. PWA-Test: ALLE TESTS OK. Nicht auf dem Pixel getestet.
+
+---
+
 ## 5.4 – Dranbleiben und Zusatzblöcke (21. Dez. 2026)
 
 **In der App**

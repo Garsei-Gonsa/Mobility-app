@@ -281,14 +281,52 @@ function infoHero(pick){
 function moreList(pick){
   var key = dayKey(), rows = [];
   function row(act, p, title, meta){ return '<button class="mrowbtn" data-act="'+act+'" '+(act==="start"?'data-p="'+p+'"':'data-v="'+p+'"')+'><span><b>'+esc(title)+'</b><span class="small muted">'+meta+'</span></span><span class="chev" aria-hidden="true">›</span></button>'; }
-  if(pick.p!=="A") rows.push(row("start","A","Morgenroutine","ca. "+PROGS.A.min+" Min."+(isDone(key,"A")?" · geschafft":"")));
+  var we0 = isWeekend(new Date()); /* ab 5.4.1: was im Tagesplan steht, fehlt hier */
+  if(pick.p!=="A" && we0) rows.push(row("start","A","Morgenroutine","ca. "+PROGS.A.min+" Min."+(isDone(key,"A")?" · geschafft":"")));
   if(pick.p!=="K" && pick.p!=="A") rows.push(row("start","K","Kurzversion","ca. "+PROGS.K.min+" Min."+(isDone(key,"K")?" · geschafft":"")));
-  if(pick.p!=="R") rows.push(row("start","R","Ruhetag-Einheit","ca. "+PROGS.R.min+" Min."+(isDone(key,"R")?" · geschafft":"")));
+  if(pick.p!=="R" && !we0) rows.push(row("start","R","Ruhetag-Einheit","ca. "+PROGS.R.min+" Min."+(isDone(key,"R")?" · geschafft":"")));
   if(!isTrainDay() && !trainOffToday()) rows.push(row("trainextra","1","Heute zusätzlich Training","Skill-Einheit und Warm-up vor der Stunde"));
   if(pick.kind!=="wod") rows.push(row("gotab","wod","Zum WOD","Warm-up"+(isDone(key,"W")?" (geschafft)":"")+" und Cool-down"+(isDone(key,"C")?" (geschafft)":"")));
   rows.push(row("start","S","Kraft in der Dehnung","RDL in der Box, ca. "+PROGS.S.min+" Min. · "+strengthWeek()+" von "+SGOAL+" diese Woche"));
   if(pick.p!=="P") rows.push(row("goplan","prog", prog && PLAN[prog.id] ? PLAN[prog.id].n : "6-Wochen-Programme", prog && PLAN[prog.id] ? "Einheit "+Math.min(PSESS,prog.sessions.length+1)+" von "+PSESS+(progDoneToday()?" · heute geschafft":"") : "20 Programme für einzelne Bereiche"));
   return '<details class="ex more"'+op("more")+'><summary><span><h3>Mehr</h3><span class="muted small">'+rows.length+' weitere Routinen und Programme</span></span></summary><div class="body mlist">'+rows.join('')+'</div></details>';
+}
+/* ---------- 5.4.1: Tagesplan „Dein Tag“ unter der Empfehlung ---------- */
+/* Zeilen: k = Kürzel, t = Titel, m = Hinweis, ok = geschafft, opt = freiwillig, a/v = Aktion (ohne a: nur Info) */
+function dayPlan(){
+  var key = dayKey(), we = isWeekend(new Date()), rows = [];
+  if(we){ rows.push({k:"R", t:"Ruhetag-Einheit", m:isDone(key,"R")?"geschafft":"freiwillig, ca. "+PROGS.R.min+" Min.", ok:isDone(key,"R"), a:"start", v:"R"}); }
+  else { var mA = isDone(key,"A"), mK = isDone(key,"K"); rows.push({k:"A", t:"Morgenroutine", m:mA?"geschafft":mK?"Kurzversion geschafft":new Date().getHours()<MORNING_END?"ca. "+PROGS.A.min+" Min., Kurzversion "+PROGS.K.min+" Min.":"noch offen, nachholen", ok:mA||mK, a:"start", v:"A"}); }
+  if(prog && PLAN[prog.id] && (progDue() || progDoneToday())){ var pd = progDoneToday(); if(!pd){ PROGS.P = progSession(); } rows.push({k:"P", t:PLAN[prog.id].n, m:pd?"geschafft":"Programm, Einheit "+(prog.sessions.length+1)+" von "+PSESS, ok:pd, a:pd?"goplan":"start", v:pd?"prog":"P"}); }
+  if(isTrainDay()){
+    var ts = todaySkill(), xt = xToday(), ex = train.ovr[key]==="extra", now = new Date(), m = now.getHours()*60+now.getMinutes();
+    var st = skStage(ts.id), sOk = skDoneToday(ts.id);
+    rows.push({k:"X", t:SKILLS[ts.id].s+"-Einheit", m:sOk?"geschafft":st==null?"Startstufe wählen":st>=6?"Leiter geschafft":"vor der Stunde, Stufe "+(st+1), ok:sOk, a:"goskill", v:ts.id});
+    rows.push({k:"Z", t:"Zusatz "+xt.b, m:xDoneToday()?"geschafft":"freiwillig, nach dem Skill", ok:xDoneToday(), opt:true, a:"xgo", v:xt.b});
+    rows.push({k:"W", t:"Warm-up zum WOD", m:isDone(key,"W")?"geschafft":"vor der Stunde, "+wodMinOf("w")+" Min.", ok:isDone(key,"W"), a:"gowod", v:"w"});
+    rows.push({k:"T", t:"Training", m:ex?"heute zusätzlich":timeTxt(), ok:isDone(key,"C") || (!ex && m >= trainMin()+TRAIN_LEN)});
+    rows.push({k:"C", t:"Cool-down", m:isDone(key,"C")?"geschafft":"nach der Stunde, "+wodMinOf("c")+" Min.", ok:isDone(key,"C"), a:"gowod", v:"c"});
+  }
+  return rows;
+}
+/* Welche Zeile ist gerade dran: das, was oben empfohlen wird */
+function dayNow(pick, ph){
+  if(ph==="pre") return skDoneToday() ? "W" : "X";
+  if(ph==="post" || pick.kind==="cool") return "C";
+  return pick.p==="A" || pick.p==="R" || pick.p==="P" ? pick.p : "";
+}
+function dayPlanCard(pick, ph){
+  var rows = dayPlan(); if(rows.length<2) return "";
+  var cur = dayNow(pick, ph);
+  var h = '<div class="card dplan"><div class="row between"><h3>Dein Tag</h3><span class="muted small">'+esc(DAYS[new Date().getDay()].slice(0,2))+' '+esc(fmt(dayKey()))+'</span></div>';
+  rows.forEach(function(r){
+    var isNow = !r.ok && r.k===cur, ic = r.ok ? '<span class="dpi ok" aria-hidden="true">✓</span>' : isNow ? '<span class="dpi now" aria-hidden="true"></span>' : '<span class="dpi" aria-hidden="true"></span>';
+    var sr = r.ok ? 'geschafft' : isNow ? 'jetzt dran' : r.opt ? 'freiwillig' : 'offen';
+    var inner = ic+'<span class="mt"><b>'+esc(r.t)+'</b>'+(isNow?' <span class="tag">jetzt</span>':'')+'<br><span class="small muted">'+esc(r.m)+'</span></span>';
+    if(r.a){ var attr = r.a==="start" ? 'data-p="'+r.v+'"' : 'data-v="'+r.v+'"'; h += '<button class="dprow'+(r.ok?' done':'')+'" data-act="'+r.a+'" '+attr+' aria-label="'+esc(r.t+', '+sr)+'">'+inner+'<span class="chev" aria-hidden="true">›</span></button>'; }
+    else { h += '<div class="dprow info'+(r.ok?' done':'')+'">'+inner+'</div>'; }
+  });
+  return h + '</div>';
 }
 function bigCard(p,eyebrow,title){
   var P = PROGS[p], ok = isDone(dayKey(),p), st = streakNow(), todayOk = anyDone(dayKey()), wkend = isWeekend(new Date());
