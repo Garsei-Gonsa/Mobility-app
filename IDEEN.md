@@ -1,12 +1,32 @@
 # Ideen für ein späteres inhaltliches Update
 
-Größere inhaltliche Vorschläge, noch **nicht beschlossen** und ohne Versionsnummer. Kleine Ungereimtheiten der App gehören in `SAMMELLISTE.md` (5.4.2), nicht hierher. Vor dem Bauen: Rückfragen, Plan, Okay.
+Größere inhaltliche Vorschläge, ohne Versionsnummer. Abgestimmt ist nur der Plan für Runde 1 (siehe unten), alles andere ist **nicht beschlossen**. Kleine Ungereimtheiten der App gehören in `SAMMELLISTE.md` (5.4.2), nicht hierher. Vor dem Bauen: Rückfragen, Plan, Okay.
 
 **Stand der Prüfung (23. Dez. 2026):** Everett, Rippetoe und Kalym sind ganz gelesen (Kalym: Text ganz, von den Bildern nur drei der Trainingspläne), die meisten Studien jetzt im Volltext. Nicht frei zugänglich und deshalb nur als Abstract oder Zusammenfassung bekannt: Grgic 2018 (Idee 2), Lauersen 2014 (5), Sprunggelenk-Übersicht (7), Oranchuk (10), Thorborg 2016 (3), Schulter-Studie 2024 (4), Moesgaard 2022 (DUP), Oranchuk 2019 (17), West 2010 und Rønnestad 2011 (Hormone), EMG-Studie zum Hochdrücken (20). Diese Stellen sind mit „(nur Abstract)“ markiert.
 
 **Quellen je Idee:** Unter jedem Vorschlag steht eine Zeile „Grundlage“ mit Buchstellen, Studien und einer Einschätzung der Belege. Wird über die Umsetzung einer Idee gesprochen, diese Grundlage immer zuerst nennen, auch wenn sie dünn ist. Die Einschätzung ist eine eigene: **mittel** = Studien passen in etwa zur Frage, haben aber Schwächen, **schwach** = vor allem Erfahrung aus Büchern. Seitenzahlen: bei „Overcoming Gravity“ und Everett die gedruckten, bei Rippetoe und Kalym die der PDF-Datei. Studien mit PMC-Nummer sind im Text verlinkt.
 
 **Was die Volltexte geändert haben:** Idee 2, 5, 6 und 12 sind schwächer begründet als zuerst geschrieben, Idee 11 ist stärker. Die Suche zu 3, 4, 14 und 15 wurde am 23. Dez. 2026 nachgeholt: Idee 4 braucht eine Schmerzgrenze, Idee 14 mehr Schulter-Außenrotation, für 15 gibt es keine Studie zum Nutzen.
+
+## Besprochen am 23. Dez. 2026: Plan für Runde 1
+Mit dem Nutzer abgestimmt, gebaut wird erst **nach 5.4.2** und nach einem letzten Okay. Grundlagen und Studien stehen bei der jeweiligen Idee.
+
+**Zeitgrenzen:** Skill-Einheiten bis 30 Min., Mobility-Routinen höchstens 15 Min.
+
+| Idee | Was gebaut wird |
+|---|---|
+| 11 + 12 | RDL: Startgewicht trägt der Nutzer ein, die App speichert und zeigt es und schlägt nach 4 × 8 sauberen Wiederholungen +2,5 kg vor. Ein Aufwärmsatz mit etwa 80 %. Pause 2 Min. statt 60 Sek. Neues Feld auch in `backupObj` und `mergeBackup`. |
+| 17 | Klimmzug-Negative in der Seil-Leiter: Stufe 4 zusätzlich 2 × 3, Stufe 5 3 × 3 statt der L-Sit-Klimmzüge (damit der Zug-Umfang nicht zu groß wird). |
+| 16 | L-Sit 3 × 10 Sek. zusätzlich in Seil-Stufe 3, in fünf Stufen vom angezogenen Knie bis zu gestreckten Beinen. |
+| 3 | Beine heben im Langsitz, 5 × 10 Sek., im Cool-down in der Box nach dem Dehnen der hinteren Kette. Ersetzt Zeit im Cool-down, verlängert ihn nicht. Nicht am Wochenende, das wäre zu unregelmäßig. |
+| 2 | 2 Min. Pause bei strikten Chest-to-Bar, L-Sit-Klimmzügen und Negativen (Bar Muscle-Up Stufe 1, Seil-Stufen 4 bis 6). |
+| 18 | Knie heben ohne Schwung, 2 × 5, zusätzlich in Toes-to-Bar Stufe 1 und 2. |
+
+- OHS/Snatch Stufe 6 bleibt unverändert (etwa 23 Min.).
+- **Vor dem Bauen noch zu tun:** Technik und fünf Stufen für Beine heben und L-Sit recherchieren, Figuren zeichnen.
+- **Runde 2, noch offen:** 1 (Handstand kurz und öfter), 4 (Schmerz-Knopf), 5 (Rudern). Kleine Texte: 13, 21.
+- **Entfällt nach Rückfrage:** 10 (Hook Grip), 14 (Front Rack), 15 (Handpflege).
+- **Vorerst zurückgestellt:** 6, 7, 8, 9, 19, 20.
 
 ## Aus der Auswertung von „Overcoming Gravity“ (Steven Low, 2. Auflage, 23. Dez. 2026)
 Gelesen: Kapitel 1–11 ganz, dazu Teile zu Planung, Cross-Training, Übertraining, Verletzungen, Prehab, Handstand, L-Sit, Kipping, Muscle-Up und Pistol. Nicht gelesen: Beispielprogramme (Kap. 17–20) und die meisten Elite-Übungen.
