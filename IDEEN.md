@@ -177,11 +177,14 @@ Die Aufteilung in 6 Stufen, die Kriterien, Sätze und Prozentwerte sind ein **ei
 - **Drücken im Nacken**, obwohl Everett damit beginnt und auch die Übersicht von 2019 es für Einsteiger als leichter zu lernen beschreibt. Rippetoe (S. 314) hält die Schulterposition für ungünstig, und dieselbe Übersicht rät bei eingeschränkter Schulter-Beweglichkeit davon ab. In einer Messung an 8 Bodybuildern ([PMC9354811](https://pmc.ncbi.nlm.nih.gov/articles/PMC9354811/)) arbeitete die mittlere und hintere Schulter mehr, zur Sicherheit sagt das nichts.
 - **Wackelnde Lasten** (Kettlebell am Band, schwingende Scheiben): Keine Studie zeigt mehr Stabilität über Kopf. Beim Drücken arbeitete die vordere Schulter mit der Kettlebell sogar etwas weniger als mit der Kurzhantel ([PMC6033506](https://pmc.ncbi.nlm.nih.gov/articles/PMC6033506/)).
 
-**Vor dem Bauen zu klären:**
-1. Welchen Jerk nutzt der Nutzer heute bei schweren Gewichten: Split oder Power/Push Jerk?
-2. Bestwerte für Push Press und Jerk eingeben? Wie bei OHS/Snatch nur auf dem Gerät. Sie gehören dann auch in die Sicherung.
-3. Belastungsgruppe: Empfehlung Gruppe „Drücken über Kopf“ wie der Handstand Walk, dann laufen beide nie gleichzeitig. In der Gruppe „Langhantel über Kopf“ wären sie gemeinsam möglich, das wäre viel Schulter in einer Woche.
-4. Neue Strichfiguren und Übungen: Push Press, Tall Jerk, Power Jerk, Split-Position, Jerk Balance, Split Jerk, Halten über Kopf.
+**Besprochen am 23. Dez. 2026:**
+- Der Nutzer macht bei schweren Gewichten Split Jerk und Power/Push Jerk, je nach Laune. Beide bleiben deshalb in der Leiter.
+- Bestwerte für Push Press und Jerk gibt der Nutzer selbst ein. Sie bleiben wie bei OHS/Snatch nur auf dem Gerät und kommen in die Sicherung.
+- Belastungsgruppe „Drücken über Kopf“ wie der Handstand Walk. Beide laufen also nie gleichzeitig als Paar.
+
+**Noch offen:**
+1. Stufe 5 und 6: Vorschlag, die Art (Split oder Power/Push Jerk) vor jeder Einheit frei zu wählen, mit eigenem Bestwert je Art, weil sich die Bestwerte unterscheiden (siehe Soriano 2024). Alternative: Split fest vorgeben. Der Split aus Stufe 4 wird in beiden Fällen geübt.
+2. Neue Strichfiguren und Übungen: Push Press, Tall Jerk, Power Jerk, Split-Position, Jerk Balance, Split Jerk, Halten über Kopf.
 
 ### Geprüft und nicht empfohlen (Everett)
 - **Morgens nicht statisch dehnen:** Das Buch rät davon ab, weil es dann weniger wirke. Nach seinen eigenen Worten zählt aber vor allem, über lange Zeit dranzubleiben. Die feste Morgenroutine ist dafür wichtiger. Eigene Studien zur Tageszeit nicht gesucht. Er empfiehlt morgens sanfte, dynamische Bewegung, die Gelenkkreise der App decken das ab.
