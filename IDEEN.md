@@ -2,7 +2,7 @@
 
 Größere inhaltliche Vorschläge, noch **nicht beschlossen** und ohne Versionsnummer. Kleine Ungereimtheiten der App gehören in `SAMMELLISTE.md` (5.4.2), nicht hierher. Vor dem Bauen: Rückfragen, Plan, Okay.
 
-**Stand der Prüfung (23. Dez. 2026):** Everett und Rippetoe sind ganz gelesen, die meisten Studien jetzt im Volltext. Nicht frei zugänglich und deshalb nur als Abstract oder Zusammenfassung bekannt: Grgic 2018 (Idee 2), Lauersen 2014 (5), Sprunggelenk-Übersicht (7), Oranchuk (10), Thorborg 2016 und Ferri-Caruana 2020 (3), Schulter-Studie 2024 (4), Moesgaard 2022 (DUP). Diese Stellen sind mit „(nur Abstract)“ markiert.
+**Stand der Prüfung (23. Dez. 2026):** Everett und Rippetoe sind ganz gelesen, die meisten Studien jetzt im Volltext. Nicht frei zugänglich und deshalb nur als Abstract oder Zusammenfassung bekannt: Grgic 2018 (Idee 2), Lauersen 2014 (5), Sprunggelenk-Übersicht (7), Oranchuk (10), Thorborg 2016 (3), Schulter-Studie 2024 (4), Moesgaard 2022 (DUP). Diese Stellen sind mit „(nur Abstract)“ markiert.
 
 **Quellen je Idee:** Unter jedem Vorschlag steht eine Zeile „Grundlage“ mit Buchstellen, Studien und einer Einschätzung der Belege. Wird über die Umsetzung einer Idee gesprochen, diese Grundlage immer zuerst nennen, auch wenn sie dünn ist. Die Einschätzung ist eine eigene: **mittel** = Studien passen in etwa zur Frage, haben aber Schwächen, **schwach** = vor allem Erfahrung aus Büchern. Seitenzahlen: bei „Overcoming Gravity“ und Everett die gedruckten, bei Rippetoe die der PDF-Datei. Studien mit PMC-Nummer sind im Text verlinkt.
 
@@ -28,10 +28,10 @@ Gelesen: Kapitel 1–11 ganz, dazu Teile zu Planung, Cross-Training, Übertraini
 - **Idee:** Im Langsitz die gestreckten Beine anheben, etwa 5 × 10 Sek., nach dem Dehnen der hinteren Kette. Geht zuhause ohne Geräte.
 - **Grund:** Kraft in der Endposition für Toes-to-Bar und das freie Bein beim Pistol. Studien nur zu verwandten Fragen:
   - 6 Wochen Hüftbeuger-Training mit Band, 3-mal pro Woche etwa 10 Min., brachten 33 gesunden Erwachsenen rund 17 % mehr Kraft ([Thorborg u. a. 2016](https://pubmed.ncbi.nlm.nih.gov/22763117/), nur Abstract). Nicht im Langsitz und nicht in der Endposition geprüft.
-  - Bei 18 jungen Turnerinnen (etwa 13 Jahre) wuchsen mit aktivem Dehnen Beweglichkeit und Kraft der Hüfte ([Ferri-Caruana u. a. 2020](https://doaj.org/article/50e1f6932fc54f77b95d8cc300440205), nur Abstract).
+  - 18 junge Turnerinnen (etwa 13 Jahre) machten 7 Wochen lang 4-mal pro Woche aktives oder statisches Dehnen. Aktiv hieß: Bein in Rückenlage aus eigener Kraft heben, 5 Sek. hoch, 5 Sek. in der Endposition halten, 5 Sek. ab, je 5-mal. Das kommt der Idee am nächsten. Die Kraft der Hüftbeuger stieg damit deutlich mehr als mit statischem Dehnen, die Beweglichkeit war nur teilweise besser, die Sprünge nicht ([Ferri-Caruana u. a. 2020](https://journals.uni-lj.si/sgj/article/view/11647)). Kleine Gruppe, Kinder, etwa 20 Min. pro Einheit.
   - Keine Studie gefunden, ob das bei Toes-to-Bar oder Pistol hilft.
-- **Grundlage:** Overcoming Gravity S. 55, 111 und 114 (Kompression 3 × 10 Sek., Kraft in der Endposition). Studien: Thorborg 2016 und Ferri-Caruana 2020 (beide nur Abstract). **Belege: schwach (Hüftbeuger werden durch Training stärker, der Übertrag auf die Skills ist offen).**
-- **Zu klären:** Morgenroutine, T2B-Leiter oder beides? Technik und 5 Stufen recherchieren, Figur zeichnen.
+- **Grundlage:** Overcoming Gravity S. 55, 111 und 114 (Kompression 3 × 10 Sek., Kraft in der Endposition). Studien: Ferri-Caruana 2020 (Volltext), Thorborg 2016 (nur Abstract). **Belege: mittel für stärkere Hüftbeuger, kein Beleg für den Übertrag auf die Skills.**
+- **Zu klären:** Dosis: 5 × 10 Sek. halten (Buch) oder langsam heben und je 5 Sek. halten (Studie)? Morgenroutine, T2B-Leiter oder beides? Technik und 5 Stufen recherchieren, Figur zeichnen.
 
 ### 4. Schmerz-Knopf nach der Skill-Einheit
 - **Idee:** Bei Schmerz in Schulter, Ellbogen oder Handgelenk schlägt die App eine leichtere Stufe oder einen anderen Skill vor. Bei anhaltendem Schmerz Hinweis auf Arzt oder Physio.
