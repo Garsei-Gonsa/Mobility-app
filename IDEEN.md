@@ -2,11 +2,11 @@
 
 Größere inhaltliche Vorschläge, noch **nicht beschlossen** und ohne Versionsnummer. Kleine Ungereimtheiten der App gehören in `SAMMELLISTE.md` (5.4.2), nicht hierher. Vor dem Bauen: Rückfragen, Plan, Okay.
 
-**Stand der Prüfung (23. Dez. 2026):** Everett und Rippetoe sind ganz gelesen, die meisten Studien jetzt im Volltext. Nicht frei zugänglich und deshalb nur als Abstract oder Zusammenfassung bekannt: Grgic 2018 (Idee 2), Lauersen 2014 (5), Sprunggelenk-Übersicht (7), Oranchuk (10), Moesgaard 2022 (DUP). Diese Stellen sind mit „(nur Abstract)“ markiert.
+**Stand der Prüfung (23. Dez. 2026):** Everett und Rippetoe sind ganz gelesen, die meisten Studien jetzt im Volltext. Nicht frei zugänglich und deshalb nur als Abstract oder Zusammenfassung bekannt: Grgic 2018 (Idee 2), Lauersen 2014 (5), Sprunggelenk-Übersicht (7), Oranchuk (10), Thorborg 2016 und Ferri-Caruana 2020 (3), Schulter-Studie 2024 (4), Moesgaard 2022 (DUP). Diese Stellen sind mit „(nur Abstract)“ markiert.
 
 **Quellen je Idee:** Unter jedem Vorschlag steht eine Zeile „Grundlage“ mit Buchstellen, Studien und einer Einschätzung der Belege. Wird über die Umsetzung einer Idee gesprochen, diese Grundlage immer zuerst nennen, auch wenn sie dünn ist. Die Einschätzung ist eine eigene: **mittel** = Studien passen in etwa zur Frage, haben aber Schwächen, **schwach** = vor allem Erfahrung aus Büchern. Seitenzahlen: bei „Overcoming Gravity“ und Everett die gedruckten, bei Rippetoe die der PDF-Datei. Studien mit PMC-Nummer sind im Text verlinkt.
 
-**Was die Volltexte geändert haben:** Idee 2, 5, 6 und 12 sind schwächer begründet als zuerst geschrieben, Idee 11 ist stärker.
+**Was die Volltexte geändert haben:** Idee 2, 5, 6 und 12 sind schwächer begründet als zuerst geschrieben, Idee 11 ist stärker. Die Suche zu 3, 4, 14 und 15 wurde am 23. Dez. 2026 nachgeholt: Idee 4 braucht eine Schmerzgrenze, Idee 14 mehr Schulter-Außenrotation, für 15 gibt es keine Studie zum Nutzen.
 
 ## Aus der Auswertung von „Overcoming Gravity“ (Steven Low, 2. Auflage, 23. Dez. 2026)
 Gelesen: Kapitel 1–11 ganz, dazu Teile zu Planung, Cross-Training, Übertraining, Verletzungen, Prehab, Handstand, L-Sit, Kipping, Muscle-Up und Pistol. Nicht gelesen: Beispielprogramme (Kap. 17–20) und die meisten Elite-Übungen.
@@ -26,14 +26,22 @@ Gelesen: Kapitel 1–11 ganz, dazu Teile zu Planung, Cross-Training, Übertraini
 
 ### 3. Aktive Kompression
 - **Idee:** Im Langsitz die gestreckten Beine anheben, etwa 5 × 10 Sek., nach dem Dehnen der hinteren Kette. Geht zuhause ohne Geräte.
-- **Grund:** Kraft in der Endposition für Toes-to-Bar und das freie Bein beim Pistol. Studienlage dünn, vor allem Turnpraxis.
-- **Grundlage:** Overcoming Gravity S. 55, 111 und 114 (Kompression 3 × 10 Sek., Kraft in der Endposition). Studien: nicht gezielt gesucht. **Belege: schwach (nur Buch).**
+- **Grund:** Kraft in der Endposition für Toes-to-Bar und das freie Bein beim Pistol. Studien nur zu verwandten Fragen:
+  - 6 Wochen Hüftbeuger-Training mit Band, 3-mal pro Woche etwa 10 Min., brachten 33 gesunden Erwachsenen rund 17 % mehr Kraft ([Thorborg u. a. 2016](https://pubmed.ncbi.nlm.nih.gov/22763117/), nur Abstract). Nicht im Langsitz und nicht in der Endposition geprüft.
+  - Bei 18 jungen Turnerinnen (etwa 13 Jahre) wuchsen mit aktivem Dehnen Beweglichkeit und Kraft der Hüfte ([Ferri-Caruana u. a. 2020](https://doaj.org/article/50e1f6932fc54f77b95d8cc300440205), nur Abstract).
+  - Keine Studie gefunden, ob das bei Toes-to-Bar oder Pistol hilft.
+- **Grundlage:** Overcoming Gravity S. 55, 111 und 114 (Kompression 3 × 10 Sek., Kraft in der Endposition). Studien: Thorborg 2016 und Ferri-Caruana 2020 (beide nur Abstract). **Belege: schwach (Hüftbeuger werden durch Training stärker, der Übertrag auf die Skills ist offen).**
 - **Zu klären:** Morgenroutine, T2B-Leiter oder beides? Technik und 5 Stufen recherchieren, Figur zeichnen.
 
 ### 4. Schmerz-Knopf nach der Skill-Einheit
 - **Idee:** Bei Schmerz in Schulter, Ellbogen oder Handgelenk schlägt die App eine leichtere Stufe oder einen anderen Skill vor. Bei anhaltendem Schmerz Hinweis auf Arzt oder Physio.
-- **Grund:** Das Buch rät, reizende Übungen früh zu tauschen, statt ganz zu pausieren.
-- **Grundlage:** Overcoming Gravity S. 197, 200, 206–207 und 268 (reizende Übung weglassen, sonst leichtere Stufe). Studien: nicht gezielt gesucht. **Belege: schwach (nur Buch).**
+- **Grund:** Das Buch rät, reizende Übungen früh zu tauschen, statt ganz zu pausieren. Die Studien sprechen für eine Grenze statt für „jeder Schmerz = Tausch“:
+  - Übungen mit erlaubtem Schmerz waren bei chronischen Beschwerden kurzfristig leicht besser als schmerzfreie, später gleich gut (7 Studien, 385 Personen, 3 davon zur Schulter, [Smith u. a. 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5739826/)).
+  - Bei chronischem Schulterschmerz war Üben in den Schmerz nicht nötig, um besser zu werden (43 Personen, [2024](https://pubmed.ncbi.nlm.nih.gov/39635498/), nur Abstract).
+  - Übliche Grenze bei Sehnenschmerz: höchstens 5 von 10 während und direkt nach der Belastung, am nächsten Morgen wieder wie vorher. Quelle ist eine kleine Machbarkeitsstudie am Knie (15 Personen), kein Wirksamkeitsnachweis ([2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC7905015/)).
+  - Alle Studien betreffen Menschen in Behandlung, nicht frischen Schmerz im Training. Ob ein App-Hinweis Verletzungen verhindert, ist nicht untersucht.
+- **Folge für die Idee:** Der Knopf fragt nach der Stärke und danach, ob der Schmerz am nächsten Morgen noch da ist. Leicht und am Morgen weg: weiter. Stärker oder anhaltend: leichtere Stufe oder anderer Skill.
+- **Grundlage:** Overcoming Gravity S. 197, 200, 206–207 und 268 (reizende Übung weglassen, sonst leichtere Stufe). Studien: Smith 2017 und die Knie-Studie 2021 (Volltext), Schulter-Studie 2024 (nur Abstract). **Belege: mittel dafür, dass leichter Schmerz kein Stoppzeichen sein muss, schwach für den Knopf selbst.**
 - **Zu klären:** Wie lange gilt der Tausch? Speicherformat und Sicherung (neues Feld).
 
 ### 5. Rudern in Zusatzblock B
@@ -88,15 +96,15 @@ Ganz gelesen, auch Clean, Jerk, Fehlerkorrektur, Beispielprogramme, Zusatzübung
 - **Zu klären:** Nutzt du ihn schon? Dann reicht der Hinweis oder die Idee entfällt.
 
 ### 14. Front Rack: Beweglichkeit für Clean, Front Squat und Thruster
-- **Idee:** Eigener kleiner Block im Warm-up, wenn das WOD Clean, Front Squat oder Thruster enthält: Handgelenk beugen und strecken, Trizeps und Latissimus mit gebeugtem Arm dehnen, dann 5 langsame Front Squats mit leerer Stange, unten 2–3 Sek. halten, Ellbogen hoch.
-- **Grund:** Beide Kraftbücher sind sich einig: Die Stange liegt auf den Schultern, nicht in den Händen, die Ellbogenhöhe entscheidet, wenige Finger unter der Stange reichen. Scheitert das, nennen sie Handgelenk, Trizeps und Schulter als Grund. Die App hat Übungen für Handgelenk und Latissimus, aber keine für den Trizeps und keinen Front-Rack-Bezug. Studien dazu habe ich nicht gesucht.
-- **Grundlage:** Everett S. 129–130 und 145–146, Rippetoe Kap. 6, PDF-S. 255–257. Studien: nicht gesucht. **Belege: schwach (nur Bücher).**
+- **Idee:** Eigener kleiner Block im Warm-up, wenn das WOD Clean, Front Squat oder Thruster enthält: Handgelenk beugen und strecken, Schulter-Außenrotation, Trizeps und Latissimus mit gebeugtem Arm dehnen, dann 5 langsame Front Squats mit leerer Stange, unten 2–3 Sek. halten, Ellbogen hoch.
+- **Grund:** Beide Kraftbücher sind sich einig: Die Stange liegt auf den Schultern, nicht in den Händen, die Ellbogenhöhe entscheidet, wenige Finger unter der Stange reichen. Scheitert das, nennen sie Handgelenk, Trizeps und Schulter als Grund. Die App hat Übungen für Handgelenk und Latissimus, aber keine für den Trizeps und keinen Front-Rack-Bezug. In einer Studie mit 20 CrossFit-Athleten hatten die mit sauberem Clean-Catch vor allem mehr Außenrotation der Schulter, Pronation des Unterarms und Streckung im Handgelenk ([2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9564783/)). Der Trizeps gehörte nicht zu den drei wichtigsten Werten. Schwächen: Nur 8 von 20 waren sauber, sie trainierten auch schon länger und mehr, und die Gradzahlen im Text widersprechen sich, also nicht als Zielwerte übernehmen. Ob Dehnen den Clean verbessert, lässt die Studie ausdrücklich offen.
+- **Grundlage:** Everett S. 129–130 und 145–146, Rippetoe Kap. 6, PDF-S. 255–257. Studien: PMC9564783 (Volltext). **Belege: schwach (Zusammenhang gezeigt, Wirkung nicht).**
 - **Zu klären:** Hast du damit überhaupt ein Problem? Wenn nicht, entfällt die Idee. Sonst auch im Selbsttest aufnehmen?
 
 ### 15. Hinweis zur Handpflege
 - **Idee:** Ein Satz bei Toes-to-Bar, Bar Muscle-Up und Rope Climb: Hornhaut flach halten, Hände pflegen, bei Rissen die Stange meiden.
-- **Grund:** Everett widmet dem einen eigenen Abschnitt, ein Riss kostet Trainingstage. Erfahrungswissen, keine Studie.
-- **Grundlage:** Everett S. 278–279. Studien: nicht gesucht. **Belege: schwach (nur Buch).**
+- **Grund:** Everett widmet dem einen eigenen Abschnitt, ein Riss kostet Trainingstage. Erfahrungswissen. Eine Studie, die Pflege oder Feilen prüft, habe ich nicht gefunden. Bekannt ist nur aus einer Umfrage unter 145 Ruderern: Etwa 69 % haben meistens Hornhaut und finden sie nicht schmerzhaft, Blasen kommen vor allem zu Saisonbeginn oder bei ungewohnter Belastung ([2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8779584/)). Das spricht eher für langsames Steigern der Stangenarbeit.
+- **Grundlage:** Everett S. 278–279. Studien: Ruder-Umfrage 2022 (Volltext, kein Beleg für den Nutzen). **Belege: schwach (nur Buch).**
 - **Zu klären:** Nützlich oder für dich selbstverständlich?
 
 ### Für später: Leiter „Jerk und Überkopf-Stabilität“
