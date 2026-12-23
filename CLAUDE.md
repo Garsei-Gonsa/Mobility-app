@@ -128,4 +128,5 @@ Jede Datei beginnt mit einem Kopfkommentar, der sagt, was drinsteht. Die alten A
 - `sw.js`, `manifest.webmanifest`, `icons/`, `fonts/`, `vendor/`, `.nojekyll` – PWA (siehe Abschnitt 5)
 - `klicktest.py` – automatischer Klicktest, `pwatest.py` – PWA-Test (beide Python-Playwright), `vergleichstest.js` – Vergleich zweier Fassungen (Node-Playwright)
 - `SAMMELLISTE.md` – gesammelte Beobachtungen des Nutzers für die nächste Version
+- `IDEEN.md` – größere inhaltliche Vorschläge für ein späteres Update (nicht 5.4.2), noch nicht beschlossen
 - `CHANGELOG.md` – ausführlicher Changelog mit allen Entscheidungen und Begründungen (bei „warum ist das so?“ dort nachsehen)
