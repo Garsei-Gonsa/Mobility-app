@@ -2,8 +2,12 @@
 
 Größere inhaltliche Vorschläge, noch **nicht beschlossen** und ohne Versionsnummer. Kleine Ungereimtheiten der App gehören in `SAMMELLISTE.md` (5.4.2), nicht hierher. Vor dem Bauen: Rückfragen, Plan, Okay.
 
+**Stand der Prüfung (23. Dez. 2026):** Everett und Rippetoe sind ganz gelesen, die meisten Studien jetzt im Volltext. Nicht frei zugänglich und deshalb nur als Abstract oder Zusammenfassung bekannt: Grgic 2018 (Idee 2), Lauersen 2014 (5), Sprunggelenk-Übersicht (7), Oranchuk (10), Moesgaard 2022 (DUP). Diese Stellen sind mit „(nur Abstract)“ markiert.
+
+**Was die Volltexte geändert haben:** Idee 2, 5, 6 und 12 sind schwächer begründet als zuerst geschrieben, Idee 11 ist stärker.
+
 ## Aus der Auswertung von „Overcoming Gravity“ (Steven Low, 2. Auflage, 23. Dez. 2026)
-Gelesen: Kapitel 1–11 ganz, dazu Teile zu Planung, Cross-Training, Übertraining, Verletzungen, Prehab, Handstand, L-Sit, Kipping, Muscle-Up und Pistol. Nicht gelesen: Beispielprogramme (Kap. 17–20) und die meisten Elite-Übungen. Von den Studien liegen nur Abstracts und Suchzusammenfassungen vor, vor dem Bauen die Volltexte prüfen.
+Gelesen: Kapitel 1–11 ganz, dazu Teile zu Planung, Cross-Training, Übertraining, Verletzungen, Prehab, Handstand, L-Sit, Kipping, Muscle-Up und Pistol. Nicht gelesen: Beispielprogramme (Kap. 17–20) und die meisten Elite-Übungen.
 
 ### 1. Handstand öfter, dafür kurz
 - **Idee:** 5 Min. leichte Handstand-Übungen als freiwilliger Einstieg, wenn in der Box der andere Skill dran ist.
@@ -12,7 +16,8 @@ Gelesen: Kapitel 1–11 ganz, dazu Teile zu Planung, Cross-Training, Übertraini
 
 ### 2. Längere Pausen bei strikter Kraft
 - **Idee:** Strikte Chest-to-Bar und L-Sit-Klimmzüge mit 2 Min. Pause (heute 60–90 Sek.). Bei Bar Muscle-Up Stufe 1 Klimmzüge und Dips im Wechsel, das spart Zeit.
-- **Grund:** Trainierte brauchen für maximale Kraftzuwächse über 2 Min. Pause ([Grgic u. a. 2018](https://www.pubmed.gov/28933024/)). Gepaarte Sätze bringen gleiche Zuwächse in kürzerer Zeit, sind aber anstrengender ([Metaanalyse 2025](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12011898/)).
+- **Grund:** Beide Kraftbücher raten zu langen Pausen (Everett 2–3 Min. bei Kraft, 1–2 Min. bei Technik). Die Studien sind schwächer: Eine ältere Übersicht fand für Trainierte Vorteile über 2 Min. ([Grgic u. a. 2018](https://www.pubmed.gov/28933024/), nur Abstract). Die neuere Metaanalyse mit 21 Studien zeigt nur eine Tendenz zu längeren Pausen, keinen gesicherten Unterschied ([2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13869586/)).
+- **Sätze im Wechsel:** Gegenspieler im Wechsel sparen Zeit und erlauben eher mehr Wiederholungen, ähnliche Muskeln im Wechsel kosten Wiederholungen. Klimmzüge und Dips passen also. „Gleiche Zuwächse“ stützt sich nur auf 3 von 19 Studien ([Metaanalyse 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12011898/)).
 - **Zu klären:** Wie lang darf die Einheit werden? Der geführte Ablauf kann bisher keine Übungen im Wechsel.
 
 ### 3. Aktive Kompression
@@ -27,70 +32,97 @@ Gelesen: Kapitel 1–11 ganz, dazu Teile zu Planung, Cross-Training, Übertraini
 
 ### 5. Rudern in Zusatzblock B
 - **Idee:** Ring Rows statt Band Pull-Aparts.
-- **Grund:** Waagerechtes Ziehen mit echter Last fehlt in der App. Krafttraining beugt Verletzungen vor, Dehnen allein nicht ([Lauersen u. a. 2014](https://pubmed.ncbi.nlm.nih.gov/24100287/)).
+- **Grund:** Waagerechtes Ziehen mit echter Last fehlt in der App. Das ist ein Argument für ausgewogene Kraft, **nicht** für weniger Schulterverletzungen: Krafttraining senkt Sportverletzungen insgesamt um etwa 30 %, an der Schulter war aber kein Effekt zu sehen ([Metaanalyse 2025, 16 Studien aus Kontaktsportarten](https://pmc.ncbi.nlm.nih.gov/articles/PMC12099121/)). Dehnen allein schützt nicht ([Lauersen u. a. 2014](https://pubmed.ncbi.nlm.nih.gov/24100287/), nur Abstract).
+- **Alternative:** Langhantelrudern vom Boden (beide Kraftbücher).
 - **Zu klären:** Ersetzen oder ergänzen? Tausch wie bei Block A an Tagen mit viel Zug? 5 Stufen, Figur.
 
 ### Für die geplante Ring-Muscle-Up-Leiter
 - Basis laut Buch: 5 Klimmzüge mit der Brust zu den Ringen und 5 tiefe Ring-Dips. Danach False Grip, Übergang mit Fußhilfe, langsames Ablassen.
+- Widerspruch: Rippetoe hält Ring-Dips für gefährlich, ohne Studie dazu. Er will 8–10 strikte Klimmzüge vor dem Kipping. Für die Leiter heißt das: Ring-Dips erst nach stabilem Stütz an den Ringen und nur so tief wie schmerzfrei.
 
 ### Geprüft und nicht empfohlen
-- **Feste Deload-Woche:** In einer Studie kostete eine ganze trainingsfreie Woche etwas Beinkraft und brachte keinen Vorteil ([Coleman u. a. 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10809978/)). Reduziertes Training wurde dort nicht geprüft.
-- **Wechselnde Belastungspläne (DUP):** Vorteil klein und unsicher ([Moesgaard u. a. 2022](https://pubmed.ncbi.nlm.nih.gov/35044672/)), dafür komplizierter.
+- **Feste Deload-Woche:** In einer Studie kostete eine ganze trainingsfreie Woche etwas Beinkraft und brachte keinen Vorteil ([Coleman u. a. 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10809978/)). 39 Teilnehmende, im Mittel etwa 22 Jahre. Muskelmasse und Sprungkraft waren gleich. Reduziertes Training wurde dort nicht geprüft. Everett plant leichtere Wochen alle 2–3 Wochen ein, aber für Gewichtheber mit viel mehr Umfang.
+- **Wechselnde Belastungspläne (DUP):** Vorteil klein und unsicher ([Moesgaard u. a. 2022](https://pubmed.ncbi.nlm.nih.gov/35044672/), nur Abstract), eine weitere Auswertung findet ähnliche Kraftzuwächse ([Volltext](https://pmc.ncbi.nlm.nih.gov/articles/PMC12999919/)). Dafür komplizierter.
 
 ## Aus der Auswertung von „Olympic Weightlifting“ (Greg Everett, 2. Auflage, 23. Dez. 2026)
-Gelesen: Aufwärmen, Überkopf-Position, Overhead Squat und Snatch-Balance-Reihe, Anfang der Snatch-Lernreihe, Programmgrundlagen, Beweglichkeit, Rollen, dazu Teile zu Kniebeuge, Fehlerkorrektur und Ernährung. Nicht ausgewertet: Clean, Jerk, Wettkampf und die Beispielprogramme. Das Buch liegt nur als Scan vor, die Texterkennung hat Fehler. Studien wie oben nur aus Abstracts und Suchzusammenfassungen.
+Ganz gelesen, auch Clean, Jerk, Fehlerkorrektur, Beispielprogramme, Zusatzübungen, Beweglichkeit und Wettkampf. Das Buch liegt nur als Scan vor, die Texterkennung hat Fehler. Wettkampf, Jugendtraining, Gewichtsklassen und Nahrungsergänzung ergeben nichts für die App.
 
 ### 6. Zug-Übungen in der OHS/Snatch-Leiter
 - **Idee:** In Stufe 2 oder 3 zwei kurze Technik-Übungen vor dem Hang Snatch: Mid-Hang Snatch Pull (strecken, Arme bleiben locker) und Tall Snatch (aus dem Stand unter die Stange ziehen).
-- **Grund:** Das Buch baut in der Reihenfolge Position, Bewegung, Tempo, Last auf. In der App folgt auf die leere Stange direkt der Hang Squat Snatch mit 50 %, das Strecken und das Ziehen unter die Stange werden bis auf den Muscle Snatch nicht einzeln geübt. Eine Studie, die Lernreihen für den Snatch vergleicht, habe ich nicht gefunden. Allgemein ist die Lage gemischt, teils mit Vorteilen für das Üben der ganzen Bewegung ([Sattelmayer u. a. 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4714441/)). Deshalb nur als kurzer Einstieg, der ganze Snatch bleibt der Hauptteil.
+- **Grund:** Das Buch baut in der Reihenfolge Position, Bewegung, Tempo, Last auf. In der App folgt auf die leere Stange direkt der Hang Squat Snatch mit 50 %, das Strecken und das Ziehen unter die Stange werden bis auf den Muscle Snatch nicht einzeln geübt. Rippetoe lehrt ebenfalls von oben nach unten (erst aus dem Hang, dann vom Boden), mit echter Stange statt Stab und nur 1–2 Wiederholungen. Studien helfen hier kaum: Zum Snatch habe ich keine gefunden. Die Übersicht zu Teil- und Ganzübung umfasst nur 3 Studien mit medizinischen Handgriffen, ohne gesicherten Unterschied ([Sattelmayer u. a. 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4714441/)). Es bleibt also Trainerpraxis. Deshalb nur als kurzer Einstieg, der ganze Snatch bleibt der Hauptteil.
+- **Für die Fehlertexte:** Everett sucht immer den frühesten Fehler zuerst. Stange vorn verloren: meist Gewicht zu weit vorn schon beim Start. Beim Aufstehen verloren: unten 2–3 Sek. halten, dann die Stange hochdrücken und mit dem Körper folgen.
 - **Zu klären:** Stufe 2 oder 3? Was fällt weg, damit die Einheit nicht länger wird? Zwei neue Figuren.
 
 ### 7. Aufwärmen für OHS/Snatch erweitern
 - **Idee:** Vor der Einheit zusätzlich Brustwirbelsäule (Rolle, `rollts`) und Sprunggelenk (tiefe Hocke, Gewicht auf ein Knie). Heute sind es nur Schulter-Pass-Through und Schulter-Gelenkkreise.
-- **Grund:** Laut Buch bremst oft die Brustwirbelsäule und nicht die Schulter, und das Sprunggelenk ist eine der wenigen Stellen, die man vor dem Training statisch dehnen soll. Studien: Mehr Beweglichkeit im Sprunggelenk geht mit weniger Vorlage in der Kniebeuge einher ([Übersicht](https://www.strongerbyscience.com/research-spotlight-ankle-mobility/)). Ob Rollen der Brustwirbelsäule die Überkopf-Position verbessert, ist nicht gut belegt.
+- **Grund:** Laut Buch bremst oft die Brustwirbelsäule und nicht die Schulter, und das Sprunggelenk ist eine der wenigen Stellen, die man vor dem Training statisch dehnen soll. Studien: Mehr Beweglichkeit im Sprunggelenk geht mit weniger Vorlage in der Kniebeuge einher ([Übersicht](https://www.strongerbyscience.com/research-spotlight-ankle-mobility/), nur Zusammenfassung), und die Tiefe der Hocke hing in einer kleinen Studie mit dem Sprunggelenk zusammen, nicht mit der Beinkraft ([Volltext](https://pmc.ncbi.nlm.nih.gov/articles/PMC7276781/)). Ist das Sprunggelenk im Selbsttest gut, bringt der Teil vermutlich wenig. Ob Rollen der Brustwirbelsäule die Überkopf-Position verbessert, ist nicht gut belegt.
+- **Empfehlung:** Nur bei Schwäche im Selbsttest, dann bleibt das Aufwärmen kurz.
 - **Zu klären:** Immer beides oder nur, wenn der Selbsttest dort eine Schwäche zeigt?
 
 ### 8. Schulterblätter über Kopf: Ansage prüfen
 - **Idee:** Die Hinweise bei Overhead Squat und Snatch vereinheitlichen und um die Schulterblätter ergänzen.
-- **Grund:** Die Bücher widersprechen sich. Everett: Schulterblätter kräftig zusammenziehen, nur leicht anheben, Handgelenk locker nach hinten. Rippetoe (beim Drücken): Schultern bewusst zur Stange hochziehen. Die App sagt nur „aktiv nach oben“. Eine Studie, die das entscheidet, habe ich nicht gefunden.
+- **Grund:** Die Bücher widersprechen sich. Everett: Schulterblätter kräftig zusammenziehen, nur leicht anheben, Handgelenk locker nach hinten. Rippetoe (beim Drücken und beim Snatch): Schultern bewusst zur Stange hochziehen, Stange über dem Schultergelenk. Die App sagt nur „aktiv nach oben“. Eine Studie, die das entscheidet, habe ich nicht gefunden.
 - **Zu klären:** Am besten vom Coach in der Box beurteilen lassen. Die Handstand-Ansage „Schultern zu den Ohren“ bleibt davon unberührt.
 
 ### 9. Snatch-Drücken in der Hocke (Sots Press)
 - **Idee:** Mit Stab, später leerer Stange, als Wahlübung im Warm-up vor Snatch und Overhead Squat oder in Stufe 2.
-- **Grund:** Trainiert Hüfte, Brustwirbelsäule und Schulter in genau der Position, die gebraucht wird. Krafttraining über den vollen Bewegungsumfang verbessert die Beweglichkeit ähnlich wie Dehnen ([Afonso u. a. 2021](https://pubmed.ncbi.nlm.nih.gov/33917036/)). Zur Übung selbst keine Studie gefunden.
+- **Grund:** Trainiert Hüfte, Brustwirbelsäule und Schulter in genau der Position, die gebraucht wird. Everett nennt die Übung ausdrücklich als Aufwärmen vor dem Snatch. Krafttraining über den vollen Bewegungsumfang verbessert die Beweglichkeit ähnlich wie Dehnen ([Afonso u. a. 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8067745/)). Das sind 11 sehr unterschiedliche Studien, viele mit Untrainierten oder Älteren. Zur Übung selbst keine Studie gefunden.
+- **Einstieg laut Buch:** Die Stange in der Hocke zuerst nur über Kopf halten und ein Stück absenken.
 - **Zu klären:** Sehr anspruchsvoll, ab welcher Teststufe in Schulter und Brustwirbelsäule anbieten?
 
 ### 10. Hook Grip
 - **Idee:** Ein Satz in der Anleitung der Snatch-Übungen: Daumen unter die Finger, über Kopf lösen. Dazu eine kurze Daumendehnung.
-- **Grund:** In einer kleinen Studie mit 11 trainierten Männern lag das Maximum im Power Clean mit Hook Grip höher ([Oranchuk u. a.](https://pubmed.ncbi.nlm.nih.gov/30204518/)). Zum Snatch keine eigene Studie gefunden.
+- **Grund:** In einer kleinen Studie mit 11 trainierten Männern lag das Maximum im Power Clean mit Hook Grip höher ([Oranchuk u. a.](https://pubmed.ncbi.nlm.nih.gov/30204518/), nur Abstract). Zum Snatch keine eigene Studie gefunden. Über Kopf widersprechen sich die Bücher: Everett löst ihn, weil das Handgelenk sonst oft nicht nach hinten kommt, Rippetoe behält ihn.
 - **Zu klären:** Nutzt du ihn schon? Dann reicht der Hinweis oder die Idee entfällt.
 
+### 14. Front Rack: Beweglichkeit für Clean, Front Squat und Thruster
+- **Idee:** Eigener kleiner Block im Warm-up, wenn das WOD Clean, Front Squat oder Thruster enthält: Handgelenk beugen und strecken, Trizeps und Latissimus mit gebeugtem Arm dehnen, dann 5 langsame Front Squats mit leerer Stange, unten 2–3 Sek. halten, Ellbogen hoch.
+- **Grund:** Beide Kraftbücher sind sich einig: Die Stange liegt auf den Schultern, nicht in den Händen, die Ellbogenhöhe entscheidet, wenige Finger unter der Stange reichen. Scheitert das, nennen sie Handgelenk, Trizeps und Schulter als Grund. Die App hat Übungen für Handgelenk und Latissimus, aber keine für den Trizeps und keinen Front-Rack-Bezug. Studien dazu habe ich nicht gesucht.
+- **Zu klären:** Hast du damit überhaupt ein Problem? Wenn nicht, entfällt die Idee. Sonst auch im Selbsttest aufnehmen?
+
+### 15. Hinweis zur Handpflege
+- **Idee:** Ein Satz bei Toes-to-Bar, Bar Muscle-Up und Rope Climb: Hornhaut flach halten, Hände pflegen, bei Rissen die Stange meiden.
+- **Grund:** Everett widmet dem einen eigenen Abschnitt, ein Riss kostet Trainingstage. Erfahrungswissen, keine Studie.
+- **Zu klären:** Nützlich oder für dich selbstverständlich?
+
+### Für später: Leiter „Jerk und Überkopf-Stabilität“
+- Passt zum Ziel, die Lücke zwischen Überkopf-Stabilität und Kraft zu schließen. Reihenfolge laut Everett: Drücken im Nacken, Drücken, Push Press, Tall Jerk, Power Jerk, Split Jerk. Dazu schwere Stange 3–5 Sek. über Kopf halten.
+- Im Split hinteres Knie leicht gebeugt, sonst weicht bei steifem Hüftbeuger der untere Rücken aus.
+- **Zu klären:** Wäre die siebte Leiter, also erst nach dem Ring Muscle-Up entscheiden.
+
 ### Geprüft und nicht empfohlen (Everett)
-- **Morgens nicht statisch dehnen:** Das Buch rät davon ab, weil es dann weniger wirke. Nach seinen eigenen Worten zählt aber vor allem, über lange Zeit dranzubleiben. Die feste Morgenroutine ist dafür wichtiger. Eigene Studien zur Tageszeit nicht gesucht.
-- **Anspannen und Nachdehnen als überlegene Methode:** Langfristig etwa gleich gut wie statisches Dehnen ([Konrad u. a. 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10980866/)). Die App nutzt beides, so lassen.
-- **Rollen gegen „Verklebungen“:** Die Erklärung ist nicht belegt. Kurzfristig wird man beweglicher, für Leistung und Erholung ist der Nutzen klein ([Metaanalyse 2019](https://pubmed.ncbi.nlm.nih.gov/31024339/)).
+- **Morgens nicht statisch dehnen:** Das Buch rät davon ab, weil es dann weniger wirke. Nach seinen eigenen Worten zählt aber vor allem, über lange Zeit dranzubleiben. Die feste Morgenroutine ist dafür wichtiger. Eigene Studien zur Tageszeit nicht gesucht. Er empfiehlt morgens sanfte, dynamische Bewegung, die Gelenkkreise der App decken das ab.
+- **Anspannen und Nachdehnen als überlegene Methode:** Langfristig etwa gleich gut wie statisches Dehnen, beide besser als dynamisches ([Konrad u. a. 2024, 77 Studien](https://pmc.ncbi.nlm.nih.gov/articles/PMC10980866/)). Die App nutzt beides, so lassen.
+- **Rollen gegen „Verklebungen“:** Die Erklärung ist nicht belegt. Kurzfristig wird man beweglicher, für Leistung und Erholung ist der Nutzen klein ([Metaanalyse 2019, 21 Studien](https://pmc.ncbi.nlm.nih.gov/articles/PMC6465761/)): Beweglichkeit +4 %, Sprint +0,7 %, Muskelkater danach −6 %, und das ohne Verblindung.
+- **Eigene Bauch- und Rückentage, Sprungtraining:** Neben drei CrossFit-Stunden schon genug enthalten.
 
 ## Aus der Auswertung von „Starting Strength“ (Mark Rippetoe, 3. Auflage, 23. Dez. 2026)
-Gelesen: Programmkapitel, RDL, Power Snatch (Anfang), Teile zu Kniebeugentiefe und Überkopfdrücken. Nur durchsucht: die ausführlichen Technikkapitel zu Kniebeuge, Kreuzheben, Bankdrücken und Power Clean. Das Buch richtet sich an Kraft-Anfänger, nicht an CrossFit-Sportler.
+Ganz gelesen, einschließlich aller Technikkapitel. Vieles darin ist die Erfahrung des Autors ohne Studie. Das Buch richtet sich an Kraft-Anfänger, nicht an CrossFit-Sportler.
 
 ### 11. RDL mit Gewichtsverlauf und Steigerung
 - **Idee:** Gewicht nach jeder RDL-Einheit speichern, beim nächsten Mal anzeigen und kleine Schritte vorschlagen (z. B. +2,5 kg), wenn alle 4 × 8 sauber waren.
-- **Grund:** Der Kern des Buchs: Ohne geplante Steigerung passt sich der Körper nicht weiter an. Die App beschreibt nur die Anstrengung und schlägt zum Einstieg etwa ein Viertel des Deadlift-Maximums vor. Das Buch nennt für schwere RDLs 65–75 % bei 5–10 Wiederholungen, normal schnell. Für das langsame Tempo der App ist das zu viel und kein direktes Ziel. Schwere Lasten bringen mehr Maximalkraft als leichte ([Lopez u. a. 2021](https://pubmed.ncbi.nlm.nih.gov/33433148/)).
+- **Grund:** Der Kern des Buchs: Ohne geplante Steigerung passt sich der Körper nicht weiter an. Die App beschreibt nur die Anstrengung und schlägt zum Einstieg etwa ein Viertel des Deadlift-Maximums vor. Das Buch nennt für schwere RDLs 65–75 % bei 5–10 Wiederholungen, normal schnell. Für das langsame Tempo der App ist das zu viel und kein direktes Ziel. Schwere Lasten bringen mehr Maximalkraft als leichte, zwischen schwer und mittel ist der Unterschied nicht gesichert ([Lopez u. a. 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8126497/), drei Viertel Untrainierte).
+- **Wichtigster Fund:** In der Studie, auf der Tempo und Wiederholungen des RDL in der App beruhen, wurde das Gewicht laufend gesteigert, bis jeder Satz anstrengend war (8 von 10). Alle standen erhöht auf einer Kiste, 3-mal pro Woche ([Volltext](https://pmc.ncbi.nlm.nih.gov/articles/PMC11212372/)). Genau diese Steigerung fehlt der App. Einschränkung: nur 6 Personen pro Gruppe, alle ohne Erfahrung im Kreuzheben, und eine der zwei Übungen war ein Jefferson Curl.
+- **Technik-Ergänzung aus dem Buch:** Stange bleibt am Bein, mit dem Latissimus nach hinten drücken. Knie wandern auf dem Weg nach unten nicht mehr nach vorn. Blick 3–4 m vor dir auf den Boden, oben neu einatmen und nicht ins Hohlkreuz.
 - **Zu klären:** Neues Feld samt Sicherung, Werte nur auf dem Gerät. Pause von 60 Sek. auf 2 Min. verlängern (siehe Idee 2)?
 
 ### 12. Aufwärmsätze ausrechnen
 - **Idee:** Bei Einheiten mit Last (OHS/Snatch ab Stufe 3, RDL) konkrete Aufwärmgewichte anzeigen, z. B. leere Stange, dann 2 bis 3 Schritte mit fallenden Wiederholungen.
-- **Grund:** Beide Bücher steigern in Stufen und wollen dabei nicht ermüden. Die App sagt nur „leicht ansteigend“. Studien sind uneinheitlich, ein Nutzen ist am ehesten bei Aufwärmsätzen nahe am Arbeitsgewicht zu sehen ([Ribeiro u. a. 2021](https://revistas.rcaap.pt/motricidade/article/view/21143)).
-- **Zu klären:** Wie viel länger darf die Einheit werden? Nach dem WOD weniger Sätze?
+- **Grund:** Beide Bücher steigern in Stufen und wollen dabei nicht ermüden. Die App sagt nur „leicht ansteigend“. Für die Leistung bringt es laut Studien wenig: Bei Trainierten machten 1–2 Aufwärmsätze gegenüber keinem keinen Unterschied ([Volltext](https://pmc.ncbi.nlm.nih.gov/articles/PMC13818914/)). Wenn, dann ist ein Satz mit 80 % des Arbeitsgewichts besser als viele leichte ([Ribeiro u. a. 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7558980/), 40 Männer).
+- **Empfehlung:** Für den RDL nur ein Aufwärmsatz mit etwa 80 %. Für den Snatch 2–3 Schritte, dort geht es um Technik und Sicherheit, nicht um mehr Leistung.
+- **Zu klären:** Reicht dir das so? Nach dem WOD ganz weglassen?
 
 ### 13. Knie nach außen als erster Tiefen-Hinweis
 - **Idee:** Bei tiefer Hocke und Overhead Squat zuerst Stand und Knie prüfen lassen (Fußspitzen etwa 30 Grad außen, Knie folgen), erst dann Dehnübungen empfehlen.
-- **Grund:** Laut Buch fehlt die Tiefe meist wegen Stand und Knien, nicht wegen kurzer Beinrückseiten. Das ist die Erfahrung des Autors, keine Studie dazu geprüft. Tiefe Kniebeugen gelten bei gesunden Knien als unbedenklich ([Übersicht 2024](https://frontiersin.org/articles/10.3389/fspor.2024.1477796/full)).
+- **Grund:** Laut Buch fehlt die Tiefe meist wegen Stand und Knien, nicht wegen kurzer Beinrückseiten. Das ist die Erfahrung des Autors, keine Studie dazu geprüft. Seine Übung dafür: unten in der Hocke die Knie mit den Ellbogen nach außen drücken, Everett zeigt dieselbe Dehnung. Tiefe Kniebeugen gelten bei gesunden Knien und guter Technik als unbedenklich ([Übersicht 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11618833/): 14 von 15 Studien ohne Schaden).
 - **Zu klären:** Nur als Text in der Anleitung oder als eigener Schritt vor dem Hocke-Test?
 
 ### Geprüft und nicht empfohlen (Rippetoe)
 - **Das Programm selbst:** Dreimal pro Woche schwere Kniebeugen mit Steigerung in jeder Einheit ist für Anfänger gedacht und passt nicht neben drei CrossFit-Stunden.
-- **Rund 2,2 g Eiweiß pro kg, 3.500–6.000 kcal und 4 Liter Milch am Tag:** Für Muskelaufbau ist ab etwa 1,6 g Eiweiß pro kg im Mittel kein weiterer Zuwachs zu sehen ([Morton u. a. 2018](https://pubmed.ncbi.nlm.nih.gov/28698222/)). Der Rest zielt auf sehr dünne Anfänger.
+- **Rund 2,2 g Eiweiß pro kg, 3.500–6.000 kcal und 4 Liter Milch am Tag:** Für Muskelaufbau ist ab etwa 1,6 g Eiweiß pro kg im Mittel kein weiterer Zuwachs zu sehen ([Morton u. a. 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5867436/), Streubereich 1,0–2,2 g). Der Rest zielt auf sehr dünne Anfänger.
 
 ## Aus der Auswertung von „Feeding the Frasers“ (Sammy Moniz, 23. Dez. 2026)
-Reines Kochbuch, überflogen und nach Ernährungsratschlägen durchsucht: kein Training, keine Nährwerte, keine Mengenempfehlungen. **Keine Idee für die App.** Ernährung wäre ein neues Thema und müsste erst grundsätzlich entschieden werden.
+Reines Kochbuch. Gelesen: Einleitung, alle Rezepttexte und Tipps. Zutatenlisten und Kochschritte nur teilweise, weil sie nichts mit der App zu tun haben. Kein Training, keine Nährwerte, keine Mengenempfehlungen. **Keine Idee für die App.** Ernährung wäre ein neues Thema und müsste erst grundsätzlich entschieden werden.
+
+## Nebenbefund zur heutigen App
+- **Dehnpause schadet wenig:** Nach 2–6 Wochen ohne Dehnen geht ein kleiner Teil der Beweglichkeit verloren, der größere bleibt. Wer dabei aktiv blieb, hielt sie ([Metaanalyse, 13 Studien](https://pmc.ncbi.nlm.nih.gov/articles/PMC12638565/)). Das passt zur Streak-Pause für Ferien und Krankheit, ein beruhigender Satz dort wäre möglich.
