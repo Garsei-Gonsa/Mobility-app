@@ -27,7 +27,7 @@ Mit dem Nutzer abgestimmt, gebaut wird erst **nach 5.4.2** und nach einem letzte
 - **Entfällt nach Rückfrage:** 4 (Schmerz-Knopf, der Nutzer entscheidet nach Körpergefühl), 10 (Hook Grip), 14 (Front Rack), 15 (Handpflege).
 - **Entfällt auf Empfehlung, kein Einwand:** 21 (betrifft Stufe 2, der Nutzer ist weiter; der Textfehler steht in `SAMMELLISTE.md`).
 - **Gestrichen vom Nutzer:** 19 (Frog Stand), 20 (Scapula Dips am Stuhl).
-- **Vorerst zurückgestellt:** 8 (Schulterblätter über Kopf), erst den Coach in der Box fragen.
+- **8 entschieden:** Schulterblätter über Kopf aktiv hochdrücken. Die Textänderung steht in `SAMMELLISTE.md`.
 
 ### Runde 2 (vorbesprochen, nach Runde 1)
 | Idee | Was gebaut wird |
@@ -123,7 +123,7 @@ Ganz gelesen, auch Clean, Jerk, Fehlerkorrektur, Beispielprogramme, Zusatzübung
 - **Idee:** Die Hinweise bei Overhead Squat und Snatch vereinheitlichen und um die Schulterblätter ergänzen.
 - **Grund:** Die Bücher widersprechen sich. Everett: Schulterblätter kräftig zusammenziehen, nur leicht anheben, Handgelenk locker nach hinten. Rippetoe (beim Drücken und beim Snatch): Schultern bewusst zur Stange hochziehen, Stange über dem Schultergelenk. Die App sagt nur „aktiv nach oben“. Eine Studie, die das entscheidet, habe ich nicht gefunden.
 - **Grundlage:** Everett S. 76–78, Rippetoe Kap. 3, PDF-S. 96 und 103, Kap. 6, PDF-S. 265. Studien: keine gefunden. **Belege: schwach (Bücher widersprechen sich).**
-- **Zu klären:** Am besten vom Coach in der Box beurteilen lassen. Die Handstand-Ansage „Schultern zu den Ohren“ bleibt davon unberührt.
+- **Entschieden vom Nutzer am 23. Dez. 2026:** Schulterblätter hochdrücken (wie Rippetoe). Gilt für Overhead Squat, Snatch und die Jerk-Leiter. Die Handstand-Ansage „Schultern zu den Ohren“ bleibt davon unberührt.
 
 ### 9. Snatch-Drücken in der Hocke (Sots Press)
 - **Idee:** Mit Stab, später leerer Stange, als Wahlübung im Warm-up vor Snatch und Overhead Squat oder in Stufe 2.
@@ -156,7 +156,7 @@ Ganz gelesen, auch Clean, Jerk, Fehlerkorrektur, Beispielprogramme, Zusatzübung
 
 | Stufe | Inhalt | Vorschlag für „geschafft“ |
 |---|---|---|
-| 1 Position | Drücken von vorn, oben 3 Sek. halten, dazu langsames Eintauchen (Dip) mit Pause | 5 Wdh. mit leerer Stange, Kopf durch die Arme, Rippen unten |
+| 1 Position | Drücken von vorn, oben 3 Sek. halten, dazu langsames Eintauchen (Dip) mit Pause | 5 Wdh. mit leerer Stange, Schulterblätter hochgedrückt, Kopf durch die Arme, Rippen unten |
 | 2 Push Press | Dip und Antrieb senkrecht, 2 Sek. Pause im Dip, danach normale Wdh. | 3 × 5, Fersen bleiben im Dip am Boden, Stange läuft nah am Gesicht |
 | 3 Power Jerk | Tall Jerk (Stange auf halber Höhe, nur darunter drücken), dann Power Jerk | 5 × 3, Arme beim Landen gestreckt, kein Nachdrücken |
 | 4 Split-Position | Fußarbeit ohne Stange, Jerk Balance, leichter Split Jerk | 5 × 3, vorderes Schienbein senkrecht, hinteres Knie gebeugt |
