@@ -2,9 +2,9 @@
 
 Größere inhaltliche Vorschläge, noch **nicht beschlossen** und ohne Versionsnummer. Kleine Ungereimtheiten der App gehören in `SAMMELLISTE.md` (5.4.2), nicht hierher. Vor dem Bauen: Rückfragen, Plan, Okay.
 
-**Stand der Prüfung (23. Dez. 2026):** Everett und Rippetoe sind ganz gelesen, die meisten Studien jetzt im Volltext. Nicht frei zugänglich und deshalb nur als Abstract oder Zusammenfassung bekannt: Grgic 2018 (Idee 2), Lauersen 2014 (5), Sprunggelenk-Übersicht (7), Oranchuk (10), Thorborg 2016 (3), Schulter-Studie 2024 (4), Moesgaard 2022 (DUP). Diese Stellen sind mit „(nur Abstract)“ markiert.
+**Stand der Prüfung (23. Dez. 2026):** Everett, Rippetoe und Kalym sind ganz gelesen (Kalym: Text ganz, von den Bildern nur drei der Trainingspläne), die meisten Studien jetzt im Volltext. Nicht frei zugänglich und deshalb nur als Abstract oder Zusammenfassung bekannt: Grgic 2018 (Idee 2), Lauersen 2014 (5), Sprunggelenk-Übersicht (7), Oranchuk (10), Thorborg 2016 (3), Schulter-Studie 2024 (4), Moesgaard 2022 (DUP), Oranchuk 2019 (17), West 2010 und Rønnestad 2011 (Hormone), EMG-Studie zum Hochdrücken (20). Diese Stellen sind mit „(nur Abstract)“ markiert.
 
-**Quellen je Idee:** Unter jedem Vorschlag steht eine Zeile „Grundlage“ mit Buchstellen, Studien und einer Einschätzung der Belege. Wird über die Umsetzung einer Idee gesprochen, diese Grundlage immer zuerst nennen, auch wenn sie dünn ist. Die Einschätzung ist eine eigene: **mittel** = Studien passen in etwa zur Frage, haben aber Schwächen, **schwach** = vor allem Erfahrung aus Büchern. Seitenzahlen: bei „Overcoming Gravity“ und Everett die gedruckten, bei Rippetoe die der PDF-Datei. Studien mit PMC-Nummer sind im Text verlinkt.
+**Quellen je Idee:** Unter jedem Vorschlag steht eine Zeile „Grundlage“ mit Buchstellen, Studien und einer Einschätzung der Belege. Wird über die Umsetzung einer Idee gesprochen, diese Grundlage immer zuerst nennen, auch wenn sie dünn ist. Die Einschätzung ist eine eigene: **mittel** = Studien passen in etwa zur Frage, haben aber Schwächen, **schwach** = vor allem Erfahrung aus Büchern. Seitenzahlen: bei „Overcoming Gravity“ und Everett die gedruckten, bei Rippetoe und Kalym die der PDF-Datei. Studien mit PMC-Nummer sind im Text verlinkt.
 
 **Was die Volltexte geändert haben:** Idee 2, 5, 6 und 12 sind schwächer begründet als zuerst geschrieben, Idee 11 ist stärker. Die Suche zu 3, 4, 14 und 15 wurde am 23. Dez. 2026 nachgeholt: Idee 4 braucht eine Schmerzgrenze, Idee 14 mehr Schulter-Außenrotation, für 15 gibt es keine Studie zum Nutzen.
 
@@ -13,8 +13,10 @@ Gelesen: Kapitel 1–11 ganz, dazu Teile zu Planung, Cross-Training, Übertraini
 
 ### 1. Handstand öfter, dafür kurz
 - **Idee:** 5 Min. leichte Handstand-Übungen als freiwilliger Einstieg, wenn in der Box der andere Skill dran ist.
-- **Grund:** Jeder Skill kommt nur etwa 1,5-mal pro Woche dran, das Buch empfiehlt Handstand fast täglich. Direkte Studien zur Häufigkeit beim Handstand nicht gefunden.
-- **Grundlage:** Overcoming Gravity S. 318–319 (fast täglich üben), S. 347. Studien: keine gefunden. **Belege: schwach (nur Buch).**
+- **Grund:** Jeder Skill kommt nur etwa 1,5-mal pro Woche dran, das Buch empfiehlt Handstand fast täglich. Kalym plant ihn ebenfalls in fast jeder Einheit mit 5–10 Min. ein. Studien, die verschiedene Häufigkeiten vergleichen, nicht gefunden. Was es gibt:
+  - 41 Freizeitsportler übten 12 Wochen lang 2-mal pro Woche etwa 45 Min. Die freie Haltezeit stieg im Mittel von 1,9 auf 6,5 Sek., bei großer Streuung. Zwei Wochen mit Drück-Krafttraining statt Handstand schadeten nicht ([Hänninen u. a. 2025](https://journals.uni-lj.si/sgj/article/view/20130)). Es gab keine Gruppe ohne Training, die Gruppen waren am Anfang ungleich gut.
+  - Folgerung: Fast tägliches Üben ist nicht nötig, um besser zu werden. Der Umfang zählt vermutlich mit: 90 Min. pro Woche in der Studie sind deutlich mehr als die kurzen Einheiten der App. Das spricht für die zusätzlichen 5 Min., beweist sie aber nicht.
+- **Grundlage:** Overcoming Gravity S. 318–319 (fast täglich üben), S. 347, Kalym PDF-S. 870–873 (5–10 Min. in fast jeder Einheit). Studien: Hänninen 2025 (Volltext, prüft die Häufigkeit nicht). **Belege: schwach.**
 - **Zu klären:** Welche Übungen je Stufe? Was gilt an Tagen, an denen das WOD viel Druck über Kopf hat? Zählt es im Verlauf?
 
 ### 2. Längere Pausen bei strikter Kraft
@@ -40,20 +42,23 @@ Gelesen: Kapitel 1–11 ganz, dazu Teile zu Planung, Cross-Training, Übertraini
   - Bei chronischem Schulterschmerz war Üben in den Schmerz nicht nötig, um besser zu werden (43 Personen, [2024](https://pubmed.ncbi.nlm.nih.gov/39635498/), nur Abstract).
   - Übliche Grenze bei Sehnenschmerz: höchstens 5 von 10 während und direkt nach der Belastung, am nächsten Morgen wieder wie vorher. Quelle ist eine kleine Machbarkeitsstudie am Knie (15 Personen), kein Wirksamkeitsnachweis ([2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC7905015/)).
   - Alle Studien betreffen Menschen in Behandlung, nicht frischen Schmerz im Training. Ob ein App-Hinweis Verletzungen verhindert, ist nicht untersucht.
+  - Dass das Thema wichtig ist, zeigt eine Umfrage unter 93 Street-Workout-Sportlern: 62 % hatten im letzten Jahr eine Verletzung, am häufigsten an der Schulter, meist als Sehnenproblem. Als Ursache nannten sie vor allem zu viel Training ([2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8209839/)). Selbstauskunft, kleine Gruppe.
 - **Folge für die Idee:** Der Knopf fragt nach der Stärke und danach, ob der Schmerz am nächsten Morgen noch da ist. Leicht und am Morgen weg: weiter. Stärker oder anhaltend: leichtere Stufe oder anderer Skill.
-- **Grundlage:** Overcoming Gravity S. 197, 200, 206–207 und 268 (reizende Übung weglassen, sonst leichtere Stufe). Studien: Smith 2017 und die Knie-Studie 2021 (Volltext), Schulter-Studie 2024 (nur Abstract). **Belege: mittel dafür, dass leichter Schmerz kein Stoppzeichen sein muss, schwach für den Knopf selbst.**
+- **Grundlage:** Overcoming Gravity S. 197, 200, 206–207 und 268 (reizende Übung weglassen, sonst leichtere Stufe), Kalym PDF-S. 51–52 und 541 (bei Schmerz im Unterarm sofort weniger). Studien: Umfrage 2021 (Volltext), Smith 2017 und die Knie-Studie 2021 (Volltext), Schulter-Studie 2024 (nur Abstract). **Belege: mittel dafür, dass leichter Schmerz kein Stoppzeichen sein muss, schwach für den Knopf selbst.**
 - **Zu klären:** Wie lange gilt der Tausch? Speicherformat und Sicherung (neues Feld).
 
 ### 5. Rudern in Zusatzblock B
 - **Idee:** Ring Rows statt Band Pull-Aparts.
 - **Grund:** Waagerechtes Ziehen mit echter Last fehlt in der App. Das ist ein Argument für ausgewogene Kraft, **nicht** für weniger Schulterverletzungen: Krafttraining senkt Sportverletzungen insgesamt um etwa 30 %, an der Schulter war aber kein Effekt zu sehen ([Metaanalyse 2025, 16 Studien aus Kontaktsportarten](https://pmc.ncbi.nlm.nih.gov/articles/PMC12099121/)). Dehnen allein schützt nicht ([Lauersen u. a. 2014](https://pubmed.ncbi.nlm.nih.gov/24100287/), nur Abstract).
 - **Alternative:** Langhantelrudern vom Boden (beide Kraftbücher).
-- **Grundlage:** Overcoming Gravity S. 182, 292 und 302 (waagerechtes Ziehen als Ausgleich), Everett S. 343–344, Rippetoe Kap. 7, PDF-S. 324–327. Studien: Metaanalyse 2025 (Volltext), Lauersen 2014 (nur Abstract). **Belege: mittel für Kraft allgemein, kein Beleg für die Schulter.**
+- **Grundlage:** Overcoming Gravity S. 182, 292 und 302 (waagerechtes Ziehen als Ausgleich), Everett S. 343–344, Rippetoe Kap. 7, PDF-S. 324–327, Kalym PDF-S. 229 (Rudern als Einstieg ins Ziehen). Studien: Metaanalyse 2025 (Volltext), Lauersen 2014 (nur Abstract). **Belege: mittel für Kraft allgemein, kein Beleg für die Schulter.**
 - **Zu klären:** Ersetzen oder ergänzen? Tausch wie bei Block A an Tagen mit viel Zug? 5 Stufen, Figur.
 
 ### Für die geplante Ring-Muscle-Up-Leiter
 - Basis laut Buch: 5 Klimmzüge mit der Brust zu den Ringen und 5 tiefe Ring-Dips. Danach False Grip, Übergang mit Fußhilfe, langsames Ablassen.
 - Widerspruch: Rippetoe hält Ring-Dips für gefährlich, ohne Studie dazu. Er will 8–10 strikte Klimmzüge vor dem Kipping. Für die Leiter heißt das: Ring-Dips erst nach stabilem Stütz an den Ringen und nur so tief wie schmerzfrei.
+- False Grip aufbauen (Kalym PDF-S. 402–409): erst beim Rudern, dann etwa 30 Sek. hängen, dann Klimmzüge damit. Den Übergang mit langsamem Ablassen üben. Er lehnt Schwung ganz ab, die Leitern der App nutzen ihn bewusst, weil er im CrossFit erlaubt ist.
+- Studie mit 10 Männern: An den Ringen arbeiten Unterarm, Bizeps und Trizeps mehr als an der Stange. Die Autoren raten, zuerst den Bar Muscle-Up zu lernen und den False Grip gezielt zu kräftigen ([2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10824315/), Volltext, alle mit Schwung). Das stützt die geplante Reihenfolge Bar vor Ring.
 
 ### Geprüft und nicht empfohlen
 - **Feste Deload-Woche:** In einer Studie kostete eine ganze trainingsfreie Woche etwas Beinkraft und brachte keinen Vorteil ([Coleman u. a. 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10809978/)). 39 Teilnehmende, im Mittel etwa 22 Jahre. Muskelmasse und Sprungkraft waren gleich. Reduziertes Training wurde dort nicht geprüft. Everett plant leichtere Wochen alle 2–3 Wochen ein, aber für Gewichtheber mit viel mehr Umfang.
@@ -104,7 +109,8 @@ Ganz gelesen, auch Clean, Jerk, Fehlerkorrektur, Beispielprogramme, Zusatzübung
 ### 15. Hinweis zur Handpflege
 - **Idee:** Ein Satz bei Toes-to-Bar, Bar Muscle-Up und Rope Climb: Hornhaut flach halten, Hände pflegen, bei Rissen die Stange meiden.
 - **Grund:** Everett widmet dem einen eigenen Abschnitt, ein Riss kostet Trainingstage. Erfahrungswissen. Eine Studie, die Pflege oder Feilen prüft, habe ich nicht gefunden. Bekannt ist nur aus einer Umfrage unter 145 Ruderern: Etwa 69 % haben meistens Hornhaut und finden sie nicht schmerzhaft, Blasen kommen vor allem zu Saisonbeginn oder bei ungewohnter Belastung ([2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8779584/)). Das spricht eher für langsames Steigern der Stangenarbeit.
-- **Grundlage:** Everett S. 278–279. Studien: Ruder-Umfrage 2022 (Volltext, kein Beleg für den Nutzen). **Belege: schwach (nur Buch).**
+- **Ergänzung aus Kalym:** Hornhaut flach feilen, aber nicht ganz entfernen. Nach dem Training eincremen, vor allem nach Flüssigkreide, weil deren Alkohol austrocknet.
+- **Grundlage:** Everett S. 278–279, Kalym PDF-S. 53–54. Studien: Ruder-Umfrage 2022 (Volltext, kein Beleg für den Nutzen). **Belege: schwach (nur Bücher).**
 - **Zu klären:** Nützlich oder für dich selbstverständlich?
 
 ### Für später: Leiter „Jerk und Überkopf-Stabilität“
@@ -145,6 +151,67 @@ Ganz gelesen, einschließlich aller Technikkapitel. Vieles darin ist die Erfahru
 ### Geprüft und nicht empfohlen (Rippetoe)
 - **Das Programm selbst:** Dreimal pro Woche schwere Kniebeugen mit Steigerung in jeder Einheit ist für Anfänger gedacht und passt nicht neben drei CrossFit-Stunden.
 - **Rund 2,2 g Eiweiß pro kg, 3.500–6.000 kcal und 4 Liter Milch am Tag:** Für Muskelaufbau ist ab etwa 1,6 g Eiweiß pro kg im Mittel kein weiterer Zuwachs zu sehen ([Morton u. a. 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5867436/), Streubereich 1,0–2,2 g). Der Rest zielt auf sehr dünne Anfänger.
+
+## Aus der Auswertung von „Complete Calisthenics“ (Ashley Kalym, 2014, 23. Dez. 2026)
+Text ganz gelesen (888 PDF-Seiten), die Übungsfotos nicht einzeln angesehen. Das Buch nennt **keine einzige Studie**, alles ist Erfahrung des Autors. Stark ist es bei klaren Übungsreihen ohne Geräte. Vieles hat die App schon: Ausstieg aus dem Handstand als eigene Stufe, Fersen von der Wand lösen, Klimmzug-Negative, Box-Pistol, Gegengewicht, Scheibe unter der Ferse, Hollow, Scap Pulls, Scap Push-ups, Handballen-Lift-offs, Anspannen in der Dehnung.
+
+### 16. L-Position vorbereiten, vor allem für die Seil-Leiter
+- **Idee:** L-Sit in kleinen Schritten: Knie angezogen, ein Bein gestreckt, beide Beine schräg, beide waagerecht. In der Box zwischen Boxen oder am Barren, zuhause zwischen zwei stabilen Stühlen oder mit den Fersen am Boden.
+- **Grund:** Stufe 4 der Seil-Leiter verlangt 5 strikte L-Sit-Klimmzüge, davor übt die App die L-Position nirgends. Als leichtere Form gibt es nur „Knie angezogen“ als Hinweis. Eine Studie zum L-Sit-Training habe ich nicht gefunden. Verwandt ist das Hüftbeuger-Training aus Idee 3, beide Ideen gehören zusammen: Idee 3 ist die Übung zuhause, diese hier die Anwendung in der Box.
+- **Dosis laut Buch:** 30 Sek. Halten insgesamt, verteilt auf so viele Sätze wie nötig, dann immer weniger und längere Sätze. Gehen 30 Sek. am Stück, folgt die nächste Stufe. Einfache Regel, aber eine Setzung des Autors ohne Studie.
+- **Grundlage:** Kalym PDF-S. 621–631 (Stufen), 282 (L-Klimmzug), 532 und 856 (30-Sekunden-Regel). Studien: keine direkte, verwandt Ferri-Caruana 2020 und Thorborg 2016 (Idee 3). **Belege: schwach.**
+- **Zu klären:** In Seil-Stufe 3 einbauen oder in Zusatzblock B? Was fällt dafür weg? Hält ein Stuhl zuhause sicher?
+
+### 17. Klimmzug-Negative auch in der Seil-Leiter
+- **Idee:** In den Stufen 4 und 5 (auf dem Weg zum Legless) ein Baustein Klimmzug-Negative. Heute gibt es sie nur in Stufe 1 des Bar Muscle-Up.
+- **Grund:** Das Buch nennt zwei Wege zu mehr Zugkraft: langsames Ablassen und Halten in drei Ellbogenwinkeln. Eine Studie hat beides bei starken Kletterern verglichen, 5 Wochen lang 2-mal pro Woche 6 Sätze ([2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10813506/), Volltext):
+  - Das Klimmzug-Maximum mit Zusatzgewicht stieg mit Ablassen um 5,0 %, mit Halten um 2,2 %. Beide lagen über der Gruppe ohne Zusatztraining, untereinander war der Unterschied nicht gesichert.
+  - Schneller und kräftiger im Zug wurde nur die Gruppe mit Ablassen (und die mit Sprung-Klimmzügen). Dem Halten bescheinigen die Autoren mit reinem Körpergewicht sehr wenig Wirkung.
+  - Schwächen: nur 6–9 Personen pro Gruppe, 11 von 41 brachen ab, und zum Ablassen gehörten explosive Klimmzüge. Nicht am Seil geprüft.
+- **Folge:** Ablassen ja, das Halten in drei Winkeln aus dem Buch eher nicht. Halten wirkt außerdem vor allem in dem Winkel, in dem man übt ([Oranchuk u. a. 2019](https://pubmed.ncbi.nlm.nih.gov/30580468/), nur Abstract und Zitat in der Kletterstudie).
+- **Grundlage:** Kalym PDF-S. 242 und 249 (Ablassen), 247 (Halten), 269 (Zugübungen als Hilfe fürs Seil). Studien: Kletterstudie 2024 (Volltext), Oranchuk 2019 (nur Abstract). **Belege: mittel für Zugkraft, kein Beleg fürs Seil.**
+- **Zu klären:** Statt eines Satzes L-Sit-Klimmzüge oder zusätzlich? Ablassen macht Muskelkater, also nicht vor Tagen mit viel Zug im WOD.
+
+### 18. Strikte Vorstufen bei Toes-to-Bar
+- **Idee:** In Stufe 1 und 2 der T2B-Leiter ein Baustein ohne Schwung: Knie langsam zur Brust, später gestreckte Beine bis zur Waagerechten, 2 × 5 mit langsamem Ablassen.
+- **Grund:** Die Leiter arbeitet von Anfang an mit Kip-Schwung. Das Buch baut umgekehrt auf: erst strikt Knie, dann gestreckte Beine, dann bis zur Stange, den Schwung durch Druck der gestreckten Arme auf die Stange bremsen. Dasselbe Prinzip nutzt die App beim Bar Muscle-Up schon (erst strikte Kraft, dann Kip). Eine Studie, die strikt und mit Schwung vergleicht, habe ich nicht gefunden.
+- **Grundlage:** Kalym PDF-S. 705–706 (Knie heben), 714 (Beine heben), 150 (ohne Schwung). Studien: keine gefunden. **Belege: schwach (nur Buch).**
+- **Zu klären:** Zusätzlich oder statt Hollow Hold? Kannst du schon strikte Toes-to-Bar? Dann bringt es dir wenig.
+
+### 19. Hand-Balance zuhause ohne Wand (Frog Stand)
+- **Idee:** Freiwillige Übung für zuhause: Hände am Boden, Knie außen an die Ellbogen, Gewicht nach vorn, Füße lösen. Leichter Einstieg: Füße am Boden lassen und nur Gewicht verlagern. Kissen vor den Kopf legen.
+- **Grund:** Zuhause gibt es keine freie Wand, deshalb fehlt dort jede Handstand-Übung. Der Frog Stand übt, das Gleichgewicht mit den Händen zu steuern. Genau das macht im Handstand die Hauptarbeit: 12 erfahrene Turner hielten ihn mehr als 75 % der Zeit über die Handgelenke ([Blenkinsop u. a. 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5541526/), Volltext). Ob der Frog Stand den Handstand verbessert, hat niemand untersucht, soweit ich finde. Dagegen spricht: Die Arme sind gebeugt, die Linie ist eine andere. Er belastet die Handgelenke in voller Streckung.
+- **Grundlage:** Kalym PDF-S. 545–546 (Frog Stand, 30 Sek. gesamt), 543 (Planche Lean als weitere Übung ohne Wand). Studien: Blenkinsop 2017 (nur die Steuerung im Handstand). **Belege: schwach.**
+- **Zu klären:** Hast du morgens dafür überhaupt Lust? Dein Morgen soll einfach bleiben, deshalb höchstens am Wochenende oder unter „Mehr“.
+
+### 20. Schulterblätter nach unten drücken, ohne Stange
+- **Idee:** Ersatz für Scap Pulls zuhause: im Stütz auf einem stabilen Stuhl oder zwischen zwei Stühlen, Arme gestreckt, den Körper sinken lassen und nur aus den Schultern wieder hochdrücken. Füße bleiben am Boden und nehmen Gewicht ab.
+- **Grund:** Gleiche Bewegung der Schulterblätter wie beim Scap Pull (nach unten), nur aus dem Stütz statt aus dem Hang. In einer EMG-Studie mit 15 Gesunden arbeitete der untere Kapuzenmuskel beim Hochdrücken deutlich ([Volltext nicht frei abrufbar](https://pmc.ncbi.nlm.nih.gov/articles/PMC2953285/), nur Suchzusammenfassung). Der Latissimus wird vermutlich ebenfalls gebraucht, dafür fand ich keinen Beleg. Den Griff und die Dehnung im Hang ersetzt die Übung nicht.
+- **Grundlage:** Kalym PDF-S. 63 (Scapula Dip). Studien: EMG-Studie (nur Suchzusammenfassung). **Belege: schwach.**
+- **Zu klären:** Der Vorschlag von Scap Pulls zuhause lag sehr wahrscheinlich am Ort-Schalter (siehe `SAMMELLISTE.md`), nötig ist ein Ersatz also nicht. Willst du die Übung trotzdem?
+
+### 21. Handstand: Finger und Ellbogen früher erklären
+- **Idee:** Schon in Stufe 2 kurz erklären, womit man steuert: Kippst du Richtung Rücken, Finger fest in den Boden. Fällst du zurück auf die Füße, Ellbogen leicht beugen und Schultern nachschieben. Heute kommt die Arbeit mit den Fingern erst in Stufe 3, das Beugen der Ellbogen gar nicht vor.
+- **Grund:** 25 Sportstudierende bekamen 5 Einheiten nur zur Arbeit mit Handgelenk und Fingern. Die schwächere Hälfte hielt danach länger frei, die bessere nicht ([Rohleder und Vogt 2019](https://journals.uni-lj.si/sgj/article/view/12275), Volltext). Der Gewinn war klein (0,4 auf 0,8 Sek.), und es gab keine Kontrollgruppe. Bei erfahrenen Turnern ist das Handgelenk die häufigste Steuerung, der Ellbogen die zweithäufigste (Blenkinsop 2017).
+- **Wann:** Nur ganz am Anfang sinnvoll. Wer schon einige Sekunden frei steht, hat laut Studie nichts davon.
+- **Grundlage:** Kalym PDF-S. 447 (Finger beim Überkippen, Ellbogen beim Zurückfallen). Studien: Rohleder und Vogt 2019, Blenkinsop 2017 (beide Volltext). **Belege: mittel für das Prinzip, schwach für den Nutzen.**
+- **Zu klären:** Bist du über diese Stufe schon hinaus? Der Textfehler zu diesem Thema steht getrennt in `SAMMELLISTE.md`.
+
+### Geprüft und nicht empfohlen (Kalym)
+- **Viele kleine Sätze über den Tag („Greasing the Groove“):** Bei gleichem Wochenumfang bringt häufigeres Training nicht mehr Kraft ([Metaanalyse 2018, 12 Studien](https://pmc.ncbi.nlm.nih.gov/articles/PMC6081873/)). Es hilft höchstens, mehr Umfang unterzubringen. Ohne Stange zuhause ohnehin kaum machbar.
+- **Leichtere Woche alle 8–12 Wochen:** Er nennt die Zahl selbst ungenau. Siehe oben unter „Feste Deload-Woche“.
+- **Dehnungen nur 15–20 Sek. halten:** Für die App kein Grund zur Änderung, sie rechnet in Minuten pro Woche. Seine Regel „lieber täglich 10 Min. als selten lang“ passt zur Morgenroutine.
+- **5 Min. und mehr in der tiefen Hocke sitzen:** Die tiefe Hocke gibt es schon. Eine Studie, ob langes Sitzen darin beweglicher macht, habe ich nicht gefunden.
+- **Kein Schwung bei Klimmzug und Muscle-Up:** Passt nicht zum CrossFit. Erst strikte Kraft, dann Kip bleibt richtig.
+- **Klimmzüge hinter dem Nacken, Planche, Front Lever, Human Flag:** Kein Nutzen für die gewählten Skills, dafür viel Last auf Schulter und Ellbogen.
+- **Hamstring Curl am Boden:** Ist der Nordic Hamstring, den du abgewählt hast.
+
+### Behauptungen im Buch, die nicht oder schlecht belegt sind
+- **„Calisthenics verletzt kaum“:** Die Umfrage bei Idee 4 zeigt 62 % Verletzte im Jahr. Eine größere Umfrage mit 543 Personen habe ich bewusst nicht benutzt: Sie untersucht eine australische Turn- und Tanzsportart gleichen Namens.
+- **„Beintraining macht über Hormone den ganzen Körper stärker“:** Widersprüchlich, eher nein. In einer Studie wuchs der Armmuskel mit und ohne vorheriges Beintraining gleich ([West u. a. 2010](https://pubmed.ncbi.nlm.nih.gov/19910330/)), eine andere fand Vorteile ([Rønnestad u. a. 2011](https://pubmed.ncbi.nlm.nih.gov/21327794/)). Beide nur als Abstract.
+- **„Rollen löst Narbengewebe“:** Nicht belegt, siehe Rollen unter Everett.
+- **„Sehnen brauchen bis zu 10-mal so lange wie Muskeln“:** Keine Quelle im Buch, keine Bestätigung gefunden. Langsam steigern bleibt trotzdem vernünftig.
+- **Eiweiß etwa 2 g pro kg, Paleo, Verzicht auf Getreide, feste Schlafenszeit:** Zum Eiweiß siehe Morton 2018 unter Rippetoe. Den Rest habe ich nicht geprüft, er betrifft die App nicht.
 
 ## Aus der Auswertung von „Feeding the Frasers“ (Sammy Moniz, 23. Dez. 2026)
 Reines Kochbuch. Gelesen: Einleitung, alle Rezepttexte und Tipps. Zutatenlisten und Kochschritte nur teilweise, weil sie nichts mit der App zu tun haben. Kein Training, keine Nährwerte, keine Mengenempfehlungen. **Keine Idee für die App.** Ernährung wäre ein neues Thema und müsste erst grundsätzlich entschieden werden.
