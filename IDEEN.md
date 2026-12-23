@@ -36,7 +36,7 @@ Mit dem Nutzer abgestimmt, gebaut wird erst **nach 5.4.2** und nach einem letzte
 | 13 | Hinweis bei tiefer Hocke und Overhead Squat: erst Stand und Knie prüfen, dann dehnen (Empfehlung, kein Einwand). |
 
 ### Danach: nächste Leiter
-- **Entschieden am 23. Dez. 2026: Jerk und Überkopf-Stabilität kommt vor dem Ring Muscle-Up**, gebaut nach Runde 1 und 2. Grund: Der Bar Muscle-Up klappt noch nicht regelmäßig, und die Studie von 2023 rät, ihn zuerst zu lernen. Entwurf, Studien und offene Fragen: Abschnitt „Nächste Leiter: Jerk und Überkopf-Stabilität“.
+- **Entschieden am 23. Dez. 2026: Jerk und Überkopf-Stabilität kommt vor dem Ring Muscle-Up**, gebaut nach Runde 1 und 2. Grund: Der Bar Muscle-Up klappt noch nicht regelmäßig, und die Studie von 2023 rät, ihn zuerst zu lernen. Entwurf, Studien und Absprachen: Abschnitt „Nächste Leiter: Jerk und Überkopf-Stabilität“.
 
 ## Aus der Auswertung von „Overcoming Gravity“ (Steven Low, 2. Auflage, 23. Dez. 2026)
 Gelesen: Kapitel 1–11 ganz, dazu Teile zu Planung, Cross-Training, Übertraining, Verletzungen, Prehab, Handstand, L-Sit, Kipping, Muscle-Up und Pistol. Nicht gelesen: Beispielprogramme (Kap. 17–20) und die meisten Elite-Übungen.
@@ -143,7 +143,7 @@ Ganz gelesen, auch Clean, Jerk, Fehlerkorrektur, Beispielprogramme, Zusatzübung
 - **Grundlage:** Everett S. 278–279, Kalym PDF-S. 53–54. Studien: Ruder-Umfrage 2022 (Volltext, kein Beleg für den Nutzen). **Belege: schwach (nur Bücher).**
 - **Zu klären:** Nützlich oder für dich selbstverständlich?
 
-### Nächste Leiter: Jerk und Überkopf-Stabilität (Entwurf, noch nicht abgestimmt)
+### Nächste Leiter: Jerk und Überkopf-Stabilität (Entwurf, Grundzüge abgestimmt)
 **Ziel:** die Lücke zwischen Kraft und Stabilität über Kopf schließen. Die Beine bringen die Stange nach oben, der Körper drückt sich darunter, oben steht sie ruhig.
 
 | Stufe | Inhalt | Vorschlag für „geschafft“ |
@@ -152,8 +152,8 @@ Ganz gelesen, auch Clean, Jerk, Fehlerkorrektur, Beispielprogramme, Zusatzübung
 | 2 Push Press | Dip und Antrieb senkrecht, 2 Sek. Pause im Dip, danach normale Wdh. | 3 × 5, Fersen bleiben im Dip am Boden, Stange läuft nah am Gesicht |
 | 3 Power Jerk | Tall Jerk (Stange auf halber Höhe, nur darunter drücken), dann Power Jerk | 5 × 3, Arme beim Landen gestreckt, kein Nachdrücken |
 | 4 Split-Position | Fußarbeit ohne Stange, Jerk Balance, leichter Split Jerk | 5 × 3, vorderes Schienbein senkrecht, hinteres Knie gebeugt |
-| 5 Split Jerk mit Last | Split Jerk ansteigend, danach schwere Stange 3–5 Sek. über Kopf halten | 5 × 2 bei etwa 75 % des Jerk-Bestwerts ohne Nachdrücken |
-| 6 Schwer und im WOD | Einzelne schwere Split Jerks, dazu Push Jerk in Serie mit mittlerem Gewicht | 3 Einzelne bei etwa 85–90 % und eine saubere Zehner-Serie |
+| 5 Jerk mit Last | Split oder Power/Push Jerk nach Wahl, ansteigend, danach schwere Stange 3–5 Sek. über Kopf halten | 5 × 2 bei etwa 75 % des Bestwerts der gewählten Art ohne Nachdrücken |
+| 6 Schwer und im WOD | Einzelne schwere Jerks nach Wahl, dazu Push Jerk in Serie mit mittlerem Gewicht | 3 Einzelne bei etwa 85–90 % des Bestwerts der gewählten Art und eine saubere Zehner-Serie |
 
 Die Aufteilung in 6 Stufen, die Kriterien, Sätze und Prozentwerte sind ein **eigener Vorschlag**, sie stehen so in keiner Quelle.
 
@@ -181,10 +181,9 @@ Die Aufteilung in 6 Stufen, die Kriterien, Sätze und Prozentwerte sind ein **ei
 - Der Nutzer macht bei schweren Gewichten Split Jerk und Power/Push Jerk, je nach Laune. Beide bleiben deshalb in der Leiter.
 - Bestwerte für Push Press und Jerk gibt der Nutzer selbst ein. Sie bleiben wie bei OHS/Snatch nur auf dem Gerät und kommen in die Sicherung.
 - Belastungsgruppe „Drücken über Kopf“ wie der Handstand Walk. Beide laufen also nie gleichzeitig als Paar.
+- Stufe 5 und 6: Die Art (Split oder Power/Push Jerk) wird vor jeder Einheit frei gewählt, mit eigenem Bestwert je Art. Die Prozentwerte rechnen mit dem Bestwert der gewählten Art. Den Split übt Stufe 4 in jedem Fall.
 
-**Noch offen:**
-1. Stufe 5 und 6: Vorschlag, die Art (Split oder Power/Push Jerk) vor jeder Einheit frei zu wählen, mit eigenem Bestwert je Art, weil sich die Bestwerte unterscheiden (siehe Soriano 2024). Alternative: Split fest vorgeben. Der Split aus Stufe 4 wird in beiden Fällen geübt.
-2. Neue Strichfiguren und Übungen: Push Press, Tall Jerk, Power Jerk, Split-Position, Jerk Balance, Split Jerk, Halten über Kopf.
+**Vor dem Bauen zu erledigen:** Kriterien, Sätze und Prozentwerte abstimmen. Neue Strichfiguren und Übungen: Push Press, Tall Jerk, Power Jerk, Split-Position, Jerk Balance, Split Jerk, Halten über Kopf.
 
 ### Geprüft und nicht empfohlen (Everett)
 - **Morgens nicht statisch dehnen:** Das Buch rät davon ab, weil es dann weniger wirke. Nach seinen eigenen Worten zählt aber vor allem, über lange Zeit dranzubleiben. Die feste Morgenroutine ist dafür wichtiger. Eigene Studien zur Tageszeit nicht gesucht. Er empfiehlt morgens sanfte, dynamische Bewegung, die Gelenkkreise der App decken das ab.
