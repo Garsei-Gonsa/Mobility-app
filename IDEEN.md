@@ -2,7 +2,7 @@
 
 Größere inhaltliche Vorschläge, ohne Versionsnummer. Abgestimmt ist nur der Plan für Runde 1 (siehe unten), alles andere ist **nicht beschlossen**. Kleine Ungereimtheiten der App gehören in `SAMMELLISTE.md` (5.4.2), nicht hierher. Vor dem Bauen: Rückfragen, Plan, Okay.
 
-**Stand der Prüfung (23. Dez. 2026):** Everett, Rippetoe und Kalym sind ganz gelesen (Kalym: Text ganz, von den Bildern nur drei der Trainingspläne), die meisten Studien jetzt im Volltext. Nicht frei zugänglich und deshalb nur als Abstract oder Zusammenfassung bekannt: Grgic 2018 (Idee 2), Lauersen 2014 (5), Sprunggelenk-Übersicht (7), Oranchuk (10), Thorborg 2016 (3), Schulter-Studie 2024 (4), Moesgaard 2022 (DUP), Oranchuk 2019 (17), West 2010 und Rønnestad 2011 (Hormone), EMG-Studie zum Hochdrücken (20). Diese Stellen sind mit „(nur Abstract)“ markiert.
+**Stand der Prüfung (23. Dez. 2026):** Everett, Rippetoe und Kalym sind ganz gelesen (Kalym: Text ganz, von den Bildern nur drei der Trainingspläne), die meisten Studien jetzt im Volltext. Nicht frei zugänglich und deshalb nur als Abstract oder Zusammenfassung bekannt: Grgic 2018 (Idee 2), Lauersen 2014 (5), Sprunggelenk-Übersicht (7), Oranchuk (10), Thorborg 2016 (3), Schulter-Studie 2024 (4), Moesgaard 2022 (DUP), Oranchuk 2019 (17), West 2010 und Rønnestad 2011 (Hormone), EMG-Studie zum Hochdrücken (20), Nagao 2026, Moore und Quintero 2019, Soriano 2020 (Jerk-Leiter). Diese Stellen sind mit „(nur Abstract)“ markiert.
 
 **Quellen je Idee:** Unter jedem Vorschlag steht eine Zeile „Grundlage“ mit Buchstellen, Studien und einer Einschätzung der Belege. Wird über die Umsetzung einer Idee gesprochen, diese Grundlage immer zuerst nennen, auch wenn sie dünn ist. Die Einschätzung ist eine eigene: **mittel** = Studien passen in etwa zur Frage, haben aber Schwächen, **schwach** = vor allem Erfahrung aus Büchern. Seitenzahlen: bei „Overcoming Gravity“ und Everett die gedruckten, bei Rippetoe und Kalym die der PDF-Datei. Studien mit PMC-Nummer sind im Text verlinkt.
 
@@ -36,7 +36,7 @@ Mit dem Nutzer abgestimmt, gebaut wird erst **nach 5.4.2** und nach einem letzte
 | 13 | Hinweis bei tiefer Hocke und Overhead Squat: erst Stand und Knie prüfen, dann dehnen (Empfehlung, kein Einwand). |
 
 ### Danach: nächste Leiter
-- Empfehlung: **Jerk und Überkopf-Stabilität vor Ring Muscle-Up**, weil der Bar Muscle-Up noch nicht regelmäßig klappt und die Studie von 2023 rät, ihn zuerst zu lernen. Endgültig noch nicht entschieden. Studien zum Jerk fehlen noch.
+- **Entschieden am 23. Dez. 2026: Jerk und Überkopf-Stabilität kommt vor dem Ring Muscle-Up**, gebaut nach Runde 1 und 2. Grund: Der Bar Muscle-Up klappt noch nicht regelmäßig, und die Studie von 2023 rät, ihn zuerst zu lernen. Entwurf, Studien und offene Fragen: Abschnitt „Nächste Leiter: Jerk und Überkopf-Stabilität“.
 
 ## Aus der Auswertung von „Overcoming Gravity“ (Steven Low, 2. Auflage, 23. Dez. 2026)
 Gelesen: Kapitel 1–11 ganz, dazu Teile zu Planung, Cross-Training, Übertraining, Verletzungen, Prehab, Handstand, L-Sit, Kipping, Muscle-Up und Pistol. Nicht gelesen: Beispielprogramme (Kap. 17–20) und die meisten Elite-Übungen.
@@ -143,10 +143,45 @@ Ganz gelesen, auch Clean, Jerk, Fehlerkorrektur, Beispielprogramme, Zusatzübung
 - **Grundlage:** Everett S. 278–279, Kalym PDF-S. 53–54. Studien: Ruder-Umfrage 2022 (Volltext, kein Beleg für den Nutzen). **Belege: schwach (nur Bücher).**
 - **Zu klären:** Nützlich oder für dich selbstverständlich?
 
-### Für später: Leiter „Jerk und Überkopf-Stabilität“
-- Passt zum Ziel, die Lücke zwischen Überkopf-Stabilität und Kraft zu schließen. Reihenfolge laut Everett (S. 163–169, Halten über Kopf S. 356, hinteres Knie S. 159; keine Studien gesucht): Drücken im Nacken, Drücken, Push Press, Tall Jerk, Power Jerk, Split Jerk. Dazu schwere Stange 3–5 Sek. über Kopf halten.
-- Im Split hinteres Knie leicht gebeugt, sonst weicht bei steifem Hüftbeuger der untere Rücken aus.
-- **Zu klären:** Wäre die siebte Leiter, also erst nach dem Ring Muscle-Up entscheiden.
+### Nächste Leiter: Jerk und Überkopf-Stabilität (Entwurf, noch nicht abgestimmt)
+**Ziel:** die Lücke zwischen Kraft und Stabilität über Kopf schließen. Die Beine bringen die Stange nach oben, der Körper drückt sich darunter, oben steht sie ruhig.
+
+| Stufe | Inhalt | Vorschlag für „geschafft“ |
+|---|---|---|
+| 1 Position | Drücken von vorn, oben 3 Sek. halten, dazu langsames Eintauchen (Dip) mit Pause | 5 Wdh. mit leerer Stange, Kopf durch die Arme, Rippen unten |
+| 2 Push Press | Dip und Antrieb senkrecht, 2 Sek. Pause im Dip, danach normale Wdh. | 3 × 5, Fersen bleiben im Dip am Boden, Stange läuft nah am Gesicht |
+| 3 Power Jerk | Tall Jerk (Stange auf halber Höhe, nur darunter drücken), dann Power Jerk | 5 × 3, Arme beim Landen gestreckt, kein Nachdrücken |
+| 4 Split-Position | Fußarbeit ohne Stange, Jerk Balance, leichter Split Jerk | 5 × 3, vorderes Schienbein senkrecht, hinteres Knie gebeugt |
+| 5 Split Jerk mit Last | Split Jerk ansteigend, danach schwere Stange 3–5 Sek. über Kopf halten | 5 × 2 bei etwa 75 % des Jerk-Bestwerts ohne Nachdrücken |
+| 6 Schwer und im WOD | Einzelne schwere Split Jerks, dazu Push Jerk in Serie mit mittlerem Gewicht | 3 Einzelne bei etwa 85–90 % und eine saubere Zehner-Serie |
+
+Die Aufteilung in 6 Stufen, die Kriterien, Sätze und Prozentwerte sind ein **eigener Vorschlag**, sie stehen so in keiner Quelle.
+
+**Typische Fehler für die Hinweise in der App:**
+- Im Dip nach vorn auf die Zehen kippen. Hilfe: Gewicht Richtung Ferse, Oberkörper aufrecht, Hände locker, Dip mit Pause üben.
+- Stange nach vorn statt nach oben drücken. Hilfe: Gesicht nach hinten ziehen, Stange leicht nach hinten führen.
+- Nachdrücken mit gebeugten Armen. Hilfe: Tall Jerk, aktiv unter die Stange drücken.
+- Im Split nach vorn springen oder das hintere Knie durchstrecken. Hilfe: Hüfte unter die Stange, Jerk Balance. Aufstehen: erst vorderer Fuß ein Drittel zurück, dann hinterer Fuß nach vorn.
+
+**Grundlage:**
+- Bücher: Everett S. 157–176 (Lernreihenfolge, Split-Position, Jerk Balance), S. 207–212 (Fehler), S. 356 (schwere Stange 3–5 Sek. halten). Rippetoe S. 116 und 313–315 (Push Press ergänzt das strikte Drücken, ersetzt es nicht; Dip nicht auf die Zehen).
+- Reihenfolge: Übersicht von Soriano 2019 ([PMC6548056](https://pmc.ncbi.nlm.nih.gov/articles/PMC6548056/), 13 Studien) empfiehlt Drücken, Push Press, Push Jerk, Split Jerk. Sie stützt sich dabei auf Lehrbücher, **Trainingsstudien über mehrere Wochen gab es keine**, und auch die eigene Suche fand keine. **Schwach.**
+- Lernen von vorn nach hinten: Moore und Quintero 2019 (nur Zusammenfassung), 4 Anfänger aus einem CrossFit-Programm lernten Clean und Snatch genauer, wenn die Teile in der Reihenfolge der Bewegung geübt wurden. Nicht am Jerk geprüft. **Schwach.** Die Leiter folgt dem nur teilweise: Dip und Antrieb kommen zuerst, die Position über Kopf wird aber schon in Stufe 1 geübt.
+- Senkrechter, kontrollierter Dip: Nagao 2026 (nur Zusammenfassung), 13 japanische Nationalheber. Bei Fehlversuchen beugten die Knie schneller, bei gelungenen kam die Stange beim Fangen weiter nach hinten. Passt zu den Büchern, aber nur Elite und nur ein Vergleich. **Schwach bis mittel.**
+- Gewichte: [Soriano 2024](https://eprints.chi.ac.uk/id/eprint/7743/), 18 trainierte Männer, darunter CrossFitter. Bestwerte im Mittel: Push Jerk etwa 7 %, Split Jerk etwa 15 % über Push Press. In einer Studie mit 46 Männern (Soriano 2020, nur Abstract) waren die Abstände bei CrossFittern kleiner als bei Gewichthebern. Taugt als grober Vergleich, wo es fehlt, nicht als Ziel. **Mittel.**
+- Split oder ohne Split: [PMC11433488](https://pmc.ncbi.nlm.nih.gov/articles/PMC11433488/), 32 Elite-Heber. Der Split steht nach vorn und hinten deutlich stabiler als der Jerk in die tiefe Hocke. Kein Vergleich mit dem Power Jerk. **Mittel für den Split bei schweren Gewichten**, nur an Elite gemessen.
+- Belastung: [Lake 2006](https://ojs.ub.uni-konstanz.de/cpa/article/view/275/234), 7 Freizeit-Heber bei 80 %. Der vordere Fuß landet mit etwa dem 3,4-Fachen des Körpergewichts, die Autoren raten bei Unerfahrenen zur Vorsicht. Spricht für die Split-Position erst in Stufe 4. **Schwach.**
+- Schwere Stange über Kopf halten: keine Studie gefunden, nur Everett. **Schwach.**
+
+**Bewusst weggelassen:**
+- **Drücken im Nacken**, obwohl Everett damit beginnt und auch die Übersicht von 2019 es für Einsteiger als leichter zu lernen beschreibt. Rippetoe (S. 314) hält die Schulterposition für ungünstig, und dieselbe Übersicht rät bei eingeschränkter Schulter-Beweglichkeit davon ab. In einer Messung an 8 Bodybuildern ([PMC9354811](https://pmc.ncbi.nlm.nih.gov/articles/PMC9354811/)) arbeitete die mittlere und hintere Schulter mehr, zur Sicherheit sagt das nichts.
+- **Wackelnde Lasten** (Kettlebell am Band, schwingende Scheiben): Keine Studie zeigt mehr Stabilität über Kopf. Beim Drücken arbeitete die vordere Schulter mit der Kettlebell sogar etwas weniger als mit der Kurzhantel ([PMC6033506](https://pmc.ncbi.nlm.nih.gov/articles/PMC6033506/)).
+
+**Vor dem Bauen zu klären:**
+1. Welchen Jerk nutzt der Nutzer heute bei schweren Gewichten: Split oder Power/Push Jerk?
+2. Bestwerte für Push Press und Jerk eingeben? Wie bei OHS/Snatch nur auf dem Gerät. Sie gehören dann auch in die Sicherung.
+3. Belastungsgruppe: Empfehlung Gruppe „Drücken über Kopf“ wie der Handstand Walk, dann laufen beide nie gleichzeitig. In der Gruppe „Langhantel über Kopf“ wären sie gemeinsam möglich, das wäre viel Schulter in einer Woche.
+4. Neue Strichfiguren und Übungen: Push Press, Tall Jerk, Power Jerk, Split-Position, Jerk Balance, Split Jerk, Halten über Kopf.
 
 ### Geprüft und nicht empfohlen (Everett)
 - **Morgens nicht statisch dehnen:** Das Buch rät davon ab, weil es dann weniger wirke. Nach seinen eigenen Worten zählt aber vor allem, über lange Zeit dranzubleiben. Die feste Morgenroutine ist dafür wichtiger. Eigene Studien zur Tageszeit nicht gesucht. Er empfiehlt morgens sanfte, dynamische Bewegung, die Gelenkkreise der App decken das ab.
