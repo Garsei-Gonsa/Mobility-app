@@ -24,9 +24,19 @@ Mit dem Nutzer abgestimmt, gebaut wird erst **nach 5.4.2** und nach einem letzte
 
 - OHS/Snatch Stufe 6 bleibt unverändert (etwa 23 Min.).
 - **Vor dem Bauen noch zu tun:** Technik und fünf Stufen für Beine heben und L-Sit recherchieren, Figuren zeichnen.
-- **Runde 2, noch offen:** 1 (Handstand kurz und öfter), 4 (Schmerz-Knopf), 5 (Rudern). Kleine Texte: 13, 21.
-- **Entfällt nach Rückfrage:** 10 (Hook Grip), 14 (Front Rack), 15 (Handpflege).
+- **Entfällt nach Rückfrage:** 4 (Schmerz-Knopf, der Nutzer entscheidet nach Körpergefühl), 10 (Hook Grip), 14 (Front Rack), 15 (Handpflege).
+- **Entfällt auf Empfehlung, kein Einwand:** 21 (betrifft Stufe 2, der Nutzer ist weiter; der Textfehler steht in `SAMMELLISTE.md`).
 - **Vorerst zurückgestellt:** 6, 7, 8, 9, 19, 20.
+
+### Runde 2 (vorbesprochen, nach Runde 1)
+| Idee | Was gebaut wird |
+|---|---|
+| 1 | 5 Min. Handstand (Aufschwünge, Zehen von der Wand lösen) als freiwilliges Angebot, wenn der andere Skill dran ist. Zeit dafür ist nur manchmal, deshalb ohne Erinnerung und ohne offenen Punkt in „Dein Tag“. Entfällt bei viel Drücken über Kopf im WOD. Steht im Verlauf, zählt nicht für den Stufen-Check. |
+| 5 | Ring Rows statt Band Pull-Aparts in Zusatzblock B, an Tagen mit viel Zug bleiben die Pull-Aparts. |
+| 13 | Hinweis bei tiefer Hocke und Overhead Squat: erst Stand und Knie prüfen, dann dehnen (Empfehlung, kein Einwand). |
+
+### Danach: nächste Leiter
+- Empfehlung: **Jerk und Überkopf-Stabilität vor Ring Muscle-Up**, weil der Bar Muscle-Up noch nicht regelmäßig klappt und die Studie von 2023 rät, ihn zuerst zu lernen. Endgültig noch nicht entschieden. Studien zum Jerk fehlen noch.
 
 ## Aus der Auswertung von „Overcoming Gravity“ (Steven Low, 2. Auflage, 23. Dez. 2026)
 Gelesen: Kapitel 1–11 ganz, dazu Teile zu Planung, Cross-Training, Übertraining, Verletzungen, Prehab, Handstand, L-Sit, Kipping, Muscle-Up und Pistol. Nicht gelesen: Beispielprogramme (Kap. 17–20) und die meisten Elite-Übungen.
