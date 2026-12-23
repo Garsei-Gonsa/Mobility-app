@@ -26,7 +26,8 @@ Mit dem Nutzer abgestimmt, gebaut wird erst **nach 5.4.2** und nach einem letzte
 - **Vor dem Bauen noch zu tun:** Technik und fünf Stufen für Beine heben und L-Sit recherchieren, Figuren zeichnen.
 - **Entfällt nach Rückfrage:** 4 (Schmerz-Knopf, der Nutzer entscheidet nach Körpergefühl), 10 (Hook Grip), 14 (Front Rack), 15 (Handpflege).
 - **Entfällt auf Empfehlung, kein Einwand:** 21 (betrifft Stufe 2, der Nutzer ist weiter; der Textfehler steht in `SAMMELLISTE.md`).
-- **Vorerst zurückgestellt:** 6, 7, 8, 9, 19, 20.
+- **Gestrichen vom Nutzer:** 19 (Frog Stand), 20 (Scapula Dips am Stuhl).
+- **Vorerst zurückgestellt:** 8 (Schulterblätter über Kopf), erst den Coach in der Box fragen.
 
 ### Runde 2 (vorbesprochen, nach Runde 1)
 | Idee | Was gebaut wird |
@@ -34,6 +35,13 @@ Mit dem Nutzer abgestimmt, gebaut wird erst **nach 5.4.2** und nach einem letzte
 | 1 | 5 Min. Handstand (Aufschwünge, Zehen von der Wand lösen) als freiwilliges Angebot, wenn der andere Skill dran ist. Zeit dafür ist nur manchmal, deshalb ohne Erinnerung und ohne offenen Punkt in „Dein Tag“. Entfällt bei viel Drücken über Kopf im WOD. Steht im Verlauf, zählt nicht für den Stufen-Check. |
 | 5 | Ring Rows statt Band Pull-Aparts in Zusatzblock B, an Tagen mit viel Zug bleiben die Pull-Aparts. |
 | 13 | Hinweis bei tiefer Hocke und Overhead Squat: erst Stand und Knie prüfen, dann dehnen (Empfehlung, kein Einwand). |
+| 7 | Aufwärmen vor OHS/Snatch: zusätzlich Brustwirbelsäule und Sprunggelenk, jeweils nur bei Schwäche dort im Selbsttest. |
+
+### Vorgemerkt: wenn der Nutzer die OHS/Snatch-Leiter startet
+| Idee | Was gebaut wird |
+|---|---|
+| 6 | Zug-Übungen vor dem Hang Snatch (Mid-Hang Snatch Pull, Tall Snatch). Offen: Stufe 2 oder 3, und was dafür wegfällt. |
+| 9 | Snatch-Drücken in der Hocke (Sots Press), erst mit Stab, später mit leerer Stange. Offen: ab welcher Teststufe in Schulter und Brustwirbelsäule. |
 
 ### Danach: nächste Leiter
 - **Entschieden am 23. Dez. 2026: Jerk und Überkopf-Stabilität kommt vor dem Ring Muscle-Up**, gebaut nach Runde 1 und 2. Grund: Der Bar Muscle-Up klappt noch nicht regelmäßig, und die Studie von 2023 rät, ihn zuerst zu lernen. Entwurf, Studien und Absprachen: Abschnitt „Nächste Leiter: Jerk und Überkopf-Stabilität“.
@@ -109,7 +117,7 @@ Ganz gelesen, auch Clean, Jerk, Fehlerkorrektur, Beispielprogramme, Zusatzübung
 - **Grund:** Laut Buch bremst oft die Brustwirbelsäule und nicht die Schulter, und das Sprunggelenk ist eine der wenigen Stellen, die man vor dem Training statisch dehnen soll. Studien: Mehr Beweglichkeit im Sprunggelenk geht mit weniger Vorlage in der Kniebeuge einher ([Übersicht](https://www.strongerbyscience.com/research-spotlight-ankle-mobility/), nur Zusammenfassung), und die Tiefe der Hocke hing in einer kleinen Studie mit dem Sprunggelenk zusammen, nicht mit der Beinkraft ([Volltext](https://pmc.ncbi.nlm.nih.gov/articles/PMC7276781/)). Ist das Sprunggelenk im Selbsttest gut, bringt der Teil vermutlich wenig. Ob Rollen der Brustwirbelsäule die Überkopf-Position verbessert, ist nicht gut belegt.
 - **Empfehlung:** Nur bei Schwäche im Selbsttest, dann bleibt das Aufwärmen kurz.
 - **Grundlage:** Everett S. 394 (vor dem Training statisch nur in Ausnahmen, dazu Sprung- und Handgelenk), S. 401 und 405 (Brustwirbelsäule), S. 402 (Hocke mit Gewicht auf einem Knie). Studien: PMC7276781 (Volltext, klein), Sprunggelenk-Übersicht (nur Zusammenfassung). **Belege: schwach bis mittel.**
-- **Zu klären:** Immer beides oder nur, wenn der Selbsttest dort eine Schwäche zeigt?
+- **Entschieden:** Runde 2, nur wenn der Selbsttest dort eine Schwäche zeigt.
 
 ### 8. Schulterblätter über Kopf: Ansage prüfen
 - **Idee:** Die Hinweise bei Overhead Squat und Snatch vereinheitlichen und um die Schulterblätter ergänzen.
@@ -246,12 +254,14 @@ Text ganz gelesen (888 PDF-Seiten), die Übungsfotos nicht einzeln angesehen. Da
 - **Zu klären:** Zusätzlich oder statt Hollow Hold? Kannst du schon strikte Toes-to-Bar? Dann bringt es dir wenig.
 
 ### 19. Hand-Balance zuhause ohne Wand (Frog Stand)
+- **Gestrichen am 23. Dez. 2026**, nicht wieder vorschlagen.
 - **Idee:** Freiwillige Übung für zuhause: Hände am Boden, Knie außen an die Ellbogen, Gewicht nach vorn, Füße lösen. Leichter Einstieg: Füße am Boden lassen und nur Gewicht verlagern. Kissen vor den Kopf legen.
 - **Grund:** Zuhause gibt es keine freie Wand, deshalb fehlt dort jede Handstand-Übung. Der Frog Stand übt, das Gleichgewicht mit den Händen zu steuern. Genau das macht im Handstand die Hauptarbeit: 12 erfahrene Turner hielten ihn mehr als 75 % der Zeit über die Handgelenke ([Blenkinsop u. a. 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5541526/), Volltext). Ob der Frog Stand den Handstand verbessert, hat niemand untersucht, soweit ich finde. Dagegen spricht: Die Arme sind gebeugt, die Linie ist eine andere. Er belastet die Handgelenke in voller Streckung.
 - **Grundlage:** Kalym PDF-S. 545–546 (Frog Stand, 30 Sek. gesamt), 543 (Planche Lean als weitere Übung ohne Wand). Studien: Blenkinsop 2017 (nur die Steuerung im Handstand). **Belege: schwach.**
 - **Zu klären:** Hast du morgens dafür überhaupt Lust? Dein Morgen soll einfach bleiben, deshalb höchstens am Wochenende oder unter „Mehr“.
 
 ### 20. Schulterblätter nach unten drücken, ohne Stange
+- **Gestrichen am 23. Dez. 2026**, nicht wieder vorschlagen.
 - **Idee:** Ersatz für Scap Pulls zuhause: im Stütz auf einem stabilen Stuhl oder zwischen zwei Stühlen, Arme gestreckt, den Körper sinken lassen und nur aus den Schultern wieder hochdrücken. Füße bleiben am Boden und nehmen Gewicht ab.
 - **Grund:** Gleiche Bewegung der Schulterblätter wie beim Scap Pull (nach unten), nur aus dem Stütz statt aus dem Hang. In einer EMG-Studie mit 15 Gesunden arbeitete der untere Kapuzenmuskel beim Hochdrücken deutlich ([Volltext nicht frei abrufbar](https://pmc.ncbi.nlm.nih.gov/articles/PMC2953285/), nur Suchzusammenfassung). Der Latissimus wird vermutlich ebenfalls gebraucht, dafür fand ich keinen Beleg. Den Griff und die Dehnung im Hang ersetzt die Übung nicht.
 - **Grundlage:** Kalym PDF-S. 63 (Scapula Dip). Studien: EMG-Studie (nur Suchzusammenfassung). **Belege: schwach.**
