@@ -151,7 +151,7 @@ function exCard(id,wk){
   html += '<h3 style="margin-top:14px">Ausführung</h3><ol class="plain">'+e.how.map(function(h){ return '<li>'+esc(h)+'</li>'; }).join('')+'</ol>';
   if(e.side){ html += '<p class="muted small" style="margin:8px 0 0">Seitenangabe: Links = '+esc(e.side[0])+'. Rechts = '+esc(e.side[1])+'.</p>'; }
   html += '<h3 style="margin-top:14px">Das solltest du spüren</h3><p style="margin:6px 0 0">'+esc(e.feel)+'</p>';
-  html += '<div class="note"><b>Typischer Fehler:</b> '+esc(e.mistake)+'</div>';
+  html += '<div class="note"><b>Typischer Fehler:</b> '+esc(e.mistake)+'</div>'+(e.tip ? '<div class="note"><b>Tiefe:</b> '+esc(e.tip)+'</div>' : '');
   if(HOMENOTE[id]){ html += '<p class="small" style="margin:10px 0 0"><b>'+esc(HOMENOTE[id])+'</b></p>'; }
   if(EQ[id]){ html += '<p class="small muted" style="margin:10px 0 0">Braucht '+(EQ[id]==="bb"?'eine Langhantel':EQ[id]==="roll"?'eine Faszienrolle':'eine Klimmzugstange')+' und kommt deshalb in Routinen für Zuhause nicht vor.</p>'; }
   if(LV[id]){ var cl = levelOf(id,wk); html += '<h3 style="margin-top:14px">Stufen</h3><ul class="plain" style="margin-top:6px">'+[0,1,2,3,4].map(function(v){ return '<li'+(v===cl?' style="font-weight:600"':'')+'><b>'+lvIcon(v)+' '+LVN[v]+':</b> '+esc(LV[id][v])+'</li>'; }).join('')+'</ul><div style="margin-top:6px">'+lvlRow(id,cl)+'</div>'; }

@@ -37,7 +37,7 @@ function setVmode(m){ voiceOn = m!=="off"; eyesFree = m==="eyes"; store.set("mob
 function eyesOn(){ return eyesFree && voiceOn && canSpeak(); }
 function announce(i){
   var s = g.flat[i], parts = [], e = EX[s.ex];
-  if(PROGS[g.p] && PROGS[g.p].sk){ /* Skill-Einheit: Dauer bzw. Wiederholungen, Pause und Seitenwechsel; ohne Hinschauen dazu Name und Hinweis */
+  if(PROGS[g.p] && (PROGS[g.p].sk || PROGS[g.p].mini)){ /* Skill-Einheit: Dauer bzw. Wiederholungen, Pause und Seitenwechsel; ohne Hinschauen dazu Name und Hinweis */
     if(eyesOn() && s.si===0){ parts.push(e.name+"."); parts.push(e.cue); }
     if(s.rest){ parts.push("Pause."); } else if(g.sw){ parts.push("Seite wechseln."); }
     if(eyesOn()){ var sl1 = sideLine(s,e); if(sl1){ parts.push(sl1+"."); } }
@@ -186,6 +186,7 @@ function renderGuide(){
   if(g.pre){ el.innerHTML = rdlPreHtml(); return; }
   if(g.fin && P.sk){ clearResume(); el.innerHTML = skillFinHtml(); return; }
   if(g.fin && P.xb){ clearResume(); el.innerHTML = extraFinHtml(); return; }
+  if(g.fin && P.mini){ clearResume(); el.innerHTML = miniFinHtml(); return; }
   if(g.fin){
     var valid = g.flat.every(function(x,ix){ return g.ok[ix]; });
     clearResume();
@@ -207,7 +208,7 @@ function renderGuide(){
   var pct = Math.round(g.i / g.flat.length * 100), e = EX[s.ex], sl = sideLine(s,e), sm = g.how ? " sm" : "";
   var h = '<div class="wrap"><div class="row between" style="flex-wrap:nowrap"><span class="muted small">'+esc(P.name)+' · Übung '+(s.exi+1)+' von '+s.exn+'</span><button class="small ghost" data-act="close">Beenden</button></div>';
   h += segBar(s,pct);
-  h += '<div class="grow center"><h1 class="gname">'+esc(e.name)+'</h1><p class="muted glabel">'+esc(s.label)+(s.sn>1 && s.bk==null && !P.xb && !/^(Aufwärmsatz|Satz \d)/.test(s.label)?' · '+(s.si+1)+' von '+s.sn:'')+(s.lv!=null && LV[s.ex] && s.ex!=="breath" && !P.kg ? ' · '+lvIcon(s.lv)+' '+LVN[s.lv] : '')+'</p>';
+  h += '<div class="grow center"><h1 class="gname">'+esc(e.name)+'</h1><p class="muted glabel">'+esc(s.label)+(s.sn>1 && s.bk==null && !P.xb && !P.mini && !/^(Aufwärmsatz|Satz \d)/.test(s.label)?' · '+(s.si+1)+' von '+s.sn:'')+(s.lv!=null && LV[s.ex] && s.ex!=="breath" && !P.kg ? ' · '+lvIcon(s.lv)+' '+LVN[s.lv] : '')+'</p>';
   if(sl){ h += '<p class="small" style="margin:2px 0 0"><b>'+esc(sl)+'</b></p>'; }
   var showFig = !g.how && FIG[s.ex] && !(g.phase==="run" && s.ex==="breath");
   h += '<div class="gstage'+(g.phase==="reps" && P.sk && s.q ? ' cntm' : '')+'">';
@@ -224,7 +225,7 @@ function renderGuide(){
   if(g.how){
     h += '<div class="card" style="text-align:left;margin-top:14px">'+figsHtml(s.ex)+'<p style="margin:12px 0 0"><b>Startposition</b></p><p style="margin:2px 0 10px">'+esc(e.start)+'</p><b>Ausführung</b><ol class="plain">';
     e.how.forEach(function(x){ h += '<li>'+esc(x)+'</li>'; });
-    h += '</ol>'+(s.lv!=null && LV[s.ex] ? '<p style="margin:8px 0 0"><b>'+LVN[s.lv]+':</b> '+esc(LV[s.ex][s.lv])+'</p>' : '')+'<div class="note"><b>Typischer Fehler:</b> '+esc(e.mistake)+'</div></div>';
+    h += '</ol>'+(s.lv!=null && LV[s.ex] ? '<p style="margin:8px 0 0"><b>'+LVN[s.lv]+':</b> '+esc(LV[s.ex][s.lv])+'</p>' : '')+'<div class="note"><b>Typischer Fehler:</b> '+esc(e.mistake)+'</div>'+(e.tip ? '<div class="note"><b>Tiefe:</b> '+esc(e.tip)+'</div>' : '')+'</div>';
   }
   h += '<div class="row" style="justify-content:center;margin-top:10px"><button class="small ghost" data-act="how">'+(g.how?"Ausführung verbergen":"Ausführung anzeigen")+'</button>';
   if(canSpeak()){ var vm = vmode(); h += '<button class="small ghost" data-act="vmode" aria-label="Ansage wechseln, aktuell '+VMN[vm]+'">Ansage: '+VMN[vm]+'</button>'; }
@@ -234,7 +235,7 @@ function renderGuide(){
     h += '<div class="ctrl"><button data-act="prev">Zurück</button><button class="primary" data-act="next">Fertig</button><button data-act="skip">Auslassen</button></div>';
   } else {
     h += '<div class="ctrl"><button data-act="prev">Zurück</button><button class="'+(g.running?'primary':'resume')+'" data-act="pause">'+(g.running?ICOPAUSE+"Pause":ICOPLAY+"Weiter")+'</button>'+(g.phase==="ready"?'<button data-act="go">Jetzt starten</button>':'<button data-act="skip">Auslassen</button>')+'</div>';
-    if(g.skipped && !P.sk && !P.xb){ h += '<p class="small center" style="margin:0;color:var(--bad)">Ausgelassen: Diese Routine zählt nicht für die Streak.</p>'; }
+    if(g.skipped && !P.sk && !P.xb && !P.mini){ h += '<p class="small center" style="margin:0;color:var(--bad)">Ausgelassen: Diese Routine zählt nicht für die Streak.</p>'; }
   }
   h += '<p class="muted small center'+(wakeState==="api"||wakeState==="nosleep"?' wok':'')+'" id="gwake" style="margin:0">'+wakeText()+'</p></div>';
   el.innerHTML = h;

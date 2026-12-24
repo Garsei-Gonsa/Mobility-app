@@ -167,7 +167,8 @@ var SKILLS = {
         {ex:"sk_leglesshalf", sets:2, r:1, rest:90, rt:40},
         {ex:"sk_lpull", sets:2, r:3, rest:120}]}
     ]},
-  ohs:{n:"Overhead Squat und Snatch", s:"OHS/Snatch", s2:"Snatch", grp:"bar", prep:["passthru","carshoulder"], q:"overhead squat snatch progression",
+  ohs:{n:"Overhead Squat und Snatch", s:"OHS/Snatch", s2:"Snatch", grp:"bar", prep:["passthru","carshoulder"],
+    prepIf:[{reg:"tspine", ex:"rollts", l:"Zum Aufwärmen"},{reg:"ankle", ex:"squathold", l:"Gewicht abwechselnd auf ein Knie"}], q:"overhead squat snatch progression",
     mob:{reg:"shoulder", reg2:"tspine", t:"Schultern und Brustwirbelsäule"}, best:true,
     st:[
       {n:"Position mit Stab", c:"5 Overhead Squats mit Stab und 3 Sek. Pause unten, der Stab bleibt über dem Mittelfuß.", sess:[
@@ -199,6 +200,12 @@ var SKILLS = {
 };
 var SKORDER = ["hsw","pistol","t2b","bmu","rope","ohs"]; /* Reihenfolge; die ersten zwei sind das Startpaar */
 /* Weitere Skills: kommen später (Inhalte folgen in späteren Versionen) */
+/* ab 5.6: 5 Min. Handstand als freiwilliges Angebot nach der Einheit des anderen Skills, je nach Handstand-Stufe (Stufe 3 gilt auch für alle höheren). Ohne Zählung, nicht für den Check */
+var HSMINI = [
+  [{ex:"wrist", sets:1, s:30, lab:"Zum Aufwärmen"},{ex:"sk_wallhold", sets:3, s:25, rest:45},{ex:"sk_cartwheel", sets:1, r:2, side:true}],
+  [{ex:"wrist", sets:1, s:30, lab:"Zum Aufwärmen"},{ex:"sk_kickup", sets:2, r:5, rest:45},{ex:"sk_shift", sets:1, r:6, side:true}],
+  [{ex:"wrist", sets:1, s:30, lab:"Zum Aufwärmen"},{ex:"sk_kickup", sets:2, r:4, rest:45},{ex:"sk_toepull", sets:2, r:3, rest:45}]
+];
 var SKLATER = [["Ring Muscle-Up","pull"]];
 var SKWT = [2.5, 5, 7.5, 10]; /* wählbares Gegengewicht beim Pistol in kg */
 var SKPAIRWK = 6; /* nach so vielen Wochen schlägt die App ein neues Paar vor */
@@ -478,7 +485,7 @@ var SKEX2 = {
     cue:"Stab über dem Mittelfuß, Schulterblätter hochdrücken, 3 Sekunden unten halten.", side:null,
     start:"Stand hüftbreit, ein Stab im Snatch-Griff über dem Kopf.",
     how:["Drück den Stab nach oben, die Schulterblätter mit hoch, Schultern Richtung Ohren. Die Achseln zeigen nach vorn.","Geh in die tiefe Kniebeuge, der Stab bleibt über dem Mittelfuß.","Halte unten 3 Sekunden.","Steh auf, der Stab bleibt an seinem Platz."],
-    feel:"Schultern, Brustwirbelsäule und Hüfte arbeiten zusammen.", mistake:"Der Stab wandert nach vorn. Korrektur: Griff breiter, weniger tief, Brust aufrecht.", easier:"Fersen auf eine kleine Scheibe.", q:"pvc overhead squat" },
+    feel:"Schultern, Brustwirbelsäule und Hüfte arbeiten zusammen.", mistake:"Der Stab wandert nach vorn. Korrektur: Griff breiter, weniger tief, Brust aufrecht.", easier:"Fersen auf eine kleine Scheibe.", tip:"Kommst du nicht tief? Erst Fußspitzen etwa 30 Grad nach außen, Knie folgen den Zehen. Hilft das nicht, dann dehnen.", q:"pvc overhead squat" },
   sk_musclesnatch:{ name:"Muscle Snatch aus dem Hang", area:"Snatch, Zugweg",
     cue:"Aus dem Hang strecken, Ellbogen hoch und außen, ohne Abtauchen über den Kopf.", side:null,
     start:"Stand, Stab oder Stange im Snatch-Griff auf Höhe der Oberschenkel.",
@@ -493,7 +500,7 @@ var SKEX2 = {
     cue:"Stange über dem Mittelfuß, Schulterblätter hochdrücken, unten kurz halten.", side:null,
     start:"Stand, die Stange im Snatch-Griff über dem Kopf (aus dem Rack per Push Jerk oder Snatch).",
     how:["Drück die Stange nach oben, die Schulterblätter mit hoch, Schultern Richtung Ohren.","Geh in die tiefe Kniebeuge, die Stange bleibt über dem Mittelfuß.","Halte unten 2 bis 3 Sekunden.","Steh kontrolliert auf."],
-    feel:"Schultern, Rumpf und Beine halten die Stange.", mistake:"Die Stange kippt nach vorn. Korrektur: weniger Gewicht, Brust aufrecht, Arme aktiv.", easier:"Leichter oder mit Stab.", q:"pause overhead squat" },
+    feel:"Schultern, Rumpf und Beine halten die Stange.", mistake:"Die Stange kippt nach vorn. Korrektur: weniger Gewicht, Brust aufrecht, Arme aktiv.", easier:"Leichter oder mit Stab.", tip:"Kommst du nicht tief? Erst Fußspitzen etwa 30 Grad nach außen, Knie folgen den Zehen. Hilft das nicht, dann dehnen.", q:"pause overhead squat" },
   sk_sgpress:{ name:"Snatch-Grip-Press hinter dem Nacken", area:"Snatch, Schultern über Kopf",
     cue:"Breiter Griff, die Stange gerade nach oben drücken.", side:null,
     start:"Stand, die Stange im Snatch-Griff im Nacken.",

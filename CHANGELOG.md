@@ -7,6 +7,25 @@ Hinweis zu den Daten: Für die Versionen ab 12. Dezember 2026 stammen die Daten 
 
 ---
 
+## 5.6 – Handstand öfter, Rudern im Zusatz (24. Dez. 2026)
+
+**In der App**
+- Ist der andere Skill dran, kannst du am Ende der Einheit 5 Min. Handstand anhängen, passend zu deiner Stufe. Freiwillig, und nicht bei viel Drücken über Kopf im WOD.
+- Zusatzblock B: Ring Rows statt Band Pull-Aparts, mit fünf Stufen. An Tagen mit viel Zug bleiben die Pull-Aparts.
+- Tiefe Hocke und Overhead Squat: neuer Hinweis, erst Stand und Knie zu prüfen und dann zu dehnen.
+- Aufwärmen vor OHS/Snatch: Brustwirbelsäule und tiefe Hocke kommen dazu, wenn der Selbsttest dort eine Schwäche zeigt.
+
+**Was geändert wurde und warum**
+- **Anlass:** Runde 2 aus `IDEEN.md` (dort stehen Seitenzahlen und Einschätzung der Belege). Alle offenen Punkte hat der Nutzer vorher entschieden.
+- **5 Min. Handstand** (`HSMINI`, `PROGS.H`): Knopf auf dem Abschluss der Skill-Einheit neben dem Zusatzblock. Stufe 1 Halten an der Wand und Ausstieg, Stufe 2 Aufschwünge und Gewicht verlagern, ab Stufe 3 Aufschwünge und Zehen von der Wand lösen. Entfällt ab `SKSWAP` Punkten Druck im WOD (wie beim Skill-Tausch), ohne gewählte Handstand-Stufe und wenn Handstand Walk nicht zum Paar gehört. Keine Erinnerung, kein Punkt in „Dein Tag“. Komplett gelaufene Einheiten stehen in `mob.skills.mini` und im Verlauf (Training → HSW → Übungen), nicht in `skills.log`, damit sie weder den Check noch den Wechsel der Skills beeinflussen. Grundlage: Overcoming Gravity, Kalym, Hänninen u. a. 2025 (vergleicht keine Häufigkeiten). Belege: schwach. 30 Sek. Handgelenke am Anfang, Sätze und Pausen sind eine eigene Setzung.
+- **Ring Rows** (`x_ringrow`): Waagerechtes Ziehen mit Last fehlte. Tausch gegen Pull-Aparts nach derselben Regel wie Block A (`xPullWhy`, `XPULLALT`). Grundlage: Overcoming Gravity, Everett, Rippetoe, Kalym. Belege: mittel für Kraft allgemein, keiner für weniger Schulterverletzungen (PMC12099121). Je flacher der Körper, desto schwerer, Füße erhöht als schwerste Form: [CrossFit](https://games.crossfit.com/article/ring-row-beginning-pulls-rings), [Invictus](https://invictusfitness.com/blog/case-for-ring-rows) (nur Suchzusammenfassung gelesen). Winkel, Wiederholungen und Pausen sind ein eigener Entwurf.
+- **Hinweis „Tiefe“** (`EX[id].tip`) bei `squathold`, `sk_ohspvc` und `sk_ohs`, in der Übungsansicht und unter „Ausführung anzeigen“. Nur Text, weil der Selbsttest keinen eigenen Hocke-Test hat. Grundlage: Rippetoe, Everett (Trainererfahrung). Belege: schwach.
+- **Aufwärmen OHS/Snatch** (`prepIf`): `rollts` bei Brustwirbelsäule unter Stufe 4, `squathold` mit Gewicht abwechselnd auf einem Knie bei Sprunggelenk unter Stufe 4, je 45 Sek. Ohne Selbsttest bleibt alles wie bisher. Grundlage: Everett, PMC7276781 (klein). Belege: schwach bis mittel.
+
+**Tests:** Klicktest 1529 Bedienelemente, `errors: []`. PWA-Test: ALLE TESTS OK, mit echtem Update von 5.5. 24 gezielte Prüfungen (Angebot, Sperre bei Druck im WOD, Unterbrechen, Verlauf, Sicherung alt und neu, Tausch der Ring Rows, Aufwärmen je nach Selbsttest). Nicht auf dem Pixel getestet.
+
+---
+
 ## 5.5 – Mehr Kraft in der Dehnung (24. Dez. 2026)
 
 **In der App**

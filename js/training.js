@@ -11,12 +11,13 @@ if(!/^\d{2}:\d{2}$/.test(train.time||"")) train.time = "17:00";
 if(!train.ovr || typeof train.ovr!=="object") train.ovr = {};
 if(!train.xt || typeof train.xt!=="object") train.xt = {};
 /* mob.skills: pair = aktive Skills, st[id] = Stufe 0–5 (6 = Leiter geschafft), since[id] = seit wann auf dieser Stufe,
-   wt[id:stufe] = gewähltes Gegengewicht, checks = [{id, st, date, ok, l, r}], log = [{id, st, date, wt, c, n, all}] */
+   wt[id:stufe] = gewähltes Gegengewicht, checks = [{id, st, date, ok, l, r}], log = [{id, st, date, wt, c, n, all}],
+   mini = [{date, st}] = 5 Min. Handstand (ab 5.6) */
 var skills = store.get("mob.skills",null) || {};
 if(!Array.isArray(skills.pair) || skills.pair.length!==2 || !SKILLS[skills.pair[0]] || !SKILLS[skills.pair[1]]) skills.pair = SKORDER.slice(0,2);
 if(!skills.best || typeof skills.best!=="object") skills.best = {}; /* ab 5.3: eigene Bestwerte in kg, nur auf diesem Gerät: ohs, sn */
 ["st","since","wt"].forEach(function(k){ if(!skills[k] || typeof skills[k]!=="object") skills[k] = {}; });
-["checks","log"].forEach(function(k){ if(!Array.isArray(skills[k])) skills[k] = []; });
+["checks","log","mini"].forEach(function(k){ if(!Array.isArray(skills[k])) skills[k] = []; });
 if(!skills.pairSince) skills.pairSince = null;
 function saveTrain(){ store.set("mob.train",train); }
 function saveSkills(){ store.set("mob.skills",skills); }
@@ -91,6 +92,12 @@ function skWeight(id){ var st = skStage(id), S = SKILLS[id].st[st]; if(!S || !S.
 function kg(w){ return String(w).replace(".",",")+" kg"; }
 
 /* ---------- Skill-Einheit als Ablauf (PROGS.X) ---------- */
+/* Aufwärmen: feste Übungen, dazu ab 5.6 prepIf bei Schwäche (unter Stufe 4) im letzten Selbsttest */
+function prepItems(id){
+  var S = SKILLS[id], t = latestTest(), sc = t ? regScores(t) : {};
+  return (S.prepIf||[]).filter(function(p){ return sc[p.reg]!=null && sc[p.reg]<3; }).map(function(p){ return {ex:p.ex, lv:null, steps:[{l:p.l, s:45}]}; })
+    .concat(S.prep.map(function(ex){ return {ex:ex, lv:null, steps:prepSteps(ex)}; }));
+}
 function prepSteps(ex){ return EX[ex].side ? [{l:"Links", s:30},{l:"Rechts", s:30}] : [{l:"Zum Aufwärmen", s:45}]; }
 function buildSkill(id){ PROGS.X = skillProg(id); return PROGS.X; }
 /* Gewicht eines Bausteins: feste kg (Open-Rx) oder Prozent vom eigenen OHS-Bestwert, auf 2,5 kg gerundet */
@@ -101,24 +108,47 @@ function blockKg(b){
 }
 function skillProg(id){
   var S = SKILLS[id], st = skStage(id), L = S.st[Math.min(st==null?0:st,5)], items = [], w = skWeight(id), secs = 0;
-  S.prep.forEach(function(ex){ var steps = prepSteps(ex); items.push({ex:ex, lv:null, steps:steps}); steps.forEach(function(x){ secs += x.s + 10; }); });
-  L.sess.forEach(function(b,bi){
-    var steps = [], sides = b.side ? ["Links","Rechts"] : [""];
-    for(var n=1;n<=b.sets;n++){
-      sides.forEach(function(sd,si){
-        var parts = [sd, b.sets>1 ? "Satz "+n+" von "+b.sets : "", b.lab||"", blockKg(b)].filter(Boolean);
-        if(b.ex==="sk_pistolcw" && w) parts.push(kg(w));
-        var lab = parts.length ? parts.join(" · ") : (b.r ? (b.r>1?"Am Stück":"Versuch") : "Halten");
-        var x = {l:lab, bk:bi, q:b.q||null}; if(b.s){ x.s = b.s; secs += b.s + 10; } else { x.r = b.r; secs += 15 + b.r*(b.rt || (b.ex==="sk_kickup"||b.ex==="sk_freehs"||b.ex==="sk_hswalk"||b.ex==="sk_walkstop"?12:5)); }
-        if(n>1 && si===0 && b.rest){ x.rest = b.rest; secs += b.rest; }
-        steps.push(x);
-      });
-    }
-    items.push({ex:b.ex, lv:LV[b.ex] ? levelOf(b.ex,weakness()) : null, steps:steps, bonus:!!b.bonus});
-  });
+  prepItems(id).forEach(function(it){ items.push(it); it.steps.forEach(function(x){ secs += x.s + 10; }); });
+  L.sess.forEach(function(b,bi){ var r = blockItem(b,bi,w); items.push(r.item); secs += r.secs; });
   return {name:S.s+"-Einheit", min:Math.max(5,Math.round(secs/60)), items:items, sk:id, st:st, wt:w, home:false};
 }
+/* Ein Baustein mit Sätzen, Seiten und Pausen. bi = Nummer für skills.log, null = wird nicht gezählt */
+function blockItem(b, bi, w){
+  var secs = 0;
+  var steps = [], sides = b.side ? ["Links","Rechts"] : [""];
+  for(var n=1;n<=b.sets;n++){
+    sides.forEach(function(sd,si){
+      var parts = [sd, b.sets>1 ? "Satz "+n+" von "+b.sets : "", b.lab||"", blockKg(b)].filter(Boolean);
+      if(b.ex==="sk_pistolcw" && w) parts.push(kg(w));
+      var lab = parts.length ? parts.join(" · ") : (b.r ? (b.r>1?"Am Stück":"Versuch") : "Halten");
+      var x = {l:lab, bk:bi, q:b.q||null}; if(b.s){ x.s = b.s; secs += b.s + 10; } else { x.r = b.r; secs += 15 + b.r*(b.rt || (b.ex==="sk_kickup"||b.ex==="sk_freehs"||b.ex==="sk_hswalk"||b.ex==="sk_walkstop"?12:5)); }
+      if(n>1 && si===0 && b.rest){ x.rest = b.rest; secs += b.rest; }
+      steps.push(x);
+    });
+  }
+  return {item:{ex:b.ex, lv:LV[b.ex] && bi!=null ? levelOf(b.ex,weakness()) : null, steps:steps, bonus:!!b.bonus}, secs:secs};
+}
 function startSkill(id){ buildSkill(id); startGuide("X"); }
+/* ---------- 5 Min. Handstand (ab 5.6, PROGS.H): freiwillig nach der Einheit des anderen Skills ---------- */
+function miniDone(k){ k = k||dayKey(); return skills.mini.some(function(m){ return m.date===k; }); }
+/* Nicht nach einer Handstand-Einheit, nicht ohne gewählte Stufe und nicht, wenn das WOD viel Drücken über Kopf hat (gleiche Grenze wie beim Tausch) */
+function miniOk(){ return skills.pair.indexOf("hsw")>=0 && skStage("hsw")!=null && todaySkill().id!=="hsw" && !skDoneToday("hsw") && !miniDone() && wodLoad("push")<SKSWAP; }
+function miniProg(){
+  var st = Math.min(skStage("hsw")||0,5), items = [], secs = 0;
+  HSMINI[Math.min(st,HSMINI.length-1)].forEach(function(b){ var r = blockItem(b,null,null); items.push(r.item); secs += r.secs; });
+  return {name:"5 Min. Handstand", min:Math.round(secs/60), items:items, mini:true, st:st, home:false};
+}
+function startMini(){ PROGS.H = miniProg(); startGuide("H"); }
+function miniOfferBtn(){ return miniOk() ? '<button class="big-btn stk" data-act="ministart">+ 5 Min. Handstand<span class="small">'+esc(miniProg().items.slice(1).map(function(it){ return EX[it.ex].name; }).join(", "))+'</span></button>' : ''; }
+function miniFinHtml(){
+  var P = PROGS.H, all = g.flat.every(function(x,ix){ return g.ok[ix]; });
+  if(!g.saved){ if(all && !miniDone()){ skills.mini.push({date:dayKey(), st:P.st}); if(skills.mini.length>400) skills.mini = skills.mini.slice(-400); saveSkills(); } g.saved = true; }
+  var h = '<div class="wrap"><div class="grow center"><p class="eyebrow" style="margin:0">'+esc(P.name)+'</p>';
+  h += all ? '<h1>Handstand geschafft</h1><p class="muted" style="margin-top:8px">Steht im Verlauf unter Training, HSW, Übungen.</p>' : '<h1>Nicht gezählt</h1><p class="muted" style="margin-top:8px">Du hast Übungen ausgelassen. In den Verlauf kommt nur, was bis zum Ende läuft.</p>';
+  h += '<p class="muted small" style="margin-top:12px">Zählt nicht für Streak, Wochenziel und Stufen-Check.</p></div>';
+  return h + '<div class="herobtns">'+xOfferBtn()+'<button class="primary big-btn" data-act="finish">Schließen</button></div></div>';
+}
+
 /* Ende der Einheit: Zählung speichern (einmal), kein Eintrag in mob.done, keine Streak */
 function saveSkillLog(){
   var P = PROGS.X, c = {}, n = {};
@@ -139,7 +169,7 @@ function skillFinHtml(){
   var ready = skReady(P.sk);
   if(ready){ h += '<div class="hint" style="text-align:left;margin-top:12px">Du hast das Ziel der Stufe heute fast oder ganz erreicht. Mach den Check, wenn du frisch bist, gern gleich beim nächsten Mal vor der Stunde.</div>'; }
   h += '<p class="muted small" style="margin-top:12px">Skill-Einheiten zählen nicht für Streak und Wochenziel.</p></div>';
-  h += '<div class="herobtns">'+(ready?'<button class="primary big-btn" data-act="skchkgo" data-v="'+P.sk+'">Check ansehen</button>':'')+xOfferBtn()+'<button class="'+(ready?'':'primary big-btn')+'" data-act="finish">Schließen</button></div></div>';
+  h += '<div class="herobtns">'+(ready?'<button class="primary big-btn" data-act="skchkgo" data-v="'+P.sk+'">Check ansehen</button>':'')+miniOfferBtn()+xOfferBtn()+'<button class="'+(ready?'':'primary big-btn')+'" data-act="finish">Schließen</button></div></div>';
   return h;
 }
 
@@ -246,15 +276,16 @@ function skExView(id){
   var S = SKILLS[id], st = Math.min(skStage(id)||0,5), L = S.st[st], wk = weakness();
   var h = '<div class="stack"><div class="row between"><button class="small ghost" data-act="skback">‹ Zurück</button><span class="tag grp">Stufe '+(st+1)+' von 6</span></div>';
   h += '<div class="card"><h3>'+esc(L.n)+'</h3><p class="small" style="margin:4px 0 0"><b>Ziel:</b> '+esc(L.c)+'</p></div>';
-  h += '<p class="eyebrow" style="margin:4px 0 0">Aufwärmen</p>'+S.prep.map(function(ex){ return exCard(ex,wk); }).join('');
+  h += '<p class="eyebrow" style="margin:4px 0 0">Aufwärmen</p>'+prepItems(id).map(function(it){ return exCard(it.ex,wk); }).join('');
   h += '<p class="eyebrow" style="margin:8px 0 0">Einheit</p>';
   L.sess.forEach(function(b){ h += '<p class="small muted" style="margin:6px 0 -4px">'+b.sets+' × '+(b.s?b.s+' Sek.':b.r+(b.r===1?' Wdh.':' Wdh.'))+(b.side?' pro Seite':'')+(b.rest?' · '+b.rest+' Sek. Pause':'')+(b.bonus?' · nur wenn Zeit ist':'')+'</p>'+exCard(b.ex,wk); });
   var ch = skills.checks.filter(function(c){ return c.id===id; }).slice(-5).reverse();
-  var ls = skills.log.filter(function(l){ return l.id===id; }).slice(-5).reverse();
-  if(ch.length || ls.length){
+  var ls = skills.log.filter(function(l){ return l.id===id; }).slice(-5).reverse(), mi = id==="hsw" ? skills.mini.slice(-5).reverse() : [];
+  if(ch.length || ls.length || mi.length){
     h += '<div class="card"><h3>Verlauf</h3>';
     ch.forEach(function(c){ h += '<div class="crow"><span>Check Stufe '+(c.st+1)+'</span><span class="small '+(c.ok?'':'muted')+'">'+esc(fmt(c.date))+' · '+(c.ok?'geschafft':'noch nicht')+'</span></div>'; });
     ls.forEach(function(l){ var r = skRatio(l); h += '<div class="crow"><span>Einheit Stufe '+(l.st+1)+(l.wt?' · '+kg(l.wt):'')+'</span><span class="small muted">'+esc(fmt(l.date))+(r?' · '+Math.round(r*100)+' % sauber':'')+'</span></div>'; });
+    mi.forEach(function(m){ h += '<div class="crow"><span>5 Min. Handstand</span><span class="small muted">'+esc(fmt(m.date))+'</span></div>'; });
     h += '</div>';
   }
   return h + '</div>';

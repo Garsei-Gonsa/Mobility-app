@@ -69,6 +69,7 @@ document.addEventListener("click", function(ev){
   else if(a==="xtcancel"){ xtOpen=false; keepScroll(render); }
   else if(a==="xtsave"){ var xi=document.getElementById("xtime"), xv=xi?xi.value:""; if(!/^\d{2}:\d{2}$/.test(xv)){ toast("Bitte eine Uhrzeit wählen"); return; } train.ovr[dayKey()]="extra"; train.xt[dayKey()]=xv; xtOpen=false; saveTrain(); render(); window.scrollTo(0,0); toast("Heute zusätzlich Training um "+timeTxt()); }
   else if(a==="tday"){ var td=parseInt(b.getAttribute("data-v"),10), ti=train.days.indexOf(td); if(ti>=0){ train.days.splice(ti,1); } else { train.days.push(td); train.days.sort(); } saveTrain(); keepScroll(render); toast(DAYS[td]+(ti>=0?": kein Trainingstag":": Trainingstag")); }
+  else if(a==="ministart"){ if(g){ closeGuide(); } startMini(); }
   else if(a==="xstart"){ if(g){ closeGuide(); } startExtra(b.getAttribute("data-v")); }
   else if(a==="xgo"){ tab="train"; sub.train="extra"; store.set("mob.sub",sub); skView=null; render(); window.scrollTo(0,0); }
   else if(a==="goskill"){ tab="train"; sub.train=b.getAttribute("data-v"); store.set("mob.sub",sub); skView=null; render(); window.scrollTo(0,0); }
@@ -93,7 +94,7 @@ document.addEventListener("click", function(ev){
   else if(a==="wclear"){ wod.mv=[]; saveWod(); keepScroll(render); toast("Auswahl geleert"); }
   else if(a==="close"){ if(!g.fin && hasProgress()){ g.ask=true; g.wasRun=g.running; g.running=false; sayStop(); saveResume(); renderGuide(); } else { closeGuide(); } }
   else if(a==="pause"){ g.running=!g.running; g.t=Date.now(); if(!g.running){ sayStop(); } renderGuide(); }
-  else if(a==="next"){ if(PROGS[g.p] && PROGS[g.p].xb && g.phase==="reps"){ g.ok[g.i] = true; } if(PROGS[g.p] && PROGS[g.p].sk && g.phase==="reps"){ g.ok[g.i] = true; var cs = g.flat[g.i]; if(cs && cs.q){ g.cnt = g.cnt||{}; if(g.cnt[g.i]==null) g.cnt[g.i] = cs.r; } } next(); }
+  else if(a==="next"){ if(PROGS[g.p] && (PROGS[g.p].xb || PROGS[g.p].mini) && g.phase==="reps"){ g.ok[g.i] = true; } if(PROGS[g.p] && PROGS[g.p].sk && g.phase==="reps"){ g.ok[g.i] = true; var cs = g.flat[g.i]; if(cs && cs.q){ g.cnt = g.cnt||{}; if(g.cnt[g.i]==null) g.cnt[g.i] = cs.r; } } next(); }
   else if(a==="cnt"){ g.cnt = g.cnt||{}; var cmax = g.flat[g.i].r; g.cnt[g.i] = Math.max(0, Math.min(cmax, parseInt(b.getAttribute("data-v"),10))); saveResume(); renderGuide(); }
   else if(a==="rdlstep"){ var rw = parseKg(document.getElementById("rdlw").value), rs = parseInt(b.getAttribute("data-v"),10)*SSTEP; g.w = rw ? Math.max(SSTEP, Math.min(397.5, rw+rs)) : 20; renderGuide(); }
   else if(a==="rdlgo"){ var gw = parseKg(document.getElementById("rdlw").value); if(!gw && document.getElementById("rdlw").value.trim()){ toast("Bitte ein Gewicht in kg eingeben"); return; } if(gw!==rdl.wt){ rdl.wt = gw; saveRdl(); } PROGS.S = buildStrength(); startGuide("S",true); }
