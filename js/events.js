@@ -8,6 +8,13 @@ document.addEventListener("input", function(ev){
 document.addEventListener("keydown", function(ev){
   if(ev.target && ev.target.id==="wsearch" && ev.key==="Enter"){ ev.preventDefault(); var f=document.querySelector("#wsugg .sugg"); if(f){ f.click(); } else { ev.target.blur(); } }
 });
+/* Vorschlag antippen, ohne dass das Suchfeld den Fokus (und damit die Tastatur) verliert */
+document.addEventListener("mousedown", function(ev){ if(ev.target.closest && ev.target.closest("#wsugg .sugg")){ ev.preventDefault(); } });
+/* Suchfeld verlassen: Rest der Ansicht nachziehen. Etwas später, damit ein Tipp auf einen anderen Knopf noch ankommt. */
+document.addEventListener("focusout", function(ev){
+  if(!wodDirty || !ev.target || ev.target.id!=="wsearch") return;
+  setTimeout(function(){ var x = document.activeElement; if(wodDirty && !(x && x.id==="wsearch")){ keepScroll(render); } }, 400);
+});
 document.addEventListener("click", function(ev){
   var tb = ev.target.closest("#tabs button");
   if(tb){ tab = tb.getAttribute("data-tab"); render(); window.scrollTo(0,0); return; }
@@ -28,7 +35,7 @@ document.addEventListener("click", function(ev){
   else if(a==="gotest"){ tab="test"; sub.test="test"; tstep=0; store.set("mob.sub",sub); render(); window.scrollTo(0,0); }
   else if(a==="settings"){ tab="settings"; render(); window.scrollTo(0,0); }
   else if(a==="theme"){ theme=b.getAttribute("data-v"); store.set("mob.theme",theme); applyTheme(); keepScroll(render); toast("Design: "+b.textContent); }
-  else if(a==="place"){ placeOv = {all:b.getAttribute("data-v")}; store.set("mob.place",placeOv); keepScroll(render); toast(b.getAttribute("data-v")==="home" ? "Überall Zuhause: ohne Gym-Ausrüstung" : "Überall Box: alle Übungen"); }
+  else if(a==="place"){ placeOv = {all:b.getAttribute("data-v")}; store.set("mob.place",placeOv); keepScroll(render); toast(b.getAttribute("data-v")==="home" ? "Programme zuhause: ohne Gym-Ausrüstung" : "Programme in der Box: alle Übungen"); }
   else if(a==="vmset"){ setVmode(b.getAttribute("data-v")); keepScroll(render); toast("Ansage: "+VMN[vmode()]); }
   else if(a==="persist"){ persistAsk(true); }
   else if(a==="vmode"){ var nm2 = {off:"time", time:"eyes", eyes:"off"}[vmode()]; setVmode(nm2); renderGuide(); if(nm2==="eyes" && g){ announce(g.i); } }
@@ -55,9 +62,11 @@ document.addEventListener("click", function(ev){
   else if(a==="pzadd"){ addPause(); }
   else if(a==="pzdel"){ delPause(parseInt(b.getAttribute("data-i"),10)); }
   else if(a==="wodedit"){ tab="today"; sub.today="heute"; store.set("mob.sub",sub); wodOpen=true; render(); var wc=document.getElementById("wodcard"); if(wc && wc.scrollIntoView){ try{ wc.scrollIntoView({block:"start"}); }catch(e){} } var wi=document.getElementById("wsearch"); if(wi){ try{ wi.focus({preventScroll:true}); }catch(e){} } }
-  else if(a==="trainoff"){ var tk=dayKey(); if(train.ovr[tk]==="extra"){ delete train.ovr[tk]; } else { train.ovr[tk]="off"; } saveTrain(); keepScroll(render); toast("Heute kein Training"); }
+  else if(a==="trainoff"){ var tk=dayKey(); xtOpen=false; if(train.ovr[tk]==="extra"){ delete train.ovr[tk]; delete train.xt[tk]; } else { train.ovr[tk]="off"; } saveTrain(); keepScroll(render); toast("Heute kein Training"); }
   else if(a==="trainon"){ delete train.ovr[dayKey()]; saveTrain(); keepScroll(render); toast("Heute Training"); }
-  else if(a==="trainextra"){ train.ovr[dayKey()]="extra"; saveTrain(); wodOpen=true; render(); window.scrollTo(0,0); toast("Heute zusätzlich Training"); }
+  else if(a==="trainextra"){ xtOpen=true; keepScroll(render); var xf=document.getElementById("xform"); if(xf && xf.scrollIntoView){ try{ xf.scrollIntoView({block:"center"}); }catch(e){} } }
+  else if(a==="xtcancel"){ xtOpen=false; keepScroll(render); }
+  else if(a==="xtsave"){ var xi=document.getElementById("xtime"), xv=xi?xi.value:""; if(!/^\d{2}:\d{2}$/.test(xv)){ toast("Bitte eine Uhrzeit wählen"); return; } train.ovr[dayKey()]="extra"; train.xt[dayKey()]=xv; xtOpen=false; saveTrain(); render(); window.scrollTo(0,0); toast("Heute zusätzlich Training um "+timeTxt()); }
   else if(a==="tday"){ var td=parseInt(b.getAttribute("data-v"),10), ti=train.days.indexOf(td); if(ti>=0){ train.days.splice(ti,1); } else { train.days.push(td); train.days.sort(); } saveTrain(); keepScroll(render); toast(DAYS[td]+(ti>=0?": kein Trainingstag":": Trainingstag")); }
   else if(a==="xstart"){ if(g){ closeGuide(); } startExtra(b.getAttribute("data-v")); }
   else if(a==="xgo"){ tab="train"; sub.train="extra"; store.set("mob.sub",sub); skView=null; render(); window.scrollTo(0,0); }
@@ -79,7 +88,7 @@ document.addEventListener("click", function(ev){
   else if(a==="gotab"){ tab=b.getAttribute("data-v"); render(); window.scrollTo(0,0); }
   else if(a==="wmin"){ wod.mins=wod.mins||{w:wod.min,c:wod.min}; wod.mins[wod.mode]=parseInt(b.getAttribute("data-v"),10); saveWod(); keepScroll(render); }
   else if(a==="wmv"){ var mid=b.getAttribute("data-v"), ix=wod.mv.indexOf(mid); if(ix>=0){ wod.mv.splice(ix,1); toast(MV[mid].n+" entfernt"); } else { wod.mv.push(mid); } saveWod(); keepScroll(render); }
-  else if(a==="wadd"){ var aid=b.getAttribute("data-v"); if(wod.mv.indexOf(aid)<0){ wod.mv.push(aid); } wq=""; saveWod(); try{ if(document.activeElement){ document.activeElement.blur(); } }catch(e){} keepScroll(render); toast(MV[aid].n+" hinzugefügt"); var ws=document.getElementById("wsel"); if(ws && ws.scrollIntoView){ try{ ws.scrollIntoView({block:"nearest"}); }catch(e){} } }
+  else if(a==="wadd"){ var aid=b.getAttribute("data-v"); if(wod.mv.indexOf(aid)<0){ wod.mv.push(aid); } wq=""; saveWod(); var wa=document.activeElement; if(!(wa && wa.id==="wsearch" && wodPatch())){ keepScroll(render); } toast(MV[aid].n+" hinzugefügt"); }
   else if(a==="wclear"){ wod.mv=[]; saveWod(); keepScroll(render); toast("Auswahl geleert"); }
   else if(a==="close"){ if(!g.fin && hasProgress()){ g.ask=true; g.wasRun=g.running; g.running=false; sayStop(); saveResume(); renderGuide(); } else { closeGuide(); } }
   else if(a==="pause"){ g.running=!g.running; g.t=Date.now(); if(!g.running){ sayStop(); } renderGuide(); }
@@ -132,7 +141,7 @@ document.addEventListener("change", function(ev){
   var bk = ev.target && ev.target.getAttribute && ev.target.getAttribute("data-best");
   if(bk){ var bv = parseFloat(String(ev.target.value).replace(",",".")); if(bv>0 && bv<400){ skills.best[bk] = Math.round(bv*10)/10; } else { delete skills.best[bk]; } saveSkills(); keepScroll(render); toast("Bestwert gespeichert"); return; }
   if(ev.target && ev.target.id==="anchor"){ anchor = String(ev.target.value).trim().slice(0,90); store.set("mob.anchor",anchor); keepScroll(render); toast(anchor ? "Satz gespeichert" : "Satz ausgeblendet"); return; }
-  if(ev.target && ev.target.id==="ttime" && /^\d{2}:\d{2}$/.test(ev.target.value)){ train.time = ev.target.value; saveTrain(); keepScroll(render); toast("Beginn der Stunde: "+timeTxt()); return; }
+  if(ev.target && ev.target.id==="ttime" && /^\d{2}:\d{2}$/.test(ev.target.value)){ train.time = ev.target.value; saveTrain(); keepScroll(render); toast("Beginn der Stunde: "+timeTxt(train.time)); return; }
   if(ev.target && ev.target.id==="impfile" && ev.target.files && ev.target.files[0]){
     var fr = new FileReader(); fr.onload = function(){ bakMsg = mergeBackup(fr.result); keepScroll(render); }; fr.onerror = function(){ bakMsg = "Die Datei konnte nicht gelesen werden."; keepScroll(render); }; fr.readAsText(ev.target.files[0]); return;
   }

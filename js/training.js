@@ -3,11 +3,13 @@
    Skill-Einheiten zählen nicht für Streak und Wochenziel und landen nicht in mob.done. */
 
 /* ---------- Zustand ---------- */
-/* mob.train: days = Wochentage (0 = Sonntag), time = Beginn der Stunde, ovr[Tag] = "off" (kein Training) oder "extra" (zusätzlich) */
+/* mob.train: days = Wochentage (0 = Sonntag), time = Beginn der Stunde, ovr[Tag] = "off" (kein Training) oder "extra" (zusätzlich),
+   xt[Tag] = Uhrzeit des zusätzlichen Trainings (ab 5.4.2, fehlt bei älteren Einträgen) */
 var train = store.get("mob.train",null) || {};
 if(!Array.isArray(train.days)) train.days = [1,3,5];
 if(!/^\d{2}:\d{2}$/.test(train.time||"")) train.time = "17:00";
 if(!train.ovr || typeof train.ovr!=="object") train.ovr = {};
+if(!train.xt || typeof train.xt!=="object") train.xt = {};
 /* mob.skills: pair = aktive Skills, st[id] = Stufe 0–5 (6 = Leiter geschafft), since[id] = seit wann auf dieser Stufe,
    wt[id:stufe] = gewähltes Gegengewicht, checks = [{id, st, date, ok, l, r}], log = [{id, st, date, wt, c, n, all}] */
 var skills = store.get("mob.skills",null) || {};
@@ -25,16 +27,25 @@ var TRAIN_LEN = 60, TRAIN_PRE = 60;
 function isRegDay(k){ return train.days.indexOf(keyToDate(k||dayKey()).getDay())>=0; }
 function isTrainDay(k){ k = k||dayKey(); var o = train.ovr[k]; if(o==="off") return false; if(o==="extra") return true; return isRegDay(k); }
 function trainOffToday(){ return isRegDay(dayKey()) && train.ovr[dayKey()]==="off"; }
-function trainMin(){ var p = train.time.split(":"); return parseInt(p[0],10)*60 + parseInt(p[1],10); }
-function timeTxt(){ var p = train.time.split(":"); return parseInt(p[0],10)+(p[1]!=="00"?":"+p[1]:"")+" Uhr"; }
+/* Beginn heute: bei zusätzlichem Training die eigene Uhrzeit */
+function trainAt(){ var k = dayKey(); return (train.ovr[k]==="extra" && train.xt[k]) || train.time; }
+function trainMin(){ var p = trainAt().split(":"); return parseInt(p[0],10)*60 + parseInt(p[1],10); }
+function timeTxt(t){ var p = (t||trainAt()).split(":"); return parseInt(p[0],10)+(p[1]!=="00"?":"+p[1]:"")+" Uhr"; }
 /* null = keine Trainings-Empfehlung, "pre" = ab 1 Std. vor der Stunde, "post" = nach der Stunde bis zum Cool-down */
 function trainPhase(){
   var k = dayKey(); if(!isTrainDay(k) || isDone(k,"C")) return null;
-  if(train.ovr[k]==="extra") return isDone(k,"W") ? "post" : "pre"; /* zusätzliches Training: Uhrzeit offen */
+  if(train.ovr[k]==="extra" && !train.xt[k]) return isDone(k,"W") ? "post" : "pre"; /* zusätzliches Training ohne Uhrzeit (bis 5.4.1) */
   var now = new Date(), m = now.getHours()*60 + now.getMinutes(), t0 = trainMin();
   if(isDone(k,"W") || m >= t0 + TRAIN_LEN) return "post";
   if(m >= t0 - TRAIN_PRE) return "pre";
   return null;
+}
+/* Eingabe der Uhrzeit in „Dein Tag“. Vorbelegt: gespeicherte Uhrzeit, sonst die übliche Stunde, sonst die nächste volle Stunde */
+var xtOpen = false;
+function extraForm(){
+  var k = dayKey(), now = new Date(), p = train.time.split(":"), late = now.getHours()*60+now.getMinutes() > parseInt(p[0],10)*60+parseInt(p[1],10);
+  var t = train.xt[k] || (late ? z(Math.min(23,now.getHours()+1))+":00" : train.time), on = train.ovr[k]==="extra";
+  return '<div class="xform" id="xform"><label for="xtime"><b>Zusätzliches Training heute um</b></label><input type="time" id="xtime" value="'+esc(t)+'" step="300"><div class="ctrl two" style="margin-top:10px"><button data-act="'+(on?'trainoff':'xtcancel')+'">'+(on?'Kein Training':'Abbrechen')+'</button><button class="primary" data-act="xtsave">'+(on?'Speichern':'Eintragen')+'</button></div></div>';
 }
 function nextTrainDay(){ var d = new Date(); for(var i=1;i<=7;i++){ var x = new Date(d); x.setDate(d.getDate()+i); if(isTrainDay(dayKey(x))) return x; } return null; }
 
@@ -145,7 +156,7 @@ function trainHero(ph){
   var k = dayKey(), ts = todaySkill(), wOk = isDone(k,"W");
   var h = '<div class="card hero" style="padding-bottom:4px">';
   if(ph==="pre"){
-    h += '<p class="eyebrow" style="margin:0">'+(train.ovr[k]==="extra"?'Zusätzliches Training':'Vor der Stunde · '+timeTxt())+'</p><h2 style="margin:2px 0 4px">Skill und Warm-up</h2>';
+    h += '<p class="eyebrow" style="margin:0">'+(train.ovr[k]==="extra"?'Zusätzliches Training'+(train.xt[k]?' · '+timeTxt():''):'Vor der Stunde · '+timeTxt())+'</p><h2 style="margin:2px 0 4px">Skill und Warm-up</h2>';
     h += skRow(ts);
     if(skDoneToday()) h += xRow();
     h += recRow("mob","Warm-up zum WOD", wodMinOf("w")+" Min. · danach in die Stunde"+(wod.mv.length?"":" · WOD oben eintragen"), "gowod", "w", wOk);

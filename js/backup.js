@@ -54,6 +54,11 @@ function mergeBackup(raw){
     if(/^\d{2}:\d{2}$/.test(d.train.time||"")){ train.time = d.train.time; }
     saveTrain();
   }
+  /* ab 5.4.2: zusätzliches Training mit Uhrzeit, nur für Tage, die auf diesem Gerät noch nicht geändert wurden */
+  if(d.train && d.train.xt && typeof d.train.xt==="object"){
+    for(var xk in d.train.xt){ if(/^\d{4}-\d{2}-\d{2}$/.test(xk) && /^\d{2}:\d{2}$/.test(d.train.xt[xk]) && !train.ovr[xk] && d.train.ovr && d.train.ovr[xk]==="extra"){ train.ovr[xk] = "extra"; train.xt[xk] = d.train.xt[xk]; } }
+    saveTrain();
+  }
   if(d.skills && typeof d.skills==="object"){
     var ds = d.skills;
     if(ds.st && typeof ds.st==="object"){ for(var sid in ds.st){ if(SKILLS[sid] && typeof ds.st[sid]==="number" && ds.st[sid]>=0 && ds.st[sid]<=6 && (skStage(sid)==null || ds.st[sid]>skStage(sid))){ skills.st[sid] = ds.st[sid]; if(ds.since && ds.since[sid]){ skills.since[sid] = ds.since[sid]; } } } }

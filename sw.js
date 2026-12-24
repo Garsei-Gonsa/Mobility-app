@@ -2,7 +2,7 @@
    Hält alle Dateien der App im Speicher, damit sie komplett offline läuft.
    Bei jeder neuen Version VERSION erhöhen (gleich wie APPVER in data/changelog.js),
    sonst bleibt auf dem Handy die alte Fassung. */
-var VERSION = "5.4.1";
+var VERSION = "5.4.2";
 var CACHE = "mobility-" + VERSION;
 var FILES = [
   "./",
@@ -29,6 +29,7 @@ var FILES = [
   "js/views.js",
   "js/backup.js",
   "js/guide.js",
+  "js/nav.js",
   "js/events.js",
   "js/pwa.js",
   "vendor/NoSleep.min.js",

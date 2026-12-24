@@ -93,7 +93,7 @@ function wodView(){
   } else if(!P.items.length){
     html += '<div class="card"><p class="muted" style="margin:0">Für diese Auswahl gibt es keine passende Übung. Wähle mehr Übungen oder eine längere Dauer.</p></div>';
   } else {
-    html += '<div class="card"><div class="row between"><h3>Dein '+esc(P.name)+'</h3><span class="tag">ca. '+P.min+' Min.</span></div><div style="margin-top:10px">'+placeToggle("W")+'</div>'+itemList(P,"W"+wod.mode);
+    html += '<div class="card"><div class="row between"><h3>Dein '+esc(P.name)+'</h3><span class="tag">ca. '+P.min+' Min.</span></div>'+itemList(P,"W"+wod.mode);
     html += '<button class="primary big-btn" data-act="start" data-p="W">'+esc(P.name)+' starten</button></div>';
   }
   var wl = Object.keys(wk.w).sort(function(a,b){ return wk.w[b]-wk.w[a]; });
@@ -105,18 +105,34 @@ function wodView(){
   return html + '</div>';
 }
 /* WOD-Eingabe (ab 5.3 auf „Heute“): gilt für Warm-up, Cool-down und die Wahl des Skills */
-function wodCard(){
-  var html = '<div class="card" id="wodcard"><div class="row between"><h3>WOD heute</h3><span class="row" style="gap:6px">'+(wod.mv.length?'<button class="small ghost" data-act="wclear">Alle entfernen</button>':'')+(isTrainDay()?'<button class="small ghost" data-act="trainoff">Kein Training</button>':'')+'</span></div>';
+/* ab 5.4.2: Der obere Teil wird beim Hinzufügen allein erneuert, damit das Suchfeld und die Tastatur offen bleiben (wodPatch) */
+function wodTopHtml(){
+  var html = '<div class="row between"><h3>WOD heute</h3><span class="row" style="gap:6px">'+(wod.mv.length?'<button class="small ghost" data-act="wclear">Alle entfernen</button>':'')+(isTrainDay()?'<button class="small ghost" data-act="trainoff">Kein Training</button>':'')+'</span></div>';
   if(wod.mv.length){
     html += '<p class="small muted" style="margin:6px 0 6px">'+wod.mv.length+' ausgewählt, zum Entfernen antippen</p><div class="chips" id="wsel">';
     wod.mv.forEach(function(id){ html += '<button class="chip" data-act="wmv" data-v="'+id+'" aria-label="'+esc(MV[id].n)+' entfernen">'+esc(MV[id].n)+' <span aria-hidden="true">×</span></button>'; });
     html += '</div>';
   }
-  html += '<label class="vh" for="wsearch">Übung suchen</label><input type="search" id="wsearch" placeholder="'+(wod.mv.length?'Weitere Übung suchen':'Suchen, z. B. Snatch, Klimmzug, Rudern')+'" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" value="'+esc(wq)+'" style="margin-top:10px">';
+  return html;
+}
+function wodPh(){ return wod.mv.length ? 'Weitere Übung suchen' : 'Suchen, z. B. Snatch, Klimmzug, Rudern'; }
+function wodCard(){
+  var html = '<div class="card" id="wodcard"><div id="wodtop">'+wodTopHtml()+'</div>';
+  html += '<label class="vh" for="wsearch">Übung suchen</label><input type="search" id="wsearch" placeholder="'+wodPh()+'" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" value="'+esc(wq)+'" style="margin-top:10px">';
   html += '<div id="wsugg" class="suggs">'+suggHtml()+'</div>';
-  if(!wod.mv.length){ html += '<p class="small muted" style="margin:8px 0 0">'+MOVES.length+' Übungen von crossfit.com, Suche auf Englisch oder Deutsch.</p>'; }
+  if(!wod.mv.length){ html += '<p class="small muted" id="wodcnt" style="margin:8px 0 0">'+MOVES.length+' Übungen, Suche auf Englisch oder Deutsch.</p>'; }
   html += '<p class="small muted" style="margin:8px 0 0">Gilt für Warm-up, Cool-down und die Wahl des Skills.</p>';
   return html + '</div>';
+}
+/* Rest der Ansicht (Empfehlung, Skill-Tausch) zieht nach, sobald das Suchfeld verlassen wird (wodDirty, js/events.js) */
+var wodDirty = false;
+function wodPatch(){
+  var t = document.getElementById("wodtop"), i = document.getElementById("wsearch"), s = document.getElementById("wsugg"), c = document.getElementById("wodcnt");
+  if(!t || !i || !s) return false;
+  t.innerHTML = wodTopHtml(); i.value = ""; i.placeholder = wodPh(); s.innerHTML = ""; if(c){ c.remove(); }
+  wodDirty = true;
+  if(i.scrollIntoView){ try{ i.scrollIntoView({block:"nearest"}); }catch(e){} }
+  return true;
 }
 function exMatches(id){
   var mm = META[id] && META[id].m; if(mm==="x") mm = "w"; if(mm==="s" && (sub.ex==="w" || sub.ex==="c")) return false;
@@ -163,6 +179,7 @@ function settingsView(){
   html += '<div class="card"><div class="row between"><div><h3>Wochenziel</h3><span class="muted small">Tage pro Woche mit einer Routine</span></div><span class="row" style="gap:6px"><button class="small ghost" data-act="goal" data-v="-1" aria-label="Wochenziel verringern"'+(goal<=2?' disabled':'')+'>−</button><b style="min-width:2ch;text-align:center">'+goal+'</b><button class="small ghost" data-act="goal" data-v="1" aria-label="Wochenziel erhöhen"'+(goal>=7?' disabled':'')+'>+</button></span></div></div>';
     html += '<div class="card"><h3>Morgenroutine</h3><label for="anchor" class="muted small" style="display:block;margin:4px 0 8px">Dein Wenn-dann-Satz, steht morgens auf „Heute“</label><input type="text" id="anchor" maxlength="90" value="'+esc(anchorTxt())+'" placeholder="'+esc(ANCHOR_DEF)+'"><p class="muted small" style="margin:8px 0 0">Ein fester Auslöser hilft, dass die Routine von allein läuft. Leer lassen, um den Satz auszublenden.</p></div>';
     html += focusCard();
+    html += '<div class="card"><div class="row between" style="flex-wrap:nowrap"><div><h3>Ort für Programme</h3><span class="muted small">Morgenroutine, Kurzversion und Ruhetag laufen immer zuhause, Warm-up und Cool-down immer in der Box.</span></div>'+placeChip("P")+'</div></div>';
   html += '<div class="card"><h3>Ansagen</h3><p class="muted small" style="margin:4px 0 10px">'+(canSpeak()?'Zeit: Dauer und Seitenwechsel. Ohne Hinschauen: zusätzlich Übung, Merksatz, Anspannen und Atmung, mit 15 Sek. zwischen den Übungen.':'Auf diesem Gerät nicht verfügbar.')+'</p><div class="seg three">';
   ["off","time","eyes"].forEach(function(m){ html += '<button data-act="vmset" data-v="'+m+'" aria-pressed="'+(vmode()===m)+'"'+(canSpeak()?'':' disabled')+'>'+VMN[m]+'</button>'; });
   html += '</div></div>';
@@ -220,6 +237,7 @@ function renderIntro(){
 
 /* ---------- Render ---------- */
 function render(){
+  wodDirty = false;
   var now = new Date();
   document.getElementById("dateline").textContent = DAYS[now.getDay()]+", "+fmt(dayKey(now));
   /* Ab 5.2: Workout, Programme, Übungen und Selbsttest liegen unter „Mobility“. Alte Ziele werden hier umgelenkt. */
@@ -233,5 +251,6 @@ function render(){
   var gb = document.getElementById("gear"); if(gb){ if(tab==="settings"||tab==="changes"){ gb.setAttribute("aria-current","page"); } else { gb.removeAttribute("aria-current"); } }
   var bs = document.querySelectorAll("#tabs button");
   for(var i=0;i<bs.length;i++){ if(bs[i].getAttribute("data-tab")===tab){ bs[i].setAttribute("aria-current","page"); } else { bs[i].removeAttribute("aria-current"); } }
+  navSync();
 }
 function keepScroll(fn){ var y = window.scrollY; fn(); window.scrollTo(0,y); }
