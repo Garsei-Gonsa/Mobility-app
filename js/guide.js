@@ -10,7 +10,7 @@ function getResume(){ var r = store.get("mob.resume",null); return r && r.day===
 function resumeCard(){
   var r = getResume(); if(!r) return "";
   var s = r.g.flat[r.g.i];
-  return '<div class="card"><p class="eyebrow" style="margin:0">Unterbrochen</p><h3 style="margin:2px 0 0">'+esc(r.P.name)+'</h3><p class="small muted" style="margin:2px 0 0">Weiter bei Übung '+(s.exi+1)+' von '+s.exn+': '+esc(EX[s.ex].name)+'</p><div class="ctrl two" style="margin-top:12px"><button data-act="resumedel">Verwerfen</button><button class="primary" data-act="resume">Fortsetzen</button></div></div>';
+  return '<div class="card"><p class="eyebrow m0">Unterbrochen</p><h3 class="m2-0">'+esc(r.P.name)+'</h3><p class="small muted m2-0">Weiter bei Übung '+(s.exi+1)+' von '+s.exn+': '+esc(EX[s.ex].name)+'</p><div class="ctrl two mt12"><button data-act="resumedel">Verwerfen</button><button class="primary" data-act="resume">Fortsetzen</button></div></div>';
 }
 function resumeGuide(){
   var r = getResume(); if(!r){ render(); return; }
@@ -191,7 +191,7 @@ function renderGuide(){
     var valid = g.flat.every(function(x,ix){ return g.ok[ix]; });
     clearResume();
     if(!valid){
-      el.innerHTML = '<div class="wrap"><div class="grow center"><h1>Nicht gezählt</h1><p class="muted" style="margin-top:8px">Du hast Übungen ausgelassen. Für Streak und Wochenziel zählt eine Routine nur, wenn alle Übungen bis zum Ende laufen.</p></div><div class="ctrl two" style="grid-template-columns:1fr"><button class="primary" data-act="finish">Schließen</button></div></div>';
+      el.innerHTML = '<div class="wrap"><div class="grow center"><h1>Nicht gezählt</h1><p class="muted mt8">Du hast Übungen ausgelassen. Für Streak und Wochenziel zählt eine Routine nur, wenn alle Übungen bis zum Ende laufen.</p></div><div class="ctrl two onecol"><button class="primary" data-act="finish">Schließen</button></div></div>';
       return;
     }
     if(!g.saved){ var wasGoal = weekCount(0)>=goal, shB = streakInfo().shields; var kf=dayKey(); done[kf]=done[kf]||{}; done[kf][g.key]=true; clearResume(); store.set("mob.done",done); if(g.p==="P" && prog && prog.sessions.indexOf(kf)<0){ prog.sessions.push(kf); store.set("mob.prog",prog); } g.saved=true;
@@ -202,30 +202,30 @@ function renderGuide(){
     return;
   }
   if(g.ask){
-    el.innerHTML = '<div class="wrap"><div class="grow center"><h1>Routine unterbrechen?</h1><p class="muted" style="margin-top:8px">'+esc(P.name)+', Übung '+(s.exi+1)+' von '+s.exn+'. Dein Stand ist gespeichert, du kannst heute jederzeit weitermachen.</p></div><div class="herobtns"><button class="primary big-btn" data-act="askback">Weitermachen</button><button data-act="asklater">Später fortsetzen</button><button class="ghost" data-act="askdrop">Routine verwerfen</button></div></div>';
+    el.innerHTML = '<div class="wrap"><div class="grow center"><h1>Routine unterbrechen?</h1><p class="muted mt8">'+esc(P.name)+', Übung '+(s.exi+1)+' von '+s.exn+'. Dein Stand ist gespeichert, du kannst heute jederzeit weitermachen.</p></div><div class="herobtns"><button class="primary big-btn" data-act="askback">Weitermachen</button><button data-act="asklater">Später fortsetzen</button><button class="ghost" data-act="askdrop">Routine verwerfen</button></div></div>';
     return;
   }
   var pct = Math.round(g.i / g.flat.length * 100), e = EX[s.ex], sl = sideLine(s,e), sm = g.how ? " sm" : "";
-  var h = '<div class="wrap"><div class="row between" style="flex-wrap:nowrap"><span class="muted small">'+esc(P.name)+' · Übung '+(s.exi+1)+' von '+s.exn+'</span><button class="small ghost" data-act="close">Beenden</button></div>';
+  var h = '<div class="wrap"><div class="row between nw"><span class="muted small">'+esc(P.name)+' · Übung '+(s.exi+1)+' von '+s.exn+'</span><button class="small ghost" data-act="close">Beenden</button></div>';
   h += segBar(s,pct);
   h += '<div class="grow center"><h1 class="gname">'+esc(e.name)+'</h1><p class="muted glabel">'+esc(s.label)+(s.sn>1 && s.bk==null && !P.xb && !P.mini && !/^(Aufwärmsatz|Satz \d)/.test(s.label)?' · '+(s.si+1)+' von '+s.sn:'')+(s.lv!=null && LV[s.ex] && s.ex!=="breath" && !P.kg ? ' · '+lvIcon(s.lv)+' '+LVN[s.lv] : '')+'</p>';
-  if(sl){ h += '<p class="small" style="margin:2px 0 0"><b>'+esc(sl)+'</b></p>'; }
+  if(sl){ h += '<p class="small m2-0"><b>'+esc(sl)+'</b></p>'; }
   var showFig = !g.how && FIG[s.ex] && !(g.phase==="run" && s.ex==="breath");
   h += '<div class="gstage'+(g.phase==="reps" && P.sk && s.q ? ' cntm' : '')+'">';
   if(showFig){ var fa = FIG[s.ex], mvg = !isHold(s.ex) && fa.length>1; h += mvg ? '<div class="gfig mv">'+fig(fa[0].p)+fig(fa[fa.length-1].p)+'</div>' : '<div class="gfig">'+fig(fa[fa.length-1].p)+'</div>'; }
   if(g.phase==="reps"){ h += '<div class="big'+sm+'">'+s.r+'<span style="font-size:36px"> Wdh.</span></div>'; }
-  if(g.phase==="reps" && P.sk && s.q){ var cv = g.cnt && g.cnt[g.i]!=null ? g.cnt[g.i] : s.r; h += '<p class="small" style="margin:8px 0 6px"><b>'+esc(s.q)+'</b></p><div class="cnt" role="group" aria-label="Sauber gezählt"><button data-act="cnt" data-v="'+(cv-1)+'" aria-label="Eine weniger"'+(cv<=0?' disabled':'')+'>−</button><output aria-live="polite"><b>'+cv+'</b> von '+s.r+'</output><button data-act="cnt" data-v="'+(cv+1)+'" aria-label="Eine mehr"'+(cv>=s.r?' disabled':'')+'>+</button></div><p class="small muted" style="margin:4px 0 0">Stimmt die Zahl, einfach „Fertig“.</p>'; }
+  if(g.phase==="reps" && P.sk && s.q){ var cv = g.cnt && g.cnt[g.i]!=null ? g.cnt[g.i] : s.r; h += '<p class="small" style="margin:8px 0 6px"><b>'+esc(s.q)+'</b></p><div class="cnt" role="group" aria-label="Sauber gezählt"><button data-act="cnt" data-v="'+(cv-1)+'" aria-label="Eine weniger"'+(cv<=0?' disabled':'')+'>−</button><output aria-live="polite"><b>'+cv+'</b> von '+s.r+'</output><button data-act="cnt" data-v="'+(cv+1)+'" aria-label="Eine mehr"'+(cv>=s.r?' disabled':'')+'>+</button></div><p class="small muted m4-0">Stimmt die Zahl, einfach „Fertig“.</p>'; }
   else if(g.phase!=="reps"){ h += ringHtml(sm, !g.running ? "Pausiert" : g.phase==="ready" ? (g.sw?'Seite wechseln':s.rest?'Pause':'Gleich geht\'s los') : ''); }
   h += '</div>';
-  if(s.p && e.paceNote){ h += '<p class="small" style="margin:6px 0 0"><b>'+esc(e.paceNote)+'</b></p>'; }
+  if(s.p && e.paceNote){ h += '<p class="small m6-0"><b>'+esc(e.paceNote)+'</b></p>'; }
   if(g.phase==="run" && s.ex==="breath"){ var bpos = (s.s-g.left)%14; setTimeout(function(){ if(g && !g.fin) breathUpdate(g.flat[g.i]); }, 60); h += '<div class="breath"><div id="bcirc" class="bc '+(bpos===0?'':bpos<4?'in':bpos<8?'hold':'out')+'"></div><p id="bph" class="bph">'+(bpos<4?'Einatmen':bpos<8?'Halten':'Ausatmen')+'</p></div>'; }
-  if(g.phase==="run" && hasPails(s)){ var ph = pailsPhase(s,g.left); h += ph ? '<div class="pails"><b>'+(ph===1?'Dagegen drücken':'In die Dehnung ziehen')+'</b><br>'+esc(PAILS[s.ex][ph-1])+'</div>' : '<p class="small muted" style="margin:6px 0 0">Ab 0:20 folgt Anspannen in der Endposition.</p>'; }
+  if(g.phase==="run" && hasPails(s)){ var ph = pailsPhase(s,g.left); h += ph ? '<div class="pails"><b>'+(ph===1?'Dagegen drücken':'In die Dehnung ziehen')+'</b><br>'+esc(PAILS[s.ex][ph-1])+'</div>' : '<p class="small muted m6-0">Ab 0:20 folgt Anspannen in der Endposition.</p>'; }
   h += '<p class="gcue">'+esc(e.cue)+'</p>';
-  if(g.home && HOMENOTE[s.ex]){ h += '<p class="small" style="margin:6px 0 0"><b>'+esc(HOMENOTE[s.ex])+'</b></p>'; }
+  if(g.home && HOMENOTE[s.ex]){ h += '<p class="small m6-0"><b>'+esc(HOMENOTE[s.ex])+'</b></p>'; }
   if(g.how){
-    h += '<div class="card" style="text-align:left;margin-top:14px">'+figsHtml(s.ex)+'<p style="margin:12px 0 0"><b>Startposition</b></p><p style="margin:2px 0 10px">'+esc(e.start)+'</p><b>Ausführung</b><ol class="plain">';
+    h += '<div class="card tl mt14">'+figsHtml(s.ex)+'<p class="m12-0"><b>Startposition</b></p><p style="margin:2px 0 10px">'+esc(e.start)+'</p><b>Ausführung</b><ol class="plain">';
     e.how.forEach(function(x){ h += '<li>'+esc(x)+'</li>'; });
-    h += '</ol>'+(s.lv!=null && LV[s.ex] ? '<p style="margin:8px 0 0"><b>'+LVN[s.lv]+':</b> '+esc(LV[s.ex][s.lv])+'</p>' : '')+'<div class="note"><b>Typischer Fehler:</b> '+esc(e.mistake)+'</div>'+(e.tip ? '<div class="note"><b>Tiefe:</b> '+esc(e.tip)+'</div>' : '')+'</div>';
+    h += '</ol>'+(s.lv!=null && LV[s.ex] ? '<p class="m8-0"><b>'+LVN[s.lv]+':</b> '+esc(LV[s.ex][s.lv])+'</p>' : '')+'<div class="note"><b>Typischer Fehler:</b> '+esc(e.mistake)+'</div>'+(e.tip ? '<div class="note"><b>Tiefe:</b> '+esc(e.tip)+'</div>' : '')+'</div>';
   }
   h += '<div class="row" style="justify-content:center;margin-top:10px"><button class="small ghost" data-act="how">'+(g.how?"Ausführung verbergen":"Ausführung anzeigen")+'</button>';
   if(canSpeak()){ var vm = vmode(); h += '<button class="small ghost" data-act="vmode" aria-label="Ansage wechseln, aktuell '+VMN[vm]+'">Ansage: '+VMN[vm]+'</button>'; }
@@ -237,7 +237,7 @@ function renderGuide(){
     h += '<div class="ctrl"><button data-act="prev">Zurück</button><button class="'+(g.running?'primary':'resume')+'" data-act="pause">'+(g.running?ICOPAUSE+"Pause":ICOPLAY+"Weiter")+'</button>'+(g.phase==="ready"?'<button data-act="go">Jetzt starten</button>':'<button data-act="skip">Auslassen</button>')+'</div>';
     if(g.skipped && !P.sk && !P.xb && !P.mini){ h += '<p class="small center" style="margin:0;color:var(--bad)">Ausgelassen: Diese Routine zählt nicht für die Streak.</p>'; }
   }
-  h += '<p class="muted small center'+(wakeState==="api"||wakeState==="nosleep"?' wok':'')+'" id="gwake" style="margin:0">'+wakeText()+'</p></div>';
+  h += '<p class="m0 muted small center'+(wakeState==="api"||wakeState==="nosleep"?' wok':'')+'" id="gwake">'+wakeText()+'</p></div>';
   el.innerHTML = h;
 }
 

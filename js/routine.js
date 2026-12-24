@@ -10,7 +10,7 @@ var wq = "";
 function suggHtml(){
   if(!wq.trim()) return "";
   var res = searchMoves(wq);
-  if(!res.length) return '<p class="muted small" style="margin:8px 0 0">Keine passende Übung gefunden.</p>';
+  if(!res.length) return '<p class="muted small m8-0">Keine passende Übung gefunden.</p>';
   return res.map(function(m){ return '<button class="sugg" data-act="wadd" data-v="'+m.id+'">'+esc(m.n)+'</button>'; }).join("");
 }
 wod.mv = fixMoves(wod.mv);
@@ -198,11 +198,11 @@ function focusNames(){ return focusRegs().map(function(r){ return REG[r]; }).joi
 function focusCard(){
   var t = latestTest(), f = focusRegs(), man = focusIsMan();
   var h = '<div class="card"><h3>Schwerpunkte</h3>';
-  if(!t){ return h + '<p class="muted small" style="margin:4px 0 10px">Noch offen. Dein erster Selbsttest legt die zwei schwächsten Bereiche fest. Sie bekommen dann feste Zeit in Morgenroutine, Cool-down und Ruhetag-Einheit.</p><button data-act="gotest" style="width:100%">Zum Selbsttest</button></div>'; }
-  h += '<p class="muted small" style="margin:4px 0 10px">'+(man ? 'Von dir gewählt. Nach dem nächsten Selbsttest gilt wieder das Ergebnis.' : 'Die zwei schwächsten Bereiche aus dem Selbsttest vom '+esc(fmt(t.date))+'.'+(f.length<2 ? ' Bereiche ab Stufe 4 werden kein Schwerpunkt.' : ''))+' Ziel: 8 Min. pro Seite und Woche.</p><div class="dates">';
+  if(!t){ return h + '<p class="muted small m4-10">Noch offen. Dein erster Selbsttest legt die zwei schwächsten Bereiche fest. Sie bekommen dann feste Zeit in Morgenroutine, Cool-down und Ruhetag-Einheit.</p><button data-act="gotest" class="w100">Zum Selbsttest</button></div>'; }
+  h += '<p class="muted small m4-10">'+(man ? 'Von dir gewählt. Nach dem nächsten Selbsttest gilt wieder das Ergebnis.' : 'Die zwei schwächsten Bereiche aus dem Selbsttest vom '+esc(fmt(t.date))+'.'+(f.length<2 ? ' Bereiche ab Stufe 4 werden kein Schwerpunkt.' : ''))+' Ziel: 8 Min. pro Seite und Woche.</p><div class="dates">';
   [0,1].forEach(function(i){ h += '<div><label for="foc'+i+'">Schwerpunkt '+(i+1)+'</label><select id="foc'+i+'" data-foc="'+i+'" style="width:100%;min-height:48px"><option value="">Keiner</option>'+Object.keys(REG).map(function(r){ return '<option value="'+r+'"'+(f[i]===r?' selected':'')+(f[1-i]===r?' disabled':'')+'>'+esc(REG[r])+'</option>'; }).join('')+'</select></div>'; });
   h += '</div>';
-  if(man){ h += '<button class="small ghost" data-act="focauto" style="margin-top:10px">Wieder nach Selbsttest</button>'; }
+  if(man){ h += '<button class="small ghost mt10" data-act="focauto">Wieder nach Selbsttest</button>'; }
   return h + '</div>';
 }
 function isHold(id){ return !!META[id] && (META[id].m==="c" || !!HOLD_EXTRA[id]); }
@@ -221,13 +221,13 @@ function weekSecs(excludeToday){
 function regTarget(r,wk){ if(focusRegs().indexOf(r)>=0) return FOCUS_T; return !wk.test || (wk.w[r]||0)>0 ? 300 : 180; }
 function minutesCard(){
   var wk = weakness(), ws = weekSecs(false), h = '<div class="card"><div class="row between"><h3>Dehnminuten diese Woche</h3><span class="muted small">Mo bis So</span></div>';
-  h += '<p class="muted small" style="margin:4px 0 10px">Zählt gehaltene Dehnungen, pro Seite gerechnet. Ziel: 8 Min. für deine Schwerpunkte, sonst 5 Min. (ab Stufe 4: 3 Min.).'+(wk.test ? '' : ' Deine Schwerpunkte ergeben sich aus dem ersten Selbsttest.')+'</p><div class="mins">';
+  h += '<p class="muted small m4-10">Zählt gehaltene Dehnungen, pro Seite gerechnet. Ziel: 8 Min. für deine Schwerpunkte, sonst 5 Min. (ab Stufe 4: 3 Min.).'+(wk.test ? '' : ' Deine Schwerpunkte ergeben sich aus dem ersten Selbsttest.')+'</p><div class="mins">';
   for(var r in REG){
     var t = regTarget(r,wk), v = ws[r]||0, pct = Math.min(100, Math.round(v/t*100)), okk = v>=t, wv = wk.w[r]||0;
     h += '<div class="mrow"><span class="mname">'+esc(REG[r])+(focusRegs().indexOf(r)>=0?' <span class="tag">Schwerpunkt</span>':'')+(wk.test && wv?' <span class="tag '+scCls(wk.sc[r])+'">'+RAMP[wk.sc[r]]+'</span>':'')+'</span><span class="mval'+(okk?' ok':'')+'">'+Math.floor(v/60)+' / '+(t/60)+' Min.</span><div class="bar sm"><i style="width:'+pct+'%'+(okk?';background:var(--good)':'')+'"></i></div></div>';
   }
   var sn = strengthWeek();
-  h += '</div><div class="crow" style="margin-top:12px"><span><b>Kraft in der Dehnung</b><br><span class="small muted">RDL in der Box, zählt extra</span></span><span class="mval'+(sn>=SGOAL?' ok':'')+'">'+sn+' / '+SGOAL+'</span></div>';
+  h += '</div><div class="crow mt12"><span><b>Kraft in der Dehnung</b><br><span class="small muted">RDL in der Box, zählt extra</span></span><span class="mval'+(sn>=SGOAL?' ok':'')+'">'+sn+' / '+SGOAL+'</span></div>';
   return h + '</div>';
 }
 
@@ -269,7 +269,7 @@ function bodyMap(sel){
 function checkCard(){
   var sel = todayCheck();
   var h = '<details class="ex chk"'+op("chk")+'><summary><span><h3>Was ist heute steif?</h3><span class="muted small">'+(sel.length?'Heute steif: '+sel.map(function(r){ return esc(REG[r]); }).join(', '):'Antippen, dann passen sich alle Routinen heute an')+'</span></span></summary><div class="body">';
-  h += bodyMap(sel)+'<p class="small muted center" style="margin:6px 0 0">'+(sel.length?'Ausgewählt: <b>'+sel.map(function(r){ return esc(REG[r]); }).join(', ')+'</b>':'Tippe auf die Kreise. Links siehst du dich von vorn, rechts von hinten.')+'</p>'+(sel.length?'<button class="small ghost" data-act="chkclear" style="margin-top:8px">Zurücksetzen</button>':'')+'<button class="small ghost" data-act="pain" style="margin-top:8px;width:100%">Schmerzt es? Wenn etwas zwickt ›</button></div></details>';
+  h += bodyMap(sel)+'<p class="small muted center m6-0">'+(sel.length?'Ausgewählt: <b>'+sel.map(function(r){ return esc(REG[r]); }).join(', ')+'</b>':'Tippe auf die Kreise. Links siehst du dich von vorn, rechts von hinten.')+'</p>'+(sel.length?'<button class="small ghost mt8" data-act="chkclear">Zurücksetzen</button>':'')+'<button class="small ghost mt8 w100" data-act="pain">Schmerzt es? Wenn etwas zwickt ›</button></div></details>';
   return h;
 }
 
@@ -295,13 +295,13 @@ function strengthBtn(){ return strengthDue() ? '<button data-act="start" data-p=
 function infoHero(pick){
   if(pick.kind==="cool"){
     var has = wod.mv.length>0;
-    return '<div class="card hero"><p class="eyebrow" style="margin:0">Warm-up erledigt</p><h2 style="margin:2px 0 0">Nach der CrossFit-Stunde: Cool-down</h2><p class="muted small" style="margin:4px 0 0">'+(has ? 'Passend zu: '+wod.mv.map(function(id){ return esc(MV[id].n); }).join(', ') : 'Passend zu deinem WOD.')+'</p><div class="herobtns">'+(has ? '<button class="primary big-btn" data-act="coolstart">Starten</button><button data-act="gowod" data-v="c">Dauer oder WOD ändern</button>' : '<button class="primary big-btn" data-act="gowod" data-v="c">Zum Cool-down</button>')+strengthBtn()+'</div></div>';
+    return '<div class="card hero"><p class="eyebrow m0">Warm-up erledigt</p><h2 class="m2-0">Nach der CrossFit-Stunde: Cool-down</h2><p class="muted small m4-0">'+(has ? 'Passend zu: '+wod.mv.map(function(id){ return esc(MV[id].n); }).join(', ') : 'Passend zu deinem WOD.')+'</p><div class="herobtns">'+(has ? '<button class="primary big-btn" data-act="coolstart">Starten</button><button data-act="gowod" data-v="c">Dauer oder WOD ändern</button>' : '<button class="primary big-btn" data-act="gowod" data-v="c">Zum Cool-down</button>')+strengthBtn()+'</div></div>';
   }
   if(pick.kind==="wod"){
-    return '<div class="card hero"><p class="eyebrow" style="margin:0">Heute schon geschafft · '+(isDone(dayKey(),"A")?'Morgenroutine':'Routine')+' erledigt</p>'+(isTrainDay() ? '<h2 style="margin:2px 0 0">CrossFit-Stunde um '+timeTxt()+'</h2><p class="muted small" style="margin:4px 0 0">Ab 1 Std. vorher startest du hier Skill und Warm-up.</p>' : '<h2 style="margin:2px 0 0">CrossFit-Stunde heute?</h2><p class="muted small" style="margin:4px 0 0">Passend zu deinem WOD.</p>')+'<div class="herobtns"><div class="two"><button class="primary" data-act="gowod" data-v="w">Warm-up</button><button class="primary" data-act="gowod" data-v="c">Cool-down</button></div>'+(!isTrainDay() && !trainOffToday() ? '<button data-act="trainextra">Zusätzliche CrossFit-Stunde</button>' : '')+strengthBtn()+'</div></div>';
+    return '<div class="card hero"><p class="eyebrow m0">Heute schon geschafft · '+(isDone(dayKey(),"A")?'Morgenroutine':'Routine')+' erledigt</p>'+(isTrainDay() ? '<h2 class="m2-0">CrossFit-Stunde um '+timeTxt()+'</h2><p class="muted small m4-0">Ab 1 Std. vorher startest du hier Skill und Warm-up.</p>' : '<h2 class="m2-0">CrossFit-Stunde heute?</h2><p class="muted small m4-0">Passend zu deinem WOD.</p>')+'<div class="herobtns"><div class="two"><button class="primary" data-act="gowod" data-v="w">Warm-up</button><button class="primary" data-act="gowod" data-v="c">Cool-down</button></div>'+(!isTrainDay() && !trainOffToday() ? '<button data-act="trainextra">Zusätzliche CrossFit-Stunde</button>' : '')+strengthBtn()+'</div></div>';
   }
   var t = new Date(); t.setDate(t.getDate()+1);
-  return '<div class="card hero"><p class="eyebrow" style="margin:0">Für heute erledigt</p><h2 style="margin:2px 0 0">Stark gemacht</h2><p class="muted small" style="margin:4px 0 0">Morgen, '+DAYS[t.getDay()]+': '+(isWeekend(t)?'Ruhetag-Einheit, freiwillig':'Morgenroutine')+'.</p></div>';
+  return '<div class="card hero"><p class="eyebrow m0">Für heute erledigt</p><h2 class="m2-0">Stark gemacht</h2><p class="muted small m4-0">Morgen, '+DAYS[t.getDay()]+': '+(isWeekend(t)?'Ruhetag-Einheit, freiwillig':'Morgenroutine')+'.</p></div>';
 }
 function moreList(pick){
   var key = dayKey(), rows = [];
@@ -357,12 +357,12 @@ function dayPlanCard(pick, ph){
 }
 function bigCard(p,eyebrow,title){
   var P = PROGS[p], ok = isDone(dayKey(),p), st = streakNow(), todayOk = anyDone(dayKey()), wkend = isWeekend(new Date());
-  var h = '<div class="card hero">'+(p==="A" && !ok && anchorTxt() && new Date().getHours() < MORNING_END ? '<p class="anchor">'+esc(anchorTxt())+'</p>' : '')+'<div class="row between" style="align-items:flex-start;flex-wrap:nowrap"><div><p class="eyebrow" style="margin:0">'+esc(eyebrow)+'</p><h2 style="margin:2px 0 0">'+esc(title)+'</h2><p class="muted small" style="margin:2px 0 0">'+(ok?'<span class="tag ok">Geschafft</span> ':'')+'ca. '+P.min+' Min. · '+P.items.length+' Übungen</p></div>'+(p==="P"?placeChip(p):'')+'</div>';
-  if(pausedOn(dayKey())){ h += '<p class="small muted" style="margin:10px 0 0">Streak-Pause bis '+esc(fmt(pauseEnd(dayKey())))+'. Heute ist alles freiwillig.</p>'; }
+  var h = '<div class="card hero">'+(p==="A" && !ok && anchorTxt() && new Date().getHours() < MORNING_END ? '<p class="anchor">'+esc(anchorTxt())+'</p>' : '')+'<div class="row between topal nw"><div><p class="eyebrow m0">'+esc(eyebrow)+'</p><h2 class="m2-0">'+esc(title)+'</h2><p class="muted small m2-0">'+(ok?'<span class="tag ok">Geschafft</span> ':'')+'ca. '+P.min+' Min. · '+P.items.length+' Übungen</p></div>'+(p==="P"?placeChip(p):'')+'</div>';
+  if(pausedOn(dayKey())){ h += '<p class="small muted m10-0">Streak-Pause bis '+esc(fmt(pauseEnd(dayKey())))+'. Heute ist alles freiwillig.</p>'; }
   else if(!todayOk && !wkend && st>0){ var sh = streakInfo().shields; h += '<p class="small warnline">'+(sh ? 'Heute noch offen. Ohne Routine kostet es einen Streak-Schutz.' : 'Heute noch offen. Ohne Routine ist die Streak morgen weg.')+'</p>'; }
-  if(p==="A"){ var kOk = isDone(dayKey(),"K"); h += '<div class="two mk" style="margin-top:12px"><button class="primary big-btn stk" data-act="start" data-p="A">'+(ok?'Nochmal starten':'Starten')+'<span class="small">ca. '+P.min+' Min.</span></button><button class="big-btn stk" data-act="start" data-p="K">Kurzversion<span class="small">'+(kOk?'geschafft':'Wenig Zeit? ca. '+PROGS.K.min+' Min.')+'</span></button></div>'+(!wkend ? habitLine() : ''); }
-  else h += '<button class="primary big-btn" data-act="start" data-p="'+p+'" style="margin-top:12px">'+(ok?'Nochmal starten':'Starten')+'</button>';
-  h += '<details class="peek"'+op("peek"+p)+' style="margin:8px 0 0"><summary>Übungen ansehen</summary>'+itemList(P,p)+'</details>';
+  if(p==="A"){ var kOk = isDone(dayKey(),"K"); h += '<div class="two mk mt12"><button class="primary big-btn stk" data-act="start" data-p="A">'+(ok?'Nochmal starten':'Starten')+'<span class="small">ca. '+P.min+' Min.</span></button><button class="big-btn stk" data-act="start" data-p="K">Kurzversion<span class="small">'+(kOk?'geschafft':'Wenig Zeit? ca. '+PROGS.K.min+' Min.')+'</span></button></div>'+(!wkend ? habitLine() : ''); }
+  else h += '<button class="primary big-btn mt12" data-act="start" data-p="'+p+'">'+(ok?'Nochmal starten':'Starten')+'</button>';
+  h += '<details class="peek m8-0"'+op("peek"+p)+'><summary>Übungen ansehen</summary>'+itemList(P,p)+'</details>';
   return h + '</div>';
 }
 
@@ -376,7 +376,7 @@ function placeChip(p){
   var cur = placeOf(), k = "all", nx = cur==="home" ? "box" : "home", nm = {home:"Zuhause", box:"Box"};
   return '<button class="chip placechip" data-act="place" data-p="'+k+'" data-v="'+nx+'" aria-label="Ort: '+nm[cur]+'. Antippen für '+nm[nx]+'">'+(cur==="home"?HOUSE:DUMB)+'<span>'+nm[cur]+'</span><span class="swap" aria-hidden="true">⇄</span></button>';
 }
-function placeToggle(p){ return '<div class="row" style="gap:8px"><span class="muted small">Ort</span>'+placeChip(p)+'</div>'; }
+function placeToggle(p){ return '<div class="row gap8"><span class="muted small">Ort</span>'+placeChip(p)+'</div>'; }
 
 /* ---------- Neue Übungen (Version 3.2) ---------- */
 if(!store.get("mob.lv5",false)){ for(var lk5 in lvlOv){ if([0,1,2].indexOf(lvlOv[lk5])>=0){ lvlOv[lk5] = lvlOv[lk5]+1; } } store.set("mob.lvl",lvlOv); store.set("mob.lv5",true); }
@@ -399,18 +399,18 @@ function buildStrength(){
 /* Vor dem Start: Gewicht zeigen und ändern */
 function rdlPreHtml(){
   var P = PROGS.S, w = g.w, l = rdl.log[rdl.log.length-1], lv = P.items[0].lv;
-  var h = '<div class="wrap"><div class="row between" style="flex-wrap:nowrap"><span class="muted small">'+esc(P.name)+' · ca. '+P.min+' Min.</span><button class="small ghost" data-act="close">Beenden</button></div><div class="grow center"><h1 class="gname">RDL mit Langhantel</h1><p class="muted glabel">'+SSETS+' × 8 langsam, 2 Min. Pause</p>';
-  h += '<p style="margin:14px 0 6px"><label for="rdlw"><b>Gewicht heute, mit Stange</b></label></p><div class="cnt"><button data-act="rdlstep" data-v="-1" aria-label="2,5 kg weniger"'+(w && w>SSTEP?'':' disabled')+'>−</button><span class="kgin"><input type="text" inputmode="decimal" id="rdlw" value="'+(w?String(w).replace(".",","):'')+'" placeholder="–" autocomplete="off"><span>kg</span></span><button data-act="rdlstep" data-v="1" aria-label="2,5 kg mehr">+</button></div>';
-  h += '<p class="small" id="rdlwarm" style="margin-top:12px">'+rdlWarmTxt(w)+'</p>';
-  h += '<p class="small muted" style="margin-top:10px">'+(l && l.wt ? 'Letztes Mal ('+esc(fmt(l.date))+'): '+kg(l.wt)+(l.ok===true?', alle sauber':l.ok===false?', nicht alle sauber':'') : LVN[lv]+': '+esc(LV.rdl[lv]))+'</p>';
+  var h = '<div class="wrap"><div class="row between nw"><span class="muted small">'+esc(P.name)+' · ca. '+P.min+' Min.</span><button class="small ghost" data-act="close">Beenden</button></div><div class="grow center"><h1 class="gname">RDL mit Langhantel</h1><p class="muted glabel">'+SSETS+' × 8 langsam, 2 Min. Pause</p>';
+  h += '<p class="m14-6"><label for="rdlw"><b>Gewicht heute, mit Stange</b></label></p><div class="cnt"><button data-act="rdlstep" data-v="-1" aria-label="2,5 kg weniger"'+(w && w>SSTEP?'':' disabled')+'>−</button><span class="kgin"><input type="text" inputmode="decimal" id="rdlw" value="'+(w?String(w).replace(".",","):'')+'" placeholder="–" autocomplete="off"><span>kg</span></span><button data-act="rdlstep" data-v="1" aria-label="2,5 kg mehr">+</button></div>';
+  h += '<p class="small mt12" id="rdlwarm">'+rdlWarmTxt(w)+'</p>';
+  h += '<p class="small muted mt10">'+(l && l.wt ? 'Letztes Mal ('+esc(fmt(l.date))+'): '+kg(l.wt)+(l.ok===true?', alle sauber':l.ok===false?', nicht alle sauber':'') : LVN[lv]+': '+esc(LV.rdl[lv]))+'</p>';
   return h + '</div><button class="primary big-btn" data-act="rdlgo">Starten</button></div>';
 }
 function rdlWarmTxt(w){ return w ? 'Aufwärmsatz: 5 Wdh. mit <b>'+kg(rdlWarm(w))+'</b>, danach auf '+kg(w)+' laden.' : 'Trag dein Gewicht ein, dann merkt es sich die App. Ohne Angabe geht es auch.'; }
 /* Nach dem letzten Satz: sauber? Bei Ja Vorschlag +2,5 kg */
 function rdlAskHtml(){
   var w = PROGS.S.kg, nw = w + SSTEP;
-  if(g.rq===1) return '<div class="wrap"><div class="grow center"><h1>Alle 4 × 8 sauber?</h1><p class="muted" style="margin-top:8px">'+kg(w)+'. Sauber heißt: Rücken gerade, 3 Sek. runter, und mindestens 2 weitere Wiederholungen wären noch gegangen.</p></div><div class="herobtns"><button class="primary big-btn" data-act="rdlok" data-v="1">Ja, alle sauber</button><button class="big-btn" data-act="rdlok" data-v="0">Nein</button></div></div>';
-  return '<div class="wrap"><div class="grow center"><h1>Nächstes Mal '+kg(nw)+'?</h1><p class="muted" style="margin-top:8px">Alles war sauber, also sind 2,5 kg mehr dran. Du kannst auch noch dabei bleiben.</p></div><div class="herobtns"><button class="primary big-btn" data-act="rdlup" data-v="1">Auf '+kg(nw)+' erhöhen</button><button class="big-btn" data-act="rdlup" data-v="0">Bei '+kg(w)+' bleiben</button></div></div>';
+  if(g.rq===1) return '<div class="wrap"><div class="grow center"><h1>Alle 4 × 8 sauber?</h1><p class="muted mt8">'+kg(w)+'. Sauber heißt: Rücken gerade, 3 Sek. runter, und mindestens 2 weitere Wiederholungen wären noch gegangen.</p></div><div class="herobtns"><button class="primary big-btn" data-act="rdlok" data-v="1">Ja, alle sauber</button><button class="big-btn" data-act="rdlok" data-v="0">Nein</button></div></div>';
+  return '<div class="wrap"><div class="grow center"><h1>Nächstes Mal '+kg(nw)+'?</h1><p class="muted mt8">Alles war sauber, also sind 2,5 kg mehr dran. Du kannst auch noch dabei bleiben.</p></div><div class="herobtns"><button class="primary big-btn" data-act="rdlup" data-v="1">Auf '+kg(nw)+' erhöhen</button><button class="big-btn" data-act="rdlup" data-v="0">Bei '+kg(w)+' bleiben</button></div></div>';
 }
 function strengthWeek(){ return weekDays(0).filter(function(k){ return isDone(k,"S"); }).length; }
 function strengthDue(){ return strengthWeek()<SGOAL && !isDone(dayKey(),"S"); }

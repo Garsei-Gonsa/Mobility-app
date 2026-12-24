@@ -1,13 +1,13 @@
 # Sammelliste für die nächste Version
 
-Beobachtungen des Nutzers aus dem Alltag mit 5.4.2 bis 5.10. Gebaut wird erst, wenn der Nutzer es sagt: Punkte gebündelt mit Rückfragen klären, dann alles in einer Version umsetzen. Nur App-Beobachtungen, keine persönlichen Daten (Repository ist öffentlich).
+Beobachtungen des Nutzers aus dem Alltag mit 5.4.2 bis 5.11. Gebaut wird erst, wenn der Nutzer es sagt: Punkte gebündelt mit Rückfragen klären, dann alles in einer Version umsetzen. Nur App-Beobachtungen, keine persönlichen Daten (Repository ist öffentlich).
 
 Format: Datum · Bereich · Beobachtung · Status (offen / geklärt / erledigt)
 
 ## Offen
-- (nichts)
+- 24.12.2026 · Übungen · Zu jeder Übung gibt es einen Text, wie sie leichter geht (`EX[id].easier`), die App zeigt ihn aber nirgends an. Vorschlag: unter „Ausführung anzeigen“ und in der Übungsansicht einblenden · offen (aus dem Aufräumen für 5.11, nächste sichtbare Version)
 
-## Auf dem Pixel zu prüfen (5.4.2 bis 5.10)
+## Auf dem Pixel zu prüfen (5.4.2 bis 5.11)
 - Zurück-Taste: vorige Ansicht, Rückfrage im Ablauf, keine leere Anzeige mehr
 - Töne in der Box laut genug
 - Tastatur bleibt beim Eintragen mehrerer WOD-Übungen offen

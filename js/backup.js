@@ -89,12 +89,12 @@ function mergeBackup(raw){
 }
 function backupCard(){
   var last = store.get("mob.lastExport",null);
-  var h = '<div class="card"><h3>Daten sichern</h3><p class="muted small" style="margin:4px 0 10px">Sichert Verlauf, Tests, Streak, Minuten, Stufen, Abzeichen und Skills. '+(last?'Letzte Sicherung: '+esc(fmt(last))+'.':'Noch keine Sicherung erstellt.')+'</p>';
+  var h = '<div class="card"><h3>Daten sichern</h3><p class="muted small m4-10">Sichert Verlauf, Tests, Streak, Minuten, Stufen, Abzeichen und Skills. '+(last?'Letzte Sicherung: '+esc(fmt(last))+'.':'Noch keine Sicherung erstellt.')+'</p>';
   h += '<div class="seg"><button data-act="bakfile">Als Datei</button><button data-act="bakcopy">Als Text kopieren</button></div>';
-  if(bakText){ h += '<label class="small muted" for="baktext" style="display:block;margin-top:10px">Sicherung zum Kopieren</label><textarea id="baktext" readonly rows="4" style="width:100%;margin-top:4px">'+esc(bakText)+'</textarea>'; }
-  h += '<h3 style="margin-top:16px">Sicherung einlesen</h3><p class="muted small" style="margin:4px 0 10px">Wird mit deinem aktuellen Stand zusammengeführt, es geht nichts verloren.</p>';
-  h += '<label class="btn" for="impfile" style="width:100%">Datei auswählen</label><input type="file" id="impfile" accept=".json,application/json,text/plain" class="vh">';
-  h += '<details class="peek"'+op("imptext")+'><summary>Oder Text einfügen</summary><label class="vh" for="imptext">Sicherungstext</label><textarea id="imptext" rows="4" style="width:100%" placeholder="Kopierten Sicherungstext hier einfügen"></textarea><button class="primary" data-act="bakpaste" style="width:100%;margin-top:8px">Text einlesen</button></details>';
-  if(bakMsg){ h += '<p class="small" role="status" style="margin:10px 0 0"><b>'+esc(bakMsg)+'</b></p>'; }
+  if(bakText){ h += '<label class="small muted blk mt10" for="baktext">Sicherung zum Kopieren</label><textarea id="baktext" readonly rows="4" style="width:100%;margin-top:4px">'+esc(bakText)+'</textarea>'; }
+  h += '<h3 class="mt16">Sicherung einlesen</h3><p class="muted small m4-10">Wird mit deinem aktuellen Stand zusammengeführt, es geht nichts verloren.</p>';
+  h += '<label class="btn w100" for="impfile">Datei auswählen</label><input type="file" id="impfile" accept=".json,application/json,text/plain" class="vh">';
+  h += '<details class="peek"'+op("imptext")+'><summary>Oder Text einfügen</summary><label class="vh" for="imptext">Sicherungstext</label><textarea id="imptext" rows="4" class="w100" placeholder="Kopierten Sicherungstext hier einfügen"></textarea><button class="primary w100 mt8" data-act="bakpaste">Text einlesen</button></details>';
+  if(bakMsg){ h += '<p class="small m10-0" role="status"><b>'+esc(bakMsg)+'</b></p>'; }
   return h + '</div>';
 }
