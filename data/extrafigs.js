@@ -16,6 +16,10 @@ Object.assign(FIG, {
     {cap:"Start: Arme lang vor der Brust", p:{bg:GROUND+'<line class="prop" x1="74" y1="46" x2="86" y2="46"/>', h:[80,22], ex:frontBody().concat([[[64,36],[70,42],[74,46]],[[96,36],[90,42],[86,46]]]), alt:"Von vorn: die Arme sind gestreckt nach vorn, die Hände halten das Band vor der Brust"}},
     {cap:"Ende: Band zur Brust, Arme weit", p:{bg:GROUND+'<line class="prop" x1="30" y1="38" x2="130" y2="38"/>', h:[80,22], ex:frontBody().concat([[[64,36],[47,37],[30,38]],[[96,36],[113,37],[130,38]]]), hl:[80,40], alt:"Die Arme sind weit zur Seite gezogen, das Band liegt an der Brust"}}
   ],
+  x_ringrow:[
+    {cap:"Start: Arme lang, Körper gerade", p:{bg:GROUND+'<line class="prop" x1="104" y1="0" x2="104" y2="29"/><circle class="prop" cx="104" cy="34" r="5"/>', h:[118,60], ex:[[[28,107],[66,87],[106,66]],[[106,66],[105,50],[104,34]]], alt:"Von der Seite: der Körper lehnt gerade und schräg zurück, die gestreckten Arme halten die Ringe"}},
+    {cap:"Ende: Ringe an der Brust", p:{bg:GROUND+'<line class="prop" x1="104" y1="0" x2="100" y2="39"/><circle class="prop" cx="100" cy="44" r="5"/>', h:[106,38], ex:[[[28,107],[61,78],[96,48]],[[96,48],[106,60],[100,44]]], alt:"Der gerade Körper ist nach oben gezogen, die Ringe sind an der Brust, die Ellbogen hinten"}}
+  ],
   x_sideplank:[
     {cap:"Gerade Linie, Hüfte oben", p:{bg:GROUND, h:[39,81], ex:[[[138,108],[90,95],[50,84]],[[50,84],[50,108],[72,108]],[[50,84],[52,62],[54,42]]], hl:[90,95], alt:"Seitstütz von vorn gesehen: der Körper liegt schräg vom Fuß bis zur Schulter, der Unterarm liegt am Boden, der obere Arm zeigt nach oben"}}
   ],

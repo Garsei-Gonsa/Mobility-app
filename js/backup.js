@@ -71,6 +71,7 @@ function mergeBackup(raw){
     if(ds.wt && typeof ds.wt==="object"){ for(var wk2 in ds.wt){ if(skills.wt[wk2]==null && typeof ds.wt[wk2]==="number"){ skills.wt[wk2] = ds.wt[wk2]; } } }
     if(Array.isArray(ds.checks)){ var ck = {}; skills.checks.forEach(function(c){ ck[c.id+"|"+c.st+"|"+c.date] = 1; }); ds.checks.forEach(function(c){ if(c && SKILLS[c.id] && c.date && !ck[c.id+"|"+c.st+"|"+c.date]){ skills.checks.push(c); } }); skills.checks.sort(function(x,y){ return x.date<y.date?-1:x.date>y.date?1:0; }); }
     if(Array.isArray(ds.log)){ var lk = {}; skills.log.forEach(function(l){ lk[l.id+"|"+l.st+"|"+l.date] = 1; }); ds.log.forEach(function(l){ if(l && SKILLS[l.id] && l.date && !lk[l.id+"|"+l.st+"|"+l.date]){ skills.log.push(l); } }); skills.log.sort(function(x,y){ return x.date<y.date?-1:x.date>y.date?1:0; }); }
+    if(Array.isArray(ds.mini)){ ds.mini.forEach(function(m){ if(m && /^\d{4}-\d{2}-\d{2}$/.test(m.date||"") && !miniDone(m.date)){ skills.mini.push(m); } }); skills.mini.sort(function(x,y){ return x.date<y.date?-1:x.date>y.date?1:0; }); }
     if(!skills.pairSince && ds.pairSince){ skills.pairSince = ds.pairSince; }
     if(ds.best && typeof ds.best==="object"){ ["ohs","sn"].forEach(function(k){ if(skills.best[k]==null && typeof ds.best[k]==="number"){ skills.best[k] = ds.best[k]; } }); }
     if(Array.isArray(ds.pair) && ds.pair.length===2 && SKILLS[ds.pair[0]] && SKILLS[ds.pair[1]] && !store.get("mob.skills",null)){ skills.pair = ds.pair; }

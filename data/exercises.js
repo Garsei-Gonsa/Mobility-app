@@ -116,7 +116,7 @@ Object.assign(EX, {
     how:["Gehe langsam so tief wie möglich in die Hocke. Die Fersen bleiben am Boden.","Lege die Hände vor der Brust zusammen und drücke mit den Ellbogen die Knie leicht nach außen.","Die Brust ist hoch und der Rücken so gerade wie möglich.","Bleibe ruhig unten und atme. Du darfst das Gewicht langsam von einem Fuß auf den anderen verlagern."],
     feel:"Dehnung in den Leisten, im Gesäß und in den Waden.",
     mistake:"Die Fersen heben ab oder der Rücken rundet sich stark. Korrektur: Füße etwas breiter stellen oder an einem Rack festhalten.",
-    easier:"Halte dich vorn an einem Rack fest oder lege eine kleine Erhöhung unter die Fersen.", q:"deep squat hold mobility" },
+    easier:"Halte dich vorn an einem Rack fest oder lege eine kleine Erhöhung unter die Fersen.", tip:"Kommst du nicht tief? Erst Fußspitzen etwa 30 Grad nach außen, Knie folgen den Zehen. Hilft das nicht, dann dehnen.", q:"deep squat hold mobility" },
   scappull:{ name:"Scap Pulls", area:"Schulterblätter, Vorbereitung für Zug-Übungen",
     cue:"Arme gestreckt, nur die Schultern nach unten ziehen.",
     side:null,

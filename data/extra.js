@@ -3,13 +3,15 @@
 /* ---------- Blöcke ---------- */
 var XBLK = {
   A:{n:"Schulter und Griff", ex:["x_extrot","x_hang","x_farmer"], why:"Schultern sind in CrossFit am häufigsten verletzt. Griffkraft hängt mit gesundem Altern zusammen."},
-  B:{n:"Schulter, Rumpf, Handgelenk", ex:["x_pullapart","x_sideplank","x_birddog","x_wristcurl"], why:"Oberer Rücken, seitlicher Rumpf für den unteren Rücken und Handgelenke für Stütz und Front Rack."},
+  B:{n:"Schulter, Rumpf, Handgelenk", ex:["x_ringrow","x_sideplank","x_birddog","x_wristcurl"], why:"Oberer Rücken, seitlicher Rumpf für den unteren Rücken und Handgelenke für Stütz und Front Rack."},
   C:{n:"Schulter, Beine, Gleichgewicht", ex:["x_scappush","x_balance","x_getup","x_pogo"], why:"Schulterblatt-Kontrolle, Gleichgewicht, Aufstehen vom Boden und kurze Sprünge für die Knochen."}
 };
 var XORDER = ["A","B","C"];
 /* WOD-Profile mit vielen Sprüngen (Punkte); ab XSWAP fällt Block C an diesem Tag aus */
 var XJUMP = {JUMP:2, BBJ:1, DU:2, SU:1, BURPEE:1, DEVIL:1, BPU:1, JLU:2, JSQ:2, JPU:1, JJ:1};
 var XSWAP = 2;
+/* ab 5.6: Ersatz innerhalb eines Blocks an Tagen mit viel Zug (WOD oder Zug-Skill) */
+var XPULLALT = {x_ringrow:"x_pullapart"};
 
 /* ---------- Dosis je Stufe: sets, r (Wdh.) oder s (Sek.), rest = Pause vor dem nächsten Satz, t = Text ---------- */
 var XL = {
@@ -40,6 +42,13 @@ var XL = {
     {sets:2, r:15, rest:30, t:"Mittleres Band, 2 × 15, hinten 1 Sek. halten."},
     {sets:2, r:15, rest:30, rt:4, t:"Mittleres Band, 2 × 15, hinten 2 Sek. halten."},
     {sets:2, r:20, rest:30, t:"Stärkeres Band, 2 × 20, im Wechsel gerade und schräg nach oben."}
+  ],
+  x_ringrow:[
+    {sets:2, r:8, rest:45, t:"Fast aufrecht, 2 × 8."},
+    {sets:2, r:8, rest:45, t:"Körper etwa 45 Grad geneigt, 2 × 8."},
+    {sets:2, r:10, rest:45, t:"Körper etwa 30 Grad über dem Boden, 2 × 10."},
+    {sets:2, r:8, rest:60, rt:4, t:"Körper fast waagerecht, 2 × 8."},
+    {sets:2, r:8, rest:60, rt:4, t:"Füße auf einer Box, etwa auf Höhe der Ringe, 2 × 8."}
   ],
   x_sideplank:[
     {sets:1, s:20, rest:0, t:"Auf den Knien, 20 Sek. pro Seite."},
@@ -130,6 +139,14 @@ var XEX = {
     feel:"Arbeit zwischen den Schulterblättern und hinten in der Schulter.",
     mistake:"Die Schultern ziehen zu den Ohren. Korrektur: breiter greifen oder leichteres Band.",
     easier:"Breiter greifen, leichteres Band.", q:"band pull apart technique" },
+  x_ringrow:{ name:"Ring Rows", area:"Oberer Rücken, Lat, Arme",
+    cue:"Körper gerade wie ein Brett, Ringe zur Brust ziehen.",
+    side:null,
+    start:"Die Ringe hängen etwa auf Hüft- bis Brusthöhe. Ringe greifen, Füße nach vorn stellen und mit gestreckten Armen zurücklehnen. Je flacher der Körper, desto schwerer.",
+    how:["Gesäß und Bauch anspannen, der Körper ist gerade von Kopf bis Ferse.","Die Schulterblätter nach hinten unten ziehen, dann die Ellbogen nah am Körper nach hinten führen.","Oben berühren die Ringe fast die Brust, kurz halten.","Langsam ablassen, bis die Arme wieder gestreckt sind."],
+    feel:"Arbeit zwischen den Schulterblättern, im Lat und in den Armen.",
+    mistake:"Die Hüfte sackt durch oder holt Schwung. Korrektur: Gesäß fest, Füße etwas zurückstellen, damit du aufrechter stehst.",
+    easier:"Aufrechter stehen.", q:"ring row technique strict" },
   x_sideplank:{ name:"Seitstütz", area:"Seitlicher Rumpf, unterer Rücken",
     cue:"Vom Kopf bis zu den Füßen eine Linie, die Hüfte bleibt oben.",
     side:["auf dem linken Unterarm","auf dem rechten Unterarm"],

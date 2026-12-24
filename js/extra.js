@@ -13,15 +13,19 @@ function xPlanned(){
   return XORDER[0];
 }
 function xJumpLoad(){ var s = 0; wod.mv.forEach(function(id){ var m = MV[id]; if(m && XJUMP[m.p]) s += XJUMP[m.p]; }); return s; }
+function xPullWhy(){
+  if(wodLoad("pull")>=SKSWAP) return "im WOD viel Zug ist";
+  if(isTrainDay()){ var ts = todaySkill(); if(SKILLS[ts.id].grp==="pull") return "heute "+SKILLS[ts.id].n+" dran ist"; }
+  return "";
+}
 /* Gründe, warum ein Block heute nicht passt: A nicht bei viel Zug (WOD oder Zug-Skill), C nicht bei vielen Sprüngen im WOD */
 function xBlockedWhy(b){
-  if(b==="A"){
-    if(wodLoad("pull")>=SKSWAP) return "im WOD viel Zug ist";
-    if(isTrainDay()){ var ts = todaySkill(); if(SKILLS[ts.id].grp==="pull") return "heute "+SKILLS[ts.id].n+" dran ist"; }
-  }
+  if(b==="A") return xPullWhy();
   if(b==="C" && xJumpLoad()>=XSWAP) return "im WOD viele Sprünge sind";
   return "";
 }
+/* ab 5.6: Übungen eines Blocks heute, an Tagen mit viel Zug Band Pull-Aparts statt Ring Rows */
+function xEx(b){ var why = xPullWhy(); return XBLK[b].ex.map(function(id){ return why && XPULLALT[id] ? XPULLALT[id] : id; }); }
 /* {b, swapped, planned, why}: heute schon gemacht hat Vorrang */
 function xToday(){
   var k = dayKey();
@@ -36,7 +40,7 @@ function xSwapHint(xt){ return xt.swapped ? '<div class="hint">Getauscht: Weil '
 /* ---------- Ablauf (PROGS.Z) ---------- */
 function extraProg(b){
   var items = [], secs = 0, wk = weakness();
-  XBLK[b].ex.forEach(function(id){
+  xEx(b).forEach(function(id){
     var lv = levelOf(id,wk), d = XL[id][lv], steps = [];
     var sides = (EX[id].side || (XSIDE[id] && XSIDE[id].indexOf(lv)>=0)) ? ["Links","Rechts"] : [""], alts = XALT[id] || [""];
     for(var n=1;n<=d.sets;n++){
@@ -88,10 +92,11 @@ function extraView(){
   h += '<button class="'+(ok?'':'primary ')+'big-btn" data-act="xstart" data-v="'+xt.b+'" style="margin-top:12px">'+(ok?'Nochmal starten':'Zusatz starten')+'</button>';
   h += '<details class="peek"'+op("xpeek")+' style="margin:8px 0 0"><summary>Übungen ansehen</summary><ul class="plain small" style="margin-top:6px">'+P.items.map(function(it){ return '<li><b>'+esc(EX[it.ex].name)+':</b> '+esc(XL[it.ex][it.lv].t)+'</li>'; }).join('')+'</ul></details></div>';
   h += xSwapHint(xt);
+  if(xt.b==="B" && xPullWhy()) h += '<div class="hint">Weil '+esc(xPullWhy())+', heute Band Pull-Aparts statt Ring Rows.</div>';
   h += '<p class="muted small" style="margin:0">Freiwillig nach der Skill-Einheit, im Wechsel A, B, C. Zählt nicht für Streak und Wochenziel. Diese Woche: '+xWeek()+(xWeek()===1?' Block':' Blöcke')+'.</p>';
   XORDER.forEach(function(b){
     h += '<h3 style="margin:8px 0 0">Block '+b+': '+esc(XBLK[b].n)+'</h3>';
-    h += XBLK[b].ex.map(function(id){ return exCard(id,wk); }).join('');
+    h += XBLK[b].ex.map(function(id){ return exCard(id,wk)+(XPULLALT[id] ? '<p class="small muted" style="margin:6px 0 -4px">An Tagen mit viel Zug stattdessen:</p>'+exCard(XPULLALT[id],wk) : ''); }).join('');
   });
   return h + '</div>';
 }

@@ -1,6 +1,6 @@
 # Ideen für ein späteres inhaltliches Update
 
-Größere inhaltliche Vorschläge, ohne Versionsnummer. Runde 1 ist mit 5.5 gebaut, Runde 2 vorbesprochen, alles andere ist **nicht beschlossen**. Kleine Ungereimtheiten der App gehören in `SAMMELLISTE.md`, nicht hierher. Vor dem Bauen: Rückfragen, Plan, Okay.
+Größere inhaltliche Vorschläge, ohne Versionsnummer. Runde 1 ist mit 5.5 gebaut, Runde 2 mit 5.6, alles andere ist **nicht beschlossen**. Kleine Ungereimtheiten der App gehören in `SAMMELLISTE.md`, nicht hierher. Vor dem Bauen: Rückfragen, Plan, Okay.
 
 **Stand der Prüfung (23. Dez. 2026):** Everett, Rippetoe und Kalym sind ganz gelesen (Kalym: Text ganz, von den Bildern nur drei der Trainingspläne), die meisten Studien jetzt im Volltext. Nicht frei zugänglich und deshalb nur als Abstract oder Zusammenfassung bekannt: Grgic 2018 (Idee 2), Lauersen 2014 (5), Sprunggelenk-Übersicht (7), Oranchuk (10), Thorborg 2016 (3), Schulter-Studie 2024 (4), Moesgaard 2022 (DUP), Oranchuk 2019 (17), West 2010 und Rønnestad 2011 (Hormone), EMG-Studie zum Hochdrücken (20), Nagao 2026, Moore und Quintero 2019, Soriano 2020 (Jerk-Leiter). Diese Stellen sind mit „(nur Abstract)“ markiert.
 
@@ -28,7 +28,9 @@ Größere inhaltliche Vorschläge, ohne Versionsnummer. Runde 1 ist mit 5.5 geba
 - **Gestrichen vom Nutzer:** 19 (Frog Stand), 20 (Scapula Dips am Stuhl).
 - **8 entschieden:** Schulterblätter über Kopf aktiv hochdrücken. Die Textänderung steht in `SAMMELLISTE.md`.
 
-### Runde 2 (vorbesprochen, nach Runde 1)
+### Runde 2
+**Gebaut mit 5.6 am 24. Dez. 2026**, Einzelheiten im `CHANGELOG.md`.
+
 | Idee | Was gebaut wird |
 |---|---|
 | 1 | 5 Min. Handstand (Aufschwünge, Zehen von der Wand lösen) als freiwilliges Angebot, wenn der andere Skill dran ist. Zeit dafür ist nur manchmal, deshalb ohne Erinnerung und ohne offenen Punkt in „Dein Tag“. Entfällt bei viel Drücken über Kopf im WOD. Steht im Verlauf, zählt nicht für den Stufen-Check. |
