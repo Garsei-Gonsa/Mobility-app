@@ -195,10 +195,39 @@ var SKILLS = {
         {ex:"sk_snatch", sets:3, r:2, rest:60, rt:8, lab:"Aufwärmen, ansteigend"},
         {ex:"sk_snatch", sets:6, r:1, rest:120, rt:12, lab:"ansteigend bis 60 kg", q:"Sauber gefangen?", crit:true},
         {ex:"sk_snatch", sets:3, r:3, rest:90, rt:8, kg:40, lab:"touch and go"}]}
+    ]},
+  /* ab 5.8. art = Art nach Wahl vor der Einheit (skills.jart), no = Text ohne Bestwert, pre = Pause vor dem ersten Satz, pct2 = obere Grenze */
+  jerk:{n:"Jerk und Überkopf-Stabilität", s:"Jerk", s2:"Jerk", grp:"push", prep:["carshoulder"], prepSets:[{ex:"sk_erpress", sets:2, r:10, rest:30, rt:6}], q:"jerk progression weightlifting",
+    mob:{reg:"shoulder", reg2:"tspine", t:"Schultern und Brustwirbelsäule"}, best:true, oh:true,
+    st:[
+      {n:"Position", c:"5 × Drücken mit leerer Stange und 3 Sek. Halten oben: Schulterblätter hochgedrückt, Kopf durch die Arme, Rippen unten.", sess:[
+        {ex:"sk_press", sets:3, r:5, rest:90, rt:7, lab:"leere Stange", q:"Wie viele standen oben 3 Sek. ruhig?", crit:true},
+        {ex:"sk_jdip", sets:3, r:5, rest:60, rt:5, lab:"leere Stange", q:"Wie viele mit Fersen unten und aufrechtem Oberkörper?", crit:true}]},
+      {n:"Push Press", c:"3 × 5 Push Press, die Fersen bleiben im Dip am Boden, die Stange läuft nah am Gesicht.", sess:[
+        {ex:"sk_pushpress", sets:1, r:5, lab:"Aufwärmen, leere Stange"},
+        {ex:"sk_pushpress", sets:4, r:5, rest:90, pre:60, rt:6, pct:65, ref:"pp", no:"leicht", lab:"2 Sek. Pause im Dip", q:"Wie viele mit Fersen unten und Stange nah am Gesicht?", crit:true}]},
+      {n:"Power Jerk", c:"5 × 3 Power Jerks, die Arme sind beim Landen gestreckt, kein Nachdrücken.", sess:[
+        {ex:"sk_talljerk", sets:3, r:3, rest:60, lab:"leere Stange"},
+        {ex:"sk_pjerk", sets:5, r:3, rest:90, pre:60, rt:6, pct:50, ref:"jk", no:"leicht", q:"Wie viele mit gestreckten Armen gelandet?", crit:true}]},
+      {n:"Split-Position", c:"5 × 3 Split Jerks, das vordere Schienbein ist senkrecht, das hintere Knie gebeugt.", sess:[
+        {ex:"sk_splitfoot", sets:2, r:5, rest:30, lab:"ohne Stange"},
+        {ex:"sk_jbal", sets:3, r:3, rest:60, rt:6, lab:"leere Stange"},
+        {ex:"sk_sjerk", sets:5, r:3, rest:90, pre:60, rt:8, pct:50, ref:"sj", no:"leicht", q:"Wie viele sicher im Split gelandet?", crit:true}]},
+      {n:"Jerk mit Last", art:true, c:"5 × 2 Jerks nach Wahl bei 75 % deines Bestwerts, ohne Nachdrücken.", sess:[
+        {ex:"sk_pjerk", art:true, sets:2, r:3, rest:60, rt:7, lab:"Aufwärmen, ansteigend"},
+        {ex:"sk_pjerk", art:true, sets:5, r:2, rest:120, pre:90, rt:8, pct:75, q:"Wie viele ohne Nachdrücken?", crit:true},
+        {ex:"sk_ohhold", sets:3, r:1, rest:90, pre:120, rt:12, lab:"oben 5 Sek. halten"}]},
+      {n:"Schwer und im WOD", art:true, c:"3 einzelne Jerks nach Wahl bei 85 bis 90 % deines Bestwerts und 10 Push Jerks am Stück, alles ohne Nachdrücken.", sess:[
+        {ex:"sk_pjerk", art:true, sets:3, r:2, rest:75, rt:8, lab:"Aufwärmen, ansteigend"},
+        {ex:"sk_pjerk", art:true, sets:3, r:1, rest:150, pre:120, rt:10, pct:85, pct2:90, q:"Ohne Nachdrücken?", crit:true},
+        {ex:"sk_pjerk", sets:1, r:10, pre:180, rt:4, pct:60, ref:"jk", no:"mittelschwer", lab:"am Stück", q:"Wie viele ohne Nachdrücken?", crit:true}]}
     ]}
 
 };
-var SKORDER = ["hsw","pistol","t2b","bmu","rope","ohs"]; /* Reihenfolge; die ersten zwei sind das Startpaar */
+/* ab 5.8: Bestwerte in kg (skills.best, Verlauf in skills.bestLog). [Kürzel, Name, Kurzform für „vom …-Bestwert“]. Mit Kurzform = die App rechnet damit */
+var BESTS = [["ohs","Overhead Squat","OHS"],["sn","Snatch","Snatch"],["pp","Push Press","Push-Press"],["jk","Push/Power Jerk","Jerk"],["sj","Split Jerk","Split-Jerk"],
+  ["cl","Clean"],["cj","Clean & Jerk"],["sp","Strict Press"],["bs","Back Squat"],["fs","Front Squat"],["dl","Deadlift"],["bp","Bench Press"]];
+var SKORDER = ["hsw","pistol","t2b","bmu","rope","ohs","jerk"]; /* Reihenfolge; die ersten zwei sind das Startpaar */
 /* Weitere Skills: kommen später (Inhalte folgen in späteren Versionen) */
 /* ab 5.6: 5 Min. Handstand als freiwilliges Angebot nach der Einheit des anderen Skills, je nach Handstand-Stufe (Stufe 3 gilt auch für alle höheren). Ohne Zählung, nicht für den Check */
 var HSMINI = [
@@ -537,3 +566,57 @@ Object.assign(EX, {
     feel:"Bauch, Hüftbeuger und Trizeps arbeiten.", mistake:"Die Schultern sinken zu den Ohren. Korrektur: Boden bzw. Box kräftig wegdrücken, leichtere Stufe.", easier:"Ein Fuß bleibt leicht am Boden.", q:"l sit progression tuck to full" }
 });
 LV.sk_lsit = ["Nur Stütz: Arme gestreckt, die Beine hängen, 10 Sek. ruhig.","Knie angezogen, Oberschenkel waagerecht.","Ein Bein gestreckt, das andere angezogen. In jedem Satz wechseln.","Beide Beine gestreckt, schräg nach unten.","Beide Beine gestreckt und waagerecht."];
+
+/* ---------- Übungen der Jerk-Leiter (ab 5.8), Technik nach Everett, „Olympic Weightlifting“, S. 157–176 und 207–212 ---------- */
+Object.assign(EX, {
+  sk_erpress:{ name:"Außenrotation mit Drücken", area:"Schulter, Stabilität über Kopf",
+    cue:"Ziehen, nach oben drehen, drücken, oben 3 Sek. halten.", side:null,
+    start:"Ein leichtes Band auf Brusthöhe um das Rig legen, in jeder Hand ein Ende, Arme nach vorn gestreckt.",
+    how:["Zieh das Band zu dir, bis die Ellbogen auf Schulterhöhe neben dir sind.", "Dreh die Unterarme nach oben, die Hände zeigen zur Decke.", "Drück die Hände über den Kopf und halte 3 Sekunden, ohne dass die Arme nach vorn fallen.", "Denselben Weg langsam zurück."],
+    feel:"Arbeit hinten in der Schulter und zwischen den Schulterblättern.", mistake:"Der untere Rücken macht ein Hohlkreuz. Korrektur: Rippen unten lassen, leichteres Band.", easier:"Leichteres Band oder näher ans Rig.", q:"band row external rotation press" },
+  sk_press:{ name:"Strict Press mit Halten", area:"Jerk, Position über Kopf",
+    cue:"Oben 3 Sek. halten, Schulterblätter hochdrücken, Kopf durch die Arme.", side:null,
+    start:"Stand hüftbreit, die Stange liegt vorn auf den Schultern, Hände knapp außerhalb der Schultern.",
+    how:["Gesäß und Bauch anspannen, den Kopf leicht zurücknehmen.", "Drück die Stange nah am Gesicht gerade nach oben.", "Schieb den Kopf durch die Arme. Die Stange steht über dem Hinterkopf und dem Mittelfuß.", "Drück die Schulterblätter mit nach oben, halte 3 Sekunden, dann langsam ablassen."],
+    feel:"Schultern und Trizeps arbeiten, oben trägt der ganze Rumpf.", mistake:"Hohlkreuz und Rippen vorn. Korrektur: Gesäß fest, weniger Gewicht.", easier:"Mit Stab.", q:"strict press overhead position" },
+  sk_jdip:{ name:"Dip mit Pause", area:"Jerk, Dip und Antrieb",
+    cue:"Gerade nach unten, Fersen am Boden, 2 Sek. Pause, kräftig hoch.", side:null,
+    start:"Stand hüftbreit, die Stange liegt vorn fest auf den Schultern, Ellbogen leicht vor der Stange.",
+    how:["Beug die Knie kontrolliert, etwa eine Handbreit tief. Der Oberkörper bleibt senkrecht.", "Halte unten 2 Sekunden, das Gewicht liegt auf dem ganzen Fuß.", "Streck die Beine kräftig, die Stange bleibt auf den Schultern."],
+    feel:"Oberschenkel arbeiten, der Oberkörper bleibt ruhig.", mistake:"Nach vorn auf die Zehen kippen. Korrektur: Gewicht Richtung Ferse, Hände locker, flacher dippen.", easier:"Mit Stab.", q:"jerk dip pause drill" },
+  sk_pushpress:{ name:"Push Press", area:"Jerk, Kraft aus den Beinen",
+    cue:"Senkrechter Dip, Beine kräftig strecken, Stange nah am Gesicht hoch.", side:null,
+    start:"Stand hüftbreit, die Stange liegt vorn fest auf den Schultern.",
+    how:["Dip gerade nach unten, die Fersen bleiben am Boden.", "Halte unten 2 Sekunden, wenn deine Einheit das vorgibt.", "Streck die Beine kräftig und drück die Stange direkt weiter nach oben. Die Knie bleiben danach gestreckt.", "Oben Kopf durch die Arme, Schulterblätter hoch, dann kontrolliert ablassen."],
+    feel:"Der Schwung kommt aus den Beinen, die Schultern vollenden.", mistake:"Die Stange läuft nach vorn. Korrektur: Gesicht zurücknehmen, die Stange leicht nach hinten führen.", easier:"Weniger Gewicht.", q:"push press technique" },
+  sk_talljerk:{ name:"Tall Jerk", area:"Jerk, schnell unter die Stange",
+    cue:"Ohne Schwung aus den Beinen, nur schnell unter die Stange drücken.", side:null,
+    start:"Aufrechter Stand auf den Fußballen, die Stange etwa auf Stirnhöhe, leere Stange.",
+    how:["Drück dich aktiv unter die Stange, die Stange selbst steigt kaum.", "Lande mit flachen Füßen und leicht gebeugten Knien.", "Bei der Landung sind die Arme schon gestreckt.", "Aufstehen, zurück auf Stirnhöhe."],
+    feel:"Schnelle Arme, die Füße landen gleichzeitig mit den gestreckten Armen.", mistake:"Die Stange hochdrücken, statt darunter zu gehen. Korrektur: leichter, der Körper bewegt sich nach unten.", easier:"Mit Stab.", q:"tall jerk drill" },
+  sk_pjerk:{ name:"Push/Power Jerk", area:"Jerk",
+    cue:"Senkrechter Dip, kräftiger Antrieb, mit gestreckten Armen landen.", side:null,
+    start:"Stand hüftbreit, die Stange liegt vorn fest auf den Schultern.",
+    how:["Kontrollierter Dip, die Fersen bleiben am Boden.", "Streck die Beine kräftig, die Stange geht nah am Gesicht hoch.", "Drück dich unter die Stange. Lande mit flachen Füßen, gebeugten Knien und gestreckten Armen.", "Erst stabil stehen, dann aufrichten. Danach die Stange kontrolliert ablassen."],
+    feel:"Die Beine treiben die Stange, die Arme fangen sie nur ab.", mistake:"Nachdrücken mit gebeugten Armen. Korrektur: weniger Gewicht, Tall Jerk üben, schneller darunter.", easier:"Weniger Gewicht oder Push Press.", q:"power jerk technique" },
+  sk_splitfoot:{ name:"Split-Fußarbeit", area:"Jerk, Split",
+    cue:"Vorn ganzer Fuß, hinten Fußballen, Hüfte bleibt in der Mitte.", side:null,
+    start:"Stand hüftbreit, Hände an der Hüfte. Immer der Fuß vorn, der auch beim Split Jerk vorn ist.",
+    how:["Kurzer Dip, dann beide Füße gleichzeitig nach vorn und hinten setzen.", "Vorn steht das Schienbein senkrecht, hinten ist das Knie gebeugt und die Ferse oben.", "Die Füße bleiben hüftbreit, nicht auf einer Linie.", "Zurück: erst den vorderen Fuß ein Drittel zurück, dann den hinteren nach vorn."],
+    feel:"Das Gewicht verteilt sich auf beide Beine.", mistake:"Nach vorn springen. Korrektur: Hüfte bleibt über der Ausgangsstelle.", easier:"Schritt für Schritt statt im Sprung.", q:"split jerk footwork drill" },
+  sk_jbal:{ name:"Jerk Balance", area:"Jerk, Split",
+    cue:"Kleiner Schritt nach vorn, Hüfte unter die Stange.", side:null,
+    start:"Verkürzter Split, die Stange liegt vorn auf den Schultern, leere Stange.",
+    how:["Kurzer Dip und Antrieb aus der verkürzten Split-Position.", "Setz den vorderen Fuß ein Stück nach vorn und drück dich dabei unter die Stange.", "Die Hüfte wandert mit nach vorn, der Oberkörper bleibt senkrecht.", "Oben kurz halten, dann den vorderen Fuß zurück."],
+    feel:"Du landest mit der Hüfte direkt unter der Stange.", mistake:"Der Oberkörper fällt nach vorn. Korrektur: kleinerer Schritt, hinteres Knie beugen.", easier:"Mit Stab.", q:"jerk balance drill" },
+  sk_sjerk:{ name:"Split Jerk", area:"Jerk, Split",
+    cue:"Gerade hoch, schnell in den Split, Arme sofort gestreckt.", side:null,
+    start:"Stand hüftbreit, die Stange liegt vorn fest auf den Schultern.",
+    how:["Kontrollierter Dip, die Fersen bleiben am Boden, dann kräftig strecken.", "Setz die Füße schnell nach vorn und hinten und drück dich unter die Stange.", "Vorderes Schienbein senkrecht, hinteres Knie gebeugt, Arme gestreckt.", "Aufstehen: erst den vorderen Fuß ein Drittel zurück, dann den hinteren nach vorn."],
+    feel:"Sicherer Stand nach vorn und hinten, die Stange ruht über der Hüfte.", mistake:"Nach vorn springen oder das hintere Knie durchstrecken. Korrektur: Hüfte unter die Stange, Jerk Balance üben.", easier:"Weniger Gewicht oder Jerk Balance.", q:"split jerk technique" },
+  sk_ohhold:{ name:"Stange über Kopf halten", area:"Jerk, Stabilität über Kopf",
+    cue:"Schulterblätter hoch, Rippen unten, ruhig atmen.", side:null,
+    start:"Die Stange im Rack auf Schulterhöhe. Nimm dein Jerk-Gewicht der heutigen Einheit oder etwas mehr.",
+    how:["Bring die Stange mit einem Jerk nach oben und steh ganz auf.", "Drück die Schulterblätter mit nach oben und schieb den Kopf durch die Arme.", "Halte 5 Sekunden ruhig, zähl selbst mit.", "Kontrolliert ablassen."],
+    feel:"Schultern, oberer Rücken und Rumpf tragen die Stange.", mistake:"Mit gebeugten Ellbogen halten. Korrektur: weniger Gewicht.", easier:"Leichter, dafür ganz ruhig.", q:"overhead barbell hold jerk recovery" }
+});

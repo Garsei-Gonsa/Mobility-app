@@ -1,6 +1,6 @@
 # Ideen für ein späteres inhaltliches Update
 
-Größere inhaltliche Vorschläge, ohne Versionsnummer. Runde 1 ist mit 5.5 gebaut, Runde 2 mit 5.6, Ideen 22 bis 24 mit 5.7, alles andere ist **nicht beschlossen**. Kleine Ungereimtheiten der App gehören in `SAMMELLISTE.md`, nicht hierher. Vor dem Bauen: Rückfragen, Plan, Okay.
+Größere inhaltliche Vorschläge, ohne Versionsnummer. Runde 1 ist mit 5.5 gebaut, Runde 2 mit 5.6, Ideen 22 bis 24 mit 5.7, die Jerk-Leiter und Ideen 25 und 26 mit 5.8, alles andere ist **nicht beschlossen**. Kleine Ungereimtheiten der App gehören in `SAMMELLISTE.md`, nicht hierher. Vor dem Bauen: Rückfragen, Plan, Okay.
 
 **Stand der Prüfung (23. Dez. 2026):** Everett, Rippetoe und Kalym sind ganz gelesen (Kalym: Text ganz, von den Bildern nur drei der Trainingspläne), die meisten Studien jetzt im Volltext. Nicht frei zugänglich und deshalb nur als Abstract oder Zusammenfassung bekannt: Grgic 2018 (Idee 2), Lauersen 2014 (5), Sprunggelenk-Übersicht (7), Oranchuk (10), Thorborg 2016 (3), Schulter-Studie 2024 (4), Moesgaard 2022 (DUP), Oranchuk 2019 (17), West 2010 und Rønnestad 2011 (Hormone), EMG-Studie zum Hochdrücken (20), Nagao 2026, Moore und Quintero 2019, Soriano 2020 (Jerk-Leiter). Diese Stellen sind mit „(nur Abstract)“ markiert.
 
@@ -154,7 +154,7 @@ Ganz gelesen, auch Clean, Jerk, Fehlerkorrektur, Beispielprogramme, Zusatzübung
 - **Grundlage:** Everett S. 278–279, Kalym PDF-S. 53–54. Studien: Ruder-Umfrage 2022 (Volltext, kein Beleg für den Nutzen). **Belege: schwach (nur Bücher).**
 - **Zu klären:** Nützlich oder für dich selbstverständlich?
 
-### Nächste Leiter: Jerk und Überkopf-Stabilität (Entwurf, Grundzüge abgestimmt)
+### Leiter Jerk und Überkopf-Stabilität (mit 5.8 gebaut)
 **Ziel:** die Lücke zwischen Kraft und Stabilität über Kopf schließen. Die Beine bringen die Stange nach oben, der Körper drückt sich darunter, oben steht sie ruhig.
 
 | Stufe | Inhalt | Vorschlag für „geschafft“ |
@@ -194,7 +194,7 @@ Die Aufteilung in 6 Stufen, die Kriterien, Sätze und Prozentwerte sind ein **ei
 - Belastungsgruppe „Drücken über Kopf“ wie der Handstand Walk. Beide laufen also nie gleichzeitig als Paar.
 - Stufe 5 und 6: Die Art (Split oder Power/Push Jerk) wird vor jeder Einheit frei gewählt, mit eigenem Bestwert je Art. Die Prozentwerte rechnen mit dem Bestwert der gewählten Art. Den Split übt Stufe 4 in jedem Fall.
 
-**Vor dem Bauen zu erledigen:** Kriterien, Sätze und Prozentwerte abstimmen. Neue Strichfiguren und Übungen: Push Press, Tall Jerk, Power Jerk, Split-Position, Jerk Balance, Split Jerk, Halten über Kopf.
+**Mit 5.8 gebaut**, Sätze und Prozentwerte im `CHANGELOG.md`.
 
 ### Geprüft und nicht empfohlen (Everett)
 - **Morgens nicht statisch dehnen:** Das Buch rät davon ab, weil es dann weniger wirke. Nach seinen eigenen Worten zählt aber vor allem, über lange Zeit dranzubleiben. Die feste Morgenroutine ist dafür wichtiger. Eigene Studien zur Tageszeit nicht gesucht. Er empfiehlt morgens sanfte, dynamische Bewegung, die Gelenkkreise der App decken das ab.
@@ -341,13 +341,13 @@ Reines Kochbuch. Gelesen: Einleitung, alle Rezepttexte und Tipps. Zutatenlisten 
 - **Idee:** Band heranziehen, Unterarme nach oben drehen, über Kopf drücken, oben 3–5 Sek. halten, 2 × 10. Als Aufwärmen für Jerk, Overhead Squat und Handstand oder als höchste Stufe der Band-Außenrotation.
 - **Grund:** Verbindet die Rotatorenmanschette mit der Position über Kopf, um die es bei der Jerk-Leiter geht. Heute übt die App beides getrennt.
 - **Grundlage:** Squat University ([Scapular Stability 2](https://squatuniversity.com/2016/07/08/the-squat-fix-scapular-stability-pt-2/), [Shoulder Blade](https://squatuniversity.com/2018/10/06/stabilizing-the-shoulder-blade-joint/)). KOT nennt Außenrotation mit 10 % des Körpergewichts × 8 als Ziel ([Shoulder Tests](https://kneesovertoesguy.substack.com/p/atg-4-shoulder-health-tests-and-skills), eigene Zahl). Studien: Ein Aufwärmprogramm mit Außenrotation und Schulterblatt-Kraft senkte Schulterprobleme bei 660 Handballern ([Andersson 2017](https://bjsm.bmj.com/content/bjsports/51/14/1073.full.pdf)), eine andere Studie bei Juniorinnen fand keinen Effekt. In CrossFit ist die Schulter am häufigsten verletzt ([Übersicht](https://pmc.ncbi.nlm.nih.gov/articles/PMC10072928/)). Zur Übung selbst nichts gefunden. **Belege: mittel für das Prinzip, schwach für die Übung.**
-- **Zu klären:** Zusammen mit der Jerk-Leiter bauen (Empfehlung)?
+- **Mit 5.8 gebaut:** festes Aufwärmen jeder Jerk-Einheit, oben 3 Sek. halten.
 
 ### 26. Überkopf-Check: Was bremst, und was hilft sofort?
 - **Idee:** Auf dem Rücken liegen, unterer Rücken flach, Knie zur Brust, Arme über Kopf zum Boden. Dann dasselbe mit gestreckten Beinen. Kommen die Arme bei gestreckten Beinen weiter, spricht das für den Latissimus. Danach eine Übung machen und **sofort noch einmal prüfen**: Was etwas ändert, kommt ins Aufwärmen. Reihenfolge laut Quelle: erst Brustwirbelsäule, dann Latissimus und Brust, dann Stabilität.
 - **Grund:** Der Selbsttest hat keinen eigenen Test für die Arme über Kopf. Er steckt nur im Overhead Squat, wo auch Sprunggelenk und Hüfte mitspielen.
 - **Grundlage:** Squat University ([Screening](https://squatuniversity.com/2016/07/29/the-squat-fix-screening-overhead-mobility/), [Overhead Mobility](https://squatuniversity.com/2016/08/05/the-squat-fix-overhead-mobility/), [Lat und Brust](https://squatuniversity.com/2018/09/14/improving-lat-pec-flexibility/)). Studien: Für das Sprunggelenk ist der Zusammenhang mit der Tiefe belegt ([2014](https://pubmed.ncbi.nlm.nih.gov/25144599/)), für Schulter und Brustwirbelsäule fand ich keine. Ob „hilft sofort“ auch „hilft auf Dauer“ heißt, ist nicht belegt. **Belege: schwach.**
-- **Zu klären:** Als freiwilliger Check vor Jerk- und OHS-Leiter (Empfehlung) oder als 12. Schritt im Selbsttest? Letzteres verändert den Vergleich mit alten Prozentwerten.
+- **Mit 5.8 gebaut:** freiwilliger Check am Jerk-Pfad, nicht im Selbsttest.
 
 ### 27. Langsame Step-downs
 - **Idee:** Seitlich auf einer Stufe stehen, das Knie langsam über die Zehen schieben, die freie Ferse tippt den Boden an, zügig wieder hoch. Steigern über Höhe und weniger Halt. In der Box als Aufwärmen für den Pistol oder in Zusatzblock C.

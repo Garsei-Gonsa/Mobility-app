@@ -430,7 +430,7 @@ input[type=date]{font:inherit;width:100%;min-width:0;border:1px solid var(--line
 
 /* 5.3: Bestwerte in der Stufe */
 .best{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
-.best input{width:96px;min-height:44px}
+.best input{width:96px;min-height:44px;font:inherit;text-align:right;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
 input[type="time"]{min-height:44px;padding:6px 10px}
 button[data-act="goal"]{min-width:44px}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}.big-btn,button{transition:none}}

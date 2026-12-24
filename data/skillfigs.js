@@ -251,3 +251,57 @@ FIG.sk_kneestrict = [
 ];
 FIG.sk_lsit = [{cap:"Beine halten, Arme gestreckt", p:skBody({hip:[70,72], neck:[68,42], hand:[72,74], hand2:[70,74], ad:-1, ad2:-1, foot:[120,72], foot2:[120,74], kd:1, kd2:1, leg:25, bg:'<rect class="prop" x="56" y="76" width="32" height="34" rx="2"/><line class="prop" x1="8" y1="110" x2="152" y2="110"/>', alt:"Stütz zwischen zwei Boxen, die gestreckten Beine sind waagerecht nach vorn"})}];
 FIG.legcomp = [{cap:"Beine gestreckt anheben und halten", p:skBody({hip:[50,103], neck:[56,73], hand:[70,108], ad:-1, foot:[99,93], kd:1, foot2:[99,95], kd2:1, leg:25, bg:GROUND, alt:"Aufrechter Langsitz, die Hände neben den Oberschenkeln, beide gestreckten Beine schweben über dem Boden"})}];
+
+/* ---------- Figuren der Jerk-Leiter und des Überkopf-Checks (ab 5.8) ---------- */
+/* Stand mit Stange: d = Tiefe der Beugung 0–1, pos = "rack" (auf den Schultern), "head" (Stirnhöhe) oder "oh" (über Kopf); bar false = ohne Stange */
+function skJk(d, pos, o){ o = o || {};
+  var foot = o.foot || [92,110], foot2 = o.foot2 || [89,110], hip = o.hip || [90-d*6, 63+d*9], neck = [hip[0]+1+d*2, hip[1]-26];
+  var hand = o.hand || (pos==="oh" ? [neck[0]-1, neck[1]-27] : pos==="head" ? [neck[0]+8, neck[1]-13] : [neck[0]+9, neck[1]+1]);
+  return skBody({hip:hip, neck:neck, head:pos==="oh" ? [neck[0]+4, neck[1]-10] : [neck[0]-1, neck[1]-11], foot:foot, foot2:foot2, kd:-1, kd2:-1, hand:hand, hand2:[hand[0]-1,hand[1]], ad:pos==="oh"?-1:1, ad2:pos==="oh"?-1:1, arm:pos==="oh"?13.6:16, leg:24, bg:GROUND+(o.bar===false?"":SKBB(hand[0],hand[1])), alt:o.alt});
+}
+var SKSPLIT = {hip:[84,74], foot:[105,110], foot2:[54,108]}, SKSPLITS = {hip:[86,68], foot:[100,110], foot2:[66,109]};
+Object.assign(FIG, {
+  sk_erpress:[
+    {cap:"Drehen: Hände zur Decke", p:{bg:GROUND, h:[80,22], ex:frontBody().concat([[[64,36],[46,38],[46,20]],[[96,36],[114,38],[114,20]]]), alt:"Von vorn: die Ellbogen sind auf Schulterhöhe, die Unterarme zeigen nach oben"}},
+    {cap:"Drücken: 3 Sek. über Kopf", p:{bg:GROUND, h:[80,22], ex:frontBody().concat([[[64,36],[60,19],[62,2]],[[96,36],[100,19],[98,2]]]), alt:"Von vorn: die Arme sind über dem Kopf gestreckt"}}
+  ],
+  sk_press:[
+    {cap:"Start: Stange auf den Schultern", p:skJk(0,"rack",{alt:"Aufrechter Stand, die Stange liegt vorn auf den Schultern"})},
+    {cap:"Oben 3 Sek. halten", p:skJk(0,"oh",{alt:"Aufrechter Stand, die Stange mit gestreckten Armen über dem Kopf"})}
+  ],
+  sk_jdip:[
+    {cap:"Start: aufrecht", p:skJk(0,"rack",{alt:"Aufrechter Stand, die Stange liegt vorn auf den Schultern"})},
+    {cap:"Dip: 2 Sek. Pause, Fersen unten", p:skJk(0.9,"rack",{alt:"Knie leicht gebeugt, der Oberkörper bleibt senkrecht, die Fersen am Boden"})}
+  ],
+  sk_pushpress:[
+    {cap:"Dip: Fersen unten", p:skJk(0.9,"rack",{alt:"Knie leicht gebeugt, die Stange auf den Schultern"})},
+    {cap:"Oben: Knie und Arme gestreckt", p:skJk(0,"oh",{alt:"Aufrechter Stand, die Stange über dem Kopf"})}
+  ],
+  sk_talljerk:[
+    {cap:"Start: Stange auf Stirnhöhe", p:skJk(0,"head",{alt:"Aufrechter Stand, die Stange auf Stirnhöhe"})},
+    {cap:"Darunter: Arme gestreckt", p:skJk(0.9,"oh",{alt:"Knie gebeugt, die Arme sind über dem Kopf gestreckt"})}
+  ],
+  sk_pjerk:[
+    {cap:"Dip: Fersen unten", p:skJk(0.9,"rack",{alt:"Knie leicht gebeugt, die Stange auf den Schultern"})},
+    {cap:"Landen: Arme sind gestreckt", p:skJk(1,"oh",{alt:"Landung mit gebeugten Knien, die Stange mit gestreckten Armen über dem Kopf"})}
+  ],
+  sk_splitfoot:[
+    {cap:"Start: hüftbreit", p:skJk(0,"rack",{hand:[97,58], bar:false, alt:"Aufrechter Stand, Hände an der Hüfte"})},
+    {cap:"Split: Schienbein senkrecht", p:skJk(0.5,"rack",Object.assign({hand:[92,68], bar:false, alt:"Split-Stand, das vordere Schienbein ist senkrecht, das hintere Knie gebeugt"},SKSPLIT))}
+  ],
+  sk_jbal:[
+    {cap:"Start: verkürzter Split", p:skJk(0,"rack",Object.assign({alt:"Kurzer Split-Stand, die Stange auf den Schultern"},SKSPLITS))},
+    {cap:"Ende: Schritt vor, Hüfte unter der Stange", p:skJk(0,"oh",Object.assign({alt:"Voller Split-Stand, die Stange über dem Kopf"},SKSPLIT))}
+  ],
+  sk_sjerk:[
+    {cap:"Dip: Fersen unten", p:skJk(0.9,"rack",{alt:"Knie leicht gebeugt, die Stange auf den Schultern"})},
+    {cap:"Landen im Split", p:skJk(0,"oh",Object.assign({alt:"Split-Stand, das vordere Schienbein ist senkrecht, die Stange mit gestreckten Armen über dem Kopf"},SKSPLIT))}
+  ],
+  sk_ohhold:[
+    {cap:"5 Sek. ruhig halten", p:skJk(0,"oh",{alt:"Aufrechter Stand, die Stange ruhig über dem Kopf"})}
+  ],
+  ohchk:[
+    {cap:"1. Knie zur Brust, Arme zum Boden", p:skBody({hip:[92,102], neck:[62,104], head:[51,103], hand:[31,98], hand2:[32,100], ad:-1, ad2:-1, foot:[106,68], foot2:[108,70], kd:-1, kd2:-1, leg:24, bg:GROUND, alt:"Rückenlage, die Knie sind zur Brust gezogen, die Arme liegen gestreckt über dem Kopf"})},
+    {cap:"2. Beine lang, Rücken bleibt flach", p:skBody({hip:[92,104], neck:[62,104], head:[51,103], hand:[31,104], hand2:[32,106], ad:-1, ad2:-1, foot:[140,106], foot2:[140,108], kd:1, kd2:1, leg:24, bg:GROUND, alt:"Rückenlage mit gestreckten Beinen, die Arme liegen gestreckt über dem Kopf"})}
+  ]
+});

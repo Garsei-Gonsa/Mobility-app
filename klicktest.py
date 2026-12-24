@@ -30,6 +30,8 @@ VIEWS = [("today","today","heute"),("today","today","fort"),("wod","wod","w"),("
          ("train","train","pistol","skills.st={};"),
          ("train","train","all","skills.pairSince='2026-09-01';"),("train","train","all","skPairEdit=true;skPairSel=skills.pair.slice();"),
          ("train","train","ohs","skills.pair=['t2b','ohs'];skills.st.ohs=3;skills.st.t2b=2;"),("train","train","t2b","skills.pair=['t2b','ohs'];skills.st.t2b=2;skView={k:'ex',id:'t2b'};"),("today","today","heute","train.ovr[dayKey()]='extra';"),
+         ("train","train","jerk","skills.pair=['jerk','pistol'];skills.st.jerk=4;skills.best.jk=100;"),("train","train","jerk","skills.pair=['jerk','pistol'];skills.st.jerk=5;skView={k:'oh',id:'jerk'};skChk={a:'n',b:'mix'};"),
+         ("settings","set","training","openMap.bests=true;openMap['pr:jk']=true;skills.best.jk=100;skills.bestLog=[{k:'jk',kg:90,date:'2026-10-01'},{k:'jk',kg:100,date:'2026-12-01'}];"),
          ("train","train","extra"),("train","train","extra","extra.log=[{b:'A',date:'2026-12-01',lv:{}}];wod.mv=[];"),("today","today","fort","extra.log=[{b:'A',date:dayKey(),lv:{}}];"),
          ("today","today","heute","train.days=[0,1,2,3,4,5,6];train.ovr={};")]
 

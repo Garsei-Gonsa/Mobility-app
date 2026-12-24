@@ -81,6 +81,11 @@ document.addEventListener("click", function(ev){
   else if(a==="sknode"){ var snv=b.getAttribute("data-v"); skOpen = skOpen===snv ? "" : snv; keepScroll(render); }
   else if(a==="skchkgo"){ var scid=b.getAttribute("data-v"); if(g){ closeGuide(); } tab="train"; sub.train=scid; store.set("mob.sub",sub); skChk={}; skView={k:"chk", id:scid}; render(); window.scrollTo(0,0); }
   else if(a==="skexgo"){ skView={k:"ex", id:b.getAttribute("data-v")}; render(); window.scrollTo(0,0); }
+  else if(a==="skart"){ skills.jart=b.getAttribute("data-v"); saveSkills(); keepScroll(render); toast("Heute: "+JART[jart()][0]); }
+  else if(a==="skohgo"){ skChk={}; skView={k:"oh", id:b.getAttribute("data-v")}; render(); window.scrollTo(0,0); }
+  else if(a==="skoh"){ var ohk=b.getAttribute("data-k"); skChk[ohk]=b.getAttribute("data-v"); if(ohk==="a"){ delete skChk.b; } keepScroll(render); }
+  else if(a==="skohsave"){ saveOh(b.getAttribute("data-v")); keepScroll(render); toast("Ergebnis gespeichert"); }
+  else if(a==="bestdel"){ var bdv=b.getAttribute("data-v"), bdp=bdv.split(":"); if(bestDel===bdv){ bestDel=""; delBest(bdp[0],parseInt(bdp[1],10)); keepScroll(render); toast("Eintrag gelöscht"); } else { bestDel=bdv; keepScroll(render); } }
   else if(a==="skback"){ skView=null; skChk={}; render(); window.scrollTo(0,0); }
   else if(a==="skck"){ var ckv=b.getAttribute("data-v"); if(ckv==="l"||ckv==="r"){ skChk[ckv]=!skChk[ckv]; } else { skChk.y = ckv==="y"; } keepScroll(render); }
   else if(a==="sksave"){ saveCheck(b.getAttribute("data-v")); render(); window.scrollTo(0,0); }
@@ -147,7 +152,11 @@ document.addEventListener("change", function(ev){
   var fi = ev.target && ev.target.getAttribute && ev.target.getAttribute("data-foc");
   if(fi!=null && latestTest()){ var fa2 = focusRegs().slice(); fa2[+fi] = ev.target.value; fa2 = [fa2[0],fa2[1]].filter(Boolean); focusMan = {test:latestTest().id, regs:fa2}; store.set("mob.focusMan",focusMan); keepScroll(render); toast(fa2.length ? "Schwerpunkte: "+focusNames() : "Keine Schwerpunkte"); return; }
   var bk = ev.target && ev.target.getAttribute && ev.target.getAttribute("data-best");
-  if(bk){ var bv = parseFloat(String(ev.target.value).replace(",",".")); if(bv>0 && bv<400){ skills.best[bk] = Math.round(bv*10)/10; } else { delete skills.best[bk]; } saveSkills(); keepScroll(render); toast("Bestwert gespeichert"); return; }
+  if(bk){ var bv = parseFloat(String(ev.target.value).replace(",",".")); bestDel = "";
+    if(bv>0 && bv<=400){ setBest(bk, Math.round(bv*10)/10); toast("Bestwert gespeichert"); }
+    else if(String(ev.target.value).trim()==="" && !(ev.target.validity && ev.target.validity.badInput)){ setBest(bk, null); toast("Bestwert geleert, der Verlauf bleibt"); }
+    else { toast("Bitte 1 bis 400 kg eingeben"); }
+    keepScroll(render); return; }
   if(ev.target && ev.target.id==="anchor"){ anchor = String(ev.target.value).trim().slice(0,90); store.set("mob.anchor",anchor); keepScroll(render); toast(anchor ? "Satz gespeichert" : "Satz ausgeblendet"); return; }
   if(ev.target && ev.target.id==="ttime" && /^\d{2}:\d{2}$/.test(ev.target.value)){ train.time = ev.target.value; saveTrain(); keepScroll(render); toast("Beginn der Stunde: "+timeTxt(train.time)); return; }
   if(ev.target && ev.target.id==="impfile" && ev.target.files && ev.target.files[0]){
