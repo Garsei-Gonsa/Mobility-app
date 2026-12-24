@@ -21,7 +21,7 @@ Hinweis zu den Daten: Für die Versionen ab 12. Dezember 2026 stammen die Daten 
 - **Arzt-Hinweise:** nach Seiten des britischen Gesundheitsdienstes zu [Knie](https://www.nhs.uk/symptoms/knee-pain/), [Schulter](https://www.nhs.uk/conditions/shoulder-pain/) und [Cauda equina](https://royalfree.nhs.uk/patients-and-visitors/patient-information-leaflets/cauda-equina-syndrome) sowie einem [schottischen Leitfaden zur Wirbelsäule](https://www.rightdecisions.scot.nhs.uk/dgrefhelp-nhs-dumfries-galloway/musculoskeletal-system/spinal-pathway/) (Nachtschmerz), alles nur Suchzusammenfassung. Der plötzliche Knall in der Wade (Verdacht auf Riss der Achillessehne) ist allgemeines Wissen ohne geprüfte Quelle.
 - **Split Squat** (`LV.atgsplit`): Laut KOT macht ein erhöhter vorderer Fuß die Übung leichter, in der App war er die schwerste Stufe. Stufe 3 und 4 sind gleich geblieben, deshalb keine Migration von `mob.lvl`. Belege: schwach, nur der Urheber.
 
-**Tests:** PWA-Test: ALLE TESTS OK, mit echtem Update von 5.6. Gezielte Prüfungen: Stufen, Seitenwechsel, Reihenfolge und Dauer von Block C, Schmerz-Seite mit beiden Wegen und Zurück-Taste, gespeicherte Split-Squat-Stufe. Klicktest: läuft noch. Nicht auf dem Pixel getestet.
+**Tests:** PWA-Test: ALLE TESTS OK, mit echtem Update von 5.6. Gezielte Prüfungen: Stufen, Seitenwechsel, Reihenfolge und Dauer von Block C, Schmerz-Seite mit beiden Wegen und Zurück-Taste, gespeicherte Split-Squat-Stufe. Klicktest: 1558 Bedienelemente, `errors: []`. Nicht auf dem Pixel getestet.
 
 ---
 
