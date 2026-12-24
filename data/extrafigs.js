@@ -53,3 +53,11 @@ Object.assign(FIG, {
     {cap:"Abspringen: federnd nach oben", p:{bg:GROUND, h:[80,9], ex:[[[80,50],[80,20]],[[80,50],[81,74],[80,92],[86,100]],[[80,22],[86,34],[90,44]]], alt:"In der Luft, die Füße sind gestreckt, der Körper bleibt aufrecht"}}
   ]
 });
+/* ab 5.9: Standwaage und Hip Airplane (Stufe 4 und 5 des Einbeinstands). arm = freier Arm */
+function xScale(arm, free, alt){ return {bg:GROUND+'<line class="prop" x1="134" y1="10" x2="134" y2="110"/>', h:[119,56], ex:[[[80,62],[107,59]],[[80,62],[84,86],[80,110],[89,110]],free,[[106,60],[119,70],[133,64]]].concat(arm?[arm]:[]), alt:alt}; }
+FIG.x_scale = [{cap:"10 Sek. ruhig halten", p:xScale(null, [[80,62],[56,60],[32,60]], "Standwaage auf einem Bein, Oberkörper und freies Bein bilden eine Linie, eine Hand am Rig")}];
+FIG.x_airplane = [
+  {cap:"Zum Standbein drehen", p:xScale([[105,60],[104,76],[104,92]], [[80,62],[56,62],[32,64]], "Standwaage, das Becken ist zum Standbein gedreht, der freie Arm zeigt nach unten")},
+  {cap:"Aufdrehen, Bauchnabel zur Seite", p:xScale([[105,58],[104,42],[104,26]], [[80,60],[57,54],[33,50]], "Standwaage, das Becken ist aufgedreht, der freie Arm zeigt nach oben")}
+];
+FIGNOTE.x_airplane = "Seitenansicht vereinfacht: Der freie Arm zeigt, wohin sich Becken und Oberkörper drehen.";

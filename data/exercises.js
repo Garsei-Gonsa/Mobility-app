@@ -687,3 +687,14 @@ EX.legcomp = { name:"Beine heben im Langsitz", area:"Hüftbeuger, Kraft in der E
   easier:"In Rückenlage oder mit einem Bein.", q:"seated pike leg lift compression" };
 META.legcomp = {m:"s", r:{post:1, hipflex:0.8}};
 LV.legcomp = ["In Rückenlage: ein Bein gestreckt zur Decke heben und oben halten, in jedem Satz wechseln.","Im Langsitz ein Bein heben, die Hände neben den Oberschenkeln.","Beide Beine heben, die Hände neben den Oberschenkeln.","Beide Beine heben, die Hände neben den Knien.","Beide Beine heben, die Hände so weit wie möglich Richtung Füße."];
+/* ---------- 5.9: Kraft hinten am Oberschenkel, einmal pro Wochenende in der Ruhetag-Einheit (slideItem in js/routine.js) ---------- */
+/* LVSTART = feste Startstufe unabhängig vom Selbsttest, LVOF = Stufe gehört zu einer anderen Übung */
+var LVSTART = {slidecurl:0}, LVOF = {};
+EX.slidecurl = { name:"Beinbeuger mit Handtuch", area:"Hintere Oberschenkel, Kraft", cue:"Becken hoch, Fersen langsam wegschieben, Rippen unten.", side:null,
+  start:"Rückenlage auf glattem Boden, die Fersen auf einem gefalteten Handtuch, Knie gebeugt, Arme neben dem Körper.",
+  how:["Heb das Becken, bis Schultern, Hüfte und Knie eine Linie bilden.","Schieb die Fersen langsam weg. Das Becken bleibt oben, solange du es halten kannst.","In Stufe 1 und 2 legst du das Becken unten ab und setzt neu an. Ab Stufe 3 ziehst du die Fersen wieder heran.","In Stufe 4 und 5 wechselst du nach jeder Wiederholung das Bein, 4 pro Bein."],
+  feel:"Kräftige Arbeit hinten am Oberschenkel. Am Anfang ist Muskelkater normal.", mistake:"Das Becken sackt sofort ab oder der Rücken geht ins Hohlkreuz. Korrektur: kürzer wegschieben, Bauch und Gesäß fest.",
+  easier:"Nur ein Stück wegschieben. Krampft es, kurz ablegen und kürzer schieben.", q:"towel hamstring slide curl eccentric" };
+META.slidecurl = {m:"s", r:{post:1, glute:0.4}};
+LV.slidecurl = ["Beide Beine in etwa 3 Sek. wegschieben, Becken ablegen, neu ansetzen.","Beide Beine in 5 Sek. wegschieben, bis sie fast gestreckt sind, Becken ablegen, neu ansetzen.","Beide Beine langsam weg und wieder heran, das Becken bleibt oben.","Ein Bein langsam weg, mit beiden Beinen wieder heran.","Ein Bein langsam weg und wieder heran, das andere bleibt in der Luft."];
+HOMENOTE.slidecurl = "Zuhause: glatter Boden (Parkett, Laminat, Fliesen). Den Oberkörper kannst du auf die Matte legen.";
