@@ -24,7 +24,7 @@ SEED = """()=>{ localStorage.clear(); localStorage.setItem('mob.ver',JSON.string
 # (tab, Unternavigation, Wert)
 VIEWS = [("today","today","heute"),("today","today","fort"),("wod","wod","w"),("wod","wod","c"),
          ("plans",None,None),("ex","ex","all"),("ex","ex","w"),("ex","ex","c"),
-         ("test","test","test"),("test","test","hist"),("settings","set","training"),("settings","set","app"),("settings","set","daten"),
+         ("test","test","test"),("test","test","hist"),("settings","set","training"),("settings","set","app"),("settings","set","daten"),("pain",None,None),
          ("mob","mob","progs"),("train","train","hsw"),("train","train","pistol"),("train","train","all"),
          ("train","train","pistol","skView={k:'ex',id:'pistol'};"),("train","train","hsw","skView={k:'chk',id:'hsw'};"),
          ("train","train","pistol","skills.st={};"),

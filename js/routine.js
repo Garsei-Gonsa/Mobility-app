@@ -263,7 +263,7 @@ function bodyMap(sel){
 function checkCard(){
   var sel = todayCheck();
   var h = '<details class="ex chk"'+op("chk")+'><summary><span><h3>Was ist heute steif?</h3><span class="muted small">'+(sel.length?'Heute Fokus: '+sel.map(function(r){ return esc(REG[r]); }).join(', '):'Antippen, dann passen sich alle Routinen heute an')+'</span></span></summary><div class="body">';
-  h += bodyMap(sel)+'<p class="small muted center" style="margin:6px 0 0">'+(sel.length?'Ausgewählt: <b>'+sel.map(function(r){ return esc(REG[r]); }).join(', ')+'</b>':'Tippe auf die Kreise. Links siehst du dich von vorn, rechts von hinten.')+'</p>'+(sel.length?'<button class="small ghost" data-act="chkclear" style="margin-top:8px">Zurücksetzen</button>':'')+'</div></details>';
+  h += bodyMap(sel)+'<p class="small muted center" style="margin:6px 0 0">'+(sel.length?'Ausgewählt: <b>'+sel.map(function(r){ return esc(REG[r]); }).join(', ')+'</b>':'Tippe auf die Kreise. Links siehst du dich von vorn, rechts von hinten.')+'</p>'+(sel.length?'<button class="small ghost" data-act="chkclear" style="margin-top:8px">Zurücksetzen</button>':'')+'<button class="small ghost" data-act="pain" style="margin-top:8px;width:100%">Schmerzt es? Wenn etwas zwickt ›</button></div></details>';
   return h;
 }
 

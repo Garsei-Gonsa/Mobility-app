@@ -7,6 +7,24 @@ Hinweis zu den Daten: Für die Versionen ab 12. Dezember 2026 stammen die Daten 
 
 ---
 
+## 5.7 – Waden und Regeln bei Schmerz (24. Dez. 2026)
+
+**In der App**
+- Zusatzblock C: neu mit Wadenheben, einmal mit gestrecktem und einmal mit gebeugtem Knie, oben je 5 Sek. halten. Der Block dauert dadurch etwa 8 Min.
+- Neue Seite „Wenn etwas zwickt“: wie viel Schmerz in Ordnung ist, wie du Sehnen belastest und wann du zum Arzt gehst. Unter Einstellungen → Training und bei „Was ist heute steif?“.
+- Knie-über-Zeh Split Squat: neue Reihenfolge der Stufen. Ein erhöhter vorderer Fuß ist jetzt der leichte Einstieg, am schwersten ist flach ohne Halt mit 5 Sek. Halten unten. Die eigene Stufe bleibt gespeichert.
+
+**Was geändert wurde und warum**
+- **Anlass:** Ideen 22 bis 24 aus `IDEEN.md` (Auswertung von Squat University und Knees Over Toes Guy, „KOT“). Alle offenen Punkte hat der Nutzer vorher entschieden, die Schmerzgrenze 5 statt der empfohlenen 3.
+- **Wadenheben** (`x_calf`, `x_calfb`): zwei Übungen statt einer, damit jede ihre eigene Figur, Ansage und Stufe hat. Zusätzlich in Block C, nichts fällt weg. Geschätzte Dauer von Block C: 6 bis 8 Min. auf Stufe 1 bis 3, 9 bis 10 Min. auf Stufe 4 und 5. Grundlage: Kinoshita u. a. 2023 (PMC10753835, Volltext: 14 Untrainierte, stehend wuchs die Wade deutlich mehr, der Soleus ähnlich). Dort waren es 5 × 10 mit 70 % des Maximums. 5 × 5 Sek. Halten stammt nur von KOT. Fersenheben sinkt im Alter stark (PMC9246404, nur Suchzusammenfassung). Belege: mittel für Kraft, schwach für Vorbeugung. Stufen: eigener Entwurf nach KOT.
+- **Seite „Wenn etwas zwickt“** (`painView`): nur Text, keine Abfrage, nichts wird gespeichert. Der verworfene Schmerz-Knopf bleibt verworfen. Grundlage: Smith u. a. 2017 (PMC5739826, Volltext, 7 Studien, keine zum Knie): Wo eine Grenze genannt war, lag sie bei bis zu 5 von 10. Silbernagel u. a. 2007 (Achillessehne, nur Suchzusammenfassung), Squat University (24-Stunden-Regel). Reihenfolge Halten, langsam und schwer, Sprünge: Squat University. Halten ist dabei der Einstieg, nicht nachweislich besser als normales Krafttraining. Belege: mittel.
+- **Arzt-Hinweise:** nach Seiten des britischen Gesundheitsdienstes zu [Knie](https://www.nhs.uk/symptoms/knee-pain/), [Schulter](https://www.nhs.uk/conditions/shoulder-pain/) und [Cauda equina](https://royalfree.nhs.uk/patients-and-visitors/patient-information-leaflets/cauda-equina-syndrome) sowie einem [schottischen Leitfaden zur Wirbelsäule](https://www.rightdecisions.scot.nhs.uk/dgrefhelp-nhs-dumfries-galloway/musculoskeletal-system/spinal-pathway/) (Nachtschmerz), alles nur Suchzusammenfassung. Der plötzliche Knall in der Wade (Verdacht auf Riss der Achillessehne) ist allgemeines Wissen ohne geprüfte Quelle.
+- **Split Squat** (`LV.atgsplit`): Laut KOT macht ein erhöhter vorderer Fuß die Übung leichter, in der App war er die schwerste Stufe. Stufe 3 und 4 sind gleich geblieben, deshalb keine Migration von `mob.lvl`. Belege: schwach, nur der Urheber.
+
+**Tests:** PWA-Test: ALLE TESTS OK, mit echtem Update von 5.6. Gezielte Prüfungen: Stufen, Seitenwechsel, Reihenfolge und Dauer von Block C, Schmerz-Seite mit beiden Wegen und Zurück-Taste, gespeicherte Split-Squat-Stufe. Klicktest: 1558 Bedienelemente, `errors: []`. Nicht auf dem Pixel getestet.
+
+---
+
 ## 5.6 – Handstand öfter, Rudern im Zusatz (24. Dez. 2026)
 
 **In der App**

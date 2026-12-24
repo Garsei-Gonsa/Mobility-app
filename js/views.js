@@ -179,6 +179,7 @@ function settingsView(){
   html += '<div class="card"><div class="row between"><div><h3>Wochenziel</h3><span class="muted small">Tage pro Woche mit einer Routine</span></div><span class="row" style="gap:6px"><button class="small ghost" data-act="goal" data-v="-1" aria-label="Wochenziel verringern"'+(goal<=2?' disabled':'')+'>−</button><b style="min-width:2ch;text-align:center">'+goal+'</b><button class="small ghost" data-act="goal" data-v="1" aria-label="Wochenziel erhöhen"'+(goal>=7?' disabled':'')+'>+</button></span></div></div>';
     html += '<div class="card"><h3>Morgenroutine</h3><label for="anchor" class="muted small" style="display:block;margin:4px 0 8px">Dein Wenn-dann-Satz, steht morgens auf „Heute“</label><input type="text" id="anchor" maxlength="90" value="'+esc(anchorTxt())+'" placeholder="'+esc(ANCHOR_DEF)+'"><p class="muted small" style="margin:8px 0 0">Ein fester Auslöser hilft, dass die Routine von allein läuft. Leer lassen, um den Satz auszublenden.</p></div>';
     html += focusCard();
+    html += '<button class="card mini" data-act="pain"><span class="mt"><b>Wenn etwas zwickt</b><br><span class="small muted">Wie viel Schmerz in Ordnung ist und wann du zum Arzt gehst</span></span><span class="chev" aria-hidden="true">›</span></button>';
     html += '<div class="card"><div class="row between" style="flex-wrap:nowrap"><div><h3>Ort für Programme</h3><span class="muted small">Morgenroutine, Kurzversion und Ruhetag laufen immer zuhause, Warm-up und Cool-down immer in der Box.</span></div>'+placeChip("P")+'</div></div>';
   html += '<div class="card"><h3>Ansagen</h3><p class="muted small" style="margin:4px 0 10px">'+(canSpeak()?'Zeit: Dauer und Seitenwechsel. Ohne Hinschauen: zusätzlich Übung, Merksatz, Anspannen und Atmung, mit 15 Sek. zwischen den Übungen.':'Auf diesem Gerät nicht verfügbar.')+'</p><div class="seg three">';
   ["off","time","eyes"].forEach(function(m){ html += '<button data-act="vmset" data-v="'+m+'" aria-pressed="'+(vmode()===m)+'"'+(canSpeak()?'':' disabled')+'>'+VMN[m]+'</button>'; });
@@ -218,6 +219,20 @@ function verList(entries, max){
 function changesView(){
   return '<div class="stack"><button class="small ghost" data-act="settings" style="align-self:flex-start">‹ Einstellungen</button><div class="card vcard">'+verList(CHANGELOG)+'</div></div>';
 }
+/* ---------- Wenn etwas zwickt (ab 5.7): nur Text zum Nachlesen, keine Abfrage, nichts wird gespeichert ---------- */
+var painFrom = "settings";
+function painView(){
+  var li = function(a){ return '<ul class="plain">'+a.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ul>'; };
+  return '<div class="stack"><button class="small ghost" data-act="painback" style="align-self:flex-start">‹ '+(painFrom==="today"?'Heute':'Einstellungen')+'</button>'+
+    '<div class="card"><h3>1. Bis 5 von 10 ist in Ordnung</h3><p style="margin:6px 0 0">0 heißt kein Schmerz, 10 der stärkste, den du dir vorstellen kannst. Über 5: weniger Gewicht, weniger Tiefe oder eine leichtere Stufe. Hilft das nicht, lass die Übung heute weg.</p></div>'+
+    '<div class="card"><h3>2. Der nächste Morgen entscheidet</h3><p style="margin:6px 0 0">Ist es am nächsten Morgen wieder wie vorher, passt die Belastung. Ist es schlimmer, war es zu viel. Mach beim nächsten Mal weniger.</p></div>'+
+    '<div class="card"><h3>3. Sehnen: belasten statt nur schonen</h3><p style="margin:6px 0 0">Zum Beispiel an Knie, Ferse oder Ellbogen. Ganz pausieren macht die Sehne nicht belastbarer. Steigere in dieser Reihenfolge:</p>'+li(["Position halten, ohne Bewegung","langsame Wiederholungen, nach und nach schwerer","Sprünge und schnelle Bewegungen zuletzt"])+'</div>'+
+    '<div class="card"><h3>4. Wann zum Arzt</h3>'+
+    '<div class="note"><b>Sofort, Notruf 112:</b> Rückenschmerz zusammen mit Taubheit im Schritt, Problemen mit Blase oder Darm oder Schwäche in beiden Beinen.</div>'+
+    '<p style="margin:14px 0 0"><b>Noch am selben Tag</b></p>'+li(["nach einem Unfall, Sturz oder plötzlichem Knall, zum Beispiel in der Wade","du kannst nicht auftreten oder das Gelenk nicht bewegen","stark geschwollen, heiß oder verformt, oder dazu Fieber"])+
+    '<p style="margin:14px 0 0"><b>Termin machen</b></p>'+li(["das Knie blockiert oder gibt nach","Taubheit, Kribbeln oder weniger Kraft in Arm oder Bein","Schmerz in Ruhe oder nachts, ohne dass du belastest","nach etwa zwei Wochen nicht besser"])+'</div>'+
+    '<p class="muted small" style="margin:0">Das sind allgemeine Regeln, keine Diagnose. Im Zweifel lass es ansehen.</p></div>';
+}
 function newSince(v){ var out = []; for(var i=0;i<CHANGELOG.length;i++){ if(CHANGELOG[i].v===v) break; out.push(CHANGELOG[i]); } return out.slice(0,3); }
 function renderWhatsNew(){
   var el = document.getElementById("whatsnew"); if(!el) return;
@@ -242,13 +257,13 @@ function render(){
   document.getElementById("dateline").textContent = DAYS[now.getDay()]+", "+fmt(dayKey(now));
   /* Ab 5.2: Workout, Programme, Übungen und Selbsttest liegen unter „Mobility“. Alte Ziele werden hier umgelenkt. */
   if(MOBT[tab]){ sub.mob = MOBT[tab]; tab = "mob"; store.set("mob.sub",sub); }
-  var titles = {today:"Heute", mob:"Mobility", train:"Training", settings:"Einstellungen", changes:"Was ist neu"};
+  var titles = {today:"Heute", mob:"Mobility", train:"Training", settings:"Einstellungen", changes:"Was ist neu", pain:"Wenn etwas zwickt"};
   document.getElementById("title").textContent = titles[tab];
   document.getElementById("app").setAttribute("data-tab",tab);
   document.getElementById("hdrx").innerHTML = tab==="today" ? streakLine() : "";
   var v = document.getElementById("view");
-  v.innerHTML = tab==="today" ? todayView() : tab==="mob" ? mobView() : tab==="train" ? trainView() : tab==="settings" ? settingsView() : changesView();
-  var gb = document.getElementById("gear"); if(gb){ if(tab==="settings"||tab==="changes"){ gb.setAttribute("aria-current","page"); } else { gb.removeAttribute("aria-current"); } }
+  v.innerHTML = tab==="today" ? todayView() : tab==="mob" ? mobView() : tab==="train" ? trainView() : tab==="settings" ? settingsView() : tab==="pain" ? painView() : changesView();
+  var gb = document.getElementById("gear"); if(gb){ if(tab==="settings"||tab==="changes"||tab==="pain"&&painFrom!=="today"){ gb.setAttribute("aria-current","page"); } else { gb.removeAttribute("aria-current"); } }
   var bs = document.querySelectorAll("#tabs button");
   for(var i=0;i<bs.length;i++){ if(bs[i].getAttribute("data-tab")===tab){ bs[i].setAttribute("aria-current","page"); } else { bs[i].removeAttribute("aria-current"); } }
   navSync();
