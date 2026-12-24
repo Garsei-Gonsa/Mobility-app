@@ -47,6 +47,8 @@ document.addEventListener("click", function(ev){
   else if(a==="introshow"){ introStep=0; introOn=true; renderIntro(); }
   else if(a==="wnclose"){ seeVer(); }
   else if(a==="wnall"){ seeVer(); tab="changes"; render(); window.scrollTo(0,0); }
+  else if(a==="pain"){ painFrom = tab==="today" ? "today" : "settings"; tab="pain"; render(); window.scrollTo(0,0); }
+  else if(a==="painback"){ tab=painFrom; render(); window.scrollTo(0,0); }
   else if(a==="changes"){ tab="changes"; render(); window.scrollTo(0,0); }
   else if(a==="exreg"){ exreg=b.getAttribute("data-v"); var el2=document.getElementById("exlist"); keepScroll(render); }
   else if(a==="tstep"){ tstep=Math.max(0,Math.min(STEPS.length,tstep+parseInt(b.getAttribute("data-v"),10))); render(); window.scrollTo(0,0); }

@@ -4,7 +4,7 @@
 var XBLK = {
   A:{n:"Schulter und Griff", ex:["x_extrot","x_hang","x_farmer"], why:"Schultern sind in CrossFit am häufigsten verletzt. Griffkraft hängt mit gesundem Altern zusammen."},
   B:{n:"Schulter, Rumpf, Handgelenk", ex:["x_ringrow","x_sideplank","x_birddog","x_wristcurl"], why:"Oberer Rücken, seitlicher Rumpf für den unteren Rücken und Handgelenke für Stütz und Front Rack."},
-  C:{n:"Schulter, Beine, Gleichgewicht", ex:["x_scappush","x_balance","x_getup","x_pogo"], why:"Schulterblatt-Kontrolle, Gleichgewicht, Aufstehen vom Boden und kurze Sprünge für die Knochen."}
+  C:{n:"Schulter, Beine, Gleichgewicht", ex:["x_scappush","x_balance","x_getup","x_calf","x_calfb","x_pogo"], why:"Schulterblatt-Kontrolle, Gleichgewicht, Aufstehen vom Boden, kräftige Waden und kurze Sprünge für die Knochen."}
 };
 var XORDER = ["A","B","C"];
 /* WOD-Profile mit vielen Sprüngen (Punkte); ab XSWAP fällt Block C an diesem Tag aus */
@@ -92,6 +92,21 @@ var XL = {
     {sets:1, r:8, rest:0, rt:7, t:"Ohne Hände, 8 ×, langsam hinsetzen (3 Sek.)."},
     {sets:1, r:8, rest:0, rt:6, t:"Ohne Hände mit Kurzhantel vor der Brust, 8 ×."}
   ],
+  /* ab 5.7: Waden, oben 5 Sek. halten (rt 8 = Halten plus Weg) */
+  x_calf:[
+    {sets:1, r:5, rest:0, rt:8, t:"Beide Beine, mit Halt, 5 ×."},
+    {sets:1, r:5, rest:0, rt:8, t:"Beide Beine, ohne Halt, 5 ×."},
+    {sets:1, r:5, rest:0, rt:8, t:"Ein Bein, mit Halt, 5 × pro Bein."},
+    {sets:1, r:5, rest:0, rt:9, t:"Ein Bein, mit Halt, unten 1 Sek. in der Dehnung bleiben, 5 × pro Bein."},
+    {sets:1, r:5, rest:0, rt:9, t:"Ein Bein, Kurzhantel in der freien Hand, mit Halt, 5 × pro Bein."}
+  ],
+  x_calfb:[
+    {sets:1, r:5, rest:0, rt:8, t:"Beide Beine, mit Halt, 5 ×."},
+    {sets:1, r:5, rest:0, rt:8, t:"Beide Beine, ohne Halt, 5 ×."},
+    {sets:1, r:5, rest:0, rt:8, t:"Beide Beine, ohne Halt, Knie etwas tiefer gebeugt, 5 ×."},
+    {sets:1, r:5, rest:0, rt:8, t:"Ein Bein, mit Halt, 5 × pro Bein."},
+    {sets:1, r:5, rest:0, rt:8, t:"Ein Bein, mit Halt, Knie etwas tiefer gebeugt, 5 × pro Bein."}
+  ],
   x_pogo:[
     {sets:2, r:15, rest:30, rt:1, t:"Kleine Sprünge, 2 × 15 Bodenkontakte."},
     {sets:2, r:20, rest:30, rt:1, t:"Kleine Sprünge, 2 × 20."},
@@ -101,7 +116,7 @@ var XL = {
   ]
 };
 /* Stufen mit Seitenwechsel, die sonst ohne Seiten laufen */
-var XSIDE = {x_pogo:[4]};
+var XSIDE = {x_pogo:[4], x_calf:[2,3,4], x_calfb:[3,4]};
 /* Wechsel der Handhaltung statt Seiten */
 var XALT = {x_wristcurl:["Handfläche oben","Handfläche unten"]};
 
@@ -195,6 +210,22 @@ var XEX = {
     feel:"Arbeit in Oberschenkeln und Gesäß, Beweglichkeit in der Hüfte.",
     mistake:"Plumpsen statt absenken. Korrektur: eine Hand zur Hilfe nehmen, langsamer.",
     easier:"Eine Hand darf helfen.", q:"sitting rising test" },
+  x_calf:{ name:"Wadenheben, Knie gestreckt", area:"Waden, Achillessehne",
+    cue:"Ganz hoch, oben 5 Sek. halten, langsam tief absenken.",
+    side:null,
+    start:"Mit den Fußballen auf eine Hantelscheibe stellen, die Fersen sind frei. Das Rig ist in Griffweite.",
+    how:["Knie gestreckt lassen, aber nicht nach hinten durchdrücken.","Auf die Zehenspitzen hochdrücken, so hoch es geht.","Oben 5 Sekunden halten.","Langsam absenken, bis die Fersen tiefer sind als die Fußballen."],
+    feel:"Arbeit oben in der Wade, unten eine Dehnung.",
+    mistake:"Du wippst oder rollst auf die Außenkante. Korrektur: Druck auf den großen Zeh, langsamer.",
+    easier:"Beide Beine, mehr Halt mit den Händen.", q:"single leg calf raise hold deficit" },
+  x_calfb:{ name:"Wadenheben, Knie gebeugt", area:"Tiefe Wade (Soleus), Achillessehne",
+    cue:"Knie bleiben gebeugt, oben 5 Sek. halten.",
+    side:null,
+    start:"Mit den Fußballen auf eine Hantelscheibe stellen, Knie leicht gebeugt. Das Rig ist in Griffweite.",
+    how:["Knie beugen und die Beugung die ganze Zeit halten.","Die Fersen so hoch wie möglich heben.","Oben 5 Sekunden halten.","Langsam absenken, bis die Fersen tiefer sind als die Fußballen."],
+    feel:"Arbeit tief unten in der Wade, etwas auch im Oberschenkel.",
+    mistake:"Die Knie strecken sich beim Hochdrücken. Korrektur: Weniger beugen und die Oberschenkel fest anspannen.",
+    easier:"Beide Beine, Knie nur leicht beugen.", q:"bent knee calf raise soleus" },
   x_pogo:{ name:"Pogo-Sprünge", area:"Waden, Sprunggelenk, Knochen",
     cue:"Kurz und federnd vom Fußballen, die Knie fast gestreckt.",
     side:null,

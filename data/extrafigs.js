@@ -1,5 +1,7 @@
 /* data/extrafigs.js – Strichfiguren der Zusatzblöcke (ab 5.4). Lädt nach data/extra.js und data/skillfigs.js (nutzt FIG-Einträge und Helfer von dort und aus data/figures.js). */
 
+/* Kante einer Scheibe unter dem Fußballen, wie bei heeldrop (ab 5.7) */
+var XEDGE = '<polyline class="prop" points="8,110 78,110 78,96 152,96" style="fill:none"/>';
 /* kleine Kurzhantel, von der Seite (Kreis) bzw. von vorn (Rechteck) */
 function xDb(x,y){ return '<circle class="prop" cx="'+x+'" cy="'+y+'" r="5"/>'; }
 function xDbF(x,y){ return '<rect class="prop" x="'+(x-6)+'" y="'+y+'" width="12" height="10" rx="2"/>'; }
@@ -37,6 +39,14 @@ Object.assign(FIG, {
   x_getup:[
     {cap:"Unten: Schneidersitz ohne Hände", p:{bg:GROUND, h:[77,62], ex:[[[70,104],[74,73]],[[70,104],[96,96],[80,108]],[[74,75],[90,78],[106,78]]], alt:"Im Schneidersitz auf dem Boden, die Arme zeigen nach vorn, die Hände berühren den Boden nicht"}},
     {cap:"Oben: ohne Hände aufstehen", p:{bg:GROUND, h:[81,19], ex:[[[80,60],[80,30]],[[80,60],[83,85],[80,110],[90,110]],[[80,32],[96,36],[112,38]]], leg2:[[80,60],[76,85],[78,110],[86,110]], hl:[82,84], alt:"Aufrechter Stand, die Arme zeigen nach vorn"}}
+  ],
+  x_calf:[
+    {cap:"Unten: Fersen tief, Waden gedehnt", p:FIG.heeldrop[1].p},
+    {cap:"Oben: 5 Sek. halten", p:FIG.heeldrop[0].p}
+  ],
+  x_calfb:[
+    {cap:"Unten: Knie gebeugt, Fersen tief", p:{bg:XEDGE, h:[77,34], ex:[[[73,73],[75,45]],[[73,73],[85,88],[72,101],[88,94]],[[75,47],[87,58],[98,48]]], alt:"Fußballen auf der Kante, Knie gebeugt, Fersen unter der Kante"}},
+    {cap:"Oben: Knie bleiben gebeugt, 5 Sek. halten", p:{bg:XEDGE, h:[80,18], ex:[[[77,56],[79,28]],[[77,56],[90,70],[78,84],[90,94]],[[79,30],[91,42],[101,33]]], alt:"Fußballen auf der Kante, Fersen hoch, die Knie sind weiter gebeugt"}}
   ],
   x_pogo:[
     {cap:"Landen: kurz auf dem Fußballen", p:{bg:GROUND, h:[80,21], ex:[[[80,62],[80,32]],[[80,62],[81,86],[80,104],[88,110]],[[80,34],[70,46],[66,58]]], hl:[84,106], alt:"Aufrechter Stand auf den Fußballen, die Fersen sind leicht angehoben, die Knie fast gestreckt"}},

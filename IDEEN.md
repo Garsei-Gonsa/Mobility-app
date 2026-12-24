@@ -1,6 +1,6 @@
 # Ideen für ein späteres inhaltliches Update
 
-Größere inhaltliche Vorschläge, ohne Versionsnummer. Runde 1 ist mit 5.5 gebaut, Runde 2 mit 5.6, alles andere ist **nicht beschlossen**. Kleine Ungereimtheiten der App gehören in `SAMMELLISTE.md`, nicht hierher. Vor dem Bauen: Rückfragen, Plan, Okay.
+Größere inhaltliche Vorschläge, ohne Versionsnummer. Runde 1 ist mit 5.5 gebaut, Runde 2 mit 5.6, Ideen 22 bis 24 mit 5.7, alles andere ist **nicht beschlossen**. Kleine Ungereimtheiten der App gehören in `SAMMELLISTE.md`, nicht hierher. Vor dem Bauen: Rückfragen, Plan, Okay.
 
 **Stand der Prüfung (23. Dez. 2026):** Everett, Rippetoe und Kalym sind ganz gelesen (Kalym: Text ganz, von den Bildern nur drei der Trainingspläne), die meisten Studien jetzt im Volltext. Nicht frei zugänglich und deshalb nur als Abstract oder Zusammenfassung bekannt: Grgic 2018 (Idee 2), Lauersen 2014 (5), Sprunggelenk-Übersicht (7), Oranchuk (10), Thorborg 2016 (3), Schulter-Studie 2024 (4), Moesgaard 2022 (DUP), Oranchuk 2019 (17), West 2010 und Rønnestad 2011 (Hormone), EMG-Studie zum Hochdrücken (20), Nagao 2026, Moore und Quintero 2019, Soriano 2020 (Jerk-Leiter). Diese Stellen sind mit „(nur Abstract)“ markiert.
 
@@ -306,11 +306,11 @@ Reines Kochbuch. Gelesen: Einleitung, alle Rezepttexte und Tipps. Zutatenlisten 
 
 **Einordnung:** KOT stützt sich fast nur auf eigene Erfahrung und verkauft passende Geräte (Schrägbretter, Schuhe, Laufband). Squat University zitiert mehr Studien, verkauft aber ebenfalls Bücher und Produkte. Prävention und Langlebigkeit sind ausdrücklich gewünscht. Die App kann nichts diagnostizieren, die Ideen sind Kräftigung und Regeln, keine Behandlung.
 
-**Entschieden am 24. Dez. 2026:** Ideen 22, 23 und 24 kommen zuerst als Version 5.7, danach die Jerk-Leiter. Einzelheiten von 5.7 sind noch abzustimmen.
+**Entschieden am 24. Dez. 2026:** Ideen 22, 23 und 24 sind **mit 5.7 gebaut**, Einzelheiten im `CHANGELOG.md`. Die Schmerzgrenze liegt auf Wunsch des Nutzers bei 5 von 10. Danach kommt die Jerk-Leiter mit den Ideen 25 und 26.
 
 | Empfehlung | Ideen |
 |---|---|
-| Zuerst (5.7) | 22 Waden, 23 Regeln, wenn etwas zwickt, 24 Knie-über-Zeh-Stufen prüfen |
+| Gebaut mit 5.7 | 22 Waden, 23 Regeln, wenn etwas zwickt, 24 Knie-über-Zeh-Stufen prüfen |
 | Mit der Jerk-Leiter | 25 Außenrotation mit Drücken, 26 Überkopf-Check |
 | Gut möglich | 27 Step-downs, 28 Hip Airplane, 29 Beinbeuger mit Handtuch |
 | Eher nicht nötig | 30 Curl-up, 31 Good Morning im Sitzen, 32 Rückwärtsgehen, 33 Fußkraft, 34 Sprunggelenk-Hinweis |
@@ -333,7 +333,7 @@ Reines Kochbuch. Gelesen: Einleitung, alle Rezepttexte und Tipps. Zutatenlisten 
 
 ### 24. Knie-über-Zeh Split Squat: Stufen in der richtigen Reihenfolge?
 - **Befund:** In der App ist „vorderer Fuß erhöht, ganz tief“ die **schwerste** Stufe. Beim Urheber macht der erhöhte vordere Fuß die Übung **leichter**, das Ziel ist flach am Boden.
-- **Idee:** Neu ordnen: 1 vorderer Fuß hoch mit Halt, 2 niedriger mit Halt, 3 flach mit Halt, 4 flach ohne Halt, 5 flach ohne Halt mit 5 Sek. Pause unten. Hinweise: hinteres Bein möglichst gestreckt, hinteres Knie legt nicht ab, vordere Ferse bleibt unten.
+- **Idee:** Neu ordnen: 1 vorderer Fuß hoch mit Halt, 2 niedriger mit Halt, 3 flach mit Halt, 4 flach ohne Halt, 5 flach ohne Halt mit 5 Sek. Pause unten. Hinweise: hinteres Knie legt nicht ab, vordere Ferse bleibt unten.
 - **Grundlage:** KOT ([Lunge Coaching Guide](https://kneesovertoesguy.substack.com/p/knees-over-toes-lunge-coaching-guide), [Top 8](https://kneesovertoesguy.substack.com/p/atg-my-top-8-exercises-for-school)). Studien: Kraft über den vollen Weg macht im Mittel so beweglich wie Dehnen ([Afonso 2021](https://pubmed.ncbi.nlm.nih.gov/33917036/)), nur mit Körpergewicht fand eine andere Übersicht aber keinen Gewinn ([Alizadeh 2023](https://pubmed.ncbi.nlm.nih.gov/36622555/)). Zu dieser Übung selbst fand ich keine Studie. **Belege: schwach**, die Reihenfolge folgt nur dem Urheber.
 - **Zu klären:** Umordnen ändert, was deine gespeicherte Stufe bedeutet. Stufe behalten oder einmalig neu wählen lassen?
 
