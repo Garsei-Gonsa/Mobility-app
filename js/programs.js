@@ -21,8 +21,8 @@ function planRecs(){
 function planCard(p,recs){
   var act = prog && prog.id===p.id;
   var regs = Object.keys(p.f).sort(function(a,b){ return p.f[b]-p.f[a]; }).slice(0,3).map(function(r){ return REG[r]; }).join(', ');
-  var h = '<div class="card plan"><div class="row between"><h3>'+esc(p.n)+'</h3>'+(act?'<span class="tag ok">Aktiv</span>':(recs.indexOf(p.id)>=0?'<span class="tag">Empfohlen</span>':''))+'</div><p class="small" style="margin:4px 0 0">'+esc(p.d)+'</p><p class="muted small" style="margin:4px 0 0">Schwerpunkt: '+esc(regs)+'</p>';
-  if(!act){ h += '<button class="small" data-act="pstart" data-v="'+p.id+'" style="margin-top:10px">'+(prog?(progArm===p.id?'Wirklich wechseln? Fortschritt geht verloren':'Stattdessen starten'):'Programm starten')+'</button>'; }
+  var h = '<div class="card plan"><div class="row between"><h3>'+esc(p.n)+'</h3>'+(act?'<span class="tag ok">Aktiv</span>':(recs.indexOf(p.id)>=0?'<span class="tag">Empfohlen</span>':''))+'</div><p class="small" style="margin:4px 0 0">'+esc(p.d)+'</p><p class="muted small" style="margin:4px 0 0">Bereiche: '+esc(regs)+'</p>';
+  if(!act){ h += '<button class="small" data-act="pstart" data-v="'+p.id+'" aria-label="'+esc(p.n)+(prog?' stattdessen':'')+' starten" style="margin-top:12px">'+(prog?(progArm===p.id?'Wirklich wechseln? Fortschritt geht verloren':'Stattdessen starten'):'Starten')+'</button>'; }
   return h + '</div>';
 }
 function progView(){
@@ -33,13 +33,13 @@ function progView(){
     h += '<div class="row between"><span class="small">'+(n>=PSESS?'Alle Einheiten geschafft':'Woche '+progWeek(n)+' von 6 · Einheit '+((n%PPERWK)+1)+' von 3')+'</span><span class="muted small">'+n+' / '+PSESS+'</span></div><div class="bar" style="margin-top:6px"><i style="width:'+pct+'%"></i></div>';
     h += '<p class="muted small" style="margin:8px 0 0">Stufe: Woche 1 bis 2 wie im Selbsttest, Woche 3 bis 4 eine Stufe höher, Woche 5 bis 6 Schwer mit Anspannen in der Endposition.</p>';
     if(n>=PSESS){
-      h += '<div class="note" style="margin-top:10px"><b>Zum Abschluss:</b> Mach den kompletten Selbsttest. Danach siehst du den Vergleich mit dem Start.</div><button class="primary big-btn" data-act="gotest" style="margin-top:10px">Selbsttest starten</button>';
+      h += '<div class="note" style="margin-top:10px"><b>Zum Abschluss:</b> Mach den kompletten Selbsttest. Danach siehst du den Vergleich mit dem Start.</div><button class="primary big-btn" data-act="gotest" style="margin-top:12px">Selbsttest starten</button>';
     } else {
       var S = progSession();
       PROGS.P = S;
       h += '<div style="margin-top:10px">'+placeToggle("P")+'</div>';
       h += '<details class="peek"'+op("peekP")+'><summary>Nächste Einheit: '+S.items.length+' Übungen, ca. '+S.min+' Min.</summary>'+itemList(S,"P")+'</details>';
-      h += progDoneToday() ? '<p class="small" style="margin:6px 0 0"><b>Heutige Einheit geschafft.</b> Die nächste Einheit gibt es ab morgen.</p>' : '<button class="primary big-btn" data-act="start" data-p="P">Einheit '+(n+1)+' starten</button>';
+      h += progDoneToday() ? '<p class="small" style="margin:6px 0 0"><b>Heutige Einheit geschafft.</b> Die nächste Einheit gibt es ab morgen.</p>' : '<button class="primary big-btn" data-act="start" data-p="P">Starten</button>';
       h += '<p class="muted small" style="margin:8px 0 0">Plane 3 Einheiten pro Woche, am besten an Tagen ohne CrossFit. Pro Tag zählt eine Einheit.</p>';
     }
     h += '<button class="small ghost" data-act="pstop" style="margin-top:10px">'+(progArm==="stop"?'Wirklich beenden? Fortschritt geht verloren':'Programm beenden')+'</button></div>';

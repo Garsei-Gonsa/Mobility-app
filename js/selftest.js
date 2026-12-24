@@ -33,12 +33,12 @@ function testView(){
   if(sub.test==="test"){ return html + '<div>'+testStep()+'</div></div>'; }
   var asc = tests.slice().sort(function(a,b){ return a.date<b.date?-1:(a.date>b.date?1:a.id-b.id); });
   if(asc.length){
-    html += '<div class="card"><h2>Fortschritt</h2><p class="muted small" style="margin:0 0 6px">Ergebnis in Prozent der möglichen Punkte. So bleiben ältere Tests mit weniger Übungen vergleichbar.</p>'+lineChart(asc);
+    html += '<div class="card"><h3>Ergebnis</h3><p class="muted small" style="margin:0 0 6px">In Prozent der möglichen Punkte. So bleiben ältere Tests mit weniger Übungen vergleichbar.</p>'+lineChart(asc);
     html += '<p class="muted small" style="margin:14px 0 6px">Jeder Test im Verlauf</p>'+heatTable(asc)+'</div>';
     html += '<details class="ex"'+op("regs")+'><summary><span><h3>Bereiche und Messwerte</h3><span class="muted small">Verlauf pro Körperbereich</span></span></summary><div class="body stack" style="margin-top:10px">'+regionHistoryCard(asc).replace(/<div class="card">/g,'<div>')+'</div></details>';
   }
 
-  html += '<div class="card"><h2>Verlauf</h2>';
+  html += '<div class="card"><h3 style="margin-bottom:10px">Gespeicherte Tests</h3>';
   if(!tests.length){ html += '<p class="muted" style="margin:0">Noch kein Test gespeichert. Mach den ersten Test als Startwert.</p>'; }
   else {
     var list = asc.slice().reverse();
@@ -87,7 +87,7 @@ function testStep(){
       var ok = isRated(t), sc = ok ? scoreOf(t,draft[t.id]) : null;
       html += '<button class="trow" data-act="tgo" data-v="'+stepOf(t)+'"><span>'+(stepOf(t)+1)+'. '+esc(t.name)+'</span>'+(ok?'<span class="tag '+scCls(sc)+'">'+RAMP[sc]+'</span>':'<span class="tag">offen</span>')+'</button>';
     });
-    html += '</div><div class="row between" style="margin-top:14px"><div><div class="score">'+liveTotal()+'<span class="muted" style="font-size:22px"> / '+(nt*4)+'</span></div><span class="muted small">'+Math.round(100*liveTotal()/(nt*4))+' % der möglichen Punkte</span></div>';
+    html += '</div><div class="row between" style="margin-top:14px"><div><div class="score">'+liveTotal()+'<span class="muted" style="font-size:21px"> / '+(nt*4)+'</span></div><span class="muted small">'+Math.round(100*liveTotal()/(nt*4))+' % der möglichen Punkte</span></div>';
     html += '<button class="primary" data-act="save"'+(open?' disabled':'')+'>'+(open?'Noch '+open+' offen':'Test speichern')+'</button></div></div>';
     html += '<button class="ghost" data-act="tstep" data-v="-1">Zurück zum letzten Test</button>';
     return html;

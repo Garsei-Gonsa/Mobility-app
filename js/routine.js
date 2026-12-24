@@ -224,7 +224,7 @@ function minutesCard(){
   h += '<p class="muted small" style="margin:4px 0 10px">Zählt gehaltene Dehnungen, pro Seite gerechnet. Ziel: 8 Min. für deine Schwerpunkte, sonst 5 Min. (ab Stufe 4: 3 Min.).'+(wk.test ? '' : ' Deine Schwerpunkte ergeben sich aus dem ersten Selbsttest.')+'</p><div class="mins">';
   for(var r in REG){
     var t = regTarget(r,wk), v = ws[r]||0, pct = Math.min(100, Math.round(v/t*100)), okk = v>=t, wv = wk.w[r]||0;
-    h += '<div class="mrow"><span class="mname">'+esc(REG[r])+(focusRegs().indexOf(r)>=0?' <span class="tag">Fokus</span>':'')+(wk.test && wv?' <span class="tag '+scCls(wk.sc[r])+'">'+RAMP[wk.sc[r]]+'</span>':'')+'</span><span class="mval'+(okk?' ok':'')+'">'+Math.floor(v/60)+' / '+(t/60)+' Min.</span><div class="bar sm"><i style="width:'+pct+'%'+(okk?';background:var(--good)':'')+'"></i></div></div>';
+    h += '<div class="mrow"><span class="mname">'+esc(REG[r])+(focusRegs().indexOf(r)>=0?' <span class="tag">Schwerpunkt</span>':'')+(wk.test && wv?' <span class="tag '+scCls(wk.sc[r])+'">'+RAMP[wk.sc[r]]+'</span>':'')+'</span><span class="mval'+(okk?' ok':'')+'">'+Math.floor(v/60)+' / '+(t/60)+' Min.</span><div class="bar sm"><i style="width:'+pct+'%'+(okk?';background:var(--good)':'')+'"></i></div></div>';
   }
   var sn = strengthWeek();
   h += '</div><div class="crow" style="margin-top:12px"><span><b>Kraft in der Dehnung</b><br><span class="small muted">RDL in der Box, zählt extra</span></span><span class="mval'+(sn>=SGOAL?' ok':'')+'">'+sn+' / '+SGOAL+'</span></div>';
@@ -268,7 +268,7 @@ function bodyMap(sel){
 }
 function checkCard(){
   var sel = todayCheck();
-  var h = '<details class="ex chk"'+op("chk")+'><summary><span><h3>Was ist heute steif?</h3><span class="muted small">'+(sel.length?'Heute Fokus: '+sel.map(function(r){ return esc(REG[r]); }).join(', '):'Antippen, dann passen sich alle Routinen heute an')+'</span></span></summary><div class="body">';
+  var h = '<details class="ex chk"'+op("chk")+'><summary><span><h3>Was ist heute steif?</h3><span class="muted small">'+(sel.length?'Heute steif: '+sel.map(function(r){ return esc(REG[r]); }).join(', '):'Antippen, dann passen sich alle Routinen heute an')+'</span></span></summary><div class="body">';
   h += bodyMap(sel)+'<p class="small muted center" style="margin:6px 0 0">'+(sel.length?'Ausgewählt: <b>'+sel.map(function(r){ return esc(REG[r]); }).join(', ')+'</b>':'Tippe auf die Kreise. Links siehst du dich von vorn, rechts von hinten.')+'</p>'+(sel.length?'<button class="small ghost" data-act="chkclear" style="margin-top:8px">Zurücksetzen</button>':'')+'<button class="small ghost" data-act="pain" style="margin-top:8px;width:100%">Schmerzt es? Wenn etwas zwickt ›</button></div></details>';
   return h;
 }
@@ -295,10 +295,10 @@ function strengthBtn(){ return strengthDue() ? '<button data-act="start" data-p=
 function infoHero(pick){
   if(pick.kind==="cool"){
     var has = wod.mv.length>0;
-    return '<div class="card hero"><p class="eyebrow" style="margin:0">Warm-up erledigt</p><h2 style="margin:2px 0 0">Nach dem Workout: Cool-down</h2><p class="muted small" style="margin:4px 0 0">'+(has ? 'Passend zu: '+wod.mv.map(function(id){ return esc(MV[id].n); }).join(', ') : 'Passend zu deinem WOD.')+'</p><div class="herobtns">'+(has ? '<button class="primary big-btn" data-act="coolstart">Cool-down starten</button><button data-act="gowod" data-v="c">Dauer oder Übungen ändern</button>' : '<button class="primary big-btn" data-act="gowod" data-v="c">Zum Cool-down</button>')+strengthBtn()+'</div></div>';
+    return '<div class="card hero"><p class="eyebrow" style="margin:0">Warm-up erledigt</p><h2 style="margin:2px 0 0">Nach der CrossFit-Stunde: Cool-down</h2><p class="muted small" style="margin:4px 0 0">'+(has ? 'Passend zu: '+wod.mv.map(function(id){ return esc(MV[id].n); }).join(', ') : 'Passend zu deinem WOD.')+'</p><div class="herobtns">'+(has ? '<button class="primary big-btn" data-act="coolstart">Starten</button><button data-act="gowod" data-v="c">Dauer oder WOD ändern</button>' : '<button class="primary big-btn" data-act="gowod" data-v="c">Zum Cool-down</button>')+strengthBtn()+'</div></div>';
   }
   if(pick.kind==="wod"){
-    return '<div class="card hero"><p class="eyebrow" style="margin:0">Heute schon geschafft · '+(isDone(dayKey(),"A")?'Morgenroutine':'Routine')+' erledigt</p>'+(isTrainDay() ? '<h2 style="margin:2px 0 0">Training um '+timeTxt()+'</h2><p class="muted small" style="margin:4px 0 0">Ab 1 Std. vorher stehen hier Skill und Warm-up.</p>' : '<h2 style="margin:2px 0 0">Training heute?</h2><p class="muted small" style="margin:4px 0 0">Passend zu deinem WOD.</p>')+'<div class="herobtns"><div class="two"><button class="primary" data-act="gowod" data-v="w">Warm-up</button><button class="primary" data-act="gowod" data-v="c">Cool-down</button></div>'+(!isTrainDay() && !trainOffToday() ? '<button data-act="trainextra">Heute zusätzlich Training</button>' : '')+strengthBtn()+'</div></div>';
+    return '<div class="card hero"><p class="eyebrow" style="margin:0">Heute schon geschafft · '+(isDone(dayKey(),"A")?'Morgenroutine':'Routine')+' erledigt</p>'+(isTrainDay() ? '<h2 style="margin:2px 0 0">CrossFit-Stunde um '+timeTxt()+'</h2><p class="muted small" style="margin:4px 0 0">Ab 1 Std. vorher startest du hier Skill und Warm-up.</p>' : '<h2 style="margin:2px 0 0">CrossFit-Stunde heute?</h2><p class="muted small" style="margin:4px 0 0">Passend zu deinem WOD.</p>')+'<div class="herobtns"><div class="two"><button class="primary" data-act="gowod" data-v="w">Warm-up</button><button class="primary" data-act="gowod" data-v="c">Cool-down</button></div>'+(!isTrainDay() && !trainOffToday() ? '<button data-act="trainextra">Zusätzliche CrossFit-Stunde</button>' : '')+strengthBtn()+'</div></div>';
   }
   var t = new Date(); t.setDate(t.getDate()+1);
   return '<div class="card hero"><p class="eyebrow" style="margin:0">Für heute erledigt</p><h2 style="margin:2px 0 0">Stark gemacht</h2><p class="muted small" style="margin:4px 0 0">Morgen, '+DAYS[t.getDay()]+': '+(isWeekend(t)?'Ruhetag-Einheit, freiwillig':'Morgenroutine')+'.</p></div>';
@@ -325,33 +325,34 @@ function dayPlan(){
   if(isTrainDay()){
     var ts = todaySkill(), xt = xToday(), ex = train.ovr[key]==="extra", tx = !ex || !!train.xt[key], now = new Date(), m = now.getHours()*60+now.getMinutes();
     var st = skStage(ts.id), sOk = skDoneToday(ts.id);
-    rows.push({k:"X", t:SKILLS[ts.id].s+"-Einheit", m:sOk?"geschafft":st==null?"Startstufe wählen":st>=6?"Leiter geschafft":"vor der Stunde, Stufe "+(st+1), ok:sOk, a:"goskill", v:ts.id});
+    rows.push({k:"X", t:skUnit(ts.id), h:sOk?"":swapHint(ts), m:sOk?"geschafft":st==null?"Startstufe wählen":st>=6?"Leiter geschafft":"ca. "+skillProg(ts.id).min+" Min., Stufe "+(st+1)+" von 6", ok:sOk, a:"goskill", v:ts.id});
     rows.push({k:"Z", t:"Zusatz "+xt.b, m:xDoneToday()?"geschafft":"freiwillig, nach dem Skill", ok:xDoneToday(), opt:true, a:"xgo", v:xt.b});
-    rows.push({k:"W", t:"Warm-up zum WOD", m:isDone(key,"W")?"geschafft":"vor der Stunde, "+wodMinOf("w")+" Min.", ok:isDone(key,"W"), a:"gowod", v:"w"});
-    rows.push({k:"T", t:"Training", m:(tx?timeTxt():"ohne Uhrzeit")+(ex?", heute zusätzlich · Uhrzeit ändern":""), ok:isDone(key,"C") || (tx && m >= trainMin()+TRAIN_LEN), a:ex?"trainextra":"", v:"1"});
-    rows.push({k:"C", t:"Cool-down", m:isDone(key,"C")?"geschafft":"nach der Stunde, "+wodMinOf("c")+" Min.", ok:isDone(key,"C"), a:"gowod", v:"c"});
+    rows.push({k:"W", t:"Warm-up zum WOD", m:isDone(key,"W")?"geschafft":"vor der CrossFit-Stunde, "+wodMinOf("w")+" Min.", ok:isDone(key,"W"), a:"gowod", v:"w"});
+    rows.push({k:"T", t:"CrossFit-Stunde", m:(tx?timeTxt():"ohne Uhrzeit")+(ex?", heute zusätzlich · Uhrzeit ändern":""), ok:isDone(key,"C") || (tx && m >= trainMin()+TRAIN_LEN), a:ex?"trainextra":"", v:"1"});
+    rows.push({k:"C", t:"Cool-down", m:isDone(key,"C")?"geschafft":"nach der CrossFit-Stunde, "+wodMinOf("c")+" Min.", ok:isDone(key,"C"), a:"gowod", v:"c"});
   }
   return rows;
 }
 /* Welche Zeile ist gerade dran: das, was oben empfohlen wird */
 function dayNow(pick, ph){
-  if(ph==="pre") return skDoneToday() ? "W" : "X";
+  if(ph==="pre") return skDoneToday() || skStage(todaySkill().id)>=6 ? "W" : "X";
   if(ph==="post" || pick.kind==="cool") return "C";
   return pick.p==="A" || pick.p==="R" || pick.p==="P" ? pick.p : "";
 }
 function dayPlanCard(pick, ph){
   var rows = dayPlan(), canX = !isTrainDay() && !trainOffToday(); if(rows.length<2 && !canX) return "";
   var cur = dayNow(pick, ph);
-  var h = '<div class="card dplan"><div class="row between"><h3>Dein Tag</h3><span class="muted small">'+esc(DAYS[new Date().getDay()].slice(0,2))+' '+esc(fmt(dayKey()))+'</span></div>';
+  var h = '<div class="card dplan"><div class="row between"><h3>Dein Tag</h3></div>';
   rows.forEach(function(r){
     var isNow = !r.ok && r.k===cur, ic = r.ok ? '<span class="dpi ok" aria-hidden="true">✓</span>' : isNow ? '<span class="dpi now" aria-hidden="true"></span>' : '<span class="dpi" aria-hidden="true"></span>';
     var sr = r.ok ? 'geschafft' : isNow ? 'jetzt dran' : r.opt ? 'freiwillig' : 'offen';
-    var inner = ic+'<span class="mt"><b>'+esc(r.t)+'</b>'+(isNow?' <span class="tag">jetzt</span>':'')+'<br><span class="small muted">'+esc(r.m)+'</span></span>';
+    var inner = ic+'<span class="mt"><b>'+esc(r.t)+'</b>'+(isNow?' <span class="tag">jetzt</span>':'')+'<br><span class="small muted">'+esc(r.m)+'</span>'+(r.h?'<span class="small dph">'+r.h+'</span>':'')+'</span>';
     if(r.a){ var attr = r.a==="start" ? 'data-p="'+r.v+'"' : 'data-v="'+r.v+'"'; h += '<button class="dprow'+(r.ok?' done':'')+'" data-act="'+r.a+'" '+attr+' aria-label="'+esc(r.t+', '+sr)+'">'+inner+'<span class="chev" aria-hidden="true">›</span></button>'; }
     else { h += '<div class="dprow info'+(r.ok?' done':'')+'">'+inner+'</div>'; }
+    if(isNow && ph){ h += nowBtn(r.k); } /* ab 5.10: rund um die CrossFit-Stunde startet man direkt hier */
   });
   if(xtOpen && (canX || train.ovr[dayKey()]==="extra")){ h += extraForm(); }
-  else if(canX){ h += '<button class="dprow" data-act="trainextra" data-v="1"><span class="dpi add" aria-hidden="true">+</span><span class="mt"><b>Heute zusätzlich Training</b><br><span class="small muted">mit Uhrzeit eintragen</span></span><span class="chev" aria-hidden="true">›</span></button>'; }
+  else if(canX){ h += '<button class="dprow" data-act="trainextra" data-v="1"><span class="dpi add" aria-hidden="true">+</span><span class="mt"><b>Zusätzliche CrossFit-Stunde</b><br><span class="small muted">mit Uhrzeit eintragen</span></span><span class="chev" aria-hidden="true">›</span></button>'; }
   return h + '</div>';
 }
 function bigCard(p,eyebrow,title){

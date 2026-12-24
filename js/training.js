@@ -1,5 +1,5 @@
 /* js/training.js – Reiter Training (ab 5.3): Trainingstage, Wahl des Skills (mit Tausch nach WOD), Pfad je Skill, Check,
-   Skill-Einheit für den geführten Ablauf (PROGS.X), Karte „Vor der Stunde“ für Heute, Trainingstage in den Einstellungen.
+   Skill-Einheit für den geführten Ablauf (PROGS.X), Startknopf in „Dein Tag“ (nowBtn), Trainingstage in den Einstellungen.
    Skill-Einheiten zählen nicht für Streak und Wochenziel und landen nicht in mob.done. */
 
 /* ---------- Zustand ---------- */
@@ -47,7 +47,7 @@ var xtOpen = false;
 function extraForm(){
   var k = dayKey(), now = new Date(), p = train.time.split(":"), late = now.getHours()*60+now.getMinutes() > parseInt(p[0],10)*60+parseInt(p[1],10);
   var t = train.xt[k] || (late ? z(Math.min(23,now.getHours()+1))+":00" : train.time), on = train.ovr[k]==="extra";
-  return '<div class="xform" id="xform"><label for="xtime"><b>Zusätzliches Training heute um</b></label><input type="time" id="xtime" value="'+esc(t)+'" step="300"><div class="ctrl two" style="margin-top:10px"><button data-act="'+(on?'trainoff':'xtcancel')+'">'+(on?'Kein Training':'Abbrechen')+'</button><button class="primary" data-act="xtsave">'+(on?'Speichern':'Eintragen')+'</button></div></div>';
+  return '<div class="xform" id="xform"><label for="xtime"><b>Zusätzliche CrossFit-Stunde heute um</b></label><input type="time" id="xtime" value="'+esc(t)+'" step="300"><div class="ctrl two" style="margin-top:10px"><button data-act="'+(on?'trainoff':'xtcancel')+'">'+(on?'Keine Stunde':'Abbrechen')+'</button><button class="primary" data-act="xtsave">'+(on?'Speichern':'Eintragen')+'</button></div></div>';
 }
 function nextTrainDay(){ var d = new Date(); for(var i=1;i<=7;i++){ var x = new Date(d); x.setDate(d.getDate()+i); if(isTrainDay(dayKey(x))) return x; } return null; }
 
@@ -74,7 +74,7 @@ function todaySkill(){
 function swapHint(ts){
   if(!ts.swapped) return "";
   var nd = nextTrainDay(), w = ts.why.slice(0,2).join(" und ");
-  return '<div class="hint">Getauscht: Im WOD '+(ts.why.length>1?'sind ':'ist ')+esc(w||SKGRP[SKILLS[ts.planned].grp])+', deshalb heute '+esc(SKILLS[ts.id].n)+'. '+esc(SKILLS[ts.planned].n)+' kommt '+(nd?'am '+DAYS[nd.getDay()]:'beim nächsten Training')+'.</div>';
+  return 'Getauscht: Im WOD '+(ts.why.length>1?'sind ':'ist ')+esc(w||SKGRP[SKILLS[ts.planned].grp])+', deshalb heute '+esc(SKILLS[ts.id].n)+'. '+esc(SKILLS[ts.planned].n)+' kommt '+(nd?'am '+DAYS[nd.getDay()]:'bei der nächsten CrossFit-Stunde')+'.';
 }
 
 /* ---------- Bereitschaft und Check ---------- */
@@ -121,7 +121,7 @@ function skillProg(id){
   var S = SKILLS[id], st = skStage(id), L = S.st[Math.min(st==null?0:st,5)], items = [], w = skWeight(id), secs = 0;
   prepItems(id).forEach(function(it){ items.push(it); it.steps.forEach(function(x){ secs += (x.s ? x.s+10 : 15+x.r*6) + (x.rest||0); }); });
   L.sess.forEach(function(b,bi){ var r = blockItem(b,bi,w); items.push(r.item); secs += r.secs; });
-  return {name:S.s+"-Einheit", min:Math.max(5,Math.round(secs/60)), items:items, sk:id, st:st, wt:w, art:L.art?jart():null, home:false};
+  return {name:skUnit(id), min:Math.max(5,Math.round(secs/60)), items:items, sk:id, st:st, wt:w, art:L.art?jart():null, home:false};
 }
 /* Ein Baustein mit Sätzen, Seiten und Pausen. bi = Nummer für skills.log, null = wird nicht gezählt */
 function blockItem(b, bi, w){
@@ -179,45 +179,36 @@ function skillFinHtml(){
   var rows = L.sess.map(function(b,bi){ if(!l.n[bi]) return ''; return '<div class="crow"><span>'+esc(EX[g.flat.filter(function(x){ return x.bk===bi; })[0].ex].name)+'</span><b>'+l.c[bi]+' von '+l.n[bi]+'</b></div>'; }).join('');
   h += rows ? '<div class="card" style="text-align:left;margin-top:14px"><h3>Sauber gezählt</h3>'+rows+'</div>' : '<p class="muted" style="margin-top:8px">Ohne Zählung gespeichert.</p>';
   var ready = skReady(P.sk);
-  if(ready){ h += '<div class="hint" style="text-align:left;margin-top:12px">Du hast das Ziel der Stufe heute fast oder ganz erreicht. Mach den Check, wenn du frisch bist, gern gleich beim nächsten Mal vor der Stunde.</div>'; }
+  if(ready){ h += '<div class="hint" style="text-align:left;margin-top:12px">Du hast das Ziel der Stufe heute fast oder ganz erreicht. Mach den Check, wenn du frisch bist, gern gleich beim nächsten Mal vor der CrossFit-Stunde.</div>'; }
   h += '<p class="muted small" style="margin-top:12px">Skill-Einheiten zählen nicht für Streak und Wochenziel.</p></div>';
   h += '<div class="herobtns">'+(ready?'<button class="primary big-btn" data-act="skchkgo" data-v="'+P.sk+'">Check ansehen</button>':'')+miniOfferBtn()+xOfferBtn()+'<button class="'+(ready?'':'primary big-btn')+'" data-act="finish">Schließen</button></div></div>';
   return h;
 }
 
-/* ---------- Heute: Karte vor und nach der Stunde ---------- */
-var ICO = {skill:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg>',
-  mob:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M4 9l8 2 8-2M12 11v4l-4 6M12 15l4 6"/></svg>'};
-function recRow(ic, title, meta, act, v, ok){ return '<button class="recrow" data-act="'+act+'" data-v="'+v+'"><span class="ic">'+ICO[ic]+'</span><span class="mt"><b>'+esc(title)+'</b><br><span class="muted small">'+esc(meta)+'</span></span>'+(ok?'<span class="tag ok">Geschafft</span>':'<span class="go" aria-hidden="true">›</span>')+'</button>'; }
-function skRow(ts){
-  var id = ts.id, st = skStage(id), ok = skDoneToday(id);
-  var meta = ok ? "heute geschafft" : st==null ? "Startstufe wählen, ca. 10 Min." : st>=6 ? "Leiter geschafft" : "ca. "+skillProg(id).min+" Min. · Stufe "+(st+1)+" von 6";
-  return recRow("skill", SKILLS[id].s+"-Einheit", meta, "goskill", id, ok);
+/* ---------- Heute: Startknopf in „Dein Tag“ rund um die CrossFit-Stunde (ab 5.10, vorher eigene Karte) ---------- */
+/* Name der Einheit: ausgeschrieben, der Kurzname HSW steht nur in Reitern und der Wochenleiste */
+function skUnit(id){ return (id==="hsw" ? "Handstand-Walk" : SKILLS[id].s)+"-Einheit"; }
+/* Muss vor der Skill-Einheit noch etwas gewählt werden? Dann führt der Knopf zum Skill, sonst startet er direkt */
+function skAsk(id){
+  var st = skStage(id); if(st==null) return "Startstufe wählen"; if(st>=6) return "Skill ansehen";
+  if(skReady(id) || skCheckDue(id)) return "Check ansehen";
+  var L = SKILLS[id].st[st];
+  if(L.wt) return "Gegengewicht wählen";
+  if(L.art) return "Jerk-Art wählen";
+  if(L.sess.some(function(b){ return b.pct && !skills.best[bRef(b)]; })) return "Bestwert eintragen";
+  return "";
 }
-function trainHero(ph){
-  var k = dayKey(), ts = todaySkill(), wOk = isDone(k,"W");
-  var h = '<div class="card hero" style="padding-bottom:4px">';
-  if(ph==="pre"){
-    h += '<p class="eyebrow" style="margin:0">'+(train.ovr[k]==="extra"?'Zusätzliches Training'+(train.xt[k]?' · '+timeTxt():''):'Vor der Stunde · '+timeTxt())+'</p><h2 style="margin:2px 0 4px">Skill und Warm-up</h2>';
-    h += skRow(ts);
-    if(skDoneToday()) h += xRow();
-    h += recRow("mob","Warm-up zum WOD", wodMinOf("w")+" Min. · danach in die Stunde"+(wod.mv.length?"":" · WOD oben eintragen"), "gowod", "w", wOk);
-  } else {
-    h += '<p class="eyebrow" style="margin:0">Nach der Stunde</p><h2 style="margin:2px 0 4px">Cool-down</h2>';
-    h += recRow("mob","Cool-down zum WOD", wodMinOf("c")+" Min."+(wod.mv.length?" · passend zu "+wod.mv.slice(0,3).map(function(id){ return MV[id].n; }).join(", "):" · WOD oben eintragen"), "gowod", "c", false);
-    if(skDoneToday()) h += recRow("skill", SKILLS[ts.id].n+"-Einheit", "heute geschafft", "goskill", ts.id, true);
-    if(skDoneToday() || xDoneToday()) h += xRow();
-    if(wOk) h += recRow("mob","Warm-up","heute geschafft","gowod","w",true);
-  }
-  h += '</div>';
-  if(ph==="pre" && !skDoneToday()) h += swapHint(ts);
-  return h;
+function nowBtn(k){
+  var b = function(cls,act,v,t){ return '<button class="'+cls+'big-btn dpgo" data-act="'+act+'" data-v="'+v+'">'+t+'</button>'; };
+  if(k==="X"){ var id = todaySkill().id, ask = skAsk(id); return ask ? b("primary ","goskill",id,ask) : b("primary ","skstart",id,"Starten"); }
+  if(!wod.mv.length) return b("","wodedit","","WOD oben eintragen");
+  return b("primary ", k==="W" ? "warmstart" : "coolstart", "", "Starten");
 }
 function wodMinOf(m){ return (wod.mins && wod.mins[m]) || wod.min || 10; }
-/* Hinweis auf Trainingstagen ohne Training und auf anderen Tagen */
+/* Hinweis auf Trainingstagen ohne CrossFit-Stunde */
 function trainNote(){
   var k = dayKey();
-  if(trainOffToday()){ var nd = nextTrainDay(); return '<div class="card"><div class="row between" style="flex-wrap:nowrap"><p class="small" style="margin:0"><b>Heute kein Training.</b> '+esc(SKILLS[todaySkill().id].n)+' kommt '+(nd?'am '+DAYS[nd.getDay()]:'beim nächsten Training')+'.</p><button class="small ghost" data-act="trainon">Doch Training</button></div></div>'; }
+  if(trainOffToday()){ var nd = nextTrainDay(); return '<div class="card"><div class="row between" style="flex-wrap:nowrap"><p class="small" style="margin:0"><b>Heute keine CrossFit-Stunde.</b> '+esc(SKILLS[todaySkill().id].n)+' kommt '+(nd?'am '+DAYS[nd.getDay()]:'bei der nächsten CrossFit-Stunde')+'.</p><button class="small ghost" data-act="trainon">Doch Stunde</button></div></div>'; }
   return "";
 }
 
@@ -266,8 +257,8 @@ function pathView(id){
       h += bestCard(id, i);
       if(s.wt){ var w = skWeight(id); h += '<div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap"><span class="small muted">Gegengewicht</span>'+SKWT.map(function(x){ return '<button class="chip" data-act="skwt" data-k="'+id+'" data-v="'+x+'" aria-pressed="'+(w===x)+'" style="padding:4px 12px">'+kg(x)+'</button>'; }).join('')+'</div>'; }
       var P = skillProg(id);
-      if(okToday){ h += '<p class="small" style="margin:10px 0 0"><span class="tag ok">Heute geschafft</span></p><button class="big-btn" data-act="skstart" data-v="'+id+'" style="margin-top:8px">Nochmal starten</button>'; }
-      else { h += '<button class="'+(isToday?'primary ':'')+'big-btn" data-act="skstart" data-v="'+id+'" style="margin-top:10px">'+(isToday?'Einheit starten':'Einheit jetzt starten')+'</button>'; }
+      if(okToday){ h += '<p class="small" style="margin:10px 0 0"><span class="tag ok">Heute geschafft</span></p><button class="big-btn" data-act="skstart" data-v="'+id+'" style="margin-top:12px">Nochmal starten</button>'; }
+      else { h += '<button class="'+(isToday?'primary ':'')+'big-btn" data-act="skstart" data-v="'+id+'" style="margin-top:12px">'+'Starten'+'</button>'; }
       var rd = skReady(id), due = skCheckDue(id);
       if(rd){ h += '<p class="small" style="margin:10px 0 0"><b>Bereit für den Check:</b> Die letzte Einheit lag am Ziel.</p>'; }
       else if(due){ h += '<p class="small" style="margin:10px 0 0"><b>Check fällig:</b> 4 Wochen auf dieser Stufe.</p>'; }
@@ -307,7 +298,7 @@ function skExView(id){
 function checkView(id){
   var S = SKILLS[id], st = skStage(id), L = S.st[st], two = !!L.side;
   var h = '<div class="stack"><div class="row between"><button class="small ghost" data-act="skback">‹ Zurück</button><span class="tag grp">Check</span></div>';
-  h += '<div class="card"><p class="eyebrow" style="margin:0">Stufe '+(st+1)+' von 6</p><h3 style="margin:2px 0 6px">'+esc(L.n)+'</h3><p style="margin:0"><b>Kriterium:</b> '+esc(L.c)+'</p><p class="muted small" style="margin:8px 0 0">Aufgewärmt und frisch testen, am besten vor der Stunde. Zählt nur, was sauber war.</p></div>';
+  h += '<div class="card"><p class="eyebrow" style="margin:0">Stufe '+(st+1)+' von 6</p><h3 style="margin:2px 0 6px">'+esc(L.n)+'</h3><p style="margin:0"><b>Kriterium:</b> '+esc(L.c)+'</p><p class="muted small" style="margin:8px 0 0">Aufgewärmt und frisch testen, am besten vor der CrossFit-Stunde. Zählt nur, was sauber war.</p></div>';
   h += '<div class="card"><h3>Geschafft?</h3>';
   if(two){ h += '<div class="seg" style="margin-top:10px"><button data-act="skck" data-v="l" aria-pressed="'+!!skChk.l+'">Linkes Bein</button><button data-act="skck" data-v="r" aria-pressed="'+!!skChk.r+'">Rechtes Bein</button></div><p class="muted small" style="margin:8px 0 0">Beide Beine müssen es schaffen.</p>'; }
   else { h += '<div class="seg" style="margin-top:10px"><button data-act="skck" data-v="y" aria-pressed="'+(skChk.y===true)+'">Ja, geschafft</button><button data-act="skck" data-v="n" aria-pressed="'+(skChk.y===false)+'">Noch nicht</button></div>'; }
@@ -344,12 +335,12 @@ function allSkillsView(){
   var due = skPairEdit ? null : skPairDue(), sg = due ? skSuggest() : null;
   if(due){
     h += '<div class="card"><p class="eyebrow" style="margin:0">'+esc(due)+'</p><h3 style="margin:2px 0 4px">Zeit für ein neues Paar?</h3>';
-    if(sg){ h += '<p class="small" style="margin:0">Vorschlag: <b>'+esc(SKILLS[sg[0]].n)+'</b> und <b>'+esc(SKILLS[sg[1]].n)+'</b>, zwei Gruppen, die zuletzt am längsten nicht dran waren.</p><button class="primary big-btn" data-act="skpairset" data-v="'+sg.join(",")+'" style="margin-top:10px">Vorschlag übernehmen</button>'; }
+    if(sg){ h += '<p class="small" style="margin:0">Vorschlag: <b>'+esc(SKILLS[sg[0]].n)+'</b> und <b>'+esc(SKILLS[sg[1]].n)+'</b>, zwei Gruppen, die zuletzt am längsten nicht dran waren.</p><button class="primary big-btn" data-act="skpairset" data-v="'+sg.join(",")+'" style="margin-top:12px">Vorschlag übernehmen</button>'; }
     h += '<div class="row" style="margin-top:8px"><button class="small" data-act="skpairedit">Selbst wählen</button><button class="small ghost" data-act="skpairkeep">Weiter wie bisher</button></div></div>';
   }
   h += '<div class="card" style="padding:12px"><p class="eyebrow" style="margin:0 0 8px">Diese Woche</p><div class="skweek">';
   wp.forEach(function(d){ var dt = keyToDate(d.k); h += '<div class="'+(d.tr?'tr ':'')+(d.k===today?'today':'')+'">'+DAYS[dt.getDay()].slice(0,2)+'<br>'+dt.getDate()+'.<i>'+(d.id?(d.done?'✓ ':'')+esc(SKILLS[d.id].s2):'')+'</i></div>'; });
-  h += '</div><p class="muted small" style="margin:8px 0 0">Im Wechsel, eine Einheit pro Training. Belastet das WOD die Gruppe des geplanten Skills, tauscht die App. Trainingstage in den Einstellungen.</p></div>';
+  h += '</div><p class="muted small" style="margin:8px 0 0">Im Wechsel, eine Einheit pro CrossFit-Stunde. Belastet das WOD die Gruppe des geplanten Skills, tauscht die App. Trainingstage in den Einstellungen.</p></div>';
   h += '<div class="card" style="padding-bottom:4px"><h3>Aktives Paar</h3>';
   skills.pair.forEach(function(id){ var st = skStage(id); h += '<button class="recrow" data-act="sub" data-k="train" data-v="'+id+'"><span class="mt"><b>'+esc(SKILLS[id].n)+'</b> <span class="muted small">· '+(st==null?'Startstufe wählen':st>=6?'geschafft':'Stufe '+(st+1)+' von 6')+(skReady(id)||skCheckDue(id)?' · Check':'')+'</span><span style="display:block;margin-top:6px">'+segbar6(id)+'</span></span><span class="go" aria-hidden="true">›</span></button>'; });
   h += '</div>';
@@ -468,6 +459,6 @@ function trainDaysCard(){
   var ord = [1,2,3,4,5,6,0];
   var h = '<div class="card"><h3>Trainingstage</h3><div class="daygrid" style="margin-top:10px">';
   ord.forEach(function(d){ h += '<button class="chip" data-act="tday" data-v="'+d+'" aria-pressed="'+(train.days.indexOf(d)>=0)+'" aria-label="'+DAYS[d]+'">'+DAYS[d].slice(0,2)+'</button>'; });
-  h += '</div><div class="row between" style="margin-top:12px"><label for="ttime">Beginn der Stunde</label><input type="time" id="ttime" value="'+esc(train.time)+'" step="300" style="width:auto"></div>';
-  return h + '<p class="muted small" style="margin:8px 0 0">Ab 1 Std. vorher empfiehlt „Heute“ Skill und Warm-up, nach der Stunde (60 Min.) den Cool-down. Einzelne Tage änderst du auf „Heute“.</p></div>';
+  h += '</div><div class="row between" style="margin-top:12px"><label for="ttime">Beginn der CrossFit-Stunde</label><input type="time" id="ttime" value="'+esc(train.time)+'" step="300" style="width:auto"></div>';
+  return h + '<p class="muted small" style="margin:8px 0 0">Ab 1 Std. vorher empfiehlt „Heute“ Skill und Warm-up, danach (60 Min.) den Cool-down. Einzelne Tage änderst du auf „Heute“.</p></div>';
 }

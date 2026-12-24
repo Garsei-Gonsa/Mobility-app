@@ -25,7 +25,7 @@ document.addEventListener("click", function(ev){
   if(!b) return;
   var a = b.getAttribute("data-act");
   if(a==="start"){ var sp=b.getAttribute("data-p"); if(sp==="W"){ buildWod(); } else { buildDaily(); } startGuide(sp); }
-  else if(a==="chk"){ var cr=b.getAttribute("data-v"), cl=todayCheck().slice(), ci=cl.indexOf(cr); if(ci>=0){ cl.splice(ci,1); } else { cl.push(cr); } setCheck(cl); openMap.chk=true; keepScroll(render); toast(ci>=0 ? REG[cr]+" entfernt" : "Heute Fokus: "+REG[cr]); }
+  else if(a==="chk"){ var cr=b.getAttribute("data-v"), cl=todayCheck().slice(), ci=cl.indexOf(cr); if(ci>=0){ cl.splice(ci,1); } else { cl.push(cr); } setCheck(cl); openMap.chk=true; keepScroll(render); toast(ci>=0 ? REG[cr]+" entfernt" : "Heute steif: "+REG[cr]); }
   else if(a==="pstart"){ var pid=b.getAttribute("data-v"); if(prog && progArm!==pid){ progArm=pid; keepScroll(render); return; } var lt=sortedTests().slice(-1)[0]; prog={id:pid, start:dayKey(), startTest: lt?lt.id:null, sessions:[]}; store.set("mob.prog",prog); progArm=null; render(); window.scrollTo(0,0); toast("Programm gestartet: "+PLAN[pid].n); }
   else if(a==="pstop"){ if(progArm!=="stop"){ progArm="stop"; keepScroll(render); return; } prog=null; store.set("mob.prog",null); progArm=null; keepScroll(render); toast("Programm beendet"); }
   else if(a==="chkclear"){ setCheck([]); keepScroll(render); }
@@ -55,7 +55,7 @@ document.addEventListener("click", function(ev){
   else if(a==="tgo"){ tstep=parseInt(b.getAttribute("data-v"),10); render(); window.scrollTo(0,0); }
   else if(a==="lvl"){ var lid=b.getAttribute("data-ex"), lv=parseInt(b.getAttribute("data-v"),10); if(lv===autoLevel(lid,weakness())){ delete lvlOv[lid]; } else { lvlOv[lid]=lv; } store.set("mob.lvl",lvlOv); keepScroll(render); toast(EX[lid].name+": "+LVN[lv]); }
   else if(a==="gowod"){ wod.mode=b.getAttribute("data-v"); saveWod(); tab="wod"; render(); window.scrollTo(0,0); }
-  else if(a==="coolstart"){ wod.mode="c"; saveWod(); buildWod(); if(PROGS.W.items.length){ startGuide("W"); } else { tab="wod"; render(); } }
+  else if(a==="coolstart" || a==="warmstart"){ wod.mode=a==="warmstart"?"w":"c"; saveWod(); buildWod(); if(PROGS.W.items.length){ startGuide("W"); } else { tab="wod"; render(); } }
   else if(a==="resume"){ resumeGuide(); }
   else if(a==="resumedel"){ clearResume(); keepScroll(render); toast("Routine verworfen"); }
   else if(a==="askback"){ g.ask=false; g.running=g.wasRun; g.t=Date.now(); renderGuide(); }
@@ -65,11 +65,11 @@ document.addEventListener("click", function(ev){
   else if(a==="pzadd"){ addPause(); }
   else if(a==="pzdel"){ delPause(parseInt(b.getAttribute("data-i"),10)); }
   else if(a==="wodedit"){ tab="today"; sub.today="heute"; store.set("mob.sub",sub); wodOpen=true; render(); var wc=document.getElementById("wodcard"); if(wc && wc.scrollIntoView){ try{ wc.scrollIntoView({block:"start"}); }catch(e){} } var wi=document.getElementById("wsearch"); if(wi){ try{ wi.focus({preventScroll:true}); }catch(e){} } }
-  else if(a==="trainoff"){ var tk=dayKey(); xtOpen=false; if(train.ovr[tk]==="extra"){ delete train.ovr[tk]; delete train.xt[tk]; } else { train.ovr[tk]="off"; } saveTrain(); keepScroll(render); toast("Heute kein Training"); }
-  else if(a==="trainon"){ delete train.ovr[dayKey()]; saveTrain(); keepScroll(render); toast("Heute Training"); }
+  else if(a==="trainoff"){ var tk=dayKey(); xtOpen=false; if(train.ovr[tk]==="extra"){ delete train.ovr[tk]; delete train.xt[tk]; } else { train.ovr[tk]="off"; } saveTrain(); keepScroll(render); toast("Heute keine CrossFit-Stunde"); }
+  else if(a==="trainon"){ delete train.ovr[dayKey()]; saveTrain(); keepScroll(render); toast("Heute CrossFit-Stunde"); }
   else if(a==="trainextra"){ xtOpen=true; keepScroll(render); var xf=document.getElementById("xform"); if(xf && xf.scrollIntoView){ try{ xf.scrollIntoView({block:"center"}); }catch(e){} } }
   else if(a==="xtcancel"){ xtOpen=false; keepScroll(render); }
-  else if(a==="xtsave"){ var xi=document.getElementById("xtime"), xv=xi?xi.value:""; if(!/^\d{2}:\d{2}$/.test(xv)){ toast("Bitte eine Uhrzeit wählen"); return; } train.ovr[dayKey()]="extra"; train.xt[dayKey()]=xv; xtOpen=false; saveTrain(); render(); window.scrollTo(0,0); toast("Heute zusätzlich Training um "+timeTxt()); }
+  else if(a==="xtsave"){ var xi=document.getElementById("xtime"), xv=xi?xi.value:""; if(!/^\d{2}:\d{2}$/.test(xv)){ toast("Bitte eine Uhrzeit wählen"); return; } train.ovr[dayKey()]="extra"; train.xt[dayKey()]=xv; xtOpen=false; saveTrain(); render(); window.scrollTo(0,0); toast("Zusätzliche CrossFit-Stunde um "+timeTxt()); }
   else if(a==="tday"){ var td=parseInt(b.getAttribute("data-v"),10), ti=train.days.indexOf(td); if(ti>=0){ train.days.splice(ti,1); } else { train.days.push(td); train.days.sort(); } saveTrain(); keepScroll(render); toast(DAYS[td]+(ti>=0?": kein Trainingstag":": Trainingstag")); }
   else if(a==="ministart"){ if(g){ closeGuide(); } startMini(); }
   else if(a==="xstart"){ if(g){ closeGuide(); } startExtra(b.getAttribute("data-v")); }
@@ -158,7 +158,7 @@ document.addEventListener("change", function(ev){
     else { toast("Bitte 1 bis 400 kg eingeben"); }
     keepScroll(render); return; }
   if(ev.target && ev.target.id==="anchor"){ anchor = String(ev.target.value).trim().slice(0,90); store.set("mob.anchor",anchor); keepScroll(render); toast(anchor ? "Satz gespeichert" : "Satz ausgeblendet"); return; }
-  if(ev.target && ev.target.id==="ttime" && /^\d{2}:\d{2}$/.test(ev.target.value)){ train.time = ev.target.value; saveTrain(); keepScroll(render); toast("Beginn der Stunde: "+timeTxt(train.time)); return; }
+  if(ev.target && ev.target.id==="ttime" && /^\d{2}:\d{2}$/.test(ev.target.value)){ train.time = ev.target.value; saveTrain(); keepScroll(render); toast("Beginn der CrossFit-Stunde: "+timeTxt(train.time)); return; }
   if(ev.target && ev.target.id==="impfile" && ev.target.files && ev.target.files[0]){
     var fr = new FileReader(); fr.onload = function(){ bakMsg = mergeBackup(fr.result); keepScroll(render); }; fr.onerror = function(){ bakMsg = "Die Datei konnte nicht gelesen werden."; keepScroll(render); }; fr.readAsText(ev.target.files[0]); return;
   }

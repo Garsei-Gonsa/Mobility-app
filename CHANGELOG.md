@@ -7,6 +7,25 @@ Hinweis zu den Daten: Für die Versionen ab 12. Dezember 2026 stammen die Daten 
 
 ---
 
+## 5.10 – Aufgeräumt (24. Dez. 2026)
+
+**In der App**
+- Heute: Vor und nach der CrossFit-Stunde startest du Skill, Warm-up und Cool-down direkt in „Dein Tag“. Die doppelte Karte ist weg.
+- Einstellungen: neuer Unterreiter Gewohnheit (Wochenziel, Morgenroutine, Streak-Regeln), Ansagen jetzt unter App.
+- Klarere Begriffe, einheitlichere Schriftgrößen, größere Tippflächen.
+
+**Was geändert wurde und warum**
+- **Anlass:** Wunsch des Nutzers nach Einheitlichkeit, Eindeutigkeit und Vereinfachung, ohne neue Funktionen. Aufteilung: 5.10 alles Sichtbare, 5.11 später Code und Doku. Plan vorher bestätigt.
+- **Heute:** Skill und Warm-up standen vor der Stunde in der Karte „Vor der Stunde“ und gleich darunter noch einmal in „Dein Tag“. Die Karte (`trainHero`) ist entfernt, die Zeile „jetzt“ hat dafür einen Startknopf (`nowBtn`). Braucht der Skill vorher eine Auswahl (Startstufe, Check, Gegengewicht, Jerk-Art, fehlender Bestwert), führt der Knopf zum Skill (`skAsk`). Ohne WOD führt er bei Warm-up und Cool-down zur WOD-Eingabe. Der Tausch-Hinweis steht in der Skill-Zeile, das doppelte Datum ist weg. Ist die Leiter fertig, ist gleich das Warm-up dran. Zu anderen Zeiten bleibt die Empfehlung oben unverändert.
+- **Begriffe:** „Training“ hieß Reiter, Stunde und Einstellungen. Jetzt: Training = Reiter, CrossFit-Stunde = Stunde in der Box, „Keine Stunde“ / „Doch Stunde“. „Schwerpunkt“ statt „Fokus“, beim Check-in „Heute steif“, bei Programmen „Bereiche“. Startknöpfe heißen „Starten“, WOD-Suche „Bewegungen“, Selbsttest-Verlauf „Ergebnis“ und „Gespeicherte Tests“, am Ende einer Routine „Schließen“. „HSW“ nur noch in Reitern und der Wochenleiste (`skUnit`).
+- **Einstellungen:** vier Unterreiter Training, Gewohnheit (`habit`), App, Daten. Unter Training lagen vorher sieben Karten.
+- **Optik:** Textgrößen auf 13, 14, 15, 17, 19, 21, 26 und 30 px zusammengefasst, dazu große Zahlen. Alle Tippflächen mindestens 44 px, Uhrzeit-Feld wie die übrigen Felder, einheitliche Pfeile und Abstände.
+- **Daten:** kein Speicherformat geändert.
+
+**Tests:** Klicktest: 1630 Bedienelemente, `errors: []`. PWA-Test: ALLE TESTS OK, mit echtem Update von 5.9. Gezielte Prüfungen (38): Startknopf je Lage und Skill-Stufe, Tausch, Uhrzeiten, Keine Stunde / Doch Stunde, zusätzliche Stunde, Unterreiter Gewohnheit. Alle Hauptansichten auf Schriftgröße und Tippflächen gemessen, dazu Breite 360 px und dunkles Design. Nicht auf dem Pixel getestet.
+
+---
+
 ## 5.9 – Hintere Kette und Hüftkontrolle (24. Dez. 2026)
 
 **In der App**
