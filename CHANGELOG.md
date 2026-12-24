@@ -3,7 +3,25 @@
 App: über GitHub Pages unter `/mobility-app/`, installiert als PWA in Firefox (ab 5.0). Bis 4.3 lief sie als claude.ai-Artifact.
 Diese Datei ist die ausführliche Fassung. In der App steht unter Einstellungen → Über die App → „Was ist neu“ eine Kurzfassung (`var CHANGELOG` in `data/changelog.js`, bis 5.0 in `index.html`).
 
+**Quellenangaben ab 5.4.2:** „Idee 1“ bis „Idee 34“ sind die Nummern aus der Ideensammlung (`IDEEN.md`). Seitenzahlen: bei „Overcoming Gravity“ (Steven Low, 2. Auflage) und „Olympic Weightlifting“ (Greg Everett, 2. Auflage) die gedruckten, bei „Starting Strength“ (Mark Rippetoe, 3. Auflage) und „Complete Calisthenics“ (Ashley Kalym, 2014) die der PDF-Datei. „KOT“ = Knees Over Toes Guy (Ben Patrick). Belege sind eine eigene Einschätzung: **mittel** = Studien passen in etwa zur Frage, haben aber Schwächen, **schwach** = vor allem Erfahrung. „Nur Abstract“ oder „nur Suchzusammenfassung“ = nicht im Volltext gelesen. Für die Ideen 22 bis 34 gilt das für alle Studien außer Kinoshita 2023 und Smith 2017.
+
 Hinweis zu den Daten: Für die Versionen ab 12. Dezember 2026 stammen die Daten aus der Veröffentlichungshistorie der App. Die Versionen 1.0 bis 2.0 wurden nachträglich zusammengefasst; der genaue Tag ist dort nicht mehr bekannt.
+
+---
+
+## 5.11 – Hinter den Kulissen (24. Dez. 2026)
+
+**In der App**
+- Intern aufgeräumt, für den Nutzer ändert sich nichts.
+
+**Was geändert wurde und warum**
+- **Anlass:** zweiter Teil des Aufräumens nach 5.10, nur Code und Doku. Plan vorher bestätigt.
+- **Formatierung:** 266 einzelne `style=`-Angaben in den Skripten sind jetzt Klassen, 34 Hilfsklassen am Ende von `css/app.css` (z. B. `mt12` = 12 px Abstand oben). Sie tragen `!important`, weil die Angaben im HTML vorher auch jede andere Regel übersteuert haben. Übrig sind berechnete Werte wie Balkenbreiten und echte Einzelfälle. Die ungenutzte Klasse `mobh` ist weg.
+- **Doku:** `CLAUDE.md` gekürzt, zwei seit 5.10 veraltete Stellen berichtigt. `IDEEN.md` enthält nur noch offene und gestrichene Ideen, die Studien der gebauten Ideen stehen jetzt hier bei der jeweiligen Version. Die Versionen vor 5.0 sind auf Entscheidungen, Gründe und Quellen gekürzt.
+- **Gefunden, nicht geändert:** Der Text, wie eine Übung leichter geht (`EX[id].easier`), wird nirgends angezeigt. Steht in `SAMMELLISTE.md`.
+- **Daten:** kein Speicherformat geändert.
+
+**Tests:** 5.10 und 5.11 verglichen, je 52 Ansichten in 6 Lagen (Morgen, vor der CrossFit-Stunde, Wochenende, jeweils hell und dunkel): Lage, Größe und Formatierung aller Elemente gleich, Bilder pixelgleich. Einzige Ausnahme ist der Startbildschirm der Morgenroutine mit einem Flimmern von 3 × 6 Pixeln in der Figur, das 5.10 gegen sich selbst genauso zeigt. Vergleichstest: Unterschiede nur in Klassen und Formatierung sowie im neuen Versionseintrag, Übungen, Routinen und gespeicherte Daten gleich. Klicktest: 1631 Bedienelemente, `errors: []`. PWA-Test: ALLE TESTS OK, mit echtem Update von 5.10. Nicht auf dem Pixel getestet.
 
 ---
 
@@ -39,6 +57,14 @@ Hinweis zu den Daten: Für die Versionen ab 12. Dezember 2026 stammen die Daten 
 - **Grundlage Beinbeuger:** Knees Over Toes Guy („Ham Curl“, Pappe auf glattem Boden), das Handtuch ist der eigene Ersatz. Die fünf Stufen, 2 × 8 und die Pause sind eine eigene Festlegung. Studien, alle nur Suchzusammenfassungen: [Tsaklis u. a. 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4492645) (20 Leichtathletinnen, Muskelmessung) stuft die Übung wie den Nordic als sehr intensiv ein. In einer [Messung an 19 Freizeitsportlern](https://eprints.glos.ac.uk/8862/1/8862-Cronin-%282019%29-High-density-electromyography-activity.pdf) war sie eine von neun Übungen. Langsames Ablassen verlängert die Muskelfasern, Belege begrenzt bis mittel ([Übersicht](https://pmc.ncbi.nlm.nih.gov/articles/PMC7249279/)). Eine Trainingsstudie zu genau dieser Übung wurde nicht gefunden. **Belege: schwach bis mittel.**
 - **Standwaage und Hip Airplane** (`x_scale`, `x_airplane`): eigene Figuren und Anleitungen, die Stufe gehört aber weiter zu `x_balance` (`LVOF`), deshalb keine Migration. Wer dort Stufe 4 oder 5 eingestellt hatte, behält die Zahl und bekommt die neue Übung. Grundlage: [Squat University](https://squatuniversity.com/2018/05/06/the-hip-airplane/), dort 10 Sek. Halten, dann 3 bis 5 Drehungen am Stück. Song und Yoo (20 Männer, nur Zusammenfassung): Der seitliche Gesäßmuskel arbeitet mehr als bei einbeiniger Kniebeuge. **Belege: schwach.**
 
+**Quellen und Belege** (aus `IDEEN.md` übernommen, „heute“ meint den Stand vor dieser Version)
+- **Hip Airplane** (Idee 28)
+  - **Grund:** Der Einbeinstand übt nur ruhiges Stehen. Hier kommt die Kontrolle der Hüfte dazu, die auch der Pistol braucht.
+  - **Grundlage:** Squat University ([The Hip Airplane](https://squatuniversity.com/2018/05/06/the-hip-airplane/)). Studien: Bei 20 gesunden Männern arbeitete der seitliche Gesäßmuskel mehr als bei einbeiniger Kniebeuge und Beckensenken ([Song und Yoo](https://citedrive.com/en/discovery/effects-of-modified-hip-airplane-exercise-on-gluteal-muscle-activation-in-healthy-individuals)). Mehr Muskelarbeit ist noch kein Beleg für mehr Stabilität. **Belege: schwach.**
+- **Beinbeuger mit Handtuch auf glattem Boden** (Idee 29)
+  - **Grund:** RDL und Dehnungen kräftigen die hintere Kette nur über die Hüfte. Das Beugen im Knie fehlt. Den Nordic Hamstring hast du abgewählt, das hier ist leichter dosierbar und braucht keinen Halt für die Füße.
+  - **Grundlage:** KOT ([Ham Curl](https://kneesovertoesguy.substack.com/p/updated-atg-ham-curl-nordic-system), [Pappe auf glattem Boden](https://kneesovertoesguy.substack.com/p/atg-every-regression-counts-1f5); das Handtuch ist mein Ersatz dafür). Studien: nicht gesucht. **Belege: schwach.**
+
 **Tests:** PWA-Test: ALLE TESTS OK, mit echtem Update von 5.8. Gezielte Prüfungen (46): Samstag, Sonntag mit und ohne Einheit am Samstag, Werktag, Dauer, Schwerpunkte, Startstufe, Pause, Zählen, Stufen und Karten des Einbeinstands. Klicktest: 1628 Bedienelemente, `errors: []`. Nicht auf dem Pixel getestet.
 
 ---
@@ -56,11 +82,31 @@ Hinweis zu den Daten: Für die Versionen ab 12. Dezember 2026 stammen die Daten 
 - **Anlass:** Nächste Leiter und Ideen 25 und 26 aus `IDEEN.md`, dazu der Wunsch nach einer zentralen Stelle für PRs. Stufen, Gewichte und Umfang hat der Nutzer vorher bestätigt.
 - **Leiter** (`SKILLS.jerk`): Gruppe „Drücken über Kopf“ wie Handstand Walk, beide laufen deshalb nie gleichzeitig. Dauer 14 bis 25 Min. (geschätzt). Pausen und Aufwärmsätze sind eigene Festlegungen, vor den Arbeitssätzen gibt es eine Pause (`pre`) zum Auflegen.
 - **Gewichte:** Push Press 65 % des Push-Press-Bestwerts, Power und Split Jerk zum Lernen 50 %, Stufe 5 75 %, Stufe 6 85 bis 90 %, Zehner-Serie 60 % vom Push/Power-Jerk-Bestwert. Ohne Bestwert steht in Stufe 2 bis 4 „leicht“, bei der Zehner-Serie „mittelschwer“, sonst der Prozentwert.
-- **Grundlage:** Everett (S. 157–176, 207–212, 356), Rippetoe (S. 116, 313–315), Soriano u. a. 2019 ([PMC6548056](https://pmc.ncbi.nlm.nih.gov/articles/PMC6548056/)) für die Reihenfolge, [Soriano u. a. 2024](https://eprints.chi.ac.uk/id/eprint/7743/) für das Verhältnis der Lifts, [PMC11433488](https://pmc.ncbi.nlm.nih.gov/articles/PMC11433488/) für die Stabilität im Split. Einschätzung der Belege in `IDEEN.md`. Die Leiter selbst ist nicht in einer Studie geprüft.
+- **Grundlage:** Everett (S. 157–176, 207–212, 356), Rippetoe (S. 116, 313–315), Soriano u. a. 2019 ([PMC6548056](https://pmc.ncbi.nlm.nih.gov/articles/PMC6548056/)) für die Reihenfolge, [Soriano u. a. 2024](https://eprints.chi.ac.uk/id/eprint/7743/) für das Verhältnis der Lifts, [PMC11433488](https://pmc.ncbi.nlm.nih.gov/articles/PMC11433488/) für die Stabilität im Split. Einschätzung der Belege unten. Die Leiter selbst ist nicht in einer Studie geprüft.
 - **Außenrotation mit Drücken** (`sk_erpress`): nach Squat University. Dort einarmig, 10 × 5 Sek. Halten. Hier beide Arme zugleich und 3 Sek., damit das Aufwärmen bei etwa 2 Min. bleibt.
 - **Überkopf-Check** (`ohView`, `OHR`): „Supine Lat Stretch Screen“ nach Squat University und Gray Cook. Arme am Boden mit angezogenen Knien: Latissimus eher frei. Erst mit gestreckten Beinen am Boden: Latissimus wahrscheinlich. Sonst zuerst Brustwirbelsäule, dann Latissimus und Brust. Danach gleich noch einmal prüfen. Grober Test, nicht im Selbsttest, damit alte Prozentwerte vergleichbar bleiben.
 - **Bestwerte:** `skills.best` bleibt der aktuelle Wert, neu ist `skills.bestLog` mit Verlauf. OHS und Snatch aus älteren Versionen bleiben und stehen nach der ersten Änderung als „ohne Datum“ im Verlauf. Gleicher Tag ersetzt den Eintrag. Leeren entfernt nur den aktuellen Wert. Die App rechnet mit OHS, Snatch, Push Press, Push/Power Jerk und Split Jerk, die anderen sieben sind zum Nachsehen. Der RDL behält sein eigenes Gewicht.
 - **Sicherung:** Verlauf und Überkopf-Check werden ohne Dubletten zusammengeführt, ältere Sicherungen bleiben lesbar.
+
+**Quellen und Belege** (aus `IDEEN.md` übernommen, „heute“ meint den Stand vor dieser Version)
+- **Jerk-Leiter**
+  - Bücher: Everett S. 157–176 (Lernreihenfolge, Split-Position, Jerk Balance), S. 207–212 (Fehler), S. 356 (schwere Stange 3–5 Sek. halten). Rippetoe S. 116 und 313–315 (Push Press ergänzt das strikte Drücken, ersetzt es nicht; Dip nicht auf die Zehen).
+  - Reihenfolge: Übersicht von Soriano 2019 ([PMC6548056](https://pmc.ncbi.nlm.nih.gov/articles/PMC6548056/), 13 Studien) empfiehlt Drücken, Push Press, Push Jerk, Split Jerk. Sie stützt sich dabei auf Lehrbücher, **Trainingsstudien über mehrere Wochen gab es keine**, und auch die eigene Suche fand keine. **Schwach.**
+  - Lernen von vorn nach hinten: Moore und Quintero 2019 (nur Zusammenfassung), 4 Anfänger aus einem CrossFit-Programm lernten Clean und Snatch genauer, wenn die Teile in der Reihenfolge der Bewegung geübt wurden. Nicht am Jerk geprüft. **Schwach.** Die Leiter folgt dem nur teilweise: Dip und Antrieb kommen zuerst, die Position über Kopf wird aber schon in Stufe 1 geübt.
+  - Senkrechter, kontrollierter Dip: Nagao 2026 (nur Zusammenfassung), 13 japanische Nationalheber. Bei Fehlversuchen beugten die Knie schneller, bei gelungenen kam die Stange beim Fangen weiter nach hinten. Passt zu den Büchern, aber nur Elite und nur ein Vergleich. **Schwach bis mittel.**
+  - Gewichte: [Soriano 2024](https://eprints.chi.ac.uk/id/eprint/7743/), 18 trainierte Männer, darunter CrossFitter. Bestwerte im Mittel: Push Jerk etwa 7 %, Split Jerk etwa 15 % über Push Press. In einer Studie mit 46 Männern (Soriano 2020, nur Abstract) waren die Abstände bei CrossFittern kleiner als bei Gewichthebern. Taugt als grober Vergleich, wo es fehlt, nicht als Ziel. **Mittel.**
+  - Split oder ohne Split: [PMC11433488](https://pmc.ncbi.nlm.nih.gov/articles/PMC11433488/), 32 Elite-Heber. Der Split steht nach vorn und hinten deutlich stabiler als der Jerk in die tiefe Hocke. Kein Vergleich mit dem Power Jerk. **Mittel für den Split bei schweren Gewichten**, nur an Elite gemessen.
+  - Belastung: [Lake 2006](https://ojs.ub.uni-konstanz.de/cpa/article/view/275/234), 7 Freizeit-Heber bei 80 %. Der vordere Fuß landet mit etwa dem 3,4-Fachen des Körpergewichts, die Autoren raten bei Unerfahrenen zur Vorsicht. Spricht für die Split-Position erst in Stufe 4. **Schwach.**
+  - Schwere Stange über Kopf halten: keine Studie gefunden, nur Everett. **Schwach.**
+- **Bewusst weggelassen**
+  - **Drücken im Nacken**, obwohl Everett damit beginnt und auch die Übersicht von 2019 es für Einsteiger als leichter zu lernen beschreibt. Rippetoe (S. 314) hält die Schulterposition für ungünstig, und dieselbe Übersicht rät bei eingeschränkter Schulter-Beweglichkeit davon ab. In einer Messung an 8 Bodybuildern ([PMC9354811](https://pmc.ncbi.nlm.nih.gov/articles/PMC9354811/)) arbeitete die mittlere und hintere Schulter mehr, zur Sicherheit sagt das nichts.
+  - **Wackelnde Lasten** (Kettlebell am Band, schwingende Scheiben): Keine Studie zeigt mehr Stabilität über Kopf. Beim Drücken arbeitete die vordere Schulter mit der Kettlebell sogar etwas weniger als mit der Kurzhantel ([PMC6033506](https://pmc.ncbi.nlm.nih.gov/articles/PMC6033506/)).
+- **Außenrotation mit Drücken über Kopf (External Rotation Press)** (Idee 25)
+  - **Grund:** Verbindet die Rotatorenmanschette mit der Position über Kopf, um die es bei der Jerk-Leiter geht. Heute übt die App beides getrennt.
+  - **Grundlage:** Squat University ([Scapular Stability 2](https://squatuniversity.com/2016/07/08/the-squat-fix-scapular-stability-pt-2/), [Shoulder Blade](https://squatuniversity.com/2018/10/06/stabilizing-the-shoulder-blade-joint/)). KOT nennt Außenrotation mit 10 % des Körpergewichts × 8 als Ziel ([Shoulder Tests](https://kneesovertoesguy.substack.com/p/atg-4-shoulder-health-tests-and-skills), eigene Zahl). Studien: Ein Aufwärmprogramm mit Außenrotation und Schulterblatt-Kraft senkte Schulterprobleme bei 660 Handballern ([Andersson 2017](https://bjsm.bmj.com/content/bjsports/51/14/1073.full.pdf)), eine andere Studie bei Juniorinnen fand keinen Effekt. In CrossFit ist die Schulter am häufigsten verletzt ([Übersicht](https://pmc.ncbi.nlm.nih.gov/articles/PMC10072928/)). Zur Übung selbst nichts gefunden. **Belege: mittel für das Prinzip, schwach für die Übung.**
+- **Überkopf-Check: Was bremst, und was hilft sofort** (Idee 26)
+  - **Grund:** Der Selbsttest hat keinen eigenen Test für die Arme über Kopf. Er steckt nur im Overhead Squat, wo auch Sprunggelenk und Hüfte mitspielen.
+  - **Grundlage:** Squat University ([Screening](https://squatuniversity.com/2016/07/29/the-squat-fix-screening-overhead-mobility/), [Overhead Mobility](https://squatuniversity.com/2016/08/05/the-squat-fix-overhead-mobility/), [Lat und Brust](https://squatuniversity.com/2018/09/14/improving-lat-pec-flexibility/)). Studien: Für das Sprunggelenk ist der Zusammenhang mit der Tiefe belegt ([2014](https://pubmed.ncbi.nlm.nih.gov/25144599/)), für Schulter und Brustwirbelsäule fand ich keine. Ob „hilft sofort“ auch „hilft auf Dauer“ heißt, ist nicht belegt. **Belege: schwach.**
 
 **Tests:** PWA-Test: ALLE TESTS OK, mit echtem Update von 5.7. Gezielte Prüfungen (48): Übernahme alter Bestwerte, Verlauf, Löschen, Leeren, unsinnige Eingaben, Sicherung doppelt und aus älterer Version, Dauer und Gewichte aller Stufen mit und ohne Bestwert, beide Jerk-Arten, Überkopf-Check, Abschluss der Einheit. Klicktest: 1622 Bedienelemente, `errors: []`. Nicht auf dem Pixel getestet.
 
@@ -80,6 +126,16 @@ Hinweis zu den Daten: Für die Versionen ab 12. Dezember 2026 stammen die Daten 
 - **Arzt-Hinweise:** nach Seiten des britischen Gesundheitsdienstes zu [Knie](https://www.nhs.uk/symptoms/knee-pain/), [Schulter](https://www.nhs.uk/conditions/shoulder-pain/) und [Cauda equina](https://royalfree.nhs.uk/patients-and-visitors/patient-information-leaflets/cauda-equina-syndrome) sowie einem [schottischen Leitfaden zur Wirbelsäule](https://www.rightdecisions.scot.nhs.uk/dgrefhelp-nhs-dumfries-galloway/musculoskeletal-system/spinal-pathway/) (Nachtschmerz), alles nur Suchzusammenfassung. Der plötzliche Knall in der Wade (Verdacht auf Riss der Achillessehne) ist allgemeines Wissen ohne geprüfte Quelle.
 - **Split Squat** (`LV.atgsplit`): Laut KOT macht ein erhöhter vorderer Fuß die Übung leichter, in der App war er die schwerste Stufe. Stufe 3 und 4 sind gleich geblieben, deshalb keine Migration von `mob.lvl`. Belege: schwach, nur der Urheber.
 
+**Quellen und Belege** (aus `IDEEN.md` übernommen, „heute“ meint den Stand vor dieser Version)
+- **Waden: hochdrücken und oben halten, gestreckt und gebeugt** (Idee 22)
+  - **Grund:** Die App dehnt die Wade und senkt die Fersen ab (`heeldrop`), kräftigt sie aber nicht gezielt nach oben und nie mit gebeugtem Knie. Wadenkraft nimmt im Alter stark ab: beim einbeinigen Fersenheben im Mittel 28,7 Wdh. unter 40 Jahren, 11,8 über 60 ([Übersicht](https://pmc.ncbi.nlm.nih.gov/articles/PMC9246404/)).
+  - **Grundlage:** KOT ([Lower Legs Simplified](https://kneesovertoesguy.substack.com/p/atg-lower-legs-simplified)), Squat University ([Achillessehne](https://squatuniversity.com/2019/01/06/rehabbing-achilles-tendinopathy/), nur Auszug). Studien: Stehend wuchs die Wade deutlich mehr als sitzend, der tiefe Wadenmuskel (Soleus) in beiden ähnlich ([Kinoshita 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10753835/), Volltext: 14 Untrainierte, 12 Wochen, 2-mal pro Woche 5 × 10 mit 70 % des Maximums an Geräten). Das ist viel mehr Umfang als hier geplant, die 5 × 5 Sek. stammen nur von KOT. Das gestreckte Knie ist also Pflicht, das gebeugte eine Ergänzung. Bei schmerzender Achillessehne halfen langsames schweres Training und reines Absenken gleich gut ([Beyer 2015](https://pubmed.ncbi.nlm.nih.gov/26018970/), 58 Personen). Zur Beweglichkeit widersprüchlich: [Übersicht 2013](https://link.springer.com/doi/10.1186/1757-1146-6-46) mit Gewinn, bei [jungen Fußballern](https://pure.eur.nl/en/publications/effects-of-eccentric-exercises-on-improving-ankle-dorsiflexion-in/) keiner. Dass es Gesunde vor Beschwerden schützt, fand ich nicht belegt. **Belege: mittel für Kraft, schwach für Vorbeugung.**
+- **„Wenn etwas zwickt“: feste Regeln zum Nachlesen** (Idee 23)
+  - **Grundlage:** Squat University ([Knie-Sehnen](https://squatuniversity.com/2018/01/04/fixing-patellar-quad-tendon-pain/), [Achillessehne](https://squatuniversity.com/2019/01/06/rehabbing-achilles-tendinopathy/), beide nur Auszug), KOT (immer auf schmerzfreier Stufe üben). Studien: Bei der Achillessehne schadete Laufen und Springen bis 5 von 10 mit Kontrolle am Folgetag nicht ([Silbernagel 2007](https://search.pedro.org.au/search-results/record-detail/18389)). Üben mit etwas Schmerz war bei Dauerbeschwerden kurzfristig leicht besser als schmerzfrei, später gleich ([Smith 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5739826/), Volltext, 7 Studien zu Rücken, Schulter, Achillessehne und Fußsohle, keine zum Knie). Wo eine Grenze genannt war, lag sie bei bis zu 5 von 10, und der Schmerz musste je nach Studie sofort, bis zur nächsten Einheit oder bis zum nächsten Tag abklingen. Die Grenze 3 von 10 ist also vorsichtig. **Punkt 4** passt beim Knie zu den Hinweisen des [britischen Gesundheitsdienstes](https://www.nhs.uk/symptoms/knee-pain/) (nur Suchzusammenfassung): nicht belastbar, heiß und geschwollen, blockiert oder gibt nach, nach einigen Wochen nicht besser. Taubheit, Kraftverlust und Schmerz in Ruhe oder nachts sind noch ein eigener Vorschlag und vor dem Bauen zu prüfen. **Belege: mittel.**
+- **Knie-über-Zeh Split Squat: Stufen in der richtigen Reihenfolge** (Idee 24)
+  - **Befund:** In der App ist „vorderer Fuß erhöht, ganz tief“ die **schwerste** Stufe. Beim Urheber macht der erhöhte vordere Fuß die Übung **leichter**, das Ziel ist flach am Boden.
+  - **Grundlage:** KOT ([Lunge Coaching Guide](https://kneesovertoesguy.substack.com/p/knees-over-toes-lunge-coaching-guide), [Top 8](https://kneesovertoesguy.substack.com/p/atg-my-top-8-exercises-for-school)). Studien: Kraft über den vollen Weg macht im Mittel so beweglich wie Dehnen ([Afonso 2021](https://pubmed.ncbi.nlm.nih.gov/33917036/)), nur mit Körpergewicht fand eine andere Übersicht aber keinen Gewinn ([Alizadeh 2023](https://pubmed.ncbi.nlm.nih.gov/36622555/)). Zu dieser Übung selbst fand ich keine Studie. **Belege: schwach**, die Reihenfolge folgt nur dem Urheber.
+
 **Tests:** PWA-Test: ALLE TESTS OK, mit echtem Update von 5.6. Gezielte Prüfungen: Stufen, Seitenwechsel, Reihenfolge und Dauer von Block C, Schmerz-Seite mit beiden Wegen und Zurück-Taste, gespeicherte Split-Squat-Stufe. Klicktest: 1558 Bedienelemente, `errors: []`. Nicht auf dem Pixel getestet.
 
 ---
@@ -93,11 +149,28 @@ Hinweis zu den Daten: Für die Versionen ab 12. Dezember 2026 stammen die Daten 
 - Aufwärmen vor OHS/Snatch: Brustwirbelsäule und tiefe Hocke kommen dazu, wenn der Selbsttest dort eine Schwäche zeigt.
 
 **Was geändert wurde und warum**
-- **Anlass:** Runde 2 aus `IDEEN.md` (dort stehen Seitenzahlen und Einschätzung der Belege). Alle offenen Punkte hat der Nutzer vorher entschieden.
+- **Anlass:** Runde 2 aus `IDEEN.md` (Seitenzahlen und Einschätzung der Belege unten). Alle offenen Punkte hat der Nutzer vorher entschieden.
 - **5 Min. Handstand** (`HSMINI`, `PROGS.H`): Knopf auf dem Abschluss der Skill-Einheit neben dem Zusatzblock. Stufe 1 Halten an der Wand und Ausstieg, Stufe 2 Aufschwünge und Gewicht verlagern, ab Stufe 3 Aufschwünge und Zehen von der Wand lösen. Entfällt ab `SKSWAP` Punkten Druck im WOD (wie beim Skill-Tausch), ohne gewählte Handstand-Stufe und wenn Handstand Walk nicht zum Paar gehört. Keine Erinnerung, kein Punkt in „Dein Tag“. Komplett gelaufene Einheiten stehen in `mob.skills.mini` und im Verlauf (Training → HSW → Übungen), nicht in `skills.log`, damit sie weder den Check noch den Wechsel der Skills beeinflussen. Grundlage: Overcoming Gravity, Kalym, Hänninen u. a. 2025 (vergleicht keine Häufigkeiten). Belege: schwach. 30 Sek. Handgelenke am Anfang, Sätze und Pausen sind eine eigene Setzung.
 - **Ring Rows** (`x_ringrow`): Waagerechtes Ziehen mit Last fehlte. Tausch gegen Pull-Aparts nach derselben Regel wie Block A (`xPullWhy`, `XPULLALT`). Grundlage: Overcoming Gravity, Everett, Rippetoe, Kalym. Belege: mittel für Kraft allgemein, keiner für weniger Schulterverletzungen (PMC12099121). Je flacher der Körper, desto schwerer, Füße erhöht als schwerste Form: [CrossFit](https://games.crossfit.com/article/ring-row-beginning-pulls-rings), [Invictus](https://invictusfitness.com/blog/case-for-ring-rows) (nur Suchzusammenfassung gelesen). Winkel, Wiederholungen und Pausen sind ein eigener Entwurf.
 - **Hinweis „Tiefe“** (`EX[id].tip`) bei `squathold`, `sk_ohspvc` und `sk_ohs`, in der Übungsansicht und unter „Ausführung anzeigen“. Nur Text, weil der Selbsttest keinen eigenen Hocke-Test hat. Grundlage: Rippetoe, Everett (Trainererfahrung). Belege: schwach.
 - **Aufwärmen OHS/Snatch** (`prepIf`): `rollts` bei Brustwirbelsäule unter Stufe 4, `squathold` mit Gewicht abwechselnd auf einem Knie bei Sprunggelenk unter Stufe 4, je 45 Sek. Ohne Selbsttest bleibt alles wie bisher. Grundlage: Everett, PMC7276781 (klein). Belege: schwach bis mittel.
+
+**Quellen und Belege** (aus `IDEEN.md` übernommen, „heute“ meint den Stand vor dieser Version)
+- **Handstand öfter, dafür kurz** (Idee 1)
+  - **Grund:** Jeder Skill kommt nur etwa 1,5-mal pro Woche dran, das Buch empfiehlt Handstand fast täglich. Kalym plant ihn ebenfalls in fast jeder Einheit mit 5–10 Min. ein. Studien, die verschiedene Häufigkeiten vergleichen, nicht gefunden. Was es gibt:
+    - 41 Freizeitsportler übten 12 Wochen lang 2-mal pro Woche etwa 45 Min. Die freie Haltezeit stieg im Mittel von 1,9 auf 6,5 Sek., bei großer Streuung. Zwei Wochen mit Drück-Krafttraining statt Handstand schadeten nicht ([Hänninen u. a. 2025](https://journals.uni-lj.si/sgj/article/view/20130)). Es gab keine Gruppe ohne Training, die Gruppen waren am Anfang ungleich gut.
+    - Folgerung: Fast tägliches Üben ist nicht nötig, um besser zu werden. Der Umfang zählt vermutlich mit: 90 Min. pro Woche in der Studie sind deutlich mehr als die kurzen Einheiten der App. Das spricht für die zusätzlichen 5 Min., beweist sie aber nicht.
+  - **Grundlage:** Overcoming Gravity S. 318–319 (fast täglich üben), S. 347, Kalym PDF-S. 870–873 (5–10 Min. in fast jeder Einheit). Studien: Hänninen 2025 (Volltext, prüft die Häufigkeit nicht). **Belege: schwach.**
+- **Rudern in Zusatzblock B** (Idee 5)
+  - **Grund:** Waagerechtes Ziehen mit echter Last fehlt in der App. Das ist ein Argument für ausgewogene Kraft, **nicht** für weniger Schulterverletzungen: Krafttraining senkt Sportverletzungen insgesamt um etwa 30 %, an der Schulter war aber kein Effekt zu sehen ([Metaanalyse 2025, 16 Studien aus Kontaktsportarten](https://pmc.ncbi.nlm.nih.gov/articles/PMC12099121/)). Dehnen allein schützt nicht ([Lauersen u. a. 2014](https://pubmed.ncbi.nlm.nih.gov/24100287/), nur Abstract).
+  - **Alternative:** Langhantelrudern vom Boden (beide Kraftbücher).
+  - **Grundlage:** Overcoming Gravity S. 182, 292 und 302 (waagerechtes Ziehen als Ausgleich), Everett S. 343–344, Rippetoe Kap. 7, PDF-S. 324–327, Kalym PDF-S. 229 (Rudern als Einstieg ins Ziehen). Studien: Metaanalyse 2025 (Volltext), Lauersen 2014 (nur Abstract). **Belege: mittel für Kraft allgemein, kein Beleg für die Schulter.**
+- **Aufwärmen für OHS/Snatch erweitern** (Idee 7)
+  - **Grund:** Laut Buch bremst oft die Brustwirbelsäule und nicht die Schulter, und das Sprunggelenk ist eine der wenigen Stellen, die man vor dem Training statisch dehnen soll. Studien: Mehr Beweglichkeit im Sprunggelenk geht mit weniger Vorlage in der Kniebeuge einher ([Übersicht](https://www.strongerbyscience.com/research-spotlight-ankle-mobility/), nur Zusammenfassung), und die Tiefe der Hocke hing in einer kleinen Studie mit dem Sprunggelenk zusammen, nicht mit der Beinkraft ([Volltext](https://pmc.ncbi.nlm.nih.gov/articles/PMC7276781/)). Ist das Sprunggelenk im Selbsttest gut, bringt der Teil vermutlich wenig. Ob Rollen der Brustwirbelsäule die Überkopf-Position verbessert, ist nicht gut belegt.
+  - **Grundlage:** Everett S. 394 (vor dem Training statisch nur in Ausnahmen, dazu Sprung- und Handgelenk), S. 401 und 405 (Brustwirbelsäule), S. 402 (Hocke mit Gewicht auf einem Knie). Studien: PMC7276781 (Volltext, klein), Sprunggelenk-Übersicht (nur Zusammenfassung). **Belege: schwach bis mittel.**
+- **Knie nach außen als erster Tiefen-Hinweis** (Idee 13)
+  - **Grund:** Laut Buch fehlt die Tiefe meist wegen Stand und Knien, nicht wegen kurzer Beinrückseiten. Das ist die Erfahrung des Autors, keine Studie dazu geprüft. Seine Übung dafür: unten in der Hocke die Knie mit den Ellbogen nach außen drücken, Everett zeigt dieselbe Dehnung. Tiefe Kniebeugen gelten bei gesunden Knien und guter Technik als unbedenklich ([Übersicht 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11618833/): 14 von 15 Studien ohne Schaden).
+  - **Grundlage:** Rippetoe Kap. 2, PDF-S. 28, 36, 55 und 61, Everett S. 399. Studien: Übersicht 2024 (Volltext). **Belege: schwach für den Hinweis, mittel für die Sicherheit tiefer Kniebeugen.**
 
 **Tests:** Klicktest 1529 Bedienelemente, `errors: []`. PWA-Test: ALLE TESTS OK, mit echtem Update von 5.5. 24 gezielte Prüfungen (Angebot, Sperre bei Druck im WOD, Unterbrechen, Verlauf, Sicherung alt und neu, Tausch der Ring Rows, Aufwärmen je nach Selbsttest). Nicht auf dem Pixel getestet.
 
@@ -112,7 +185,7 @@ Hinweis zu den Daten: Für die Versionen ab 12. Dezember 2026 stammen die Daten 
 - Im Ablauf sitzt Pause immer in der Mitte. Pausiert sieht jetzt deutlich anders aus, und der rechte Knopf heißt immer „Auslassen“.
 
 **Was geändert wurde und warum**
-- **Anlass:** Runde 1 aus `IDEEN.md` (dort stehen Seitenzahlen und Einschätzung der Belege) und der Pause-Knopf aus der Sammelliste. Alle offenen Punkte hat der Nutzer vorher entschieden.
+- **Anlass:** Runde 1 aus `IDEEN.md` (Seitenzahlen und Einschätzung der Belege unten) und der Pause-Knopf aus der Sammelliste. Alle offenen Punkte hat der Nutzer vorher entschieden.
 - **RDL mit Gewicht:** Neuer Schlüssel `mob.rdl` (`wt`, `log`), nur vom Nutzer eingegeben, in der Sicherung. Vor dem Start fragt ein eigener Bildschirm das Gewicht ab (− und + in 2,5-kg-Schritten oder eintippen, auch ohne Angabe möglich). Nach dem letzten Satz „Alle 4 × 8 sauber?“, bei Ja die Wahl zwischen +2,5 kg und gleichem Gewicht. Die Einheit ist schon vor der Frage gespeichert. Grund: In der Studie hinter Tempo und Wiederholungen wurde das Gewicht laufend gesteigert (PMC11212372, 6 Personen pro Gruppe), dazu Rippetoe, „Starting Strength“. Belege: mittel.
 - **Aufwärmsatz:** ein Satz mit etwa 80 %, auf 2,5 kg gerundet, nicht unter 20 kg (Ribeiro u. a. 2020, PMC7558980). 5 Wiederholungen und 60 Sek. Pause danach sind eine eigene Setzung.
 - **Pause 2 Min.** beim RDL, bei strikten Chest-to-Bar, L-Sit-Klimmzügen und Negativen (Overcoming Gravity, Everett, Grgic u. a. 2018 nur Abstract; die Metaanalyse PMC13869586 zeigt nur eine Tendenz). Belege: mittel.
@@ -124,6 +197,40 @@ Hinweis zu den Daten: Für die Versionen ab 12. Dezember 2026 stammen die Daten 
 - **Pause-Knopf:** „Überspringen“ war breiter als seine Spalte und schob den Knopf etwa 25 px nach links. Die äußeren Spalten sind jetzt immer gleich breit, das Wort ist kürzer („Auslassen“, vorher „Überspringen“ oder „Weiter“). Pausiert: weißer Knopf mit blauem Rand und ▶, blasser Ring mit „Pausiert“.
 
 **Dauer der Skill-Einheiten** (geschätzt von der App): Toes-to-Bar Stufe 1/2 13/14 Min., Bar Muscle-Up Stufe 1 17 Min., Rope Climb Stufe 3 bis 6 17 bis 21 Min., alle unter der Grenze von 30 Min.
+
+**Quellen und Belege** (aus `IDEEN.md` übernommen, „heute“ meint den Stand vor dieser Version)
+- **Längere Pausen bei strikter Kraft** (Idee 2)
+  - **Grund:** Beide Kraftbücher raten zu langen Pausen (Everett 2–3 Min. bei Kraft, 1–2 Min. bei Technik). Die Studien sind schwächer: Eine ältere Übersicht fand für Trainierte Vorteile über 2 Min. ([Grgic u. a. 2018](https://www.pubmed.gov/28933024/), nur Abstract). Die neuere Metaanalyse mit 21 Studien zeigt nur eine Tendenz zu längeren Pausen, keinen gesicherten Unterschied ([2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13869586/)).
+  - **Sätze im Wechsel:** Gegenspieler im Wechsel sparen Zeit und erlauben eher mehr Wiederholungen, ähnliche Muskeln im Wechsel kosten Wiederholungen. Klimmzüge und Dips passen also. „Gleiche Zuwächse“ stützt sich nur auf 3 von 19 Studien ([Metaanalyse 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12011898/)).
+  - **Grundlage:** Overcoming Gravity S. 104–107 und 114 (3 Min. Pause, Paarsätze Drücken und Ziehen), Everett S. 228, Rippetoe Kap. 8, PDF-S. 352. Studien: Grgic 2018 (nur Abstract), Metaanalysen 2025 und 2026 (Volltext). **Belege: mittel.**
+- **Aktive Kompression** (Idee 3)
+  - **Grund:** Kraft in der Endposition für Toes-to-Bar und das freie Bein beim Pistol. Studien nur zu verwandten Fragen:
+    - 6 Wochen Hüftbeuger-Training mit Band, 3-mal pro Woche etwa 10 Min., brachten 33 gesunden Erwachsenen rund 17 % mehr Kraft ([Thorborg u. a. 2016](https://pubmed.ncbi.nlm.nih.gov/22763117/), nur Abstract). Nicht im Langsitz und nicht in der Endposition geprüft.
+    - 18 junge Turnerinnen (etwa 13 Jahre) machten 7 Wochen lang 4-mal pro Woche aktives oder statisches Dehnen. Aktiv hieß: Bein in Rückenlage aus eigener Kraft heben, 5 Sek. hoch, 5 Sek. in der Endposition halten, 5 Sek. ab, je 5-mal. Das kommt der Idee am nächsten. Die Kraft der Hüftbeuger stieg damit deutlich mehr als mit statischem Dehnen, die Beweglichkeit war nur teilweise besser, die Sprünge nicht ([Ferri-Caruana u. a. 2020](https://journals.uni-lj.si/sgj/article/view/11647)). Kleine Gruppe, Kinder, etwa 20 Min. pro Einheit.
+    - Keine Studie gefunden, ob das bei Toes-to-Bar oder Pistol hilft.
+  - **Grundlage:** Overcoming Gravity S. 55, 111 und 114 (Kompression 3 × 10 Sek., Kraft in der Endposition). Studien: Ferri-Caruana 2020 (Volltext), Thorborg 2016 (nur Abstract). **Belege: mittel für stärkere Hüftbeuger, kein Beleg für den Übertrag auf die Skills.**
+- **RDL mit Gewichtsverlauf und Steigerung** (Idee 11)
+  - **Grund:** Der Kern des Buchs: Ohne geplante Steigerung passt sich der Körper nicht weiter an. Die App beschreibt nur die Anstrengung und schlägt zum Einstieg etwa ein Viertel des Deadlift-Maximums vor. Das Buch nennt für schwere RDLs 65–75 % bei 5–10 Wiederholungen, normal schnell. Für das langsame Tempo der App ist das zu viel und kein direktes Ziel. Schwere Lasten bringen mehr Maximalkraft als leichte, zwischen schwer und mittel ist der Unterschied nicht gesichert ([Lopez u. a. 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8126497/), drei Viertel Untrainierte).
+  - **Wichtigster Fund:** In der Studie, auf der Tempo und Wiederholungen des RDL in der App beruhen, wurde das Gewicht laufend gesteigert, bis jeder Satz anstrengend war (8 von 10). Alle standen erhöht auf einer Kiste, 3-mal pro Woche ([Volltext](https://pmc.ncbi.nlm.nih.gov/articles/PMC11212372/)). Genau diese Steigerung fehlt der App. Einschränkung: nur 6 Personen pro Gruppe, alle ohne Erfahrung im Kreuzheben, und eine der zwei Übungen war ein Jefferson Curl.
+  - **Technik-Ergänzung aus dem Buch:** Stange bleibt am Bein, mit dem Latissimus nach hinten drücken. Knie wandern auf dem Weg nach unten nicht mehr nach vorn. Blick 3–4 m vor dir auf den Boden, oben neu einatmen und nicht ins Hohlkreuz.
+  - **Grundlage:** Rippetoe Kap. 7, PDF-S. 302–308 (RDL) und Kap. 8, PDF-S. 343 und 356 (Steigerung). Studien: PMC11212372 (Volltext, 6 Personen pro Gruppe), Lopez 2021 (Volltext). **Belege: mittel, von allen Ideen am besten belegt.**
+- **Aufwärmsätze ausrechnen** (Idee 12)
+  - **Grund:** Beide Bücher steigern in Stufen und wollen dabei nicht ermüden. Die App sagt nur „leicht ansteigend“. Für die Leistung bringt es laut Studien wenig: Bei Trainierten machten 1–2 Aufwärmsätze gegenüber keinem keinen Unterschied ([Volltext](https://pmc.ncbi.nlm.nih.gov/articles/PMC13818914/)). Wenn, dann ist ein Satz mit 80 % des Arbeitsgewichts besser als viele leichte ([Ribeiro u. a. 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7558980/), 40 Männer).
+  - **Grundlage:** Everett S. 38–39, Rippetoe Kap. 8, PDF-S. 350–352. Studien: PMC13818914 und Ribeiro 2020 (beide Volltext). **Belege: mittel, spricht eher gegen viele Aufwärmsätze.**
+- **L-Position vorbereiten, vor allem für die Seil-Leiter** (Idee 16)
+  - **Grund:** Stufe 4 der Seil-Leiter verlangt 5 strikte L-Sit-Klimmzüge, davor übt die App die L-Position nirgends. Als leichtere Form gibt es nur „Knie angezogen“ als Hinweis. Eine Studie zum L-Sit-Training habe ich nicht gefunden. Verwandt ist das Hüftbeuger-Training aus Idee 3, beide Ideen gehören zusammen: Idee 3 ist die Übung zuhause, diese hier die Anwendung in der Box.
+  - **Dosis laut Buch:** 30 Sek. Halten insgesamt, verteilt auf so viele Sätze wie nötig, dann immer weniger und längere Sätze. Gehen 30 Sek. am Stück, folgt die nächste Stufe. Einfache Regel, aber eine Setzung des Autors ohne Studie.
+  - **Grundlage:** Kalym PDF-S. 621–631 (Stufen), 282 (L-Klimmzug), 532 und 856 (30-Sekunden-Regel). Studien: keine direkte, verwandt Ferri-Caruana 2020 und Thorborg 2016 (Idee 3). **Belege: schwach.**
+- **Klimmzug-Negative auch in der Seil-Leiter** (Idee 17)
+  - **Grund:** Das Buch nennt zwei Wege zu mehr Zugkraft: langsames Ablassen und Halten in drei Ellbogenwinkeln. Eine Studie hat beides bei starken Kletterern verglichen, 5 Wochen lang 2-mal pro Woche 6 Sätze ([2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10813506/), Volltext):
+    - Das Klimmzug-Maximum mit Zusatzgewicht stieg mit Ablassen um 5,0 %, mit Halten um 2,2 %. Beide lagen über der Gruppe ohne Zusatztraining, untereinander war der Unterschied nicht gesichert.
+    - Schneller und kräftiger im Zug wurde nur die Gruppe mit Ablassen (und die mit Sprung-Klimmzügen). Dem Halten bescheinigen die Autoren mit reinem Körpergewicht sehr wenig Wirkung.
+    - Schwächen: nur 6–9 Personen pro Gruppe, 11 von 41 brachen ab, und zum Ablassen gehörten explosive Klimmzüge. Nicht am Seil geprüft.
+  - **Folge:** Ablassen ja, das Halten in drei Winkeln aus dem Buch eher nicht. Halten wirkt außerdem vor allem in dem Winkel, in dem man übt ([Oranchuk u. a. 2019](https://pubmed.ncbi.nlm.nih.gov/30580468/), nur Abstract und Zitat in der Kletterstudie).
+  - **Grundlage:** Kalym PDF-S. 242 und 249 (Ablassen), 247 (Halten), 269 (Zugübungen als Hilfe fürs Seil). Studien: Kletterstudie 2024 (Volltext), Oranchuk 2019 (nur Abstract). **Belege: mittel für Zugkraft, kein Beleg fürs Seil.**
+- **Strikte Vorstufen bei Toes-to-Bar** (Idee 18)
+  - **Grund:** Die Leiter arbeitet von Anfang an mit Kip-Schwung. Das Buch baut umgekehrt auf: erst strikt Knie, dann gestreckte Beine, dann bis zur Stange, den Schwung durch Druck der gestreckten Arme auf die Stange bremsen. Dasselbe Prinzip nutzt die App beim Bar Muscle-Up schon (erst strikte Kraft, dann Kip). Eine Studie, die strikt und mit Schwung vergleicht, habe ich nicht gefunden.
+  - **Grundlage:** Kalym PDF-S. 705–706 (Knie heben), 714 (Beine heben), 150 (ohne Schwung). Studien: keine gefunden. **Belege: schwach (nur Buch).**
 
 **Tests:** Klicktest: 1517 Bedienelemente, `errors: []`. PWA-Test: ALLE TESTS OK, mit echtem Update von 5.4.2 (`rdl` als erwartetes neues Sicherungsfeld eingetragen). 23 gezielte Prüfungen (RDL-Ablauf, Sicherung, Knopf mittig bei 360, 390 und 412 px). Cool-down, 28 simulierte Tage: Beine heben an 28 von 28 Tagen bei 10 und 15 Min., im Mittel 609 statt 603 bzw. 897 statt 895 Sek.; an 7 von 28 Tagen ging eine Dehnung der hinteren Kette voraus, sonst andere Dehnungen. Nicht auf dem Pixel getestet.
 
@@ -152,6 +259,11 @@ Hinweis zu den Daten: Für die Versionen ab 12. Dezember 2026 stammen die Daten 
 - **Gegenspieler:** Ist beim Check-in ein Bereich steif und sein Gegenspieler im letzten Selbsttest auf Stufe 1 oder 2, bekommt dieser mehr Gewicht (`OPP`, `OPPMAX`). Paare: hintere Kette ↔ Oberschenkel vorn, Gesäß ↔ Hüftbeuger. Nicht im Warm-up und nicht in Programmen. Das Zeitbudget bleibt gleich. Die Grundlage (Janda, gekreuzte Syndrome) ist schwach belegt, deshalb nur dieser kleine Schritt.
 - **Schulter-Taps:** ein Schritt pro Satz, 10 Taps im Wechsel, gemeinsam gezählt. Alte Einträge bleiben gültig, weil der Anteil sauberer Wiederholungen zählt.
 - **Texte:** Zwei Balance-Hinweise im Handstand waren vertauscht (Finger gegen Kippen Richtung Rücken, Handballen und leicht gebeugte Ellbogen gegen Zurückfallen). „Schulterblätter hochdrücken“ steht jetzt bei Overhead Squat (Stab und Stange), Snatch Balance, Hang Squat Snatch und Squat Snatch (Vorgabe des Nutzers).
+
+**Quellen und Belege** (aus `IDEEN.md` übernommen, „heute“ meint den Stand vor dieser Version)
+- **Schulterblätter über Kopf: Ansage prüfen** (Idee 8)
+  - **Grund:** Die Bücher widersprechen sich. Everett: Schulterblätter kräftig zusammenziehen, nur leicht anheben, Handgelenk locker nach hinten. Rippetoe (beim Drücken und beim Snatch): Schultern bewusst zur Stange hochziehen, Stange über dem Schultergelenk. Die App sagt nur „aktiv nach oben“. Eine Studie, die das entscheidet, habe ich nicht gefunden.
+  - **Grundlage:** Everett S. 76–78, Rippetoe Kap. 3, PDF-S. 96 und 103, Kap. 6, PDF-S. 265. Studien: keine gefunden. **Belege: schwach (Bücher widersprechen sich).**
 
 **Tests:** Klicktest: 1511 Bedienelemente, `errors: []`. PWA-Test: ALLE TESTS OK, mit echtem Update von 5.4.1. 49 gezielte Prüfungen (Zusatztraining zu vier Uhrzeiten, Sicherung, alte WOD-Kürzel, Suche, Fokus, Zurück-Taste, Ablauf). Gegenspieler, 28 simulierte Morgenroutinen mit steifem Gesäß und schwachem Hüftbeuger: Hüftbeuger an 28 statt 21 Tagen, Dauer unverändert (423 statt 425 Sek.). Zurück-Taste, Tastatur und Lautstärke sind nur im Testbrowser bzw. im Code geprüft, nicht auf dem Pixel in Firefox.
 
@@ -370,265 +482,58 @@ Hinweis zu den Daten: Für die Versionen ab 12. Dezember 2026 stammen die Daten 
 
 ---
 
+# Versionen 1.0 bis 4.3 (Kurzfassung)
+
+Vor der installierbaren App. Hier stehen nur Entscheidungen, Gründe und Quellen, die noch gelten. Die ausführliche Fassung liegt in der Git-Historie (Stand 5.10).
+
 ## 4.3 – Zwei Schwerpunkte aus dem Selbsttest (17. Dez. 2026)
-**Auswahl** (Entscheidungen des Nutzers)
-- Die zwei schwächsten Bereiche aus dem letzten Selbsttest werden Schwerpunkte. Nur der Test zählt, kein Bonus für die hintere Kette. Bis zum ersten Test bleiben sie offen. Die feste Voreinstellung „Hintere Kette“ aus 4.2 entfällt.
-- Lesen mehrere Tests denselben Bereich ab (Schulter, Brustwirbelsäule, Sprunggelenk über den Overhead Squat), zählt der Durchschnitt. Sonst würde ein schwacher Overhead Squat allein z. B. das Sprunggelenk zum Schwerpunkt machen.
-- Bereiche ab Stufe 4 werden kein Schwerpunkt, es können also auch nur einer oder keiner sein.
-- Gleichstand nach CrossFit-Nutzen: hintere Kette, Schulter, Hüftrotation, Hüftbeuger, BWS, Sprunggelenk, Adduktoren, Gesäß, Oberschenkel vorn, unterer Rücken, Handgelenke, Nacken. Die Reihenfolge ist eine Einschätzung, kein Studienwert.
-- Von Hand änderbar (Einstellungen), gilt bis zum nächsten Test. Gewünscht war eine Entscheidung nach Forschungslage: Eine Meta-Analyse (Carlisle u. a., Health Psychology Review 2021) fand mit Wahlmöglichkeit weniger Abbrüche und mehr Dranbleiben. Gegenbefund: Die kleine CHOICE-Studie (77 Personen) fand keinen Effekt auf die Motivation.
-
-**Zeitverteilung**
-- Ziel 8 Min. pro Seite und Woche je Schwerpunkt. Feste Dehnungen pro Einheit: Morgenroutine 1, Cool-down 1/3/4 (5/10/15 Min.), Ruhetag-Einheit 3, jeweils 60 Sek. pro Seite; zuerst der Bereich mit dem größeren Rückstand.
-- Anzeigeziele der übrigen Bereiche: 5 Min. (Stufe 1 bis 3) bzw. 3 Min. (Stufe 4 und 5) statt 10 und 5. Grund: 12 × 10 Min. passen nicht in rund 65 Min. Übungszeit pro Woche. Die Werte sind pragmatisch gewählt.
-- Dehnungen für beide Seiten gleichzeitig werden bevorzugt, Bereiche mit Rückstand rücken stärker nach.
-- Simulation (24 Wochen, 5 Morgenroutinen, 3 Cool-downs à 10 Min., 6 Testprofile): Schwerpunkte im Schnitt 5,9 bis 8,6 Min. pro Seite und Woche. Dauer unverändert: Morgenroutine ca. 8, Cool-down ca. 11 Min. mit Wechselpausen.
-- Folge: Bereiche ohne Schwerpunkt bekommen oft nur 0 bis 4 Min.
-
-**Anzeige:** Meldung nach dem Selbsttest nennt die Schwerpunkte, Markierung „Fokus“ bei den Dehnminuten, Hinweis in den Einstellungen, solange kein Test da ist. Die Sicherung enthält die Auswahl von Hand.
-
-**Geprüft:** 14 neue Funktionstests, Tests aus 4.2 wiederholt, Klicktest mit 1.085 Knöpfen ohne JavaScript-Fehler.
+- Die zwei schwächsten Bereiche des letzten Tests werden Schwerpunkte, ohne Bonus für die hintere Kette. Lesen mehrere Tests denselben Bereich ab, zählt der Durchschnitt. Ab Stufe 4 kein Schwerpunkt.
+- Gleichstand nach CrossFit-Nutzen: hintere Kette, Schulter, Hüftrotation, Hüftbeuger, BWS, Sprunggelenk, Adduktoren, Gesäß, Oberschenkel vorn, unterer Rücken, Handgelenke, Nacken. Eigene Einschätzung, kein Studienwert.
+- Von Hand änderbar bis zum nächsten Test: Wahlmöglichkeit bringt weniger Abbrüche und mehr Dranbleiben (Meta-Analyse Carlisle u. a., Health Psychology Review 2021). Gegenbefund: Die kleine CHOICE-Studie (77 Personen) fand keinen Effekt auf die Motivation.
+- Zeit: Ziel 8 Min. pro Seite und Woche je Schwerpunkt, feste Dehnungen je 60 Sek. pro Seite (Morgenroutine 1, Cool-down 1/3/4 bei 5/10/15 Min., Ruhetag-Einheit 3). Übrige Bereiche nur Anzeigeziel 5 bzw. 3 Min., weil 12 × 10 Min. nicht in rund 65 Min. Übungszeit pro Woche passen. Pragmatisch gewählt. Folge: Bereiche ohne Schwerpunkt bekommen oft nur 0 bis 4 Min.
 
 ## 4.2 – Mehr für die hintere Kette (17. Dez. 2026)
-Umsetzung der Punkte 1, 2, 3, 5.1, 5.3, 6, 8 und 9 aus dem Review der Version 4.1. Nicht beauftragt und nicht gebaut: 4 (Datensicherung), 5.2 (Routine zählt ab 80 %), 7 (Erinnerungen), 10 (Entschlacken).
-
-**Schwerpunkt und Dosis**
-- Neue Einstellung „Schwerpunkt“ (Standard: Hintere Kette, auch „Keiner“ möglich). Feste Haltezeit pro Seite: Morgenroutine 1 Min., Cool-down ab 10 Min. und Ruhetag-Einheit 2 Min., Cool-down mit 5 Min. 1 Min. Entfällt, sobald in der Woche 10 Min. pro Seite erreicht sind. Für die hintere Kette sind das Stehende Vorbeuge und Liegende Beinrückseiten-Dehnung im Wechsel.
-- Dehnminuten zählen jetzt pro Seite. Vorher wurden links und rechts addiert, 10 angezeigte Minuten waren nur 5 pro Bein. Einträge vor 4.2 wurden nicht umgerechnet, die laufende Woche ist deshalb etwas zu hoch.
-- Grund: Simulation über 8 Wochen (5 Morgenroutinen, 3 Cool-downs) ergab vorher 3 bis 7,5 Min. mit beiden Seiten zusammen, jetzt 11 bis 12 Min. pro Seite. Annahme: Toe Touch Stufe 3, übrige Testwerte geschätzt.
-- Folge: weniger Zeit für andere Bereiche, z. B. Schulter 1,5 bis 6 Min. pro Seite und Woche.
-- Quelle: Ingram u. a., Sports Medicine 2025 (kein Zusatznutzen über 10 Min. pro Muskelgruppe und Woche).
-
-**Kraft in der Dehnung (neu, Kürzel S)**
-- RDL mit Langhantel, 4 Sätze × 8 Wdh., 3 Sek. runter, 1 Sek. hoch, 60 Sek. Pause, ca. 5 Min., Ziel 2-mal pro Woche, nur Box. Zählt für die Streak, wird getrennt von den Dehnminuten gezählt.
-- 5 Stufen nach Wiederholungen in Reserve. Das Einstiegsgewicht „etwa ein Viertel des Deadlift-Maximums“ ist eine vorsichtige Schätzung, kein Studienwert.
-- Quellen: Studie mit 18 Personen, PMC11212372 (Straight-Leg Deadlift und Jefferson Curl, 3-mal pro Woche, 4 bis 8 Sätze, RPE 8, +6,6 cm Sit and Reach nach 8 Wochen). Der Umfang in der App ist kleiner, der Effekt kann also kleiner ausfallen. Technik: NASM, NSCA, E3 Rehab.
-
-**Warm-up und Cool-down getrennt**
-- Der Cool-down wird als eigene Routine C gespeichert (vorher beide W). Nach dem Warm-up schlägt „Heute“ den Cool-down mit denselben Übungen vor. Beide merken sich ihre eigene Dauer. Nach einem Cool-down wird die Morgenroutine nicht mehr vorgeschlagen (Freitag 7 Uhr).
-
-**Ablauf**
-- „Beenden“ fragt nach, sobald ein Schritt geschafft ist: Weitermachen, Später fortsetzen, Verwerfen. Fortsetzen geht am selben Tag und beginnt am Anfang des aktuellen Schritts, auch wenn die App geschlossen wurde.
-- Der Timer läuft nach der Uhr. War die App eingefroren, wird höchstens die laufende Übung zu Ende gezählt, damit nichts ungesehen als geschafft gilt.
-
-**Streak-Pause**
-- Unter Heute → Fortschritt: Zeitraum eintragen, im Voraus oder nachträglich, höchstens 90 Tage am Stück. Pausentage unterbrechen die Streak nicht und kosten keinen Schutz. „Beenden“ lässt vergangene Pausentage gültig.
-
-**Figuren und Körperkarte**
-- Bewegungsübungen zeigen im Ablauf Start und Ende im Wechsel, gehaltene Dehnungen weiter nur die Endposition. Neue Figuren für Arme kreisen, Sprunggelenk-Kreise, Oberschenkel ausrollen, Fersen absenken, Split Squat, Kopf drehen, Gesäß ausrollen, Hydrant. Bei reduzierter Bewegung im System steht das Bild still.
-- Kreise auf der Körperkarte: 35 statt 23 px (29 px auf 360 px breiten Geräten). Tippt man daneben, zählt der nächste Bereich.
-
-**Sicherung:** enthält jetzt auch Streak-Pausen und Schwerpunkt.
-
-**Geprüft:** Funktionstests für alle Punkte, Klicktest mit 1.085 Knöpfen ohne JavaScript-Fehler, Hell und Dunkel, 360 und 412 px. Nicht auf dem echten Pixel getestet.
+- Feste Haltezeit für den Schwerpunkt. Dehnminuten zählen pro Seite statt links und rechts addiert (Einträge davor nicht umgerechnet). Grund: Ingram u. a., Sports Medicine 2025, kein Zusatznutzen über 10 Min. pro Muskelgruppe und Woche.
+- Neu „Kraft in der Dehnung“ (Kürzel S): RDL mit Langhantel, 4 × 8 langsam, 2-mal pro Woche, nur Box, zählt für die Streak. Studie: PMC11212372 (18 Personen, Straight-Leg Deadlift und Jefferson Curl, 3-mal pro Woche, 4 bis 8 Sätze, RPE 8, +6,6 cm Sit and Reach nach 8 Wochen). Der Umfang der App ist kleiner. Technik: NASM, NSCA, E3 Rehab. „Ein Viertel des Deadlift-Maximums“ zum Einstieg ist eine vorsichtige Schätzung.
+- Cool-down als eigene Routine C (vorher beide W). Unterbrochene Routinen am selben Tag fortsetzen. Timer nach der Uhr: War die App eingefroren, zählt höchstens die laufende Übung zu Ende.
+- Streak-Pause (höchstens 90 Tage am Stück). Bewegte Figuren, größere Kreise auf der Körperkarte.
 
 ## 4.1 – Kürzerer Selbsttest (17. Dez. 2026)
-**Selbsttest: 11 Schritte statt 15 Tests**
-- Thomas-Test (an Bank oder Bettkante) liest jetzt zwei Dinge in einer Position ab: liegt der Oberschenkel auf (Hüftbeuger) und wie hängt der Unterschenkel (Oberschenkel vorn). Ersetzt Couch Stretch und Ferse zum Gesäß.
-- 90/90-Sitz liest das hintere Bein (Innenrotation, Hüftrotation) und das vordere Bein (Außenrotation, Gesäß) ab. Ersetzt Figur 4 im Sitzen.
-- Wand-Reach entfällt; der Overhead Squat prüft die Arme über Kopf mit (und zuhause gibt es keine freie Wand).
-- Overhead Squat bleibt als CrossFit-typischer Gesamttest.
-- Ergebnis: 11 Testschritte mit 13 Bewertungen, etwa 12 statt 15 Minuten. Alle 12 Bereiche sind weiter abgedeckt.
-- Neue Stufen-Kriterien für Thomas-Test (Oberschenkel bzw. Unterschenkel) und 90/90 (hinteres bzw. vorderes Bein).
-- Verlauf bleibt vergleichbar: Die beiden Ablesungen werden weiter getrennt pro Bereich gespeichert (wie bisher Hüftbeuger/Oberschenkel vorn bzw. Hüftrotation/Gesäß). Alte Ergebnisse von Couch Stretch und Wand-Reach bleiben gespeichert und zählen im alten Prozentwert mit, werden in der Tabelle aber nicht mehr als eigene Zeile gezeigt.
-
-**Check-in nur mit Körperkarte**
-- Die 12 Auswahlknöpfe unter der Körperkarte sind weg. Unter der Karte steht, was ausgewählt ist; beim Antippen nennt eine kurze Meldung den Bereich.
-- Die Kreise sind jetzt auch für Screenreader als Knöpfe mit Namen beschriftet.
+- 11 Schritte mit 13 Bewertungen statt 15 Tests: Thomas-Test liest Hüftbeuger und Oberschenkel vorn (ersetzt Couch Stretch und Ferse zum Gesäß), 90/90 liest Hüftrotation und Gesäß (ersetzt Figur 4 im Sitzen). Wand-Reach entfällt, weil der Overhead Squat die Arme über Kopf mitprüft und zuhause keine freie Wand ist.
+- Alte Ergebnisse bleiben gespeichert und zählen im alten Prozentwert mit.
+- Check-in nur noch über die Körperkarte.
 
 ## 4.0 – Entschlackt (17. Dez. 2026)
-**Startseite mit einer Empfehlung**
-- „Heute“ zeigt nur noch eine große Karte mit dem, was gerade dran ist:
-  - Werktags vor 11 Uhr: Morgenroutine (nur morgens).
-  - Wochenende: Ruhetag-Einheit, bis sie erledigt ist.
-  - Danach, wenn ein 6-Wochen-Programm läuft und diese Woche noch Einheiten offen sind (höchstens 3 pro Woche, 1 pro Tag): die nächste Programm-Einheit.
-  - Noch gar nichts gemacht: Kurzversion (3 Min.), damit die Streak hält.
-  - Routine erledigt, aber noch kein WOD-Warm-up/Cool-down: „Training heute?“ mit Knopf zum WOD.
-  - Alles erledigt: „Für heute erledigt“ mit Vorschau auf morgen.
-- Alles Weitere steht unter „Mehr“ (zugeklappt): Morgenroutine, Kurzversion, Ruhetag-Einheit, Zum WOD und Programme – jeweils ohne die Routine, die gerade oben steht.
-- Die vier Kacheln und die separate Programm-Karte sind dafür weggefallen.
-- Das Programm ersetzt die Morgenroutine nicht, sondern erscheint danach, weil die Programme für 3 Einheiten pro Woche gedacht sind.
-
-**Ein Ort-Schalter**
-- Zuhause/Box gilt jetzt für die ganze App statt getrennt für Morgenroutine, Ruhetag, Workout und Programm. Übernommen wird die bisherige Einstellung der Morgenroutine.
-
-**Entfernt** (wurden kaum genutzt)
-- Eigene Routinen (inkl. „Als eigene Routine speichern“ und Unterreiter „Eigene“ bei Programme; der Programme-Reiter zeigt jetzt direkt die 6-Wochen-Programme).
-- Squat-Videos im Selbsttest-Verlauf inkl. Video-Vergleich. Bereits gespeicherte Videos bleiben im Browser-Speicher, werden aber nicht mehr angezeigt.
-- Favoriten und gesperrte Übungen. Bisher gesperrte Übungen können wieder vorgeschlagen werden.
-- Abzeichen „Eigener Plan“ (jetzt 35 Abzeichen).
-- Sicherungen enthalten diese Daten nicht mehr; ältere Sicherungen lassen sich weiter einlesen, die Felder werden ignoriert.
-
-**Aufgeräumter Code** (keine sichtbaren Änderungen)
-- Stufen-Texte, Selbsttests und Übungsreihenfolgen stehen jetzt direkt in ihrer endgültigen Form im Code, statt bei jedem Start aus mehreren Versions-Schichten zusammengesetzt zu werden (u. a. Umrechnung von 3 auf 5 Stufen, nachträgliches Einfügen neuer Übungen und Tests).
-- Entfernt: alte Rot/Gelb/Grün-Texte der Tests, ungenutzte Funktionen und CSS-Regeln, der komplette Video-Speicher.
-- Ergebnis: 3.082 → rund 2.840 Zeilen, trotz neuer Startseiten-Logik. Geprüft durch Vergleich aller Daten vor und nach dem Umbau (identisch) und automatischen Klicktest.
+- „Heute“ zeigt eine Empfehlung statt vier Kacheln, der Rest steht unter „Mehr“. Die Programm-Einheit kommt nach der Morgenroutine, weil Programme für 3 Einheiten pro Woche gedacht sind.
+- **Entfernt, weil kaum genutzt:** eigene Routinen, Squat-Videos, Favoriten, gesperrte Übungen. Ältere Sicherungen bleiben lesbar, die Felder werden ignoriert.
 
 ## 3.6 – 4 neue Körperbereiche (17. Dez. 2026)
-**Neue Bereiche**
-- Unterer Rücken, Gesäß, Oberschenkel vorn und Knie, Nacken – jetzt insgesamt 12 Bereiche.
-- Überall eingebaut: Check-in „Was ist heute steif?“ (Chips und Körperkarte mit neuen Punkten für Nacken, unteren Rücken, Gesäß und Oberschenkel), Dehnminuten pro Bereich, Übungsfilter, Verlauf pro Bereich im Selbsttest, Gelenkkreise (Rücken und Nacken → Wirbelsäulen-Kreise, Gesäß und Oberschenkel → Hüftkreise).
-- Workout-Zuordnung: Alle CrossFit-Bewegungsprofile wurden um die neuen Bereiche ergänzt, z. B. Deadlift, Good Morning, Kettlebell Swing und Rudern → unterer Rücken; Front Squat, Thruster, Wall Ball, Pistol und Bike → Oberschenkel vorn; Lunges, Step-ups und Box Jumps → Gesäß; Handstand, HSPU und Rollen → Nacken.
-- Bestehende Übungen zählen jetzt auch für die neuen Bereiche, wo es passt (z. B. Taube und Figur 4 → Gesäß, Cat-Cow und Liegende Drehung → unterer Rücken, Couch Stretch und Quad-Dehnung → Oberschenkel vorn).
+- Unterer Rücken, Gesäß, Oberschenkel vorn und Nacken, zusammen 12 Bereiche. 12 neue Übungen, 4 neue Tests, 4 neue Programme (20).
+- Unterer Rücken bewusst sanft, ohne schwere Endpositionen. Kopfkreise nur vorn. Nackenrotation: Kinn bis zur Schulter entspricht etwa 80° und gilt als normal. „Ferse zum Gesäß“ war an den Ely-Test angelehnt.
+- Check-in wirkt stärker: 2 bis 3 passende Übungen in der Morgenroutine.
 
-**12 neue Übungen** (alle mit Figur, Anleitung, typischem Fehler, Video-Suche und 5 Stufen)
-- Unterer Rücken, bewusst sanft: Knie zur Brust, Becken kippen, Kindhaltung zur Seite, Sphinx. Keine schweren Endpositionen; bei Schmerz abbrechen.
-- Nacken: Nacken-Seitdehnung, Kinn zurückschieben, Kopf drehen und Halbkreise (nur vorn, nicht nach hinten kreisen).
-- Gesäß: Figur 4 im Sitzen (Stuhl), Hydrant (Aktivierung), Gesäß ausrollen (Faszienrolle, nur Box).
-- Oberschenkel vorn und Knie: Fersensitz zurücklehnen, Reverse Nordic (Kraft in Dehnung, Stufe 1 mit Band oder Halt).
-
-**4 neue Selbsttests** (jeweils 5 Stufen, beide Seiten)
-- Seitneigung im Stand (unterer Rücken): Fingerspitzen von Mitte Oberschenkel bis deutlich unter das Knie.
-- Nackenrotation: von weniger als einer Vierteldrehung bis Kinn über der Schulter ohne Schulterbewegung. Kinn bis zur Schulter entspricht etwa 80° und gilt als normal.
-- Figur 4 im Sitzen (Gesäß): vom Knöchel, der nicht aufs Knie geht, bis waagerechter Unterschenkel mit weitem Vorlehnen.
-- Ferse zum Gesäß in Bauchlage (Oberschenkel vorn, angelehnt an den Ely-Test): von mehr als 20 cm Abstand bis Ferse am Gesäß, ohne dass die Hüfte abhebt.
-- Der Selbsttest hat damit 15 Tests (etwa 15 Minuten). Ältere Tests ohne diese Werte bleiben gültig; die neuen Bereiche gelten bis zum nächsten Test als „offen“.
-
-**Programme**
-- 4 neue 6-Wochen-Programme: Unterer Rücken, Gesäß, Oberschenkel vorn & Knie, Nacken (insgesamt 20).
-- Beschreibungen von „Hintere Kette“ und „Hüftrotation“ angepasst, weil Gesäß jetzt ein eigener Bereich ist.
-
-**Check-in wirkt stärker**
-- Ein im Check-in gewählter Bereich bekommt jetzt im Schnitt 2 bis 3 passende Übungen in der Morgenroutine (vorher oft nur 1).
-- Fix: Die Abwechslungs-Regel aus 3.2 hat die Übungen eines heute gewählten Bereichs fälschlich benachteiligt, weil auch die Vortage mit dem heutigen Check-in berechnet wurden.
-
-## 3.5 – Flexible Atemübung (16. Dez. 2026)
-- Die Atemübung am Ende dauert nicht mehr fest 1 oder 2 Minuten, sondern flexibel zwischen 1 und 2 Minuten.
-- Die App plant zuerst die Übungen und gibt die übrige Zeit der Routine an die Atemübung, in 10-Sekunden-Schritten (z. B. 1:20 oder 1:30 Min.).
-- Ist kaum Zeit übrig, bleibt es bei 1 Minute.
-- Gilt für alle Routinen mit Atem-Abschluss: Ruhetag-Einheit und Cool-down (5, 10 und 15 Min.). Ersetzt die feste Regel aus 3.4.
-- Test über 30 Tage: Beim Cool-down mit 10 Min. dauert die Atemübung je nach WOD 1:00 bis 2:00 Min.
-
-## 3.4 – Längere Atemübung (16. Dez. 2026)
-- Die Atemübung am Ende einer Routine dauert jetzt 2 Minuten statt 1, wenn die Routine 10 Minuten oder länger ist: Ruhetag-Einheit (15 Min.) sowie Cool-down mit 10 oder 15 Minuten.
-- Beim Cool-down mit 5 Minuten bleibt es bei 1 Minute, damit die Zeit für Dehnungen reicht.
-- Die zusätzliche Minute wird vom Zeitbudget der Routine abgezogen; die Gesamtdauer bleibt gleich.
-- Eigene Routinen behalten die Dauer, die du dort eingestellt hast.
+## 3.4 und 3.5 – Atemübung (16. Dez. 2026)
+- Atem-Abschluss flexibel 1 bis 2 Min.: Die App plant erst die Übungen, die übrige Zeit geht in 10-Sekunden-Schritten an die Atmung.
 
 ## 3.3 – 5 Stufen (16. Dez. 2026)
-**Übungen**
-- Alle 60 Übungen haben 5 Stufen statt 3. Die bisherigen Stufen Leicht, Mittel und Schwer sind jetzt Stufe 2, 3 und 4. Neu sind eine leichtere Stufe 1 (Einstieg, oft mit Stütze, Kissen oder kleinerer Bewegung) und eine schwerere Stufe 5 (längerer Halt, größerer Hebel, mehr Bewegungsumfang oder einbeinig).
-- Anspannen in der Endposition (PAILs/RAILs) gibt es jetzt auf Stufe 4 und 5 statt nur auf „Schwer“.
-- Stufen-Symbol mit 5 Balken; Stufenwahl als 5 Knöpfe (1 bis 5).
-- Deine selbst gewählten Stufen wurden übernommen und um eins verschoben (Leicht → 2, Mittel → 3, Schwer → 4).
-- 6-Wochen-Programme steigern jetzt bis Stufe 5 (Woche 3–4 eine Stufe höher, Woche 5–6 zwei Stufen höher).
-
-**Selbsttest**
-- Jeder der 11 Tests wird in 5 Stufen bewertet statt Rot, Gelb, Grün, mit eigenen Kriterien pro Stufe. Beispiele: Knee-to-Wall unter 4 / 4–6 / 7–9 / 10–12 / über 12 cm Fußabstand (10 cm gilt in der Literatur als normal, unter 4 cm als deutlich eingeschränkt); Toe Touch über 20 / 11–20 / 1–10 cm / Fingerspitzen am Boden / Handflächen am Boden; Overhead Squat nach Anzahl erfüllter Kriterien.
-- Farben: Stufe 1 rot, 2 orange, 3 gelb, 4 hellgrün, 5 grün.
-- Alte Ergebnisse wurden umgerechnet: Rot → Stufe 1, Gelb → Stufe 3, Grün → Stufe 4. Prozentwerte im Verlauf können sich dadurch leicht verschieben.
-- Die Startstufe jeder Übung folgt direkt der Teststufe ihres Hauptbereichs. Ohne Test ist es Stufe 3.
-- Als Schwachstelle zählen Bereiche mit Stufe 1 bis 3; Stufe 4 und 5 gelten als gut.
-- Abzeichen umbenannt: „Raus aus dem Keller“ (keine Stufe 1) und „Alles im grünen Bereich“ (nur Stufe 4 und 5).
-- Sicherungen aus älteren Versionen werden beim Einlesen automatisch umgerechnet.
+- Übungen und Tests mit 5 statt 3 Stufen, automatisch umgerechnet (Übungen: Leicht → 2, Mittel → 3, Schwer → 4, Tests: Rot → 1, Gelb → 3, Grün → 4). PAILs/RAILs ab Stufe 4. Schwachstelle = Stufe 1 bis 3, ohne Test gilt Stufe 3.
+- Knee-to-Wall: 10 cm gilt in der Literatur als normal, unter 4 cm als deutlich eingeschränkt.
 
 ## 3.2 – 15 neue Übungen (16. Dez. 2026)
-**Neue Übungen** (alle mit Figur, Anleitung, typischem Fehler, Video-Suche und 5 Stufen)
-- Hüfte und Adduktoren: Frosch-Dehnung (Cool-down), Adduktoren-Wippen (Warm-up), Copenhagen Plank mit kurzem Hebel (Kraft, Zuhause mit Sofa oder Stuhl), Echse (Cool-down).
-- Schulter: Boden-Engel (Warm-up, ohne Wand machbar), Bauchlage-Schwimmer (Kraft in Endposition), Band-Außenrotation.
-- Sprunggelenk und Knie: Schienbein-Heben (Tibialis), Fersen absenken an der Stufe (exzentrisch), Knie-über-Zeh Split Squat.
-- Rücken und Handgelenke: Jefferson Curl mit Stab (langsam, ohne Gewicht), Offenes Buch, Handballen-Lift-offs.
-- Faszienrolle (nur Box): Brustwirbelsäule über die Rolle, Oberschenkel vorn ausrollen. Bewusst kein Waden-Ausrollen, weil eine Meta-Analyse (Konrad u. a., Sports Medicine 2022) nach mehrwöchigem Rollen nur für Oberschenkel, nicht aber für die Wade mehr Beweglichkeit fand.
-- Ausrüstung: Box mit Stab, Band, Faszienrolle; Zuhause nur Matte, Handtuch, Stuhl/Sofa, Türrahmen, Treppe, Besenstiel oder Band.
+- Bewusst kein Waden-Ausrollen: Nach mehrwöchigem Rollen wurde nur der Oberschenkel beweglicher, nicht die Wade (Meta-Analyse Konrad u. a., Sports Medicine 2022).
+- Abwechslung: Übungen der letzten 3 Tage kommen seltener dran.
 
-**Mehr Abwechslung**
-- Übungen der letzten 3 Tage bekommen einen Abschlag (gestern stark, vorgestern mittel, vor 3 Tagen leicht).
-- Test über 28 Tage: In der Morgenroutine kamen 49 statt 34 verschiedene Übungen vor, Wiederholungen vom Vortag sanken.
+## 3.0 und 3.1 – Neues Design, Versionshistorie (16. Dez. 2026)
+- Umbau nach Abgleich mit Material Design 3, Apple-Richtlinien für Workouts, Nielsen Norman Group, pliability, Apple Fitness und Duolingo: Zeit-Ring, „Als Nächstes“, Figur immer sichtbar, eine Karte „Heute dran“.
+- Streak-Schutz: 1 pro erreichtem Wochenziel, höchstens 2.
+- „Was ist neu“ nach jedem Update, gesehene Version in `mob.ver`.
 
-**Sonstiges**
-- Gehaltene Kraftübungen (z. B. Copenhagen Plank) heißen im Ablauf „Halten“.
-- Hinweis bei Rollen-Übungen: „Braucht eine Faszienrolle“.
+## 2.0 bis 2.3 – Dranbleiben (Dez. 2026)
+- 2.3: Lob-Bildschirm nach jeder vollständigen Routine, 36 Abzeichen, 10 Sek. Vorbereitung auch vor der ersten Übung.
+- 2.2: Umschalter Zuhause/Box, 10 Sek. Pause bei jedem Wechsel (Ohne Hinschauen 15 Sek.), **Takt-Töne entfernt**.
+- 2.1: täglich wechselnde Routinen, Check-in, 16 Programme über 6 Wochen, Gelenkkreise, PAILs/RAILs, „Ohne Hinschauen“, Dehnminuten pro Bereich.
+- 2.0: Streak, Wochenziel, Abzeichen, Sicherung. Eine Routine zählt nur, wenn alle Übungen bis zum Ende laufen.
 
-## 3.1 – Versionshistorie (16. Dez. 2026)
-**Neu**
-- Seite „Was ist neu“ mit allen Versionen und Änderungen, erreichbar über Einstellungen → Über die App.
-- Pop-up nach einem Update: Beim ersten Öffnen nach einer neuen Version zeigt die App die bis zu 3 neuesten Einträge seit deinem letzten Besuch. Knöpfe: „Alle Versionen“ und „Alles klar“.
-- Neue Nutzer sehen das Pop-up nicht, weil zuerst die Einführung kommt. Die aktuelle Version gilt dann als gesehen.
-
-**Technisch**
-- Gesehene Version wird lokal unter `mob.ver` gespeichert.
-- Versionsnummer kommt aus dem neuesten Changelog-Eintrag.
-
-## 3.0 – Neues Design (16. Dez. 2026)
-Umsetzung der UI/UX-Überprüfung (Abgleich mit Material Design 3, Apple-Richtlinien für Workouts, Nielsen Norman Group, pliability, Apple Fitness und Duolingo).
-
-**Routine-Bildschirm**
-- Strichmännchen der Endposition ist immer über dem Timer sichtbar.
-- Kreisförmiger Zeit-Ring um den Timer, läuft sekundengenau ab, im Countdown grau, während der Übung blau.
-- Leiste „Als Nächstes“ mit Übung oder Seite und Dauer, am Ende „Danach: geschafft!“.
-- Fortschrittsleiste in Abschnitte pro Übung geteilt, die aktuelle Übung ist umrandet.
-- Stufe steht mit Balken-Symbol in der Zeile unter dem Übungsnamen.
-- Bei wenig Bildschirmhöhe (unter 820 px) stehen Figur und Ring nebeneinander, damit nichts gescrollt werden muss; der Hinweis zur Bildschirmsperre wird dann ausgeblendet, solange die Sperre funktioniert.
-
-**Heute**
-- Streak als schmale Zeile im Kopf: Flamme, Tage, Streak-Schutz, Wochenpunkte und Wochenziel; antippen öffnet den Fortschritt.
-- Eine Karte „Heute dran“ mit Dauer, Anzahl der Übungen und großem Start-Knopf; die Übungsliste klappt darunter auf.
-- Ort Zuhause/Box als kleiner Umschalter mit Symbol statt zwei großer Knöpfe (auch bei Workout und Programmen).
-- Warnung „Heute noch offen“ steht in der Karte, mit Hinweis auf den Streak-Schutz.
-- Fälliger Selbsttest als schmaler Hinweisbalken.
-- Erklärtext am Ende der Seite entfernt, Inhalt jetzt unter Einstellungen → Regeln.
-
-**Navigation und Kopf**
-- Aktiver Reiter mit Pill-Markierung hinter dem Symbol und fetter Beschriftung (Material 3).
-- Kompakterer Kopf; Datum nur noch auf Heute, Seitentitel auf den anderen Reitern kleiner.
-
-**Übungen**
-- Mini-Strichmännchen links in jeder Zeile.
-- „Warm-up“ und „Cool-down“ ausgeschrieben statt W und C.
-- Favoriten stehen oben in der Liste.
-
-**Motivation**
-- Streak-Schutz: Jedes erreichte Wochenziel bringt einen Schutz, höchstens 2 auf Vorrat. Ein verpasster Werktag verbraucht automatisch einen Schutz, die Streak bleibt erhalten. Gerettete Tage sind im Wochenstreifen gestrichelt markiert. Bereits erreichte Wochenziele zählen rückwirkend.
-- Erfolgs-Bildschirm zeigt, was morgen dran ist, und erwähnt einen neu verdienten Streak-Schutz.
-
-**Feinschliff**
-- Stufen Leicht/Mittel/Schwer mit 1-, 2- oder 3-Balken-Symbol überall.
-- Deaktivierte Knöpfe und Warnzeile mit besserem Kontrast; dunkleres Gelb-Braun im hellen Design.
-- Jeder Selbsttest mit Strichmännchen; neu gezeichnet: Thomas-Test, Wand-Reach, Handgelenk-Test, Overhead Squat, Knee-to-Wall mit Wand.
-- Einstellungen in Gruppen: Training, Anzeige, Daten, Regeln.
-
-**Geprüft**: 835 Klicktests ohne Fehler, Hell- und Dunkelmodus, kleines Display (360 × 740).
-
-## 2.3 – Lob und Abzeichen (16. Dez. 2026)
-- Erfolgs-Bildschirm nach jeder vollständigen Routine: Medaille, Konfetti, Lob-Text, Statistik (Minuten, Streak, Wochenziel), neue Abzeichen, Abstand zum nächsten Streak-Meilenstein, Vibration und Töne.
-- Lob passt sich an: erste Routine, Streak-Meilenstein, Wochenziel erreicht, vor 8 Uhr, Wochenende, Anspannen in der Endposition.
-- 20 neue Abzeichen (insgesamt 36), u. a. Frühaufsteher, Nachteule, Doppelt hält besser, Volle Woche, Minuten-Meilensteine, Cool-down-Profi, Programm-Sammler.
-- 10 Sekunden Vorbereitung auch vor der ersten Übung.
-- Fix: Der Ton-Knopf der Ansicht verdeckte unten rechts einen App-Knopf; unten ist jetzt Platz reserviert.
-
-## 2.2 – Zuhause und Box (12. Dez. 2026)
-- Umschalter Zuhause/Box pro Routine (Morgenroutine, Kurzversion, Ruhetag, Workout, Programme).
-- Zuhause nur Übungen ohne Gym-Ausrüstung und ohne freie Wand; Ersatzübungen wie Overhead-Dehnung am Türrahmen und Scap Push-ups; Hinweise, wie Sofa, Stuhl oder Türrahmen genutzt werden.
-- 10 Sekunden Pause bei jedem Übungs- und Seitenwechsel, im Modus „Ohne Hinschauen“ 15 Sekunden.
-- Takt-Töne entfernt.
-
-## 2.1 – Großes Funktions-Update (12. Dez. 2026)
-- Morgenroutine, Kurzversion und Ruhetag-Einheit wechseln täglich und berücksichtigen Schwachstellen und den Vortag.
-- Check-in „Was ist heute steif?“ mit Körperkarte.
-- Eigene Routinen, Favoriten, gesperrte Übungen.
-- 16 Programme über 6 Wochen mit Abschluss-Selbsttest.
-- Gelenkkreise (CARs), Anspannen in der Endposition (PAILs/RAILs) ab Stufe Schwer, Atem-Abschluss.
-- Modus „Ohne Hinschauen“ mit Sprachansagen für Übung, Merksatz, Anspannen und Atmung.
-- Dehnminuten pro Körperbereich pro Woche; Verlauf pro Bereich im Selbsttest.
-- Einführung beim ersten Start.
-
-## 2.0 – Dranbleiben (Dez. 2026)
-- Streak, Wochenziel und Abzeichen.
-- Anti-Schummeln: Eine Routine zählt nur, wenn alle Übungen bis zum Ende laufen.
-- Helles und dunkles Design mit Automatik, eigene Einstellungen-Seite.
-- Aufgeräumte Oberfläche mit Unterreitern gegen langes Scrollen.
-- Sicherung als Datei oder Text, Einlesen mit Zusammenführen.
-- Schnelleres Laden.
-- Fix: Entfernen ausgewählter Workout-Übungen per Antippen.
-
-## 1.1 – Workout und Selbsttest (Dez. 2026)
-- Warm-up und Cool-down passend zum WOD; Suche über die 118 Übungen von crossfit.com plus Laufen, Bike, SkiErg.
-- Selbsttest mit 11 Tests für den ganzen Körper, Ergebnis in Prozent.
-- 3 Stufen pro Übung; zusätzliche Dehnungen.
-- Programm „nach dem Workout“ (B) entfernt, ersetzt durch Cool-down.
-
-## 1.0 – Erste Version (Dez. 2026)
-- Kostenloser Ersatz für GOWOD: geführte Routinen mit Timer.
-- Sprachansage nur für Dauer und „Seite wechseln“.
-- Übungen mit Beschreibung, Strichfiguren und YouTube-Link; eigene Videos möglich.
-- Bildschirm bleibt während der Routine an.
+## 1.0 und 1.1 – Anfang (Dez. 2026)
+- 1.0: kostenloser Ersatz für GOWOD, geführte Routinen mit Timer, Ansage nur für Dauer und „Seite wechseln“.
+- 1.1: Warm-up und Cool-down zum WOD (118 Übungen von crossfit.com), Selbsttest mit 11 Tests.

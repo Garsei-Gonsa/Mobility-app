@@ -62,15 +62,15 @@ function extraFinHtml(){
     if(all){ var lv = {}; P.items.forEach(function(it){ lv[it.ex] = it.lv; }); extra.log.push({b:P.xb, date:dayKey(), lv:lv}); if(extra.log.length>400) extra.log = extra.log.slice(-400); saveExtra(); }
     g.saved = true;
   }
-  var h = '<div class="wrap"><div class="grow center"><p class="eyebrow" style="margin:0">'+esc(P.name)+'</p>';
+  var h = '<div class="wrap"><div class="grow center"><p class="eyebrow m0">'+esc(P.name)+'</p>';
   if(all){
     var nx = XORDER[(XORDER.indexOf(P.xb)+1)%XORDER.length];
-    h += '<h1>Zusatz geschafft</h1><div class="card" style="text-align:left;margin-top:14px"><div class="crow"><span>Diese Woche</span><b>'+xWeek()+(xWeek()===1?' Block':' Blöcke')+'</b></div><div class="crow"><span>Insgesamt</span><b>'+extra.log.length+'</b></div></div>';
-    h += '<p class="muted" style="margin-top:12px">Nächstes Mal: Block '+nx+', '+esc(XBLK[nx].n)+'.</p>';
+    h += '<h1>Zusatz geschafft</h1><div class="card tl mt14"><div class="crow"><span>Diese Woche</span><b>'+xWeek()+(xWeek()===1?' Block':' Blöcke')+'</b></div><div class="crow"><span>Insgesamt</span><b>'+extra.log.length+'</b></div></div>';
+    h += '<p class="muted mt12">Nächstes Mal: Block '+nx+', '+esc(XBLK[nx].n)+'.</p>';
   } else {
-    h += '<h1>Nicht gezählt</h1><p class="muted" style="margin-top:8px">Du hast Übungen übersprungen. Ein Zusatzblock zählt nur, wenn alle Übungen bis zum Ende laufen.</p>';
+    h += '<h1>Nicht gezählt</h1><p class="muted mt8">Du hast Übungen übersprungen. Ein Zusatzblock zählt nur, wenn alle Übungen bis zum Ende laufen.</p>';
   }
-  h += '<p class="muted small" style="margin-top:12px">Zusatzblöcke zählen nicht für Streak und Wochenziel.</p></div>';
+  h += '<p class="muted small mt12">Zusatzblöcke zählen nicht für Streak und Wochenziel.</p></div>';
   return h + '<div class="herobtns"><button class="primary big-btn" data-act="finish">Schließen</button></div></div>';
 }
 /* Angebot auf dem Abschluss der Skill-Einheit und vor der Stunde */
@@ -83,23 +83,23 @@ function xOfferBtn(){
 /* ---------- Unterreiter „Zusatz“ im Reiter Training ---------- */
 function extraView(){
   var xt = xToday(), ok = xDoneToday(), P = extraProg(xt.b), wk = weakness();
-  var h = '<div class="stack"><div class="card hero"><p class="eyebrow" style="margin:0">'+(ok?'Heute geschafft':isTrainDay()?'Heute dran':'Als Nächstes')+' · Block '+xt.b+'</p><h2 style="margin:2px 0 0">'+esc(XBLK[xt.b].n)+'</h2><p class="muted small" style="margin:2px 0 0">ca. '+P.min+' Min. · '+P.items.length+' Übungen · in der Box</p>';
-  h += '<p class="small" style="margin:8px 0 0">'+esc(XBLK[xt.b].why)+'</p>';
-  h += '<button class="'+(ok?'':'primary ')+'big-btn" data-act="xstart" data-v="'+xt.b+'" style="margin-top:12px">'+(ok?'Nochmal starten':'Starten')+'</button>';
-  h += '<details class="peek"'+op("xpeek")+' style="margin:8px 0 0"><summary>Übungen ansehen</summary><ul class="plain small" style="margin-top:6px">'+P.items.map(function(it){ return '<li><b>'+esc(EX[it.ex].name)+':</b> '+esc(LV[it.ex][it.lv])+'</li>'; }).join('')+'</ul></details></div>';
+  var h = '<div class="stack"><div class="card hero"><p class="eyebrow m0">'+(ok?'Heute geschafft':isTrainDay()?'Heute dran':'Als Nächstes')+' · Block '+xt.b+'</p><h2 class="m2-0">'+esc(XBLK[xt.b].n)+'</h2><p class="muted small m2-0">ca. '+P.min+' Min. · '+P.items.length+' Übungen · in der Box</p>';
+  h += '<p class="small m8-0">'+esc(XBLK[xt.b].why)+'</p>';
+  h += '<button class="mt12 '+(ok?'':'primary ')+'big-btn" data-act="xstart" data-v="'+xt.b+'">'+(ok?'Nochmal starten':'Starten')+'</button>';
+  h += '<details class="peek m8-0"'+op("xpeek")+'><summary>Übungen ansehen</summary><ul class="plain small mt6">'+P.items.map(function(it){ return '<li><b>'+esc(EX[it.ex].name)+':</b> '+esc(LV[it.ex][it.lv])+'</li>'; }).join('')+'</ul></details></div>';
   h += xSwapHint(xt);
   if(xt.b==="B" && xPullWhy()) h += '<div class="hint">Weil '+esc(xPullWhy())+', heute Band Pull-Aparts statt Ring Rows.</div>';
-  h += '<p class="muted small" style="margin:0">Freiwillig nach der Skill-Einheit, im Wechsel A, B, C. Zählt nicht für Streak und Wochenziel. Diese Woche: '+xWeek()+(xWeek()===1?' Block':' Blöcke')+'.</p>';
+  h += '<p class="muted small m0">Freiwillig nach der Skill-Einheit, im Wechsel A, B, C. Zählt nicht für Streak und Wochenziel. Diese Woche: '+xWeek()+(xWeek()===1?' Block':' Blöcke')+'.</p>';
   XORDER.forEach(function(b){
-    h += '<h3 style="margin:8px 0 0">Block '+b+': '+esc(XBLK[b].n)+'</h3>';
-    h += XBLK[b].ex.map(function(id){ var d = XL[id][levelOf(id,wk)]; return exCard(d.ex||id,wk)+(XPULLALT[id] ? '<p class="small muted" style="margin:6px 0 -4px">An Tagen mit viel Zug stattdessen:</p>'+exCard(XPULLALT[id],wk) : ''); }).join('');
+    h += '<h3 class="m8-0">Block '+b+': '+esc(XBLK[b].n)+'</h3>';
+    h += XBLK[b].ex.map(function(id){ var d = XL[id][levelOf(id,wk)]; return exCard(d.ex||id,wk)+(XPULLALT[id] ? '<p class="small muted m6-n4">An Tagen mit viel Zug stattdessen:</p>'+exCard(XPULLALT[id],wk) : ''); }).join('');
   });
   return h + '</div>';
 }
 function extraWeekCard(){
   if(!extra.log.length) return '';
   var n = xWeek();
-  return '<div class="card"><div class="row between"><h3>Zusatzblöcke</h3><span class="tag">'+n+' diese Woche</span></div><p class="small muted" style="margin:6px 0 0">Insgesamt '+extra.log.length+'. Freiwillig, zählt nicht für Streak und Wochenziel.</p></div>';
+  return '<div class="card"><div class="row between"><h3>Zusatzblöcke</h3><span class="tag">'+n+' diese Woche</span></div><p class="small muted m6-0">Insgesamt '+extra.log.length+'. Freiwillig, zählt nicht für Streak und Wochenziel.</p></div>';
 }
 
 /* ---------- Sicherung einlesen: Verlauf ohne Dubletten zusammenführen ---------- */

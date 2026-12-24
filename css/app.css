@@ -391,7 +391,6 @@ input[type=date]{font:inherit;width:100%;min-width:0;border:1px solid var(--line
 .mobnav{display:flex;border-bottom:1px solid var(--line);margin:-4px 0 16px}
 .mobnav button{flex:1;min-height:48px;border:0;border-radius:0;background:transparent;color:var(--muted);font-size:15px;font-weight:700;padding:6px 4px;border-bottom:3px solid transparent;margin-bottom:-1px}
 .mobnav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
-.mobh{margin:26px 0 12px;scroll-margin-top:12px}
 
 /* ---------- 5.3: Training (Skills), Empfehlungszeilen, Einstellungen ---------- */
 .mobnav.four button{font-size:14px;padding:6px 2px}
@@ -463,3 +462,39 @@ h3+span.small{display:block}
 /* 5.10: Startknopf und Tausch-Hinweis in „Dein Tag“ */
 .dpgo{margin:4px 0 12px}
 .dph{display:block;margin-top:4px;color:var(--ink)}
+
+/* ---------- 5.11: Hilfsklassen statt einzelner style-Angaben. mtN = Abstand oben, mA-B = oben A und unten B (n = minus), !important wie vorher inline ---------- */
+.blk{display:block!important}
+.fs21{font-size:21px!important}
+.fw{flex-wrap:wrap!important}
+.gap6{gap:6px!important}
+.gap8{gap:8px!important}
+.m0{margin:0!important}
+.m0-6{margin:0 0 6px!important}
+.m2-0{margin:2px 0 0!important}
+.m2-4{margin:2px 0 4px!important}
+.m2-6{margin:2px 0 6px!important}
+.m4-0{margin:4px 0 0!important}
+.m4-8{margin:4px 0 8px!important}
+.m4-10{margin:4px 0 10px!important}
+.m6-0{margin:6px 0 0!important}
+.m6-n4{margin:6px 0 -4px!important}
+.m8-0{margin:8px 0 0!important}
+.m10-0{margin:10px 0 0!important}
+.m12-0{margin:12px 0 0!important}
+.m14-0{margin:14px 0 0!important}
+.m14-6{margin:14px 0 6px!important}
+.mb12{margin-bottom:12px!important}
+.mt6{margin-top:6px!important}
+.mt8{margin-top:8px!important}
+.mt10{margin-top:10px!important}
+.mt12{margin-top:12px!important}
+.mt14{margin-top:14px!important}
+.mt16{margin-top:16px!important}
+.nw{flex-wrap:nowrap!important}
+.onecol{grid-template-columns:1fr!important}
+.p4-12{padding:4px 12px!important}
+.selfst{align-self:flex-start!important}
+.tl{text-align:left!important}
+.topal{align-items:flex-start!important}
+.w100{width:100%!important}

@@ -90,14 +90,14 @@ var FLAME = '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke=
 function motivationCard(){
   var st = streakNow(), best = bestStreak(), key = dayKey(), wk = weekDays(0), cnt = weekCount(0), pct = Math.min(100, Math.round(cnt/goal*100));
   var todayOk = anyDone(key), wkend = isWeekend(new Date());
-  var html = '<div class="card"><div class="row between" style="align-items:flex-start"><div class="row" style="gap:8px"><span class="flame'+(st?' on':'')+'">'+FLAME+'</span><div><div class="score">'+st+'<span class="muted" style="font-size:21px"> '+(st===1?'Tag':'Tage')+'</span></div><span class="muted small">Streak · Rekord '+best+'</span></div></div>';
+  var html = '<div class="card"><div class="row between topal"><div class="row gap8"><span class="flame'+(st?' on':'')+'">'+FLAME+'</span><div><div class="score">'+st+'<span class="muted fs21"> '+(st===1?'Tag':'Tage')+'</span></div><span class="muted small">Streak · Rekord '+best+'</span></div></div>';
   html += '<span class="tag'+(todayOk?' ok':'')+'">'+(todayOk?'Heute geschafft':(pausedOn(key)?'Pause: freiwillig':wkend?'Wochenende: freiwillig':'Heute noch offen'))+'</span></div>';
-  if(!todayOk && !wkend && st>0 && !pausedOn(key)){ html += '<p class="small" style="margin:8px 0 0">'+(streakInfo().shields?'Mach heute eine Routine, sonst kostet es morgen einen Streak-Schutz. Die Kurzversion reicht.':'Mach heute eine Routine, sonst ist die Streak morgen weg. Die Kurzversion reicht.')+'</p>'; }
-  html += '<div class="row between" style="margin-top:14px"><h3>Wochenziel</h3><b>'+cnt+' von '+goal+' Tagen</b></div>';
-  html += '<div class="bar" style="margin-top:8px" role="progressbar" aria-valuemin="0" aria-valuemax="'+goal+'" aria-valuenow="'+cnt+'"><i style="width:'+pct+'%'+(cnt>=goal?';background:var(--good)':'')+'"></i></div>';
+  if(!todayOk && !wkend && st>0 && !pausedOn(key)){ html += '<p class="small m8-0">'+(streakInfo().shields?'Mach heute eine Routine, sonst kostet es morgen einen Streak-Schutz. Die Kurzversion reicht.':'Mach heute eine Routine, sonst ist die Streak morgen weg. Die Kurzversion reicht.')+'</p>'; }
+  html += '<div class="row between mt14"><h3>Wochenziel</h3><b>'+cnt+' von '+goal+' Tagen</b></div>';
+  html += '<div class="bar mt8" role="progressbar" aria-valuemin="0" aria-valuemax="'+goal+'" aria-valuenow="'+cnt+'"><i style="width:'+pct+'%'+(cnt>=goal?';background:var(--good)':'')+'"></i></div>';
   var names = ["Mo","Di","Mi","Do","Fr","Sa","So"], strip = "";
   wk.forEach(function(k,i){ var ok = anyDone(k); var us = streakInfo().used.indexOf(k)>=0; strip += '<div class="day'+(ok?" done":"")+(us?" shd":"")+(!ok&&pausedOn(k)?" pz":"")+(k===key?" today":"")+(i>4?" we":"")+'"><b>'+names[i]+'</b><div class="dot" role="img" aria-label="'+names[i]+(ok?", erledigt":us?", durch Streak-Schutz gerettet":pausedOn(k)?", Pause":", offen")+'"></div></div>'; });
-  html += '<div class="week w7" style="margin-top:12px">'+strip+'</div>';
+  html += '<div class="week w7 mt12">'+strip+'</div>';
   if(cnt>=goal){ html += '<p class="small" style="margin:10px 0 0;color:var(--good);font-weight:600">Wochenziel geschafft.</p>'; }
   var shn = streakInfo().shields;
   html += '<div class="shieldrow"><span class="shi">'+SHIELD+'</span><div><b>'+(shn===1?'1 Streak-Schutz':shn+' Streak-Schutz')+'</b><span class="small muted">Jedes erreichte Wochenziel bringt einen Schutz, höchstens 2. Er rettet die Streak an einem verpassten Werktag.</span></div></div></div>';
@@ -138,7 +138,7 @@ function heatTable(list){
     });
     h += '</tr>';
   });
-  return h + '</tbody></table></div><p class="muted small" style="margin:6px 0 0">Zahl = Stufe von 1 bis 5. * = Seiten unterschiedlich, die schlechtere zählt. – = damals noch nicht getestet.</p>';
+  return h + '</tbody></table></div><p class="muted small m6-0">Zahl = Stufe von 1 bis 5. * = Seiten unterschiedlich, die schlechtere zählt. – = damals noch nicht getestet.</p>';
 }
 
 /* ---------- Lob nach jeder Routine und mehr Abzeichen ---------- */
@@ -211,9 +211,9 @@ function celebrateHtml(P){
   h += '<div class="medal" aria-hidden="true"><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>';
   h += '<h1 class="ch">'+esc(c.head)+'</h1><p class="cp">'+esc(c.text)+'</p>';
   h += '<div class="cstats"><div><b>'+Math.round(c.secs/60)+'</b><span>Minuten</span></div><div><b>'+st+'</b><span>'+(st===1?'Tag':'Tage')+' Streak</span></div><div><b>'+cw+'/'+goal+'</b><span>Wochenziel</span></div></div>';
-  if(nx){ h += '<p class="small muted" style="margin:12px 0 0">Noch '+nx.left+' '+(nx.left===1?'Tag':'Tage')+' bis „'+esc(nx.name)+'“</p>'; }
+  if(nx){ h += '<p class="small muted m12-0">Noch '+nx.left+' '+(nx.left===1?'Tag':'Tage')+' bis „'+esc(nx.name)+'“</p>'; }
   if(c.nb && c.nb.length){ h += c.nb.map(function(b,i){ return '<div class="newbadge" style="animation-delay:'+(0.5+i*0.25)+'s"><span class="bi" aria-hidden="true">★</span><div><span class="small">Neues Abzeichen</span><b>'+esc(b.n)+'</b><span class="small muted">'+esc(b.d)+'</span></div></div>'; }).join(''); }
-  h += tomorrowHtml()+'<p class="small muted" style="margin:14px 0 0">'+esc(P.name)+' ist gespeichert.</p></div><div class="ctrl two" style="grid-template-columns:1fr"><button class="primary" data-act="finish">Schließen</button></div></div>';
+  h += tomorrowHtml()+'<p class="small muted m14-0">'+esc(P.name)+' ist gespeichert.</p></div><div class="ctrl two onecol"><button class="primary" data-act="finish">Schließen</button></div></div>';
   return h;
 }
 
@@ -221,9 +221,9 @@ function celebrateHtml(P){
 function pauseCard(){
   var key = dayKey(), act = pausedOn(key), fut = pauses.filter(function(x){ return x.from>key; }).sort(function(a,b){ return a.from<b.from?-1:1; })[0];
   var h = '<details class="ex"'+op("pause")+'><summary><span><h3>Streak-Pause</h3><span class="muted small">'+(act?'Pause bis '+esc(fmt(pauseEnd(key))):fut?'Geplant ab '+esc(fmt(fut.from)):'Für Ferien und Krankheit')+'</span></span></summary><div class="body">';
-  h += '<p class="small muted" style="margin:10px 0 0">Tage in der Pause unterbrechen die Streak nicht und kosten keinen Schutz. Routinen zählen trotzdem. Geht im Voraus und nachträglich.</p>';
+  h += '<p class="small muted m10-0">Tage in der Pause unterbrechen die Streak nicht und kosten keinen Schutz. Routinen zählen trotzdem. Geht im Voraus und nachträglich.</p>';
   h += '<div class="dates"><div><label for="pzfrom">Erster Tag</label><input type="date" id="pzfrom" value="'+key+'"></div><div><label for="pzto">Letzter Tag</label><input type="date" id="pzto"></div></div>';
-  h += '<button class="primary" data-act="pzadd" style="width:100%;margin-top:10px">Pause eintragen</button>';
+  h += '<button class="primary w100 mt10" data-act="pzadd">Pause eintragen</button>';
   pauses.map(function(x,i){ return {x:x,i:i}; }).sort(function(a,b){ return a.x.from<b.x.from?1:-1; }).slice(0,6).forEach(function(o){
     var on = o.x.from<=key && key<=o.x.to;
     h += '<div class="crow"><span>'+esc(fmt(o.x.from))+' bis '+esc(fmt(o.x.to))+'</span><button class="small ghost" data-act="pzdel" data-i="'+o.i+'">'+(on?'Beenden':'Entfernen')+'</button></div>';
@@ -258,12 +258,12 @@ function habitBar(n){ return '<div class="hbar" role="progressbar" aria-label="G
 function habitLine(){
   var n = habitDays();
   if(n>=HABIT_N) return '<p class="small muted hline">Gewohnheit gefestigt · '+n+' Morgen insgesamt</p>';
-  return '<div class="hline"><p class="small muted" style="margin:0">Gewohnheit Morgen: '+n+' von '+HABIT_N+' geschafft</p>'+habitBar(n)+'</div>';
+  return '<div class="hline"><p class="small muted m0">Gewohnheit Morgen: '+n+' von '+HABIT_N+' geschafft</p>'+habitBar(n)+'</div>';
 }
 function habitCard(){
   var n = habitDays(), wm = weekMornings(), h = '<div class="card"><div class="row between"><h3>Gewohnheit Morgen</h3><span class="tag">'+(n>=HABIT_N?'gefestigt':n+' von '+HABIT_N)+'</span></div>';
-  h += n>=HABIT_N ? '<p class="small" style="margin:6px 0 0"><b>'+n+' Morgen insgesamt.</b> Die Morgenroutine ist jetzt Teil deines Tages.</p>' : habitBar(n);
-  h += '<p class="small muted" style="margin:8px 0 0">Diese Woche: '+wm+' von 5 Morgen. Es zählen Werktage mit Morgenroutine oder Kurzversion, auch nachgeholt. Ein ausgelassener Tag setzt nichts zurück. Im Mittel dauert es 66 Tage, bis etwas von allein läuft.</p>';
+  h += n>=HABIT_N ? '<p class="small m6-0"><b>'+n+' Morgen insgesamt.</b> Die Morgenroutine ist jetzt Teil deines Tages.</p>' : habitBar(n);
+  h += '<p class="small muted m8-0">Diese Woche: '+wm+' von 5 Morgen. Es zählen Werktage mit Morgenroutine oder Kurzversion, auch nachgeholt. Ein ausgelassener Tag setzt nichts zurück. Im Mittel dauert es 66 Tage, bis etwas von allein läuft.</p>';
   return h + '</div>';
 }
 BADGES.push({id:"h66", n:"Gewohnheit gefestigt", d:"66 Morgen mit Morgenroutine oder Kurzversion", ok:function(){ return habitDays()>=HABIT_N; }});

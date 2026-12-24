@@ -37,8 +37,8 @@ function persistCard(){
         : persistState==="no" ? "Nicht aktiv. Wird der Speicher knapp, darf der Browser die Daten löschen. Eine Sicherung schützt dich trotzdem."
         : persistState==="na" ? "Dieser Browser kennt keinen dauerhaften Speicher. Mach regelmäßig eine Sicherung."
         : "Wird geprüft …";
-  var h = '<div class="card"><div class="row between"><h3>Dauerhafter Speicher</h3><span class="small'+(persistState==="yes"?'':' muted')+'"><b>'+(persistState==="yes"?"Aktiv":persistState==="no"?"Aus":persistState==="na"?"Nicht verfügbar":"…")+'</b></span></div><p class="muted small" style="margin:4px 0 0">'+t+'</p>';
-  if(persistState==="no"){ h += '<button data-act="persist" style="width:100%;margin-top:10px">Dauerhaft speichern anfordern</button>'; }
+  var h = '<div class="card"><div class="row between"><h3>Dauerhafter Speicher</h3><span class="small'+(persistState==="yes"?'':' muted')+'"><b>'+(persistState==="yes"?"Aktiv":persistState==="no"?"Aus":persistState==="na"?"Nicht verfügbar":"…")+'</b></span></div><p class="muted small m4-0">'+t+'</p>';
+  if(persistState==="no"){ h += '<button data-act="persist" class="w100 mt10">Dauerhaft speichern anfordern</button>'; }
   return h + '</div>';
 }
 function persistShow(){ if(tab==="settings"){ keepScroll(render); } }

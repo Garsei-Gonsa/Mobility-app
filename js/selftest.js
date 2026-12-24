@@ -20,26 +20,26 @@ function testView(){
   var tm = '';
   if(testMsg){
     tm = '<div class="card good"><h3>Test gespeichert</h3>';
-    if(testMsg.first){ tm += '<p style="margin:6px 0 0">Das ist dein Startwert. In 4 Wochen siehst du hier, was sich verbessert hat.</p>'; }
-    else if(testMsg.imp.length){ tm += '<p style="margin:6px 0 4px">Verbessert seit dem letzten Test:</p><ul class="plain" style="margin:0">'+testMsg.imp.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>'; }
-    else { tm += '<p style="margin:6px 0 0">Diesmal keine Verbesserung. Bleib dran, Beweglichkeit braucht oft mehrere Wochen.</p>'; }
-    if(testMsg.soon){ tm += '<p class="small muted" style="margin:6px 0 0">Der letzte Test ist weniger als 3 Wochen her. Für Abzeichen zählen nur Tests mit mindestens 3 Wochen Abstand.</p>'; }
-    if(testMsg.prog){ tm += '<p style="margin:10px 0 4px"><b>Programm „'+esc(testMsg.prog.name)+'“ abgeschlossen.</b></p>'+(testMsg.prog.imp===null?'<p class="small muted" style="margin:0">Vor dem Start gab es keinen Selbsttest, deshalb kein Vergleich.</p>':(testMsg.prog.imp.length?'<p class="small" style="margin:0 0 4px">Besser als zu Beginn:</p><ul class="plain" style="margin:0">'+testMsg.prog.imp.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>':'<p class="small" style="margin:0">Gegenüber dem Start keine Farbe verbessert. Messwerte in cm können trotzdem besser geworden sein, schau unter Messwerte.</p>')); }
-    var fnm = focusNames(); tm += '<p style="margin:8px 0 0"><b>'+(focusRegs().length===1?'Dein Schwerpunkt':'Deine Schwerpunkte')+':</b> '+(fnm ? esc(fnm)+'. Sie bekommen ab jetzt feste Zeit in deinen Routinen. Ändern kannst du das in den Einstellungen.' : 'keine, alle Bereiche sind ab Stufe 4.')+'</p>';
-    if(testMsg.nb.length){ tm += '<p style="margin:8px 0 0"><b>Neues Abzeichen:</b> '+testMsg.nb.map(function(b){ return esc(b.n); }).join(', ')+'</p>'; }
+    if(testMsg.first){ tm += '<p class="m6-0">Das ist dein Startwert. In 4 Wochen siehst du hier, was sich verbessert hat.</p>'; }
+    else if(testMsg.imp.length){ tm += '<p style="margin:6px 0 4px">Verbessert seit dem letzten Test:</p><ul class="plain m0">'+testMsg.imp.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>'; }
+    else { tm += '<p class="m6-0">Diesmal keine Verbesserung. Bleib dran, Beweglichkeit braucht oft mehrere Wochen.</p>'; }
+    if(testMsg.soon){ tm += '<p class="small muted m6-0">Der letzte Test ist weniger als 3 Wochen her. Für Abzeichen zählen nur Tests mit mindestens 3 Wochen Abstand.</p>'; }
+    if(testMsg.prog){ tm += '<p style="margin:10px 0 4px"><b>Programm „'+esc(testMsg.prog.name)+'“ abgeschlossen.</b></p>'+(testMsg.prog.imp===null?'<p class="small muted m0">Vor dem Start gab es keinen Selbsttest, deshalb kein Vergleich.</p>':(testMsg.prog.imp.length?'<p class="small" style="margin:0 0 4px">Besser als zu Beginn:</p><ul class="plain m0">'+testMsg.prog.imp.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>':'<p class="small m0">Gegenüber dem Start keine Farbe verbessert. Messwerte in cm können trotzdem besser geworden sein, schau unter Messwerte.</p>')); }
+    var fnm = focusNames(); tm += '<p class="m8-0"><b>'+(focusRegs().length===1?'Dein Schwerpunkt':'Deine Schwerpunkte')+':</b> '+(fnm ? esc(fnm)+'. Sie bekommen ab jetzt feste Zeit in deinen Routinen. Ändern kannst du das in den Einstellungen.' : 'keine, alle Bereiche sind ab Stufe 4.')+'</p>';
+    if(testMsg.nb.length){ tm += '<p class="m8-0"><b>Neues Abzeichen:</b> '+testMsg.nb.map(function(b){ return esc(b.n); }).join(', ')+'</p>'; }
     tm += '</div>'; testMsg = null;
   }
   var html = subnav("test",[["test","Test machen"],["hist","Verlauf"]],sub.test)+'<div class="stack">'+tm;
   if(sub.test==="test"){ return html + '<div>'+testStep()+'</div></div>'; }
   var asc = tests.slice().sort(function(a,b){ return a.date<b.date?-1:(a.date>b.date?1:a.id-b.id); });
   if(asc.length){
-    html += '<div class="card"><h3>Ergebnis</h3><p class="muted small" style="margin:0 0 6px">In Prozent der möglichen Punkte. So bleiben ältere Tests mit weniger Übungen vergleichbar.</p>'+lineChart(asc);
-    html += '<p class="muted small" style="margin:14px 0 6px">Jeder Test im Verlauf</p>'+heatTable(asc)+'</div>';
-    html += '<details class="ex"'+op("regs")+'><summary><span><h3>Bereiche und Messwerte</h3><span class="muted small">Verlauf pro Körperbereich</span></span></summary><div class="body stack" style="margin-top:10px">'+regionHistoryCard(asc).replace(/<div class="card">/g,'<div>')+'</div></details>';
+    html += '<div class="card"><h3>Ergebnis</h3><p class="muted small m0-6">In Prozent der möglichen Punkte. So bleiben ältere Tests mit weniger Übungen vergleichbar.</p>'+lineChart(asc);
+    html += '<p class="muted small m14-6">Jeder Test im Verlauf</p>'+heatTable(asc)+'</div>';
+    html += '<details class="ex"'+op("regs")+'><summary><span><h3>Bereiche und Messwerte</h3><span class="muted small">Verlauf pro Körperbereich</span></span></summary><div class="body stack mt10">'+regionHistoryCard(asc).replace(/<div class="card">/g,'<div>')+'</div></details>';
   }
 
   html += '<div class="card"><h3 style="margin-bottom:10px">Gespeicherte Tests</h3>';
-  if(!tests.length){ html += '<p class="muted" style="margin:0">Noch kein Test gespeichert. Mach den ersten Test als Startwert.</p>'; }
+  if(!tests.length){ html += '<p class="muted m0">Noch kein Test gespeichert. Mach den ersten Test als Startwert.</p>'; }
   else {
     var list = asc.slice().reverse();
     html += '<div class="stack" style="gap:0">';
@@ -49,18 +49,18 @@ function testView(){
       var dots = TESTS.map(function(t){ return '<i class="s'+(r.scores[t.id]==null?'n':r.scores[t.id])+'"></i>'; }).join("");
       html += '<div style="border-top:1px solid var(--line);padding:12px 0"><div class="row between"><b>'+fmt(r.date)+'</b><span><b>'+pctOf(r)+' %</b>';
       if(diff!==null){ html += ' <span class="delta '+(diff>0?"up":diff<0?"down":"muted")+'">'+(diff>0?"+":"")+diff+' Pkt.</span>'; }
-      html += '</span></div><div class="row between" style="margin-top:6px"><div class="dots" aria-hidden="true">'+dots+'</div>';
+      html += '</span></div><div class="row between mt6"><div class="dots" aria-hidden="true">'+dots+'</div>';
       html += '<button class="small ghost" data-act="del" data-i="'+r.id+'">'+(delArm===r.id?"Sicher löschen?":"Löschen")+'</button></div>';
       var asym = TESTS.filter(function(t){ var sd = r.sides && r.sides[t.id]; return sd && sd.l!==sd.r; }).map(function(t){ var sd = r.sides[t.id]; return esc(t.name)+" (links "+RAMP[sd.l]+", rechts "+RAMP[sd.r]+")"; });
-      if(asym.length){ html += '<p class="small" style="margin:6px 0 0"><b>Seitenunterschied:</b> '+asym.join(", ")+'</p>'; }
+      if(asym.length){ html += '<p class="small m6-0"><b>Seitenunterschied:</b> '+asym.join(", ")+'</p>'; }
       var extra = TESTS.filter(function(t){ return r.vals && r.vals[t.id]; }).map(function(t){ return esc(t.name)+": "+esc(r.vals[t.id]); }).join(" · ");
-      if(extra){ html += '<p class="muted small" style="margin:6px 0 0">'+extra+'</p>'; }
+      if(extra){ html += '<p class="muted small m6-0">'+extra+'</p>'; }
       html += '</div>';
     });
     if(list.length>2){ html += '</details>'; }
-    html += '</div><div class="row" style="margin-top:10px"><button class="small ghost" data-act="copy">Verlauf kopieren</button><span class="muted small" id="copymsg">'+esc(copyMsg)+'</span></div>';
+    html += '</div><div class="row mt10"><button class="small ghost" data-act="copy">Verlauf kopieren</button><span class="muted small" id="copymsg">'+esc(copyMsg)+'</span></div>';
   }
-  html += '<p class="muted small" style="margin:8px 0 0">Der Verlauf liegt nur in diesem Browser. Kopiere den Verlauf ab und zu, falls du ihn behalten willst.</p></div></div>';
+  html += '<p class="muted small m8-0">Der Verlauf liegt nur in diesem Browser. Kopiere den Verlauf ab und zu, falls du ihn behalten willst.</p></div></div>';
   return html;
 }
 
@@ -87,7 +87,7 @@ function testStep(){
       var ok = isRated(t), sc = ok ? scoreOf(t,draft[t.id]) : null;
       html += '<button class="trow" data-act="tgo" data-v="'+stepOf(t)+'"><span>'+(stepOf(t)+1)+'. '+esc(t.name)+'</span>'+(ok?'<span class="tag '+scCls(sc)+'">'+RAMP[sc]+'</span>':'<span class="tag">offen</span>')+'</button>';
     });
-    html += '</div><div class="row between" style="margin-top:14px"><div><div class="score">'+liveTotal()+'<span class="muted" style="font-size:21px"> / '+(nt*4)+'</span></div><span class="muted small">'+Math.round(100*liveTotal()/(nt*4))+' % der möglichen Punkte</span></div>';
+    html += '</div><div class="row between mt14"><div><div class="score">'+liveTotal()+'<span class="muted fs21"> / '+(nt*4)+'</span></div><span class="muted small">'+Math.round(100*liveTotal()/(nt*4))+' % der möglichen Punkte</span></div>';
     html += '<button class="primary" data-act="save"'+(open?' disabled':'')+'>'+(open?'Noch '+open+' offen':'Test speichern')+'</button></div></div>';
     html += '<button class="ghost" data-act="tstep" data-v="-1">Zurück zum letzten Test</button>';
     return html;
@@ -95,19 +95,19 @@ function testStep(){
   var t = STEPS[tstep], d = draft[t.id], pct = Math.round(tstep/n*100), subs = subsOf(t);
   html += '<div class="row between"><span class="muted small">Test '+(tstep+1)+' von '+n+'</span><button class="small ghost" data-act="tgo" data-v="'+n+'">Übersicht</button></div>';
   html += '<div class="bar" style="margin:6px 0 12px"><i style="width:'+pct+'%"></i></div>';
-  if(tstep===0){ html += '<details class="ex" style="margin-bottom:12px"'+op("howto")+'><summary><span><h3>So testest du</h3><span class="muted small">'+STEPS.length+' Tests, etwa 12 Minuten, alle 4 Wochen</span></span></summary><div class="body"><ul class="plain muted" style="margin-top:10px"><li>Immer zur gleichen Tageszeit, nicht direkt nach dem Workout.</li><li>Bei Tests mit zwei Seiten bewertest du links und rechts getrennt. Die schlechtere Seite zählt.</li><li>Thomas-Test, Wand-Reach und Overhead Squat am besten per Handyvideo von der Seite prüfen.</li></ul></div></details>'; }
-  html += '<div class="card"><div class="row between"><div><h2 style="margin:0">'+esc(t.name)+'</h2><span class="muted small">'+esc(t.area)+'</span></div><a class="btn small ghost" href="'+yt(t.q)+'" target="_blank" rel="noopener noreferrer">Video</a></div>'+(tfig(t.id)?'<div class="tfig">'+fig(tfig(t.id))+'</div>':'')+'<p style="margin:8px 0 0">'+esc(t.how)+'</p>';
+  if(tstep===0){ html += '<details class="ex mb12"'+op("howto")+'><summary><span><h3>So testest du</h3><span class="muted small">'+STEPS.length+' Tests, etwa 12 Minuten, alle 4 Wochen</span></span></summary><div class="body"><ul class="plain muted mt10"><li>Immer zur gleichen Tageszeit, nicht direkt nach dem Workout.</li><li>Bei Tests mit zwei Seiten bewertest du links und rechts getrennt. Die schlechtere Seite zählt.</li><li>Thomas-Test, Wand-Reach und Overhead Squat am besten per Handyvideo von der Seite prüfen.</li></ul></div></details>'; }
+  html += '<div class="card"><div class="row between"><div><h2 class="m0">'+esc(t.name)+'</h2><span class="muted small">'+esc(t.area)+'</span></div><a class="btn small ghost" href="'+yt(t.q)+'" target="_blank" rel="noopener noreferrer">Video</a></div>'+(tfig(t.id)?'<div class="tfig">'+fig(tfig(t.id))+'</div>':'')+'<p class="m8-0">'+esc(t.how)+'</p>';
   [t].concat(subs).forEach(function(tt, si){
     var d2 = draft[tt.id];
-    if(subs.length){ html += '<h3 class="subtest">'+(si+1)+'. '+esc(tt.part||tt.name)+'</h3>'+(si>0?'<p class="small muted" style="margin:2px 0 0">'+esc(tt.how)+'</p>':''); }
+    if(subs.length){ html += '<h3 class="subtest">'+(si+1)+'. '+esc(tt.part||tt.name)+'</h3>'+(si>0?'<p class="small muted m2-0">'+esc(tt.how)+'</p>':''); }
     if(tt.sides){
       var dd = (d2 && typeof d2==="object") ? d2 : {};
       html += '<p class="sidehead">Links</p>'+ratingButtons(tt,"l",dd.l)+'<p class="sidehead">Rechts</p>'+ratingButtons(tt,"r",dd.r);
       if(dd.l!=null && dd.r!=null && dd.l!==dd.r){ html += '<div class="note">Seitenunterschied: links '+RAMP[dd.l]+', rechts '+RAMP[dd.r]+'. Die schlechtere Seite zählt.</div>'; }
     } else { html += ratingButtons(tt,"",d2); }
   });
-  if(t.unit){ html += '<label class="small muted" for="val-'+t.id+'" style="display:block;margin-top:10px">Messwert (optional): '+esc(t.unit)+'</label><input type="text" id="val-'+t.id+'" data-val="'+t.id+'" value="'+esc(vals[t.id]||"")+'" inputmode="decimal" autocomplete="off">'; }
-  html += '</div><div class="ctrl two" style="margin-top:12px"><button data-act="tstep" data-v="-1"'+(tstep===0?' disabled':'')+'>Zurück</button><button class="primary" data-act="tstep" data-v="1"'+([t].concat(subs).every(isRated)?'':' disabled')+'>'+(tstep===n-1?'Zur Übersicht':'Weiter')+'</button></div>';
+  if(t.unit){ html += '<label class="small muted blk mt10" for="val-'+t.id+'">Messwert (optional): '+esc(t.unit)+'</label><input type="text" id="val-'+t.id+'" data-val="'+t.id+'" value="'+esc(vals[t.id]||"")+'" inputmode="decimal" autocomplete="off">'; }
+  html += '</div><div class="ctrl two mt12"><button data-act="tstep" data-v="-1"'+(tstep===0?' disabled':'')+'>Zurück</button><button class="primary" data-act="tstep" data-v="1"'+([t].concat(subs).every(isRated)?'':' disabled')+'>'+(tstep===n-1?'Zur Übersicht':'Weiter')+'</button></div>';
   return html;
 }
 
@@ -116,7 +116,7 @@ function regionHistoryCard(asc){
   if(!asc.length) return "";
   var last = asc.slice(-6), lastT = asc[asc.length-1], prevT = asc.length>1 ? asc[asc.length-2] : null;
   var cur = regScores(lastT), prv = prevT ? regScores(prevT) : {};
-  var h = '<div class="card"><h3>Bereiche</h3><p class="muted small" style="margin:4px 0 10px">Schlechtester Test pro Bereich. Punkte: die letzten '+last.length+' Tests von alt nach neu.</p><div class="ilist">';
+  var h = '<div class="card"><h3>Bereiche</h3><p class="muted small m4-10">Schlechtester Test pro Bereich. Punkte: die letzten '+last.length+' Tests von alt nach neu.</p><div class="ilist">';
   for(var r in REG){
     var c = cur[r], p = prv[r], ch = (c!=null && p!=null) ? (c>p?'<span class="up" aria-label="besser">▲</span>':c<p?'<span class="down" aria-label="schlechter">▼</span>':'') : '';
     var dots = last.map(function(t){ var v = regScores(t)[r]; return '<i class="s'+(v==null?'n':v)+'" title="'+esc(fmt(t.date))+'"></i>'; }).join('');
@@ -125,9 +125,9 @@ function regionHistoryCard(asc){
   h += '</div></div>';
   var withVals = TESTS.filter(function(x){ return x.unit && asc.some(function(t){ return t.vals && t.vals[x.id]; }); });
   if(withVals.length){
-    h += '<div class="card"><h3>Messwerte</h3><p class="muted small" style="margin:4px 0 10px">Deine eingetragenen Werte, die letzten '+last.length+' Tests.</p><div class="scroll"><table class="heat"><thead><tr><th scope="col">Test</th>'+last.map(function(t){ return '<th scope="col">'+esc(fmt(t.date).replace(/ \d{4}$/,''))+'</th>'; }).join('')+'</tr></thead><tbody>';
+    h += '<div class="card"><h3>Messwerte</h3><p class="muted small m4-10">Deine eingetragenen Werte, die letzten '+last.length+' Tests.</p><div class="scroll"><table class="heat"><thead><tr><th scope="col">Test</th>'+last.map(function(t){ return '<th scope="col">'+esc(fmt(t.date).replace(/ \d{4}$/,''))+'</th>'; }).join('')+'</tr></thead><tbody>';
     withVals.forEach(function(x){ h += '<tr><th scope="row">'+esc(x.name)+'</th>'+last.map(function(t){ var v = t.vals && t.vals[x.id]; return '<td>'+(v?esc(v):'–')+'</td>'; }).join('')+'</tr>'; });
-    h += '</tbody></table></div><p class="muted small" style="margin:6px 0 0">Einheiten: '+withVals.map(function(x){ return esc(x.name)+': '+esc(x.unit); }).join('; ')+'</p></div>';
+    h += '</tbody></table></div><p class="muted small m6-0">Einheiten: '+withVals.map(function(x){ return esc(x.name)+': '+esc(x.unit); }).join('; ')+'</p></div>';
   }
   return h;
 }
