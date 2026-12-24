@@ -59,7 +59,7 @@ nav#tabs .inner{display:flex;width:100%;max-width:560px}
 nav#tabs svg{width:24px;height:24px}
 .week{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .day{text-align:center;border:1px solid var(--line);border-radius:10px;padding:8px 0;background:var(--surface)}
-.day b{display:block;font-family:var(--display);font-size:18px}
+.day b{display:block;font-family:var(--display);font-size:19px}
 .day .dot{width:12px;height:12px;border-radius:50%;margin:4px auto 0;border:2px solid var(--line)}
 .day.done .dot{background:var(--good);border-color:var(--good)}
 .day.today{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
@@ -73,7 +73,7 @@ ul.plain li,ol.plain li{margin-bottom:4px}
 details.ex{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0}
 details.ex summary{list-style:none;padding:14px 16px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:56px}
 details.ex summary::-webkit-details-marker{display:none}
-details.ex summary::after{content:"+";font-size:24px;color:var(--muted);font-weight:500}
+details.ex summary::after{content:"+";font-size:21px;color:var(--muted);font-weight:500}
 details.ex[open] summary::after{content:"\2212"}
 details.ex .body{padding:0 16px 16px;border-top:1px solid var(--line)}
 .note{border-left:4px solid var(--warn);background:var(--warn-bg);padding:8px 12px;border-radius:0 10px 10px 0;margin:12px 0 0}
@@ -112,7 +112,7 @@ svg.fig text{fill:var(--muted);font-size:8.5px;font-family:var(--body)}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--accent)}
 /* Verlauf */
 .chart{width:100%;height:auto;display:block}
-.chart text{fill:var(--muted);font-size:11px;font-family:var(--body)}
+.chart text{fill:var(--muted);font-size:13px;font-family:var(--body)}
 .chart .grid{stroke:var(--line);stroke-width:1}
 .chart .ln{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
 .chart .pt{fill:var(--accent);stroke:var(--surface);stroke-width:2}
@@ -134,7 +134,7 @@ table.heat td.na{color:var(--muted)}
 .big{font-family:var(--display);font-weight:700;font-size:128px;line-height:1;font-variant-numeric:tabular-nums;text-align:center;margin:10px 0}
 .big.ready{color:var(--muted);font-size:84px}
 .big.sm{font-size:64px;margin:6px 0}
-.big.ready.sm{font-size:56px}
+.big.ready.sm{font-size:64px}
 .center{text-align:center}
 .grow{flex:1;display:flex;flex-direction:column;justify-content:flex-start;overflow-y:auto;min-height:0}
 .grow > :first-child{margin-top:auto}
@@ -143,7 +143,7 @@ table.heat td.na{color:var(--muted)}
 #guide .ctrl button{padding-left:6px;padding-right:6px}
 .pico{width:16px;height:16px;fill:currentColor;flex:0 0 auto}
 button.resume{background:var(--surface);color:var(--accent);border:2px solid var(--accent);font-weight:700}
-.kgin{display:flex;align-items:center;gap:6px;font-size:20px}
+.kgin{display:flex;align-items:center;gap:6px;font-size:19px}
 .kgin input{width:104px;min-height:64px;text-align:center;font-family:var(--display);font-weight:700;font-size:38px;padding:4px}
 .ctrl.two{grid-template-columns:1fr 2fr}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -172,7 +172,7 @@ button.resume{background:var(--surface);color:var(--accent);border:2px solid var
 .badges{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
 .badge{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;opacity:.6}
 .badge.on{opacity:1;border-color:var(--accent);background:var(--accent-soft)}
-.badge .bi{font-size:22px;line-height:1;color:var(--accent)}
+.badge .bi{font-size:21px;line-height:1;color:var(--accent)}
 .badge b{display:block}
 .hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .iconbtn{min-height:44px;min-width:44px;padding:8px;border-radius:12px;border-color:transparent;color:var(--muted)}
@@ -187,7 +187,7 @@ details.itm summary::-webkit-details-marker{display:none}
 details.itm .meta{color:var(--muted);font-size:14px;white-space:nowrap;display:flex;gap:6px;align-items:center}
 details.itm .ib{padding:0 0 12px}
 details.peek{margin:12px 0}
-details.peek > summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:40px;display:flex;align-items:center}
+details.peek > summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:44px;display:flex;align-items:center}
 .big-btn{width:100%;min-height:56px;font-size:19px;margin-top:4px}
 
 .card.mini .mn{font-family:var(--display);font-size:26px}
@@ -217,11 +217,11 @@ details.peek > summary{cursor:pointer;color:var(--accent);font-weight:600;min-he
 @keyframes rise{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
 .cstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px;animation:rise .5s .45s both}
 .cstats div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 6px;display:flex;flex-direction:column;gap:2px}
-.cstats b{font-family:var(--display);font-size:28px;line-height:1.1}
+.cstats b{font-family:var(--display);font-size:30px;line-height:1.1}
 .cstats span{font-size:13px;color:var(--muted)}
 .newbadge{display:flex;gap:12px;align-items:center;text-align:left;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--accent-soft);border:2px solid var(--accent);animation:pop .5s both}
 .newbadge .bi{font-size:30px;color:var(--accent)}
-.newbadge b{display:block;font-size:18px}
+.newbadge b{display:block;font-size:19px}
 .newbadge div{display:flex;flex-direction:column}
 @media (prefers-reduced-motion:reduce){.confetti{display:none}.medal,.ch,.cp,.cstats,.newbadge{animation:none}}
 .mins{display:flex;flex-direction:column;gap:10px}
@@ -233,7 +233,7 @@ details.peek > summary{cursor:pointer;color:var(--accent);font-weight:600;min-he
 .bar.sm{height:8px}
 .rrow{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding:9px 0;min-height:44px}
 .rstat{display:flex;gap:4px;align-items:center;min-width:76px;justify-content:flex-end}
-.up{color:var(--good);font-size:12px}.down{color:var(--bad);font-size:12px}
+.up{color:var(--good);font-size:13px}.down{color:var(--bad);font-size:13px}
 .bodymap{width:100%;max-width:400px;display:block;margin:10px auto 0;cursor:pointer}
 .bm circle,.bm rect{fill:var(--line)}
 .bm polyline{fill:none;stroke:var(--line);stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
@@ -241,10 +241,10 @@ details.peek > summary{cursor:pointer;color:var(--accent);font-weight:600;min-he
 .bzh{fill:transparent;stroke:none;cursor:pointer;outline:none}
 .bzh:focus-visible{stroke:var(--accent);stroke-width:3}
 .bz.on{fill:var(--accent);fill-opacity:.9;stroke-dasharray:none}
-.bml{font-size:12px;fill:var(--muted)}
+.bml{font-size:13px;fill:var(--muted)}
 
 .cn{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
-select{font:inherit;font-size:15px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);min-height:40px;max-width:100%}
+select{font:inherit;font-size:15px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);min-height:44px;max-width:100%}
 .subnav button{flex:1;min-height:44px;border:0;background:transparent;padding:6px 8px;color:var(--muted);font-size:14px}
 .sect{margin:8px 0 -4px;font-size:19px}
 .card.plan h3{font-size:19px}
@@ -258,9 +258,9 @@ select{font:inherit;font-size:15px;padding:6px 8px;border-radius:8px;border:1px 
 .bc.in{transform:scale(1)}
 .bc.hold{transform:scale(1);transition-duration:.2s}
 .bc.out{transform:scale(.55);transition-duration:6s}
-.bph{font-family:var(--display);font-size:24px;font-weight:700;margin:0}
-.pails{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--warn-bg);color:var(--ink);text-align:left;font-size:16px}
-.pails b{color:var(--warn);font-size:18px}
+.bph{font-family:var(--display);font-size:26px;font-weight:700;margin:0}
+.pails{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--warn-bg);color:var(--ink);text-align:left;font-size:15px}
+.pails b{color:var(--warn);font-size:19px}
 @media (prefers-reduced-motion:reduce){.bc{transition:none}}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 .segbar{display:flex;gap:3px}
@@ -269,8 +269,8 @@ select{font:inherit;font-size:15px;padding:6px 8px;border-radius:8px;border:1px 
 .segbar.parts{gap:6px}
 .segbar.parts span{flex:1;display:flex;gap:2px;min-width:0}
 .segbar b{display:block;height:100%;background:var(--accent);transition:width .3s}
-.gname{font-size:34px}
-.glabel{font-size:18px;margin:4px 0 0}
+.gname{font-size:30px}
+.glabel{font-size:17px;margin:4px 0 0}
 .gfig{width:min(240px,58vw,24vh);margin:8px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 6px}
 .ring{position:relative;width:min(190px,22vh);aspect-ratio:1;margin:10px auto 2px}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
@@ -290,11 +290,11 @@ select{font:inherit;font-size:15px;padding:6px 8px;border-radius:8px;border:1px 
 @media (prefers-reduced-motion:reduce){.ring .rp,.segbar b{transition:none}}
 header.hdr{padding:14px 0 8px}
 #app:not([data-tab="today"]) #dateline{display:none}
-#app:not([data-tab="today"]) #title{font-size:30px}
+#title{font-size:30px}
 #hdrx:empty{display:none}
-.streakline{display:flex;align-items:center;gap:6px;border:0;background:transparent;padding:4px 0;min-height:40px;font-weight:500;color:var(--ink);margin-top:2px;font-size:15px;border-radius:8px}
+.streakline{display:flex;align-items:center;gap:6px;border:0;background:transparent;padding:4px 0;min-height:44px;font-weight:500;color:var(--ink);margin-top:2px;font-size:15px;border-radius:8px}
 .streakline .flame svg{width:20px;height:20px}
-.streakline b{font-family:var(--display);font-size:22px;line-height:1}
+.streakline b{font-family:var(--display);font-size:21px;line-height:1}
 .streakline .shc{display:inline-flex;align-items:center;gap:2px;color:var(--accent);font-weight:700;margin-left:4px}
 .streakline .wdots{margin-left:8px}
 .streakline .wk{color:var(--muted);font-size:14px}
@@ -306,13 +306,13 @@ header.hdr{padding:14px 0 8px}
 .banner{display:flex;align-items:center;gap:12px;width:100%;text-align:left;justify-content:flex-start;font-weight:400;padding:10px 14px;min-height:56px;border-radius:14px;background:var(--accent-soft);border-color:transparent}
 .banner .bic{color:var(--accent);display:flex}
 .banner .bt{flex:1;display:flex;flex-direction:column;line-height:1.25}
-.banner .chev{font-size:24px;color:var(--accent)}
+.banner .chev{font-size:21px;color:var(--accent)}
 .shieldrow{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .shieldrow .shi{color:var(--accent);display:flex;padding-top:2px}
 .shieldrow .shi svg{width:22px;height:22px}
 .shieldrow div{display:flex;flex-direction:column}
 .tmrw{display:flex;flex-direction:column;gap:2px;margin-top:12px;padding:10px 14px;border-radius:14px;border:1px dashed var(--line);background:var(--surface)}
-nav#tabs button{flex:1;border:0;border-radius:0;background:transparent;min-height:64px;flex-direction:column;color:var(--muted);gap:4px;font-size:12.5px;font-weight:500;padding:8px 2px 10px}
+nav#tabs button{flex:1;border:0;border-radius:0;background:transparent;min-height:64px;flex-direction:column;color:var(--muted);gap:4px;font-size:13px;font-weight:500;padding:8px 2px 10px}
 nav#tabs button svg{width:60px;height:32px;padding:4px 18px;border-radius:999px;transition:background .2s}
 nav#tabs button[aria-current="page"]{color:var(--ink);box-shadow:none;font-weight:700}
 nav#tabs button[aria-current="page"] svg{background:var(--accent-soft);color:var(--accent);fill:currentColor;fill-opacity:.2}
@@ -327,7 +327,7 @@ button:disabled{opacity:1;background:var(--bg);color:var(--muted);border-color:v
 .thumb svg.fig polyline{stroke-width:6}
 .thumb svg.fig .head{stroke-width:4.5}
 .exm{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
-.exm h3{font-size:20px}
+.exm h3{font-size:21px}
 .etags{display:flex;gap:4px;flex-wrap:wrap;margin-top:2px}
 .etags:empty{display:none}
 .etags .tag{font-size:13px;padding:1px 8px}
@@ -341,8 +341,8 @@ button:disabled{opacity:1;background:var(--bg);color:var(--muted);border-color:v
   #guide .gstage .ring{margin:0;width:min(160px,40vw)}
   #guide .gstage .ring.sm{width:110px}
   #guide .gstage .rnum{font-size:44px}
-  #guide .gstage .ring.ready .rnum{font-size:52px}
-  #guide .gname{font-size:30px}
+  #guide .gstage .ring.ready .rnum{font-size:44px}
+  #guide .gname{font-size:26px}
   #guide .wrap{gap:10px}
   #guide .gcue{font-size:17px}
   #gwake.wok{display:none}
@@ -353,7 +353,7 @@ button:disabled{opacity:1;background:var(--bg);color:var(--muted);border-color:v
 .vrow{padding:12px 0;border-top:1px solid var(--line)}
 .vrow:first-child{border-top:0;padding-top:0}
 .vrow h3{font-size:19px}
-.wnlist .vrow h3{font-size:18px}
+.wnlist .vrow h3{font-size:19px}
 .rate button.s4{background:var(--good-bg);border-color:transparent}
 .rate button.s3{background:color-mix(in srgb,var(--good-bg) 55%,var(--warn-bg));border-color:transparent}
 .rate button.s2{background:var(--warn-bg);border-color:transparent}
@@ -372,7 +372,7 @@ table.heat td.s0{background:var(--bad-bg);color:var(--bad)}
 .mrowbtn{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:12px 2px;min-height:56px;font-weight:400}
 .mrowbtn:first-child{border-top:0}
 .mrowbtn span span{display:block}
-.mrowbtn .chev{font-size:24px;color:var(--muted)}
+.chev{font-size:21px;line-height:1;color:var(--muted)}
 .gfig.mv{display:grid}
 .gfig.mv svg{grid-area:1/1;animation:flipb 3.2s infinite}
 .gfig.mv svg:first-child{animation-name:flipa}
@@ -396,7 +396,6 @@ input[type=date]{font:inherit;width:100%;min-width:0;border:1px solid var(--line
 /* ---------- 5.3: Training (Skills), Empfehlungszeilen, Einstellungen ---------- */
 .mobnav.four button{font-size:14px;padding:6px 2px}
 .recrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-weight:400;padding:12px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;min-height:60px;color:var(--ink)}
-.recrow .ic{flex:0 0 40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
 .recrow .mt{flex:1;line-height:1.25}
 .recrow .go{color:var(--accent);font-weight:700}
 .card.mini{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-weight:400;padding:12px 16px;min-height:64px}
@@ -409,21 +408,21 @@ input[type=date]{font:inherit;width:100%;min-width:0;border:1px solid var(--line
 .pnode:before{content:"";position:absolute;left:17px;top:36px;bottom:0;width:3px;background:var(--line)}
 .pnode:last-child:before{display:none}
 .pnode.done:before{background:var(--good)}
-.pdot{flex:0 0 36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:18px;font-weight:700;border:2px solid var(--line);background:var(--surface);color:var(--muted);z-index:1}
+.pdot{flex:0 0 36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:19px;font-weight:700;border:2px solid var(--line);background:var(--surface);color:var(--muted);z-index:1}
 .pnode.done .pdot{background:var(--good);border-color:var(--good);color:#fff}
 .pnode.cur .pdot{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 0 0 6px var(--accent-soft)}
 .pbody{flex:1;padding-top:6px;min-width:0}
 .pnode.cur .pbody{padding-top:0}
-.pbody button.pnt{display:block;width:100%;min-height:36px;padding:2px 0;border:0;background:transparent;text-align:left;font-weight:400;color:var(--ink)}
+.pbody button.pnt{display:block;width:100%;min-height:44px;margin:-10px 0 0;padding:8px 0;border:0;background:transparent;text-align:left;font-weight:400;color:var(--ink)}
 .skweek{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
 .skweek div{border-radius:10px;padding:6px 0;font-size:13px;color:var(--muted);background:var(--surface);border:1px solid var(--line)}
 .skweek div.tr{color:var(--ink);font-weight:600}
 .skweek div.today{outline:2px solid var(--accent);outline-offset:1px}
 .skweek div i{display:block;font-style:normal;font-size:13px;font-weight:600;color:var(--accent);margin-top:2px;min-height:14px}
 .cnt{display:flex;gap:14px;justify-content:center;align-items:center}
-.cnt button{min-width:64px;min-height:64px;padding:0;font-size:32px;font-weight:600;border-radius:50%}
+.cnt button{min-width:64px;min-height:64px;padding:0;font-size:30px;font-weight:600;border-radius:50%}
 .cnt button:disabled{opacity:.35}
-.cnt output{min-width:110px;text-align:center;font-size:18px;color:var(--muted)}
+.cnt output{min-width:110px;text-align:center;font-size:17px;color:var(--muted)}
 .cnt output b{font-family:var(--display);font-size:44px;color:var(--ink);font-variant-numeric:tabular-nums}
 .daygrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .daygrid .chip{min-width:0;padding:8px 0;justify-content:center}
@@ -431,7 +430,7 @@ input[type=date]{font:inherit;width:100%;min-width:0;border:1px solid var(--line
 /* 5.3: Bestwerte in der Stufe */
 .best{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 .best input{width:96px;min-height:44px;font:inherit;text-align:right;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
-input[type="time"]{min-height:44px;padding:6px 10px}
+input[type="time"]{font:inherit;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:48px;padding:8px 10px}
 button[data-act="goal"]{min-width:44px}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}.big-btn,button{transition:none}}
 /* 5.3: Zählen in der Skill-Einheit, Figur und Zahl nebeneinander */
@@ -460,3 +459,7 @@ button[data-act="goal"]{min-width:44px}
 .dpi.ok{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .dpi.now{border-color:var(--accent);box-shadow:inset 0 0 0 5px var(--accent)}
 .dplan .row{margin-bottom:4px}
+h3+span.small{display:block}
+/* 5.10: Startknopf und Tausch-Hinweis in „Dein Tag“ */
+.dpgo{margin:4px 0 12px}
+.dph{display:block;margin-top:4px;color:var(--ink)}

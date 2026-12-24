@@ -90,7 +90,7 @@ var FLAME = '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke=
 function motivationCard(){
   var st = streakNow(), best = bestStreak(), key = dayKey(), wk = weekDays(0), cnt = weekCount(0), pct = Math.min(100, Math.round(cnt/goal*100));
   var todayOk = anyDone(key), wkend = isWeekend(new Date());
-  var html = '<div class="card"><div class="row between" style="align-items:flex-start"><div class="row" style="gap:8px"><span class="flame'+(st?' on':'')+'">'+FLAME+'</span><div><div class="score">'+st+'<span class="muted" style="font-size:20px"> '+(st===1?'Tag':'Tage')+'</span></div><span class="muted small">Streak · Rekord '+best+'</span></div></div>';
+  var html = '<div class="card"><div class="row between" style="align-items:flex-start"><div class="row" style="gap:8px"><span class="flame'+(st?' on':'')+'">'+FLAME+'</span><div><div class="score">'+st+'<span class="muted" style="font-size:21px"> '+(st===1?'Tag':'Tage')+'</span></div><span class="muted small">Streak · Rekord '+best+'</span></div></div>';
   html += '<span class="tag'+(todayOk?' ok':'')+'">'+(todayOk?'Heute geschafft':(pausedOn(key)?'Pause: freiwillig':wkend?'Wochenende: freiwillig':'Heute noch offen'))+'</span></div>';
   if(!todayOk && !wkend && st>0 && !pausedOn(key)){ html += '<p class="small" style="margin:8px 0 0">'+(streakInfo().shields?'Mach heute eine Routine, sonst kostet es morgen einen Streak-Schutz. Die Kurzversion reicht.':'Mach heute eine Routine, sonst ist die Streak morgen weg. Die Kurzversion reicht.')+'</p>'; }
   html += '<div class="row between" style="margin-top:14px"><h3>Wochenziel</h3><b>'+cnt+' von '+goal+' Tagen</b></div>';
@@ -213,7 +213,7 @@ function celebrateHtml(P){
   h += '<div class="cstats"><div><b>'+Math.round(c.secs/60)+'</b><span>Minuten</span></div><div><b>'+st+'</b><span>'+(st===1?'Tag':'Tage')+' Streak</span></div><div><b>'+cw+'/'+goal+'</b><span>Wochenziel</span></div></div>';
   if(nx){ h += '<p class="small muted" style="margin:12px 0 0">Noch '+nx.left+' '+(nx.left===1?'Tag':'Tage')+' bis „'+esc(nx.name)+'“</p>'; }
   if(c.nb && c.nb.length){ h += c.nb.map(function(b,i){ return '<div class="newbadge" style="animation-delay:'+(0.5+i*0.25)+'s"><span class="bi" aria-hidden="true">★</span><div><span class="small">Neues Abzeichen</span><b>'+esc(b.n)+'</b><span class="small muted">'+esc(b.d)+'</span></div></div>'; }).join(''); }
-  h += tomorrowHtml()+'<p class="small muted" style="margin:14px 0 0">'+esc(P.name)+' ist gespeichert.</p></div><div class="ctrl two" style="grid-template-columns:1fr"><button class="primary" data-act="finish">Weiter so</button></div></div>';
+  h += tomorrowHtml()+'<p class="small muted" style="margin:14px 0 0">'+esc(P.name)+' ist gespeichert.</p></div><div class="ctrl two" style="grid-template-columns:1fr"><button class="primary" data-act="finish">Schließen</button></div></div>';
   return h;
 }
 

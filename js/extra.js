@@ -79,17 +79,13 @@ function xOfferBtn(){
   var xt = xToday(), P = extraProg(xt.b);
   return '<button class="big-btn stk" data-act="xstart" data-v="'+xt.b+'">+ Zusatz anhängen<span class="small">Block '+xt.b+': '+esc(XBLK[xt.b].n)+' · ca. '+P.min+' Min.</span></button>';
 }
-function xRow(){
-  var xt = xToday(), ok = xDoneToday();
-  return recRow("skill","Zusatz "+xt.b+": "+XBLK[xt.b].n, ok ? "heute geschafft" : "freiwillig, ca. "+extraProg(xt.b).min+" Min. · zählt nicht für die Streak", "xgo", xt.b, ok);
-}
 
 /* ---------- Unterreiter „Zusatz“ im Reiter Training ---------- */
 function extraView(){
   var xt = xToday(), ok = xDoneToday(), P = extraProg(xt.b), wk = weakness();
   var h = '<div class="stack"><div class="card hero"><p class="eyebrow" style="margin:0">'+(ok?'Heute geschafft':isTrainDay()?'Heute dran':'Als Nächstes')+' · Block '+xt.b+'</p><h2 style="margin:2px 0 0">'+esc(XBLK[xt.b].n)+'</h2><p class="muted small" style="margin:2px 0 0">ca. '+P.min+' Min. · '+P.items.length+' Übungen · in der Box</p>';
   h += '<p class="small" style="margin:8px 0 0">'+esc(XBLK[xt.b].why)+'</p>';
-  h += '<button class="'+(ok?'':'primary ')+'big-btn" data-act="xstart" data-v="'+xt.b+'" style="margin-top:12px">'+(ok?'Nochmal starten':'Zusatz starten')+'</button>';
+  h += '<button class="'+(ok?'':'primary ')+'big-btn" data-act="xstart" data-v="'+xt.b+'" style="margin-top:12px">'+(ok?'Nochmal starten':'Starten')+'</button>';
   h += '<details class="peek"'+op("xpeek")+' style="margin:8px 0 0"><summary>Übungen ansehen</summary><ul class="plain small" style="margin-top:6px">'+P.items.map(function(it){ return '<li><b>'+esc(EX[it.ex].name)+':</b> '+esc(LV[it.ex][it.lv])+'</li>'; }).join('')+'</ul></details></div>';
   h += xSwapHint(xt);
   if(xt.b==="B" && xPullWhy()) h += '<div class="hint">Weil '+esc(xPullWhy())+', heute Band Pull-Aparts statt Ring Rows.</div>';
