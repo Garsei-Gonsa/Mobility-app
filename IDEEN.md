@@ -4,6 +4,8 @@ Größere inhaltliche Vorschläge, ohne Versionsnummer. Runde 1 ist mit 5.5 geba
 
 **Stand der Prüfung (23. Dez. 2026):** Everett, Rippetoe und Kalym sind ganz gelesen (Kalym: Text ganz, von den Bildern nur drei der Trainingspläne), die meisten Studien jetzt im Volltext. Nicht frei zugänglich und deshalb nur als Abstract oder Zusammenfassung bekannt: Grgic 2018 (Idee 2), Lauersen 2014 (5), Sprunggelenk-Übersicht (7), Oranchuk (10), Thorborg 2016 (3), Schulter-Studie 2024 (4), Moesgaard 2022 (DUP), Oranchuk 2019 (17), West 2010 und Rønnestad 2011 (Hormone), EMG-Studie zum Hochdrücken (20), Nagao 2026, Moore und Quintero 2019, Soriano 2020 (Jerk-Leiter). Diese Stellen sind mit „(nur Abstract)“ markiert.
 
+**Ergänzt am 24. Dez. 2026:** Squat University und Knees Over Toes Guy, nur ausgewählte kostenlose Artikel. Die Studien dazu (Ideen 22–34) sind bisher nur aus Suchzusammenfassungen bekannt, nicht im Volltext.
+
 **Quellen je Idee:** Unter jedem Vorschlag steht eine Zeile „Grundlage“ mit Buchstellen, Studien und einer Einschätzung der Belege. Wird über die Umsetzung einer Idee gesprochen, diese Grundlage immer zuerst nennen, auch wenn sie dünn ist. Die Einschätzung ist eine eigene: **mittel** = Studien passen in etwa zur Frage, haben aber Schwächen, **schwach** = vor allem Erfahrung aus Büchern. Seitenzahlen: bei „Overcoming Gravity“ und Everett die gedruckten, bei Rippetoe und Kalym die der PDF-Datei. Studien mit PMC-Nummer sind im Text verlinkt.
 
 **Was die Volltexte geändert haben:** Idee 2, 5, 6 und 12 sind schwächer begründet als zuerst geschrieben, Idee 11 ist stärker. Die Suche zu 3, 4, 14 und 15 wurde am 23. Dez. 2026 nachgeholt: Idee 4 braucht eine Schmerzgrenze, Idee 14 mehr Schulter-Außenrotation, für 15 gibt es keine Studie zum Nutzen.
@@ -293,6 +295,126 @@ Text ganz gelesen (888 PDF-Seiten), die Übungsfotos nicht einzeln angesehen. Da
 
 ## Aus der Auswertung von „Feeding the Frasers“ (Sammy Moniz, 23. Dez. 2026)
 Reines Kochbuch. Gelesen: Einleitung, alle Rezepttexte und Tipps. Zutatenlisten und Kochschritte nur teilweise, weil sie nichts mit der App zu tun haben. Kein Training, keine Nährwerte, keine Mengenempfehlungen. **Keine Idee für die App.** Ernährung wäre ein neues Thema und müsste erst grundsätzlich entschieden werden.
+
+## Aus der Auswertung von Squat University und Knees Over Toes Guy (24. Dez. 2026)
+**Was gelesen wurde:** nur die kostenlosen Artikel, ausgewählt nach Thema.
+- **Squat University** (Aaron Horschig, Blog, 98 Artikel gesichtet): 27 ganz gelesen (Overhead Squat, Schulter, Brustwirbelsäule, Hüfte, Sprunggelenk, Pistol, Knie, Rücken, Fuß), 7 nur in den praktischen Teilen (Sehnen an Knie und Ferse, Hamstring, McGill Big 3, Hüfte seitlich, Ellbogen), der Rest nicht.
+- **Knees Over Toes Guy** (Ben Patrick, „KOT“, Substack, 108 Artikel gesichtet): 60 ganz gelesen, der Rest nicht.
+- **Nicht gesehen:** Videos und Bilder, die Bücher beider Autoren (Squat Bible, Rebuilding Milo, Knee Ability Zero, ATG for Life) und bezahlte Inhalte.
+
+**Stand der Studien:** Alle Studien in diesem Abschnitt sind **nur als Zusammenfassung aus der Suche** bekannt, keine im Volltext. Vor dem Bauen einer Idee die wichtigste Studie ganz lesen.
+
+**Einordnung:** KOT stützt sich fast nur auf eigene Erfahrung und verkauft passende Geräte (Schrägbretter, Schuhe, Laufband). Squat University zitiert mehr Studien, verkauft aber ebenfalls Bücher und Produkte. Prävention und Langlebigkeit sind ausdrücklich gewünscht. Die App kann nichts diagnostizieren, die Ideen sind Kräftigung und Regeln, keine Behandlung.
+
+| Empfehlung | Ideen |
+|---|---|
+| Zuerst | 22 Waden, 23 Regeln, wenn etwas zwickt, 24 Knie-über-Zeh-Stufen prüfen |
+| Mit der Jerk-Leiter | 25 Außenrotation mit Drücken, 26 Überkopf-Check |
+| Gut möglich | 27 Step-downs, 28 Hip Airplane, 29 Beinbeuger mit Handtuch |
+| Eher nicht nötig | 30 Curl-up, 31 Good Morning im Sitzen, 32 Rückwärtsgehen, 33 Fußkraft, 34 Sprunggelenk-Hinweis |
+
+### 22. Waden: hochdrücken und oben halten, gestreckt und gebeugt
+- **Idee:** 5 Wdh., oben 5 Sek. halten, unten ganz in die Dehnung. Ein Satz mit gestrecktem, einer mit gebeugtem Knie. Stufen: beide Beine mit Halt, ohne Halt, ein Bein mit Halt, ein Bein ohne Halt, mit Gewicht. Geht auf der Treppenstufe oder auf einer Scheibe in der Box.
+- **Grund:** Die App dehnt die Wade und senkt die Fersen ab (`heeldrop`), kräftigt sie aber nicht gezielt nach oben und nie mit gebeugtem Knie. Wadenkraft nimmt im Alter stark ab: beim einbeinigen Fersenheben im Mittel 28,7 Wdh. unter 40 Jahren, 11,8 über 60 ([Übersicht](https://pmc.ncbi.nlm.nih.gov/articles/PMC9246404/)).
+- **Grundlage:** KOT ([Lower Legs Simplified](https://kneesovertoesguy.substack.com/p/atg-lower-legs-simplified)), Squat University ([Achillessehne](https://squatuniversity.com/2019/01/06/rehabbing-achilles-tendinopathy/), nur Auszug). Studien: Stehend wuchs die Wade deutlich mehr als sitzend, der tiefe Wadenmuskel (Soleus) in beiden ähnlich ([Kinoshita 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10753835/)). Das gestreckte Knie ist also Pflicht, das gebeugte eine Ergänzung. Bei schmerzender Achillessehne halfen langsames schweres Training und reines Absenken gleich gut ([Beyer 2015](https://pubmed.ncbi.nlm.nih.gov/26018970/), 58 Personen). Zur Beweglichkeit widersprüchlich: [Übersicht 2013](https://link.springer.com/doi/10.1186/1757-1146-6-46) mit Gewinn, bei [jungen Fußballern](https://pure.eur.nl/en/publications/effects-of-eccentric-exercises-on-improving-ankle-dorsiflexion-in/) keiner. Dass es Gesunde vor Beschwerden schützt, fand ich nicht belegt. **Belege: mittel für Kraft, schwach für Vorbeugung.**
+- **Zu klären:** In Zusatzblock C vor den Pogo-Sprüngen (Empfehlung), dafür „Aufstehen ohne Hände“ im Wechsel? Oder zuhause auf der Treppenstufe?
+
+### 23. „Wenn etwas zwickt“: feste Regeln zum Nachlesen
+- **Idee:** Eine kurze Seite in den Einstellungen oder unter „Mehr“, ohne Abfrage und ohne Knopf im Ablauf. Inhalt:
+  1. Leichter Schmerz bis 3 von 10 beim Üben ist in Ordnung.
+  2. **24-Stunden-Regel:** Ist es am nächsten Tag schlimmer als vorher, war es zu viel. Dann weniger Gewicht, Tiefe oder Umfang.
+  3. Sehnen brauchen Belastung, keine völlige Pause: erst halten, dann langsam und schwerer, Sprünge zuletzt.
+  4. Zum Arzt: nach einem Unfall, bei Schwellung, Blockieren, Taubheit, Kraftverlust, Schmerz in Ruhe oder nachts, oder wenn es nach etwa zwei Wochen nicht besser wird.
+- **Abgrenzung:** Der **Schmerz-Knopf bleibt gestrichen.** Das hier ist nur ein Text.
+- **Grundlage:** Squat University ([Knie-Sehnen](https://squatuniversity.com/2018/01/04/fixing-patellar-quad-tendon-pain/), [Achillessehne](https://squatuniversity.com/2019/01/06/rehabbing-achilles-tendinopathy/), beide nur Auszug), KOT (immer auf schmerzfreier Stufe üben). Studien: Bei der Achillessehne schadete Laufen und Springen bis 5 von 10 mit Kontrolle am Folgetag nicht ([Silbernagel 2007](https://search.pedro.org.au/search-results/record-detail/18389)). Üben mit etwas Schmerz war bei Dauerbeschwerden kurzfristig leicht besser als schmerzfrei, später gleich ([Smith 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5739826/), 7 Studien). Die Grenze 3 von 10 ist also vorsichtig. **Punkt 4 ist ein eigener Vorschlag** aus allgemeinen Warnzeichen und muss vor dem Bauen mit einer Leitlinie geprüft werden. **Belege: mittel.**
+- **Zu klären:** Willst du so eine Seite, und wo soll sie stehen?
+
+### 24. Knie-über-Zeh Split Squat: Stufen in der richtigen Reihenfolge?
+- **Befund:** In der App ist „vorderer Fuß erhöht, ganz tief“ die **schwerste** Stufe. Beim Urheber macht der erhöhte vordere Fuß die Übung **leichter**, das Ziel ist flach am Boden.
+- **Idee:** Neu ordnen: 1 vorderer Fuß hoch mit Halt, 2 niedriger mit Halt, 3 flach mit Halt, 4 flach ohne Halt, 5 flach ohne Halt mit 5 Sek. Pause unten. Hinweise: hinteres Bein möglichst gestreckt, hinteres Knie legt nicht ab, vordere Ferse bleibt unten.
+- **Grundlage:** KOT ([Lunge Coaching Guide](https://kneesovertoesguy.substack.com/p/knees-over-toes-lunge-coaching-guide), [Top 8](https://kneesovertoesguy.substack.com/p/atg-my-top-8-exercises-for-school)). Studien: Kraft über den vollen Weg macht im Mittel so beweglich wie Dehnen ([Afonso 2021](https://pubmed.ncbi.nlm.nih.gov/33917036/)), nur mit Körpergewicht fand eine andere Übersicht aber keinen Gewinn ([Alizadeh 2023](https://pubmed.ncbi.nlm.nih.gov/36622555/)). Zu dieser Übung selbst fand ich keine Studie. **Belege: schwach**, die Reihenfolge folgt nur dem Urheber.
+- **Zu klären:** Umordnen ändert, was deine gespeicherte Stufe bedeutet. Stufe behalten oder einmalig neu wählen lassen?
+
+### 25. Außenrotation mit Drücken über Kopf (External Rotation Press)
+- **Idee:** Band heranziehen, Unterarme nach oben drehen, über Kopf drücken, oben 3–5 Sek. halten, 2 × 10. Als Aufwärmen für Jerk, Overhead Squat und Handstand oder als höchste Stufe der Band-Außenrotation.
+- **Grund:** Verbindet die Rotatorenmanschette mit der Position über Kopf, um die es bei der Jerk-Leiter geht. Heute übt die App beides getrennt.
+- **Grundlage:** Squat University ([Scapular Stability 2](https://squatuniversity.com/2016/07/08/the-squat-fix-scapular-stability-pt-2/), [Shoulder Blade](https://squatuniversity.com/2018/10/06/stabilizing-the-shoulder-blade-joint/)). KOT nennt Außenrotation mit 10 % des Körpergewichts × 8 als Ziel ([Shoulder Tests](https://kneesovertoesguy.substack.com/p/atg-4-shoulder-health-tests-and-skills), eigene Zahl). Studien: Ein Aufwärmprogramm mit Außenrotation und Schulterblatt-Kraft senkte Schulterprobleme bei 660 Handballern ([Andersson 2017](https://bjsm.bmj.com/content/bjsports/51/14/1073.full.pdf)), eine andere Studie bei Juniorinnen fand keinen Effekt. In CrossFit ist die Schulter am häufigsten verletzt ([Übersicht](https://pmc.ncbi.nlm.nih.gov/articles/PMC10072928/)). Zur Übung selbst nichts gefunden. **Belege: mittel für das Prinzip, schwach für die Übung.**
+- **Zu klären:** Zusammen mit der Jerk-Leiter bauen (Empfehlung)?
+
+### 26. Überkopf-Check: Was bremst, und was hilft sofort?
+- **Idee:** Auf dem Rücken liegen, unterer Rücken flach, Knie zur Brust, Arme über Kopf zum Boden. Dann dasselbe mit gestreckten Beinen. Kommen die Arme bei gestreckten Beinen weiter, spricht das für den Latissimus. Danach eine Übung machen und **sofort noch einmal prüfen**: Was etwas ändert, kommt ins Aufwärmen. Reihenfolge laut Quelle: erst Brustwirbelsäule, dann Latissimus und Brust, dann Stabilität.
+- **Grund:** Der Selbsttest hat keinen eigenen Test für die Arme über Kopf. Er steckt nur im Overhead Squat, wo auch Sprunggelenk und Hüfte mitspielen.
+- **Grundlage:** Squat University ([Screening](https://squatuniversity.com/2016/07/29/the-squat-fix-screening-overhead-mobility/), [Overhead Mobility](https://squatuniversity.com/2016/08/05/the-squat-fix-overhead-mobility/), [Lat und Brust](https://squatuniversity.com/2018/09/14/improving-lat-pec-flexibility/)). Studien: Für das Sprunggelenk ist der Zusammenhang mit der Tiefe belegt ([2014](https://pubmed.ncbi.nlm.nih.gov/25144599/)), für Schulter und Brustwirbelsäule fand ich keine. Ob „hilft sofort“ auch „hilft auf Dauer“ heißt, ist nicht belegt. **Belege: schwach.**
+- **Zu klären:** Als freiwilliger Check vor Jerk- und OHS-Leiter (Empfehlung) oder als 12. Schritt im Selbsttest? Letzteres verändert den Vergleich mit alten Prozentwerten.
+
+### 27. Langsame Step-downs
+- **Idee:** Seitlich auf einer Stufe stehen, das Knie langsam über die Zehen schieben, die freie Ferse tippt den Boden an, zügig wieder hoch. Steigern über Höhe und weniger Halt. In der Box als Aufwärmen für den Pistol oder in Zusatzblock C.
+- **Grund:** Übt genau den Teil, in dem der Pistol auf der Box oft wegsackt. Box-Pistol und langsames Absenken gibt es schon, der Zusatznutzen ist deshalb begrenzt.
+- **Grundlage:** KOT ([Step-ups](https://kneesovertoesguy.substack.com/p/atg-simplified-step-ups-for-knee), [letztes Viertel langsam](https://kneesovertoesguy.substack.com/p/atg-knee-ability-series-3-of-10)), Squat University ([6 Steps](https://squatuniversity.com/2016/06/24/6-steps-to-perfecting-your-pistol-squat/): von 5–10 cm bis etwa 35 cm Höhe). Studien: Eine Schräge ab 15° erhöht das Moment am Knie um etwa 40 % ([Messung](https://bjsm.bmj.com/content/bjsports/41/4/264.full.pdf)). Das ist mehr Reiz, aber auch mehr Last. Keine Studie zum Pistol. **Belege: schwach.**
+- **Zu klären:** Brauchst du es, oder reichen die Box-Stufen?
+
+### 28. Hip Airplane
+- **Idee:** Standwaage auf einem Bein, dann das Becken langsam auf- und zudrehen. Als Stufe 4–5 des Einbeinstands in Zusatzblock C, vorher Standwaage 10 Sek. halten, mit Halt beginnen.
+- **Grund:** Der Einbeinstand übt nur ruhiges Stehen. Hier kommt die Kontrolle der Hüfte dazu, die auch der Pistol braucht.
+- **Grundlage:** Squat University ([The Hip Airplane](https://squatuniversity.com/2018/05/06/the-hip-airplane/)). Studien: Bei 20 gesunden Männern arbeitete der seitliche Gesäßmuskel mehr als bei einbeiniger Kniebeuge und Beckensenken ([Song und Yoo](https://citedrive.com/en/discovery/effects-of-modified-hip-airplane-exercise-on-gluteal-muscle-activation-in-healthy-individuals)). Mehr Muskelarbeit ist noch kein Beleg für mehr Stabilität. **Belege: schwach.**
+- **Zu klären:** Als höhere Stufe einbauen (Empfehlung), ohne neue Übung?
+
+### 29. Beinbeuger mit Handtuch auf glattem Boden
+- **Idee:** Rückenlage, Fersen auf einem Handtuch, Becken hoch, Fersen langsam wegschieben. Stufen: beide Beine nur runter, beide Beine hin und zurück, zwei zurück und eins weg, einbeinig. 2 × 8–10.
+- **Grund:** RDL und Dehnungen kräftigen die hintere Kette nur über die Hüfte. Das Beugen im Knie fehlt. Den Nordic Hamstring hast du abgewählt, das hier ist leichter dosierbar und braucht keinen Halt für die Füße.
+- **Grundlage:** KOT ([Ham Curl](https://kneesovertoesguy.substack.com/p/updated-atg-ham-curl-nordic-system), [Pappe auf glattem Boden](https://kneesovertoesguy.substack.com/p/atg-every-regression-counts-1f5); das Handtuch ist mein Ersatz dafür). Studien: nicht gesucht. **Belege: schwach.**
+- **Zu klären:** Ist das für dich zu nah am Nordic? Zuhause braucht es glatten Boden.
+
+### 30. Curl-up nach McGill
+- **Idee:** Ergänzt Seitstütz und Bird Dog in Zusatzblock B zu den „Big 3“: Hände unter dem unteren Rücken, Kopf und Schultern nur leicht heben, 10 Sek. halten.
+- **Grundlage:** Squat University ([McGill Big 3](https://squatuniversity.com/2018/06/21/the-mcgill-big-3-for-core-stability/), nur Auszug). Studien: Bei Rückenschmerzen etwa so gut wie übliche Physiotherapie ([2018](https://pubmed.ncbi.nlm.nih.gov/29706690/)), kleine Studien mit gemischten Ergebnissen, kein Beleg für Vorbeugung. **Belege: schwach.**
+- **Einschätzung:** Zwei der drei Übungen sind schon da, dazu Hollow Hold in den Skills. Nicht nötig.
+
+### 31. Good Morning im Sitzen in der Grätsche
+- **Idee:** Mit leichtem Gewicht aus der Grätsche nach vorn beugen und aufrichten, 10–20 Wdh. Für Adduktoren und hintere Kette.
+- **Grundlage:** KOT ([Timeless Hamstring](https://kneesovertoesguy.substack.com/p/atg-jonathan-edwards-timeless-hamstring), [Low Back](https://kneesovertoesguy.substack.com/p/atg-biggest-low-back-misunderstanding)). Studien: Alizadeh 2023 und Afonso 2021 wie bei Idee 24. Sie stützen vor allem das, was es schon gibt: **RDL mit Gewicht**. **Belege: mittel für das Prinzip, schwach für die Übung.**
+- **Einschätzung:** Erst den RDL zweimal pro Woche schaffen.
+
+### 32. Rückwärtsgehen als Aufwärmen
+- **Idee:** 3–5 Min. rückwärts gehen oder den Schlitten rückwärts ziehen.
+- **Grundlage:** KOT (Anfang fast aller Programme). Studien: Bei Knie-Arthrose weniger Schmerz und mehr Kraft nach 2–4 Wochen ([Übersicht 2019](https://pubmed.ncbi.nlm.nih.gov/30229667/)). Für gesunde Knie kein Beleg gefunden. **Belege: mittel bei Arthrose, schwach für dich.**
+- **Einschätzung:** Kann man in der Box einfach machen, braucht keine Funktion.
+
+### 33. Fußkraft
+- **Idee:** Fuß „kurz machen“ (Fußgewölbe heben, Zehen bleiben lang), großen Zeh dehnen, Einbeinstand barfuß.
+- **Grundlage:** Squat University ([Foot Pain](https://squatuniversity.com/2021/10/28/foot-pain-how-to-fix-plantar-fasciitis-and-other-common-foot-problems/)), KOT ([Foot and Lower Leg](https://kneesovertoesguy.substack.com/p/atg-simplified-foot-and-lower-leg)). Studien: Barfuß und Minimalschuhe machen die Fußmuskeln kräftiger, bei Sportlern folgte daraus aber nicht immer mehr Leistung ([Übersicht 2025](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12609320/)). **Belege: schwach.**
+- **Einschätzung:** Höchstens ein Hinweis „gern barfuß“ beim Einbeinstand.
+
+### 34. Sprunggelenk: Zwickt es vorn oder zieht es hinten?
+- **Idee:** Frage beim Knee-to-Wall-Test. Zwicken vorn: Wippen mit Band, das den Fuß nach hinten hält. Zug hinten: Wade dehnen.
+- **Grundlage:** Squat University ([Ankle Mobility 2](https://squatuniversity.com/2015/11/12/the-squat-fix-ankle-mobility-pt-2/)). Studien zur Unterscheidung nicht gesucht. **Belege: schwach.**
+- **Einschätzung:** Das Sprunggelenk ist nicht der Begrenzer. Nur wieder ansehen, wenn sich das ändert.
+
+### Wo sich die beiden widersprechen
+- **Runder Rücken unter Last:** KOT übt ihn bewusst, Squat University warnt davor. Eine Übersicht fand keinen Zusammenhang zwischen rundem Rücken beim Heben und Rückenschmerz, aber auf schwacher Datenlage ([Saraceni 2020](https://www.physio-network.com/review/to-flex-or-not-to-flex-is-there-a-relationship-between-lumbar-spine-flexion-during-lifting-and-low-back-pain-a-systematic-review-with-meta-analysis/), Zusammenfassung). Für die App: Jefferson Curl leicht und langsam lassen, RDL mit geradem Rücken.
+- **Knie über die Zehen:** KOT sucht es, Squat University hält das Schienbein beim Lernen des Pistols lange senkrecht. In voller Tiefe geht es ohne Knie nach vorn nicht. Die Pistol-Leiter kann bleiben, wie sie ist.
+- **Schulterblätter über Kopf:** Squat University warnt vor zu viel Hochziehen beim Armheben. Everett und der Nutzer wollen sie über Kopf aktiv hochgedrückt. **Keine Änderung:** Die Warnung gilt dem Heben der Arme, nicht dem Tragen einer Last.
+
+### Was die App schon richtig macht
+- Tiefe Hocke und Knie über den Zehen: In 14 von 15 Studien kein Zusammenhang mit Verletzungen ([Übersicht 2024](https://www.frontiersin.org/articles/10.3389/fspor.2024.1477796/full)).
+- Dehnen im Warm-up kurz halten: bis 60 Sek. pro Muskel kostet es im vollständigen Aufwärmen praktisch keine Kraft ([Chaabene 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6895680/)).
+- Kraft in der Dehnung mit Gewicht statt nur Dehnen (siehe Idee 24 und 31).
+
+### Geprüft und nicht empfohlen (Squat University, KOT)
+- **Schrägbrett, Schlitten, spezielle Schuhe, Rückenstrecker kaufen:** Nichts davon ist nötig, der Nutzen über das Vorhandene hinaus ist nicht belegt.
+- **Nordic Hamstring:** abgewählt.
+- **Turkish Get-up und Kettlebell-Drücken verkehrt herum:** keine Kettlebell in Mobility-Übungen, zu wackelnden Lasten siehe Jerk-Leiter.
+- **Sleeper Stretch:** Squat University rät selbst eher zur Schulter-Querdehnung, die es schon gibt.
+- **Unterschenkel-Drehung (Tibial Rotation):** kein Test in der App, Nutzen nicht geprüft und zu speziell.
+- **Feste Kraftziele nach Körpergewicht (KOT-Standards):** eigene Zahlen des Autors, keine Norm.
+- **Ganze Reha-Programme** für Sehnen, Rücken oder Hamstring: gehören nach einer Diagnose in die Physiotherapie. Die Regeln daraus stehen in Idee 23.
+
+### Behauptungen, die nicht oder schlecht belegt sind
+- **„Der Schienbeinmuskel ist die erste Verteidigungslinie gegen Verletzungen der Beine“** (KOT): keine Studie zu Schmerz oder Vorbeugung durch diese Übung gefunden. Als Übung in Ordnung.
+- **„Ausdauer der Rückenstrecker sagt Rückenschmerz voraus und beugt vor“** (KOT): Eine [Übersicht 2007](https://pubmed.ncbi.nlm.nih.gov/17222512/) fand bei Erwachsenen starke Belege, dass es **keinen** Zusammenhang gibt.
+- **„In Asien sind die Knie durch Rückwärtsgehen gesünder“** (KOT): nicht belegt. In Peking hatten ältere Frauen sogar öfter Knie-Arthrose als in den USA, und mehr Stunden täglichen Hockens gingen mit mehr Arthrose einher ([Peking-Studie](https://pesquisa.bvsalud.org/gim/resource/ar/wpr-232325)). Das betrifft stundenlanges Hocken im Alltag, nicht Kniebeugen im Training.
+- **„Halten nimmt Sehnenschmerz bis zu 45 Min.“** (Squat University): stützt sich auf eine kleine Studie. Spätere Übersichten fanden Halten nicht besser als normales Krafttraining ([2020](https://pubmed.ncbi.nlm.nih.gov/32818059/)).
+- **Heilungsversprechen bei Knie, Rücken und Fußform:** Einzelberichte, keine Vergleichsgruppen.
 
 ## Nebenbefund zur heutigen App
 - **Dehnpause schadet wenig:** Nach 2–6 Wochen ohne Dehnen geht ein kleiner Teil der Beweglichkeit verloren, der größere bleibt. Wer dabei aktiv blieb, hielt sie ([Metaanalyse, 13 Studien](https://pmc.ncbi.nlm.nih.gov/articles/PMC12638565/)). Das passt zur Streak-Pause für Ferien und Krankheit, ein beruhigender Satz dort wäre möglich.
