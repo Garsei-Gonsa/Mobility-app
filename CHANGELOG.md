@@ -7,6 +7,29 @@ Hinweis zu den Daten: Für die Versionen ab 12. Dezember 2026 stammen die Daten 
 
 ---
 
+## 5.8 – Jerk-Leiter und Bestwerte (24. Dez. 2026)
+
+**In der App**
+- Neuer Skill „Jerk und Überkopf-Stabilität“ in 6 Stufen: Position, Push Press, Power Jerk, Split-Position, Jerk mit Last, Schwer und im WOD. Wählbar unter Training → Alle Skills. Das aktive Paar bleibt, bis der Nutzer wechselt.
+- Stufe 5 und 6: vor jeder Einheit Split Jerk oder Push/Power Jerk wählen, gerechnet wird mit dem Bestwert der gewählten Art.
+- Jede Jerk-Einheit beginnt mit Schulter-Gelenkkreisen und Außenrotation mit Drücken (Band, 2 × 10).
+- Freiwilliger Überkopf-Check im Liegen am Jerk-Pfad, mit passenden Übungen je Ergebnis.
+- Bestwerte (PRs) zentral unter Einstellungen → Training: 12 Lifts, jeder neue Wert mit Datum, Verlauf zum Aufklappen, einzelne Einträge löschbar.
+
+**Was geändert wurde und warum**
+- **Anlass:** Nächste Leiter und Ideen 25 und 26 aus `IDEEN.md`, dazu der Wunsch nach einer zentralen Stelle für PRs. Stufen, Gewichte und Umfang hat der Nutzer vorher bestätigt.
+- **Leiter** (`SKILLS.jerk`): Gruppe „Drücken über Kopf“ wie Handstand Walk, beide laufen deshalb nie gleichzeitig. Dauer 14 bis 25 Min. (geschätzt). Pausen und Aufwärmsätze sind eigene Festlegungen, vor den Arbeitssätzen gibt es eine Pause (`pre`) zum Auflegen.
+- **Gewichte:** Push Press 65 % des Push-Press-Bestwerts, Power und Split Jerk zum Lernen 50 %, Stufe 5 75 %, Stufe 6 85 bis 90 %, Zehner-Serie 60 % vom Push/Power-Jerk-Bestwert. Ohne Bestwert steht in Stufe 2 bis 4 „leicht“, bei der Zehner-Serie „mittelschwer“, sonst der Prozentwert.
+- **Grundlage:** Everett (S. 157–176, 207–212, 356), Rippetoe (S. 116, 313–315), Soriano u. a. 2019 ([PMC6548056](https://pmc.ncbi.nlm.nih.gov/articles/PMC6548056/)) für die Reihenfolge, [Soriano u. a. 2024](https://eprints.chi.ac.uk/id/eprint/7743/) für das Verhältnis der Lifts, [PMC11433488](https://pmc.ncbi.nlm.nih.gov/articles/PMC11433488/) für die Stabilität im Split. Einschätzung der Belege in `IDEEN.md`. Die Leiter selbst ist nicht in einer Studie geprüft.
+- **Außenrotation mit Drücken** (`sk_erpress`): nach Squat University. Dort einarmig, 10 × 5 Sek. Halten. Hier beide Arme zugleich und 3 Sek., damit das Aufwärmen bei etwa 2 Min. bleibt.
+- **Überkopf-Check** (`ohView`, `OHR`): „Supine Lat Stretch Screen“ nach Squat University und Gray Cook. Arme am Boden mit angezogenen Knien: Latissimus eher frei. Erst mit gestreckten Beinen am Boden: Latissimus wahrscheinlich. Sonst zuerst Brustwirbelsäule, dann Latissimus und Brust. Danach gleich noch einmal prüfen. Grober Test, nicht im Selbsttest, damit alte Prozentwerte vergleichbar bleiben.
+- **Bestwerte:** `skills.best` bleibt der aktuelle Wert, neu ist `skills.bestLog` mit Verlauf. OHS und Snatch aus älteren Versionen bleiben und stehen nach der ersten Änderung als „ohne Datum“ im Verlauf. Gleicher Tag ersetzt den Eintrag. Leeren entfernt nur den aktuellen Wert. Die App rechnet mit OHS, Snatch, Push Press, Push/Power Jerk und Split Jerk, die anderen sieben sind zum Nachsehen. Der RDL behält sein eigenes Gewicht.
+- **Sicherung:** Verlauf und Überkopf-Check werden ohne Dubletten zusammengeführt, ältere Sicherungen bleiben lesbar.
+
+**Tests:** PWA-Test: ALLE TESTS OK, mit echtem Update von 5.7. Gezielte Prüfungen (48): Übernahme alter Bestwerte, Verlauf, Löschen, Leeren, unsinnige Eingaben, Sicherung doppelt und aus älterer Version, Dauer und Gewichte aller Stufen mit und ohne Bestwert, beide Jerk-Arten, Überkopf-Check, Abschluss der Einheit. Klicktest: 1622 Bedienelemente, `errors: []`. Nicht auf dem Pixel getestet.
+
+---
+
 ## 5.7 – Waden und Regeln bei Schmerz (24. Dez. 2026)
 
 **In der App**

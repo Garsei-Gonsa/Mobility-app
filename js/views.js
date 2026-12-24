@@ -176,6 +176,7 @@ function settingsView(){
   var html = topnav("set",[["training","Training"],["app","App"],["daten","Daten"]],cur,"Einstellungen")+'<div class="stack">';
   if(cur==="training"){
     html += trainDaysCard();
+    html += bestsCard();
   html += '<div class="card"><div class="row between"><div><h3>Wochenziel</h3><span class="muted small">Tage pro Woche mit einer Routine</span></div><span class="row" style="gap:6px"><button class="small ghost" data-act="goal" data-v="-1" aria-label="Wochenziel verringern"'+(goal<=2?' disabled':'')+'>−</button><b style="min-width:2ch;text-align:center">'+goal+'</b><button class="small ghost" data-act="goal" data-v="1" aria-label="Wochenziel erhöhen"'+(goal>=7?' disabled':'')+'>+</button></span></div></div>';
     html += '<div class="card"><h3>Morgenroutine</h3><label for="anchor" class="muted small" style="display:block;margin:4px 0 8px">Dein Wenn-dann-Satz, steht morgens auf „Heute“</label><input type="text" id="anchor" maxlength="90" value="'+esc(anchorTxt())+'" placeholder="'+esc(ANCHOR_DEF)+'"><p class="muted small" style="margin:8px 0 0">Ein fester Auslöser hilft, dass die Routine von allein läuft. Leer lassen, um den Satz auszublenden.</p></div>';
     html += focusCard();

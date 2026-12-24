@@ -73,7 +73,11 @@ function mergeBackup(raw){
     if(Array.isArray(ds.log)){ var lk = {}; skills.log.forEach(function(l){ lk[l.id+"|"+l.st+"|"+l.date] = 1; }); ds.log.forEach(function(l){ if(l && SKILLS[l.id] && l.date && !lk[l.id+"|"+l.st+"|"+l.date]){ skills.log.push(l); } }); skills.log.sort(function(x,y){ return x.date<y.date?-1:x.date>y.date?1:0; }); }
     if(Array.isArray(ds.mini)){ ds.mini.forEach(function(m){ if(m && /^\d{4}-\d{2}-\d{2}$/.test(m.date||"") && !miniDone(m.date)){ skills.mini.push(m); } }); skills.mini.sort(function(x,y){ return x.date<y.date?-1:x.date>y.date?1:0; }); }
     if(!skills.pairSince && ds.pairSince){ skills.pairSince = ds.pairSince; }
-    if(ds.best && typeof ds.best==="object"){ ["ohs","sn"].forEach(function(k){ if(skills.best[k]==null && typeof ds.best[k]==="number"){ skills.best[k] = ds.best[k]; } }); }
+    if(ds.best && typeof ds.best==="object"){ BESTS.forEach(function(x){ var k = x[0]; if(skills.best[k]==null && typeof ds.best[k]==="number"){ skills.best[k] = ds.best[k]; } }); }
+    /* ab 5.8: Verlauf der Bestwerte und Überkopf-Check, ohne Dubletten */
+    if(Array.isArray(ds.bestLog)){ var bl = {}; skills.bestLog.forEach(function(l){ bl[l.k+"|"+l.date] = 1; }); ds.bestLog.forEach(function(l){ if(l && BESTS.some(function(x){ return x[0]===l.k; }) && typeof l.kg==="number" && (l.date===null || /^\d{4}-\d{2}-\d{2}$/.test(l.date||"")) && !bl[l.k+"|"+l.date]){ skills.bestLog.push({k:l.k, kg:l.kg, date:l.date}); } }); skills.bestLog.sort(function(x,y){ var a = x.date||"", b = y.date||""; return a<b?-1:a>b?1:0; }); }
+    if(Array.isArray(ds.oh)){ var ohd = {}; skills.oh.forEach(function(o){ ohd[o.date] = 1; }); ds.oh.forEach(function(o){ if(o && OHR[o.r] && /^\d{4}-\d{2}-\d{2}$/.test(o.date||"") && !ohd[o.date]){ skills.oh.push({date:o.date, r:o.r}); } }); skills.oh.sort(function(x,y){ return x.date<y.date?-1:x.date>y.date?1:0; }); }
+    if(!skills.jart && JART[ds.jart]){ skills.jart = ds.jart; }
     if(Array.isArray(ds.pair) && ds.pair.length===2 && SKILLS[ds.pair[0]] && SKILLS[ds.pair[1]] && !store.get("mob.skills",null)){ skills.pair = ds.pair; }
     saveSkills();
   }
