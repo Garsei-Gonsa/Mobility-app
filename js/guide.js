@@ -48,13 +48,17 @@ function announce(i){
     var sl = sideLine(s,e);
     if(s.si===0){ parts.push(e.name+"."); parts.push(e.cue); if(g.home && HOMENOTE[s.ex]){ parts.push(HOMENOTE[s.ex]); } if(sl){ parts.push(sl+"."); } }
     else if(/^(Links|Rechts)/.test(s.label)){ parts.push("Seite wechseln."); if(sl){ parts.push(sl+"."); } }
+    if(s.set===0){ parts.push("Aufwärmsatz, 5 langsame Wiederholungen."); }
+    if(/^(Linkes|Rechtes) Bein/.test(s.label)){ parts.push(s.label+"."); }
     if(s.set>1){ parts.push("Pause. Danach Satz "+s.set+"."); }
     var am0 = amount(s); if(am0){ parts.push(am0+"."); }
     say(parts.join(" "));
     return;
   }
+  if(s.set===0){ say("Aufwärmsatz. 5 langsame Wiederholungen."); return; }
   if(s.set){ say((s.set>1 ? "Pause. Danach Satz "+s.set+"." : "Satz eins.")+" 8 langsame Wiederholungen."); return; }
   if(s.si>0 && /^(Links|Rechts)/.test(s.label)){ parts.push("Seite wechseln."); }
+  if(/^(Linkes|Rechtes) Bein/.test(s.label)){ parts.push(s.label+"."); }
   var am = amount(s);
   if(am){ parts.push(am+"."); }
   else if(!parts.length){ parts.push(s.label+"."); }
@@ -71,17 +75,18 @@ function beep(f,len,soft){
     o.start(t0); o.stop(t0+d); } }catch(e){}
   try{ if(navigator.vibrate){ navigator.vibrate(len?60:120); } }catch(e){}
 }
-function startGuide(p){
+function startGuide(p, go){
   try{ var C = window.AudioContext||window.webkitAudioContext; if(C && !ac){ ac = new C(); } if(ac && ac.resume){ ac.resume(); } }catch(e){}
   var flat = [];
   PROGS[p].items.forEach(function(it,ei){ it.steps.forEach(function(st,si){ flat.push({ex:it.ex, lv:it.lv, exi:ei, exn:PROGS[p].items.length, label:st.l, s:st.s, r:st.r, p:st.p, rest:st.rest, set:st.set, si:si, sn:it.steps.length, bk:st.bk, q:st.q}); }); });
+  if(p==="S" && !go){ openGuide({p:p, key:p, flat:flat, i:0, pre:true, w:rdl.wt, phase:"ready", left:10, running:false, fin:false, ok:{}}); return; } /* ab 5.5: erst das Gewicht */
   clearResume();
   openGuide({p:p, key:(p==="W" && wod.mode==="c") ? "C" : p, flat:flat, i:0, phase:"ready", left:3, running:true, fin:false, how:false, ok:{}, cnt:{}, skipped:false, home:!!PROGS[p].home});
 }
 function openGuide(ng){
   g = ng; g.t = Date.now();
   wakeOn();
-  enter(g.i);
+  if(!g.pre){ enter(g.i); }
   document.getElementById("guide").hidden = false;
   document.body.style.overflow = "hidden";
   navSync();
@@ -163,31 +168,35 @@ var RC = 2*Math.PI*54;
 function ringTot(){ return g.phase==="ready" ? (g.ltot||10) : g.flat[g.i].s; }
 function ringHtml(sm,sub){
   var fr = Math.max(0,g.left)/ringTot();
-  return '<div class="ring'+sm+(g.phase==="ready"?' ready':'')+'"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="rt" cx="60" cy="60" r="54"/><circle class="rp" id="gring" cx="60" cy="60" r="54" stroke-dasharray="'+RC.toFixed(1)+'" stroke-dashoffset="'+(RC*(1-fr)).toFixed(1)+'"/></svg><div class="rin"><div class="rnum" id="gtime" aria-live="off">'+(g.phase==="ready"?g.left:mmss(g.left))+'</div>'+(sub?'<div class="rsub">'+esc(sub)+'</div>':'')+'</div></div>';
+  return '<div class="ring'+sm+(g.phase==="ready"?' ready':'')+(g.running?'':' paused')+'"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="rt" cx="60" cy="60" r="54"/><circle class="rp" id="gring" cx="60" cy="60" r="54" stroke-dasharray="'+RC.toFixed(1)+'" stroke-dashoffset="'+(RC*(1-fr)).toFixed(1)+'"/></svg><div class="rin"><div class="rnum" id="gtime" aria-live="off">'+(g.phase==="ready"?g.left:mmss(g.left))+'</div>'+(sub?'<div class="rsub">'+esc(sub)+'</div>':'')+'</div></div>';
 }
 function ringUpd(){ var r = document.getElementById("gring"); if(!r || !g) return; r.setAttribute("stroke-dashoffset",(RC*(1-Math.max(0,g.left)/ringTot())).toFixed(1)); }
 function durTxt(sec){ return sec<60 ? sec+" Sek." : (sec%60===0 ? (sec/60)+" Min." : Math.floor(sec/60)+":"+z(sec%60)+" Min."); }
 function nextHtml(){
   var n = g.flat[g.i+1], s = g.flat[g.i], t;
   if(!n){ t = '<b>Danach:</b> geschafft!'; }
-  else if(n.exi===s.exi){ t = '<b>Als Nächstes:</b> '+(n.set?'Satz '+n.set+' · ':'')+esc(n.label)+' · '+(n.s?durTxt(n.s):n.r+' Wdh.'); }
+  else if(n.exi===s.exi){ t = '<b>Als Nächstes:</b> '+(n.set && !/^Satz/.test(n.label)?'Satz '+n.set+' · ':'')+esc(n.label)+' · '+(n.s?durTxt(n.s):n.r+' Wdh.'); }
   else { t = '<b>Als Nächstes:</b> '+esc(EX[n.ex].name)+' · '+(n.s?durTxt(n.s)+(EX[n.ex].side?' pro Seite':''):n.r+' Wdh.'); }
   return '<p class="gnext">'+t+'</p>';
 }
 function lvIcon(lv){ var s = '<svg class="lvi" viewBox="0 0 19 12" aria-hidden="true">'; for(var i=0;i<5;i++){ s += '<rect x="'+(i*4)+'" y="'+(10-i*2.5)+'" width="2.8" height="'+(2+i*2.5)+'" rx=".8"'+(i<=lv?'':' class="off"')+'/>'; } return s + '</svg>'; }
+var ICOPAUSE = '<svg class="pico" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>', ICOPLAY = '<svg class="pico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6a.8.8 0 0 0 1.2.7l9-5.8a.8.8 0 0 0 0-1.4l-9-5.8a.8.8 0 0 0-1.2.7z"/></svg>';
 function renderGuide(){
   var el = document.getElementById("guide"), s = g.flat[g.i], P = PROGS[g.p];
+  if(g.pre){ el.innerHTML = rdlPreHtml(); return; }
   if(g.fin && P.sk){ clearResume(); el.innerHTML = skillFinHtml(); return; }
   if(g.fin && P.xb){ clearResume(); el.innerHTML = extraFinHtml(); return; }
   if(g.fin){
     var valid = g.flat.every(function(x,ix){ return g.ok[ix]; });
     clearResume();
     if(!valid){
-      el.innerHTML = '<div class="wrap"><div class="grow center"><h1>Nicht gezählt</h1><p class="muted" style="margin-top:8px">Du hast Übungen übersprungen. Für Streak und Wochenziel zählt eine Routine nur, wenn alle Übungen bis zum Ende laufen.</p></div><div class="ctrl two" style="grid-template-columns:1fr"><button class="primary" data-act="finish">Schließen</button></div></div>';
+      el.innerHTML = '<div class="wrap"><div class="grow center"><h1>Nicht gezählt</h1><p class="muted" style="margin-top:8px">Du hast Übungen ausgelassen. Für Streak und Wochenziel zählt eine Routine nur, wenn alle Übungen bis zum Ende laufen.</p></div><div class="ctrl two" style="grid-template-columns:1fr"><button class="primary" data-act="finish">Schließen</button></div></div>';
       return;
     }
     if(!g.saved){ var wasGoal = weekCount(0)>=goal, shB = streakInfo().shields; var kf=dayKey(); done[kf]=done[kf]||{}; done[kf][g.key]=true; clearResume(); store.set("mob.done",done); if(g.p==="P" && prog && prog.sessions.indexOf(kf)<0){ prog.sessions.push(kf); store.set("mob.prog",prog); } g.saved=true;
-      var info = recordStats(), pr = praiseFor(info, streakNow(), weekCount(0), wasGoal, streakInfo().shields>shB); g.cele = {head:pr[0], text:pr[1], secs:info.secs, nb:newBadges()}; cheer(); }
+      var info = recordStats(), pr = praiseFor(info, streakNow(), weekCount(0), wasGoal, streakInfo().shields>shB); g.cele = {head:pr[0], text:pr[1], secs:info.secs, nb:newBadges()}; if(g.key==="S" && P.kg){ rdl.log.push({date:kf, wt:P.kg, ok:null}); if(rdl.log.length>400) rdl.log = rdl.log.slice(-400); saveRdl(); g.rq = 1; } }
+    if(g.rq){ el.innerHTML = rdlAskHtml(); return; }
+    if(!g.cheered){ g.cheered = true; cheer(); }
     el.innerHTML = celebrateHtml(P);
     return;
   }
@@ -198,14 +207,14 @@ function renderGuide(){
   var pct = Math.round(g.i / g.flat.length * 100), e = EX[s.ex], sl = sideLine(s,e), sm = g.how ? " sm" : "";
   var h = '<div class="wrap"><div class="row between" style="flex-wrap:nowrap"><span class="muted small">'+esc(P.name)+' · Übung '+(s.exi+1)+' von '+s.exn+'</span><button class="small ghost" data-act="close">Beenden</button></div>';
   h += segBar(s,pct);
-  h += '<div class="grow center"><h1 class="gname">'+esc(e.name)+'</h1><p class="muted glabel">'+esc(s.label)+(s.sn>1 && s.bk==null && !P.xb?' · '+(s.si+1)+' von '+s.sn:'')+(s.lv!=null && LV[s.ex] && s.ex!=="breath" ? ' · '+lvIcon(s.lv)+' '+LVN[s.lv] : '')+'</p>';
+  h += '<div class="grow center"><h1 class="gname">'+esc(e.name)+'</h1><p class="muted glabel">'+esc(s.label)+(s.sn>1 && s.bk==null && !P.xb && !/^(Aufwärmsatz|Satz \d)/.test(s.label)?' · '+(s.si+1)+' von '+s.sn:'')+(s.lv!=null && LV[s.ex] && s.ex!=="breath" && !P.kg ? ' · '+lvIcon(s.lv)+' '+LVN[s.lv] : '')+'</p>';
   if(sl){ h += '<p class="small" style="margin:2px 0 0"><b>'+esc(sl)+'</b></p>'; }
   var showFig = !g.how && FIG[s.ex] && !(g.phase==="run" && s.ex==="breath");
   h += '<div class="gstage'+(g.phase==="reps" && P.sk && s.q ? ' cntm' : '')+'">';
   if(showFig){ var fa = FIG[s.ex], mvg = !isHold(s.ex) && fa.length>1; h += mvg ? '<div class="gfig mv">'+fig(fa[0].p)+fig(fa[fa.length-1].p)+'</div>' : '<div class="gfig">'+fig(fa[fa.length-1].p)+'</div>'; }
   if(g.phase==="reps"){ h += '<div class="big'+sm+'">'+s.r+'<span style="font-size:36px"> Wdh.</span></div>'; }
   if(g.phase==="reps" && P.sk && s.q){ var cv = g.cnt && g.cnt[g.i]!=null ? g.cnt[g.i] : s.r; h += '<p class="small" style="margin:8px 0 6px"><b>'+esc(s.q)+'</b></p><div class="cnt" role="group" aria-label="Sauber gezählt"><button data-act="cnt" data-v="'+(cv-1)+'" aria-label="Eine weniger"'+(cv<=0?' disabled':'')+'>−</button><output aria-live="polite"><b>'+cv+'</b> von '+s.r+'</output><button data-act="cnt" data-v="'+(cv+1)+'" aria-label="Eine mehr"'+(cv>=s.r?' disabled':'')+'>+</button></div><p class="small muted" style="margin:4px 0 0">Stimmt die Zahl, einfach „Fertig“.</p>'; }
-  else if(g.phase!=="reps"){ h += ringHtml(sm, g.phase==="ready" ? (g.sw?'Seite wechseln':s.rest?'Pause':'Gleich geht\'s los') : ''); }
+  else if(g.phase!=="reps"){ h += ringHtml(sm, !g.running ? "Pausiert" : g.phase==="ready" ? (g.sw?'Seite wechseln':s.rest?'Pause':'Gleich geht\'s los') : ''); }
   h += '</div>';
   if(s.p && e.paceNote){ h += '<p class="small" style="margin:6px 0 0"><b>'+esc(e.paceNote)+'</b></p>'; }
   if(g.phase==="run" && s.ex==="breath"){ var bpos = (s.s-g.left)%14; setTimeout(function(){ if(g && !g.fin) breathUpdate(g.flat[g.i]); }, 60); h += '<div class="breath"><div id="bcirc" class="bc '+(bpos===0?'':bpos<4?'in':bpos<8?'hold':'out')+'"></div><p id="bph" class="bph">'+(bpos<4?'Einatmen':bpos<8?'Halten':'Ausatmen')+'</p></div>'; }
@@ -222,10 +231,10 @@ function renderGuide(){
   h += '</div></div>';
   h += nextHtml();
   if(g.phase==="reps"){
-    h += '<div class="ctrl"><button data-act="prev">Zurück</button><button class="primary" data-act="next">Fertig</button><button data-act="skip">Weiter</button></div>';
+    h += '<div class="ctrl"><button data-act="prev">Zurück</button><button class="primary" data-act="next">Fertig</button><button data-act="skip">Auslassen</button></div>';
   } else {
-    h += '<div class="ctrl"><button data-act="prev">Zurück</button><button class="primary" data-act="pause">'+(g.running?"Pause":"Weiter")+'</button>'+(g.phase==="ready"?'<button data-act="go">Jetzt starten</button>':'<button data-act="skip">Überspringen</button>')+'</div>';
-    if(g.skipped && !P.sk && !P.xb){ h += '<p class="small center" style="margin:0;color:var(--bad)">Übersprungen: Diese Routine zählt nicht für die Streak.</p>'; }
+    h += '<div class="ctrl"><button data-act="prev">Zurück</button><button class="'+(g.running?'primary':'resume')+'" data-act="pause">'+(g.running?ICOPAUSE+"Pause":ICOPLAY+"Weiter")+'</button>'+(g.phase==="ready"?'<button data-act="go">Jetzt starten</button>':'<button data-act="skip">Auslassen</button>')+'</div>';
+    if(g.skipped && !P.sk && !P.xb){ h += '<p class="small center" style="margin:0;color:var(--bad)">Ausgelassen: Diese Routine zählt nicht für die Streak.</p>'; }
   }
   h += '<p class="muted small center'+(wakeState==="api"||wakeState==="nosleep"?' wok':'')+'" id="gwake" style="margin:0">'+wakeText()+'</p></div>';
   el.innerHTML = h;

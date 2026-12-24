@@ -2,6 +2,7 @@
 
 /* ---------- Events ---------- */
 document.addEventListener("input", function(ev){
+  if(ev.target && ev.target.id==="rdlw" && g && g.pre){ g.w = parseKg(ev.target.value); var rwt = document.getElementById("rdlwarm"); if(rwt){ rwt.innerHTML = rdlWarmTxt(g.w); } return; }
   if(ev.target && ev.target.id==="exsearch"){ exq = ev.target.value; var xl=document.getElementById("exlist"); if(xl){ xl.innerHTML = exListHtml(); } }
   if(ev.target && ev.target.id==="wsearch"){ wq = ev.target.value; var sg=document.getElementById("wsugg"); if(sg){ sg.innerHTML = suggHtml(); } }
 });
@@ -94,6 +95,10 @@ document.addEventListener("click", function(ev){
   else if(a==="pause"){ g.running=!g.running; g.t=Date.now(); if(!g.running){ sayStop(); } renderGuide(); }
   else if(a==="next"){ if(PROGS[g.p] && PROGS[g.p].xb && g.phase==="reps"){ g.ok[g.i] = true; } if(PROGS[g.p] && PROGS[g.p].sk && g.phase==="reps"){ g.ok[g.i] = true; var cs = g.flat[g.i]; if(cs && cs.q){ g.cnt = g.cnt||{}; if(g.cnt[g.i]==null) g.cnt[g.i] = cs.r; } } next(); }
   else if(a==="cnt"){ g.cnt = g.cnt||{}; var cmax = g.flat[g.i].r; g.cnt[g.i] = Math.max(0, Math.min(cmax, parseInt(b.getAttribute("data-v"),10))); saveResume(); renderGuide(); }
+  else if(a==="rdlstep"){ var rw = parseKg(document.getElementById("rdlw").value), rs = parseInt(b.getAttribute("data-v"),10)*SSTEP; g.w = rw ? Math.max(SSTEP, Math.min(397.5, rw+rs)) : 20; renderGuide(); }
+  else if(a==="rdlgo"){ var gw = parseKg(document.getElementById("rdlw").value); if(!gw && document.getElementById("rdlw").value.trim()){ toast("Bitte ein Gewicht in kg eingeben"); return; } if(gw!==rdl.wt){ rdl.wt = gw; saveRdl(); } PROGS.S = buildStrength(); startGuide("S",true); }
+  else if(a==="rdlok"){ var rl = rdl.log[rdl.log.length-1], rok = b.getAttribute("data-v")==="1"; if(rl){ rl.ok = rok; } saveRdl(); g.rq = rok ? 2 : 0; renderGuide(); }
+  else if(a==="rdlup"){ if(b.getAttribute("data-v")==="1"){ rdl.wt = PROGS.S.kg + SSTEP; saveRdl(); } g.rq = 0; renderGuide(); }
   else if(a==="skip"){ if(!g.ok[g.i]){ g.skipped = true; } next(); }
   else if(a==="go"){ if(g.phase==="ready" && !g.flat[g.i].s){ g.phase="reps"; g.left=0; renderGuide(); } else if(g.phase==="ready"){ g.phase="run"; g.left=g.flat[g.i].s; g.t=Date.now(); beep(); renderGuide(); } }
   else if(a==="prev"){ prev(); }

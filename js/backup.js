@@ -4,7 +4,7 @@
 var bakMsg = "", bakText = "";
 function backupObj(){
   return {app:"mobility-routine", v:2, created:new Date().toISOString(),
-    data:{done:done, tests:tests, lvl:lvlOv, goal:goal, voice:voiceOn, theme:theme, badges:seenBadges, log:mlog, prog:prog, progHist:progHist, eyes:eyesFree, pause:pauses, focusMan:focusMan, train:train, skills:skills, anchor:anchor, extra:extra}};
+    data:{done:done, tests:tests, lvl:lvlOv, goal:goal, voice:voiceOn, theme:theme, badges:seenBadges, log:mlog, prog:prog, progHist:progHist, eyes:eyesFree, pause:pauses, focusMan:focusMan, train:train, skills:skills, anchor:anchor, extra:extra, rdl:rdl}};
 }
 function backupJSON(){ return JSON.stringify(backupObj()); }
 function markExport(){ store.set("mob.lastExport", dayKey()); }
@@ -53,6 +53,12 @@ function mergeBackup(raw){
     if(Array.isArray(d.train.days)){ train.days = d.train.days.filter(function(x){ return [0,1,2,3,4,5,6].indexOf(x)>=0; }); }
     if(/^\d{2}:\d{2}$/.test(d.train.time||"")){ train.time = d.train.time; }
     saveTrain();
+  }
+  /* ab 5.5: RDL-Gewicht nur, wenn hier noch keins steht, Verlauf ohne Dubletten nach Tag */
+  if(d.rdl && typeof d.rdl==="object"){
+    if(rdl.wt==null && typeof d.rdl.wt==="number" && d.rdl.wt>0 && d.rdl.wt<400){ rdl.wt = d.rdl.wt; }
+    if(Array.isArray(d.rdl.log)){ var rk = {}; rdl.log.forEach(function(x){ rk[x.date] = 1; }); d.rdl.log.forEach(function(x){ if(x && /^\d{4}-\d{2}-\d{2}$/.test(x.date) && typeof x.wt==="number" && !rk[x.date]){ rdl.log.push({date:x.date, wt:x.wt, ok:x.ok===true||x.ok===false?x.ok:null}); } }); rdl.log.sort(function(x,y){ return x.date<y.date?-1:x.date>y.date?1:0; }); }
+    saveRdl();
   }
   /* ab 5.4.2: zusätzliches Training mit Uhrzeit, nur für Tage, die auf diesem Gerät noch nicht geändert wurden */
   if(d.train && d.train.xt && typeof d.train.xt==="object"){

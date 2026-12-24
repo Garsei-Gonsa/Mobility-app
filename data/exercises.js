@@ -673,9 +673,17 @@ Object.assign(HOMENOTE, {chairfig4:"Zuhause: Auf einem Stuhl oder der Sofakante.
 /* ---------- 4.2: Kraft in der Dehnung, Streak-Pause, Fortsetzen, Bewegungsfiguren ---------- */
 EX.rdl = { name:"RDL mit Langhantel", area:"Rumänisches Kreuzheben, Kraft in der Dehnung", cue:"Hüfte nach hinten, 3 Sek. runter.", side:null,
   start:"Stehe hüftbreit, die Langhantel liegt vor den Oberschenkeln in den gestreckten Armen. Die Knie sind leicht gebeugt und bleiben so. Wärme dich vorher auf.",
-  how:["Schiebe die Hüfte nach hinten und lass die Stange in 3 Sekunden nah an den Beinen nach unten gleiten.","Gehe so tief, bis du hinten an den Oberschenkeln eine deutliche Dehnung spürst, meist zwischen Knie und Mitte Schienbein. Der Rücken bleibt gerade.","Schiebe die Hüfte nach vorn und richte dich in etwa 1 Sekunde auf.","8 Wiederholungen pro Satz, dann 60 Sekunden Pause. Insgesamt 4 Sätze."],
+  how:["Schiebe die Hüfte nach hinten und lass die Stange in 3 Sekunden nah an den Beinen nach unten gleiten.","Gehe so tief, bis du hinten an den Oberschenkeln eine deutliche Dehnung spürst, meist zwischen Knie und Mitte Schienbein. Der Rücken bleibt gerade.","Schiebe die Hüfte nach vorn und richte dich in etwa 1 Sekunde auf.","Die Stange bleibt am Bein, drück sie mit dem Latissimus leicht nach hinten. Die Knie wandern nicht nach vorn.","Ein leichter Aufwärmsatz, dann 4 Sätze mit 8 Wiederholungen und 2 Minuten Pause dazwischen."],
   feel:"Starke Dehnung und Arbeit hinten an den Oberschenkeln, dazu das Gesäß. Nicht im unteren Rücken.", mistake:"Der Rücken wird rund, um tiefer zu kommen. Korrektur: früher umdrehen, Gewicht reduzieren. Bei Schmerz im Rücken abbrechen.",
   easier:"Leere Stange und nur bis zum Knie.", q:"romanian deadlift slow eccentric technique" };
 META.rdl = {m:"s", r:{post:1, glute:0.5}};
 EQ.rdl = "bb";
 LV.rdl = ["Leere Stange, nur bis zu den Knien. Sehr leicht, Technik lernen.","Leicht: Nach 8 Wiederholungen wären noch 5 oder mehr möglich.","Mittel: Nach 8 Wiederholungen wären noch etwa 4 möglich. Zum Einstieg etwa ein Viertel deines Deadlift-Maximums.","Anstrengend: Nach 8 Wiederholungen wären noch etwa 3 möglich.","Schwer: Nach 8 Wiederholungen wären noch etwa 2 möglich. Steh auf einer Hantelscheibe, wenn der Rücken dabei gerade bleibt."];
+/* ---------- 5.5: Kraft in der Endposition, fest im Cool-down ab 10 Min. (buildRoutine). m:"s" = zählt nicht als Dehnminute ---------- */
+EX.legcomp = { name:"Beine heben im Langsitz", area:"Hüftbeuger, Kraft in der Endposition", cue:"Aufrecht sitzen, Beine gestreckt anheben und 10 Sek. halten.", side:null,
+  start:"Langsitz am Boden, Beine gestreckt und geschlossen, Rücken aufrecht, die Hände neben den Oberschenkeln.",
+  how:["Spann die Oberschenkel an, die Knie bleiben gestreckt.","Heb die Fersen vom Boden, ohne dich nach hinten zu lehnen. Ein paar Zentimeter reichen.","Halte 10 Sekunden und atme weiter, dann 10 Sekunden ablegen. Insgesamt 5-mal.","Je weiter die Hände Richtung Füße liegen, desto schwerer wird es."],
+  feel:"Arbeit vorne an der Hüfte und in den Oberschenkeln. Ein leichtes Krampfgefühl ist am Anfang normal, dann kurz ablegen.", mistake:"Nach hinten lehnen, um die Beine höher zu bekommen. Korrektur: Hände weiter nach vorn, lieber weniger hoch.",
+  easier:"In Rückenlage oder mit einem Bein.", q:"seated pike leg lift compression" };
+META.legcomp = {m:"s", r:{post:1, hipflex:0.8}};
+LV.legcomp = ["In Rückenlage: ein Bein gestreckt zur Decke heben und oben halten, in jedem Satz wechseln.","Im Langsitz ein Bein heben, die Hände neben den Oberschenkeln.","Beide Beine heben, die Hände neben den Oberschenkeln.","Beide Beine heben, die Hände neben den Knien.","Beide Beine heben, die Hände so weit wie möglich Richtung Füße."];

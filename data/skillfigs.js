@@ -244,3 +244,10 @@ Object.assign(FIG, {
     {cap:"Fang in voller Tiefe", p:skOhs(1, {alt:"Fang in voller Kniebeuge, die Stange gestreckt über dem Kopf"})}
   ]
 });
+/* ---------- Ergänzungen 5.5 ---------- */
+FIG.sk_kneestrict = [
+  {cap:"Ruhig hängen", p:skHang({alt:"Ruhiger, gestreckter Hang an der Stange"})},
+  {cap:"Knie zur Brust, ohne Schwung", p:skHang({neck:[88,40], hip:[88,67], foot:[102,84], kd:-1, alt:"Die Knie sind zur Brust gezogen, der Körper pendelt nicht"})}
+];
+FIG.sk_lsit = [{cap:"Beine halten, Arme gestreckt", p:skBody({hip:[70,72], neck:[68,42], hand:[72,74], hand2:[70,74], ad:-1, ad2:-1, foot:[120,72], foot2:[120,74], kd:1, kd2:1, leg:25, bg:'<rect class="prop" x="56" y="76" width="32" height="34" rx="2"/><line class="prop" x1="8" y1="110" x2="152" y2="110"/>', alt:"Stütz zwischen zwei Boxen, die gestreckten Beine sind waagerecht nach vorn"})}];
+FIG.legcomp = [{cap:"Beine gestreckt anheben und halten", p:skBody({hip:[50,103], neck:[56,73], hand:[70,108], ad:-1, foot:[99,93], kd:1, foot2:[99,95], kd2:1, leg:25, bg:GROUND, alt:"Aufrechter Langsitz, die Hände neben den Oberschenkeln, beide gestreckten Beine schweben über dem Boden"})}];

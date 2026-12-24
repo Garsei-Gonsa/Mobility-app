@@ -1,6 +1,6 @@
 # Ideen für ein späteres inhaltliches Update
 
-Größere inhaltliche Vorschläge, ohne Versionsnummer. Abgestimmt ist nur der Plan für Runde 1 (siehe unten), alles andere ist **nicht beschlossen**. Kleine Ungereimtheiten der App gehören in `SAMMELLISTE.md` (5.4.2), nicht hierher. Vor dem Bauen: Rückfragen, Plan, Okay.
+Größere inhaltliche Vorschläge, ohne Versionsnummer. Runde 1 ist mit 5.5 gebaut, Runde 2 vorbesprochen, alles andere ist **nicht beschlossen**. Kleine Ungereimtheiten der App gehören in `SAMMELLISTE.md`, nicht hierher. Vor dem Bauen: Rückfragen, Plan, Okay.
 
 **Stand der Prüfung (23. Dez. 2026):** Everett, Rippetoe und Kalym sind ganz gelesen (Kalym: Text ganz, von den Bildern nur drei der Trainingspläne), die meisten Studien jetzt im Volltext. Nicht frei zugänglich und deshalb nur als Abstract oder Zusammenfassung bekannt: Grgic 2018 (Idee 2), Lauersen 2014 (5), Sprunggelenk-Übersicht (7), Oranchuk (10), Thorborg 2016 (3), Schulter-Studie 2024 (4), Moesgaard 2022 (DUP), Oranchuk 2019 (17), West 2010 und Rønnestad 2011 (Hormone), EMG-Studie zum Hochdrücken (20), Nagao 2026, Moore und Quintero 2019, Soriano 2020 (Jerk-Leiter). Diese Stellen sind mit „(nur Abstract)“ markiert.
 
@@ -9,7 +9,7 @@ Größere inhaltliche Vorschläge, ohne Versionsnummer. Abgestimmt ist nur der P
 **Was die Volltexte geändert haben:** Idee 2, 5, 6 und 12 sind schwächer begründet als zuerst geschrieben, Idee 11 ist stärker. Die Suche zu 3, 4, 14 und 15 wurde am 23. Dez. 2026 nachgeholt: Idee 4 braucht eine Schmerzgrenze, Idee 14 mehr Schulter-Außenrotation, für 15 gibt es keine Studie zum Nutzen.
 
 ## Besprochen am 23. Dez. 2026: Plan für Runde 1
-Mit dem Nutzer abgestimmt, gebaut wird erst **nach 5.4.2** und nach einem letzten Okay. Grundlagen und Studien stehen bei der jeweiligen Idee.
+**Gebaut mit 5.5 am 24. Dez. 2026**, Einzelheiten im `CHANGELOG.md`. Grundlagen und Studien stehen bei der jeweiligen Idee.
 
 **Zeitgrenzen:** Skill-Einheiten bis 30 Min., Mobility-Routinen höchstens 15 Min.
 
@@ -23,7 +23,6 @@ Mit dem Nutzer abgestimmt, gebaut wird erst **nach 5.4.2** und nach einem letzte
 | 18 | Knie heben ohne Schwung, 2 × 5, zusätzlich in Toes-to-Bar Stufe 1 und 2. |
 
 - OHS/Snatch Stufe 6 bleibt unverändert (etwa 23 Min.).
-- **Vor dem Bauen noch zu tun:** Technik und fünf Stufen für Beine heben und L-Sit recherchieren, Figuren zeichnen.
 - **Entfällt nach Rückfrage:** 4 (Schmerz-Knopf, der Nutzer entscheidet nach Körpergefühl), 10 (Hook Grip), 14 (Front Rack), 15 (Handpflege).
 - **Entfällt auf Empfehlung, kein Einwand:** 21 (betrifft Stufe 2, der Nutzer ist weiter; der Textfehler steht in `SAMMELLISTE.md`).
 - **Gestrichen vom Nutzer:** 19 (Frog Stand), 20 (Scapula Dips am Stuhl).

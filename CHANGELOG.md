@@ -7,6 +7,32 @@ Hinweis zu den Daten: Für die Versionen ab 12. Dezember 2026 stammen die Daten 
 
 ---
 
+## 5.5 – Mehr Kraft in der Dehnung (24. Dez. 2026)
+
+**In der App**
+- Kraft in der Dehnung: Die App merkt sich dein RDL-Gewicht, rechnet den Aufwärmsatz aus und schlägt nach sauberen 4 × 8 die nächsten 2,5 kg vor. Die Pause ist jetzt 2 Min., zusammen etwa 10 Min.
+- Cool-down mit 10 oder 15 Min.: neu mit Beine heben im Langsitz, 5 × 10 Sek. nach dem Dehnen. Der Cool-down wird dadurch nicht länger.
+- Skills: Knie heben ohne Schwung bei Toes-to-Bar, L-Sit und Klimmzug-Negative beim Rope Climb, 2 Min. Pause bei strikten Zügen.
+- Im Ablauf sitzt Pause immer in der Mitte. Pausiert sieht jetzt deutlich anders aus, und der rechte Knopf heißt immer „Auslassen“.
+
+**Was geändert wurde und warum**
+- **Anlass:** Runde 1 aus `IDEEN.md` (dort stehen Seitenzahlen und Einschätzung der Belege) und der Pause-Knopf aus der Sammelliste. Alle offenen Punkte hat der Nutzer vorher entschieden.
+- **RDL mit Gewicht:** Neuer Schlüssel `mob.rdl` (`wt`, `log`), nur vom Nutzer eingegeben, in der Sicherung. Vor dem Start fragt ein eigener Bildschirm das Gewicht ab (− und + in 2,5-kg-Schritten oder eintippen, auch ohne Angabe möglich). Nach dem letzten Satz „Alle 4 × 8 sauber?“, bei Ja die Wahl zwischen +2,5 kg und gleichem Gewicht. Die Einheit ist schon vor der Frage gespeichert. Grund: In der Studie hinter Tempo und Wiederholungen wurde das Gewicht laufend gesteigert (PMC11212372, 6 Personen pro Gruppe), dazu Rippetoe, „Starting Strength“. Belege: mittel.
+- **Aufwärmsatz:** ein Satz mit etwa 80 %, auf 2,5 kg gerundet, nicht unter 20 kg (Ribeiro u. a. 2020, PMC7558980). 5 Wiederholungen und 60 Sek. Pause danach sind eine eigene Setzung.
+- **Pause 2 Min.** beim RDL, bei strikten Chest-to-Bar, L-Sit-Klimmzügen und Negativen (Overcoming Gravity, Everett, Grgic u. a. 2018 nur Abstract; die Metaanalyse PMC13869586 zeigt nur eine Tendenz). Belege: mittel.
+- **Beine heben im Langsitz** (`legcomp`): im Cool-down ab 10 Min. fest eingeplant (`COMPS` = 100 Sek. vom Zeitbudget), direkt nach der letzten Dehnung der hinteren Kette. Kommt dort an dem Tag keine vor, steht es nach den anderen Dehnungen vor dem Atmen. Zählt nicht als Dehnminute. Stufe 1 und 2 mit einem Bein im Wechsel (3 je Seite). Grundlage: Overcoming Gravity, Ferri-Caruana u. a. 2020 (18 junge Turnerinnen). Belege: mittel für stärkere Hüftbeuger, keiner für den Übertrag auf Skills. Stufen: Entwurf nach Turn-Anleitungen (Rückenlage als Einstieg, gymnasticbodies.com, stretch-rayner; nur Suchzusammenfassung gelesen), die Handposition ist eigenes Wissen.
+- **L-Sit** (`sk_lsit`) in Seil-Stufe 3, 3 × 10 Sek., fünf Stufen nach Kalym und fitnessvolt.com (nur Suchzusammenfassung gelesen). Belege: schwach. Skill-Übungen mit Stufen in `LV` nutzen jetzt die eigene Stufe (`mob.lvl`), Standard Stufe 3.
+- **Klimmzug-Negative** in Seil-Stufe 4 (2 × 3 zusätzlich) und Stufe 5 (3 × 3 statt L-Sit-Klimmzügen). Grundlage: Kalym, Kletterstudie 2024 (PMC10813506). Belege: mittel für Zugkraft, keiner fürs Seil.
+- **Knie heben ohne Schwung** (`sk_kneestrict`) in Toes-to-Bar Stufe 1 und 2, 2 × 5. Nur Kalym, Belege schwach.
+- **Verlauf bleibt gültig:** Zusätzliche Bausteine stehen am Ende der Einheit, weil die Einträge in `skills.log` nach der Nummer des Bausteins gespeichert sind.
+- **Pause-Knopf:** „Überspringen“ war breiter als seine Spalte und schob den Knopf etwa 25 px nach links. Die äußeren Spalten sind jetzt immer gleich breit, das Wort ist kürzer („Auslassen“, vorher „Überspringen“ oder „Weiter“). Pausiert: weißer Knopf mit blauem Rand und ▶, blasser Ring mit „Pausiert“.
+
+**Dauer der Skill-Einheiten** (geschätzt von der App): Toes-to-Bar Stufe 1/2 13/14 Min., Bar Muscle-Up Stufe 1 17 Min., Rope Climb Stufe 3 bis 6 17 bis 21 Min., alle unter der Grenze von 30 Min.
+
+**Tests:** Klicktest: 1517 Bedienelemente, `errors: []`. PWA-Test: ALLE TESTS OK, mit echtem Update von 5.4.2 (`rdl` als erwartetes neues Sicherungsfeld eingetragen). 23 gezielte Prüfungen (RDL-Ablauf, Sicherung, Knopf mittig bei 360, 390 und 412 px). Cool-down, 28 simulierte Tage: Beine heben an 28 von 28 Tagen bei 10 und 15 Min., im Mittel 609 statt 603 bzw. 897 statt 895 Sek.; an 7 von 28 Tagen ging eine Dehnung der hinteren Kette voraus, sonst andere Dehnungen. Nicht auf dem Pixel getestet.
+
+---
+
 ## 5.4.2 – Korrekturen aus dem Alltag (24. Dez. 2026)
 
 **In der App**
