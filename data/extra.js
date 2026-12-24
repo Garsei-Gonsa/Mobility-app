@@ -8,7 +8,7 @@ var XBLK = {
 };
 var XORDER = ["A","B","C"];
 /* WOD-Profile mit vielen Sprüngen (Punkte); ab XSWAP fällt Block C an diesem Tag aus */
-var XJUMP = {JUMP:2, BBJ:1, DU:2, SU:1, BURPEE:1};
+var XJUMP = {JUMP:2, BBJ:1, DU:2, SU:1, BURPEE:1, DEVIL:1, BPU:1, JLU:2, JSQ:2, JPU:1, JJ:1};
 var XSWAP = 2;
 
 /* ---------- Dosis je Stufe: sets, r (Wdh.) oder s (Sek.), rest = Pause vor dem nächsten Satz, t = Text ---------- */

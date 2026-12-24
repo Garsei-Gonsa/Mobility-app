@@ -13,7 +13,7 @@ function suggHtml(){
   if(!res.length) return '<p class="muted small" style="margin:8px 0 0">Keine passende Übung gefunden.</p>';
   return res.map(function(m){ return '<button class="sugg" data-act="wadd" data-v="'+m.id+'">'+esc(m.n)+'</button>'; }).join("");
 }
-wod.mv = wod.mv.filter(function(id){ return !!MV[id]; });
+wod.mv = fixMoves(wod.mv);
 function latestTest(){
   if(!tests.length) return null;
   return tests.slice().sort(function(a,b){ return a.date<b.date?-1:(a.date>b.date?1:a.id-b.id); })[tests.length-1];
@@ -40,6 +40,8 @@ var lvlOv = store.get("mob.lvl",{});
 function mainReg(id){ var r = META[id] ? META[id].r : {}, best = null, bv = -1; for(var k in r){ if(r[k]>bv){ bv = r[k]; best = k; } } return best; }
 function autoLevel(id,wk){ if(!wk.test || !wk.sc) return 2; var s = wk.sc[mainReg(id)]; return s==null ? 2 : Math.max(0, Math.min(4, s)); }
 function levelOf(id,wk){ return lvlOv[id]!=null ? lvlOv[id] : autoLevel(id,wk); }
+/* Gegenspieler für den Check-in, nur diese Paare. OPPMAX = höchste interne Teststufe, die als schwach gilt (angezeigt Stufe 1 und 2) */
+var OPP = {post:["quad"], quad:["post"], glute:["hipflex"], hipflex:["glute"]}, OPPMAX = 1;
 function buildRoutine(o){
   var day = o.day || dayKey(), mode = o.mode, wk = weakness(), demand = {}, sc = {}, rand = rng(o.tag+"|"+day);
   var prevIds = {};
@@ -57,6 +59,9 @@ function buildRoutine(o){
   }
   var order = mode==="w" ? ORDW : mode==="c" ? ORDC : ORDM;
   chk.forEach(function(r){ sc[r] = (sc[r]||0)*1.5 + 2.2; });
+  /* ab 5.4.2: Gegenspieler eines heute steifen Bereichs mitdehnen, aber nur, wenn er im Selbsttest schwach ist. Die Dauer bleibt gleich. */
+  var opp = {};
+  if(mode!=="w" && !o.focus){ chk.forEach(function(r){ (OPP[r]||[]).forEach(function(x){ if(chk.indexOf(x)<0 && !opp[x] && wk.sc[x]!=null && wk.sc[x]<=OPPMAX){ opp[x] = r; sc[x] = (sc[x]||0)*1.3 + 1.6; } }); }); }
   var jit = {}; order.forEach(function(id){ jit[id] = (0.5 + rand()) * (prevIds[id] || 1) * (o.hold ? (isHold(id) ? 1.8 : 0.7) : 1); });
   var mi = Math.max(0, MINS.indexOf(o.min));
   var dside = mode==="m" ? 45 : DUR[mode].side[mi], done1 = mode==="m" ? 60 : DUR[mode].one[mi];
@@ -113,6 +118,7 @@ function buildRoutine(o){
     if(wk.src[pk.top]){ parts.push("Selbsttest: "+wk.src[pk.top]); }
     if(pk.foc){ parts.unshift("dein Schwerpunkt"); }
     if(chk.indexOf(pk.top)>=0){ parts.unshift("heute steif"); }
+    else if(opp[pk.top]){ parts.unshift("Gegenspieler von "+REG[opp[pk.top]]); }
     return {ex:pk.id, lv:levelOf(pk.id,wk), dose: pk.sided ? pk.s+" Sek. pro Seite" : (pk.s%60===0 ? (pk.s/60)+" Min." : pk.s+" Sek."),
       steps: pk.sided ? [{l:"Links",s:pk.s},{l:"Rechts",s:pk.s}] : [{l:isHold(pk.id)?"Halten":"In Bewegung bleiben",s:pk.s}],
       why: REG[pk.top] + (parts.length ? " · "+parts.join(" · ") : "")};
@@ -285,7 +291,6 @@ function moreList(pick){
   if(pick.p!=="A" && we0) rows.push(row("start","A","Morgenroutine","ca. "+PROGS.A.min+" Min."+(isDone(key,"A")?" · geschafft":"")));
   if(pick.p!=="K" && pick.p!=="A") rows.push(row("start","K","Kurzversion","ca. "+PROGS.K.min+" Min."+(isDone(key,"K")?" · geschafft":"")));
   if(pick.p!=="R" && !we0) rows.push(row("start","R","Ruhetag-Einheit","ca. "+PROGS.R.min+" Min."+(isDone(key,"R")?" · geschafft":"")));
-  if(!isTrainDay() && !trainOffToday()) rows.push(row("trainextra","1","Heute zusätzlich Training","Skill-Einheit und Warm-up vor der Stunde"));
   if(pick.kind!=="wod") rows.push(row("gotab","wod","Zum WOD","Warm-up"+(isDone(key,"W")?" (geschafft)":"")+" und Cool-down"+(isDone(key,"C")?" (geschafft)":"")));
   rows.push(row("start","S","Kraft in der Dehnung","RDL in der Box, ca. "+PROGS.S.min+" Min. · "+strengthWeek()+" von "+SGOAL+" diese Woche"));
   if(pick.p!=="P") rows.push(row("goplan","prog", prog && PLAN[prog.id] ? PLAN[prog.id].n : "6-Wochen-Programme", prog && PLAN[prog.id] ? "Einheit "+Math.min(PSESS,prog.sessions.length+1)+" von "+PSESS+(progDoneToday()?" · heute geschafft":"") : "20 Programme für einzelne Bereiche"));
@@ -299,12 +304,12 @@ function dayPlan(){
   else { var mA = isDone(key,"A"), mK = isDone(key,"K"); rows.push({k:"A", t:"Morgenroutine", m:mA?"geschafft":mK?"Kurzversion geschafft":new Date().getHours()<MORNING_END?"ca. "+PROGS.A.min+" Min., Kurzversion "+PROGS.K.min+" Min.":"noch offen, nachholen", ok:mA||mK, a:"start", v:"A"}); }
   if(prog && PLAN[prog.id] && (progDue() || progDoneToday())){ var pd = progDoneToday(); if(!pd){ PROGS.P = progSession(); } rows.push({k:"P", t:PLAN[prog.id].n, m:pd?"geschafft":"Programm, Einheit "+(prog.sessions.length+1)+" von "+PSESS, ok:pd, a:pd?"goplan":"start", v:pd?"prog":"P"}); }
   if(isTrainDay()){
-    var ts = todaySkill(), xt = xToday(), ex = train.ovr[key]==="extra", now = new Date(), m = now.getHours()*60+now.getMinutes();
+    var ts = todaySkill(), xt = xToday(), ex = train.ovr[key]==="extra", tx = !ex || !!train.xt[key], now = new Date(), m = now.getHours()*60+now.getMinutes();
     var st = skStage(ts.id), sOk = skDoneToday(ts.id);
     rows.push({k:"X", t:SKILLS[ts.id].s+"-Einheit", m:sOk?"geschafft":st==null?"Startstufe wählen":st>=6?"Leiter geschafft":"vor der Stunde, Stufe "+(st+1), ok:sOk, a:"goskill", v:ts.id});
     rows.push({k:"Z", t:"Zusatz "+xt.b, m:xDoneToday()?"geschafft":"freiwillig, nach dem Skill", ok:xDoneToday(), opt:true, a:"xgo", v:xt.b});
     rows.push({k:"W", t:"Warm-up zum WOD", m:isDone(key,"W")?"geschafft":"vor der Stunde, "+wodMinOf("w")+" Min.", ok:isDone(key,"W"), a:"gowod", v:"w"});
-    rows.push({k:"T", t:"Training", m:ex?"heute zusätzlich":timeTxt(), ok:isDone(key,"C") || (!ex && m >= trainMin()+TRAIN_LEN)});
+    rows.push({k:"T", t:"Training", m:(tx?timeTxt():"ohne Uhrzeit")+(ex?", heute zusätzlich · Uhrzeit ändern":""), ok:isDone(key,"C") || (tx && m >= trainMin()+TRAIN_LEN), a:ex?"trainextra":"", v:"1"});
     rows.push({k:"C", t:"Cool-down", m:isDone(key,"C")?"geschafft":"nach der Stunde, "+wodMinOf("c")+" Min.", ok:isDone(key,"C"), a:"gowod", v:"c"});
   }
   return rows;
@@ -316,7 +321,7 @@ function dayNow(pick, ph){
   return pick.p==="A" || pick.p==="R" || pick.p==="P" ? pick.p : "";
 }
 function dayPlanCard(pick, ph){
-  var rows = dayPlan(); if(rows.length<2) return "";
+  var rows = dayPlan(), canX = !isTrainDay() && !trainOffToday(); if(rows.length<2 && !canX) return "";
   var cur = dayNow(pick, ph);
   var h = '<div class="card dplan"><div class="row between"><h3>Dein Tag</h3><span class="muted small">'+esc(DAYS[new Date().getDay()].slice(0,2))+' '+esc(fmt(dayKey()))+'</span></div>';
   rows.forEach(function(r){
@@ -326,11 +331,13 @@ function dayPlanCard(pick, ph){
     if(r.a){ var attr = r.a==="start" ? 'data-p="'+r.v+'"' : 'data-v="'+r.v+'"'; h += '<button class="dprow'+(r.ok?' done':'')+'" data-act="'+r.a+'" '+attr+' aria-label="'+esc(r.t+', '+sr)+'">'+inner+'<span class="chev" aria-hidden="true">›</span></button>'; }
     else { h += '<div class="dprow info'+(r.ok?' done':'')+'">'+inner+'</div>'; }
   });
+  if(xtOpen && (canX || train.ovr[dayKey()]==="extra")){ h += extraForm(); }
+  else if(canX){ h += '<button class="dprow" data-act="trainextra" data-v="1"><span class="dpi add" aria-hidden="true">+</span><span class="mt"><b>Heute zusätzlich Training</b><br><span class="small muted">mit Uhrzeit eintragen</span></span><span class="chev" aria-hidden="true">›</span></button>'; }
   return h + '</div>';
 }
 function bigCard(p,eyebrow,title){
   var P = PROGS[p], ok = isDone(dayKey(),p), st = streakNow(), todayOk = anyDone(dayKey()), wkend = isWeekend(new Date());
-  var h = '<div class="card hero">'+(p==="A" && !ok && anchorTxt() && new Date().getHours() < MORNING_END ? '<p class="anchor">'+esc(anchorTxt())+'</p>' : '')+'<div class="row between" style="align-items:flex-start;flex-wrap:nowrap"><div><p class="eyebrow" style="margin:0">'+esc(eyebrow)+'</p><h2 style="margin:2px 0 0">'+esc(title)+'</h2><p class="muted small" style="margin:2px 0 0">'+(ok?'<span class="tag ok">Geschafft</span> ':'')+'ca. '+P.min+' Min. · '+P.items.length+' Übungen</p></div>'+placeChip(p)+'</div>';
+  var h = '<div class="card hero">'+(p==="A" && !ok && anchorTxt() && new Date().getHours() < MORNING_END ? '<p class="anchor">'+esc(anchorTxt())+'</p>' : '')+'<div class="row between" style="align-items:flex-start;flex-wrap:nowrap"><div><p class="eyebrow" style="margin:0">'+esc(eyebrow)+'</p><h2 style="margin:2px 0 0">'+esc(title)+'</h2><p class="muted small" style="margin:2px 0 0">'+(ok?'<span class="tag ok">Geschafft</span> ':'')+'ca. '+P.min+' Min. · '+P.items.length+' Übungen</p></div>'+(p==="P"?placeChip(p):'')+'</div>';
   if(pausedOn(dayKey())){ h += '<p class="small muted" style="margin:10px 0 0">Streak-Pause bis '+esc(fmt(pauseEnd(dayKey())))+'. Heute ist alles freiwillig.</p>'; }
   else if(!todayOk && !wkend && st>0){ var sh = streakInfo().shields; h += '<p class="small warnline">'+(sh ? 'Heute noch offen. Ohne Routine kostet es einen Streak-Schutz.' : 'Heute noch offen. Ohne Routine ist die Streak morgen weg.')+'</p>'; }
   if(p==="A"){ var kOk = isDone(dayKey(),"K"); h += '<div class="two mk" style="margin-top:12px"><button class="primary big-btn stk" data-act="start" data-p="A">'+(ok?'Nochmal starten':'Starten')+'<span class="small">ca. '+P.min+' Min.</span></button><button class="big-btn stk" data-act="start" data-p="K">Kurzversion<span class="small">'+(kOk?'geschafft':'Wenig Zeit? ca. '+PROGS.K.min+' Min.')+'</span></button></div>'+(!wkend ? habitLine() : ''); }
@@ -341,7 +348,8 @@ function bigCard(p,eyebrow,title){
 
 /* ---------- Zuhause ohne Gym-Ausrüstung ---------- */
 var placeOv = store.get("mob.place",{});
-function placeOf(p){ return placeOv.all || placeOv.A || "home"; }
+/* ab 5.4.2: Morgenroutine, Kurzversion und Ruhetag immer zuhause, Warm-up und Cool-down immer in der Box. Der Schalter gilt nur noch für Programme. */
+function placeOf(p){ if(p==="A" || p==="K" || p==="R") return "home"; if(p==="W") return "box"; return placeOv.all || placeOv.A || "home"; }
 var HOUSE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>';
 var DUMB = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg>';
 function placeChip(p){

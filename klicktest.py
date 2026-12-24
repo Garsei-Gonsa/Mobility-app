@@ -1,8 +1,9 @@
-# Klicktest für die Mobility-App (Stand 5.4)
+# Klicktest für die Mobility-App (Stand 5.4.2)
 # Tippt jeden Knopf in jeder Ansicht einmal an und meldet JavaScript-Fehler.
 # Aufruf:  python3 klicktest.py /pfad/zur/index.html
 # Braucht: pip install playwright --break-system-packages && python3 -m playwright install chromium
-# Dauer: etwa 5 bis 8 Minuten. Erwartet: "errors: []".
+# Dauer: etwa 5 bis 8 Minuten. Schneller in Teilen nebeneinander: python3 klicktest.py index.html 1/4 (dann 2/4, 3/4, 4/4).
+# Erwartet: "errors: []".
 # "NO CHANGE" bei bereits gewählten Stufen, Kreisen in zugeklappten Bereichen und "pzadd" (ohne Enddatum) ist normal.
 import sys, hashlib
 from playwright.sync_api import sync_playwright
@@ -17,7 +18,7 @@ SEED = """()=>{ localStorage.clear(); localStorage.setItem('mob.ver',JSON.string
  localStorage.setItem('mob.pause',JSON.stringify([{from:'2026-12-10',to:'2026-12-11'}]));
  buildDaily(); var P=PROGS.A, fl=[]; P.items.forEach((it,ei)=>it.steps.forEach((st,si)=>fl.push({ex:it.ex,lv:it.lv,exi:ei,exn:P.items.length,label:st.l,s:st.s,si:si,sn:it.steps.length})));
  localStorage.setItem('mob.resume',JSON.stringify({day:dayKey(),P:P,g:{p:'A',key:'A',flat:fl,i:1,ok:{0:true},skipped:false,home:true}}));
- localStorage.setItem('mob.wod',JSON.stringify({mode:'w',min:10,mv:['snatch','kippingpullup'],date:'2026-12-10'}));
+ localStorage.setItem('mob.wod',JSON.stringify({mode:'w',min:10,mv:['snatch','pullup'],date:'2026-12-10'}));
  localStorage.setItem('mob.skills',JSON.stringify({pair:['hsw','pistol'],st:{hsw:1,pistol:3},since:{hsw:'2026-11-01',pistol:'2026-12-01'},wt:{},checks:[{id:'pistol',st:2,date:'2026-12-01',ok:true,l:true,r:true}],log:[{id:'hsw',st:1,date:'2026-12-09',c:{0:10},n:{0:10},all:true}],pairSince:'2026-11-01'})); }"""
 
 # (tab, Unternavigation, Wert)
@@ -31,6 +32,9 @@ VIEWS = [("today","today","heute"),("today","today","fort"),("wod","wod","w"),("
          ("train","train","ohs","skills.pair=['t2b','ohs'];skills.st.ohs=3;skills.st.t2b=2;"),("train","train","t2b","skills.pair=['t2b','ohs'];skills.st.t2b=2;skView={k:'ex',id:'t2b'};"),("today","today","heute","train.ovr[dayKey()]='extra';"),
          ("train","train","extra"),("train","train","extra","extra.log=[{b:'A',date:'2026-12-01',lv:{}}];wod.mv=[];"),("today","today","fort","extra.log=[{b:'A',date:dayKey(),lv:{}}];"),
          ("today","today","heute","train.days=[0,1,2,3,4,5,6];train.ovr={};")]
+
+if len(sys.argv) > 2:
+    _k, _n = map(int, sys.argv[2].split('/')); VIEWS = VIEWS[_k-1::_n]
 
 with sync_playwright() as p:
     b = p.chromium.launch(args=["--no-sandbox"])

@@ -7,6 +7,34 @@ Hinweis zu den Daten: Für die Versionen ab 12. Dezember 2026 stammen die Daten 
 
 ---
 
+## 5.4.2 – Korrekturen aus dem Alltag (24. Dez. 2026)
+
+**In der App**
+- Zusätzliches Training trägst du morgens unter „Dein Tag“ mit Uhrzeit ein. Die Morgenroutine bleibt bis 1 Std. vorher oben.
+- WOD: 149 Bewegungen, neu z. B. Devil Press und Goblet Squat. Varianten wie die Pull-ups sind zusammengelegt, und die Tastatur bleibt beim Eintragen offen.
+- Die Zurück-Taste des Handys geht zur vorigen Ansicht. Im Ablauf fragt sie, ob du unterbrechen willst. „Zurück“ im Ablauf springt zuerst an den Anfang der laufenden Seite.
+- Im Ablauf: lautere Töne, die Leiste zeigt Seiten und Sätze, bei Wiederholungen läuft keine Zeit mehr, Schulter-Taps im Wechsel.
+- Morgenroutine, Kurzversion und Ruhetag laufen immer zuhause, Warm-up und Cool-down immer in der Box. Ist heute etwas steif, kommt ein schwacher Gegenspieler dazu.
+
+**Was geändert wurde und warum**
+- **Anlass:** Beobachtungen des Nutzers aus dem Alltag mit 5.4/5.4.1, gesammelt in `SAMMELLISTE.md`. Alle Punkte sind vorher mit dem Nutzer entschieden worden.
+- **Zusätzliches Training:** Der Knopf stand nur ganz unten unter „Mehr“, ohne Uhrzeit, und schob die Morgenroutine sofort weg. Jetzt letzte Zeile in „Dein Tag“ (auch an Tagen mit nur einem Punkt). Die Uhrzeit liegt in `train.xt[Tag]`; `trainMin`/`timeTxt` lesen den Beginn über `trainAt()`. Nur für denselben Tag (Entscheidung). Alte Einträge ohne Uhrzeit verhalten sich wie bisher. In der Sicherung enthalten.
+- **WOD-Liste:** 25 Varianten zu 6 Einträgen zusammengelegt (Pull-up, Toes-to-bar, Muscle-up, Handstand Push-up, Rope Climb, Front-rack Lunge), „Walking Lunge“ heißt „Lunge“, 47 Bewegungen neu. Alte Namen bleiben Suchwörter, alte Kürzel in `mob.wod` leitet `MVALIAS`/`fixMoves` um. Genau getroffene Kürzel bis 3 Zeichen (sto, gto, rdl) stehen in der Suche oben. Neue Namen, Bereichsprofile (`PROF`), Skill-Belastung (`LOADP`) und Sprünge (`XJUMP`) sind Einschätzungen aus allgemeinem Wissen, keine Messwerte und ohne Quelle.
+- **Tastatur:** Nach dem Hinzufügen erneuert `wodPatch()` nur Auswahl und Vorschläge, das Suchfeld behält den Fokus. Der Rest der Ansicht zieht nach, sobald das Feld verlassen wird. „Fertig“ bei leerem Feld schließt die Tastatur.
+- **Zurück-Taste:** Die App hatte keine Einträge im Browser-Verlauf, „Zurück“ verließ sie daher sofort. Neu `js/nav.js`: ein Eintrag je Ansicht, „Heute“ ist immer der unterste. Im Ablauf öffnet „Zurück“ die Rückfrage, noch einmal „Zurück“ macht weiter; ohne Fortschritt schließt der Ablauf direkt. Die Ursache der gelegentlich leeren Anzeige ist damit nicht bewiesen, nur der wahrscheinliche Auslöser beseitigt.
+- **„Zurück“ im Ablauf:** wie beim Musikplayer. Läuft die Seite oder der Satz mindestens 3 Sek., geht es an dessen Anfang, sonst einen Schritt zurück.
+- **Zeit bei Wiederholungen:** Nach Rückkehr aus dem Hintergrund setzte `onTick` die Restzeit auf 1 Sek., und Schritte ohne Zählfrage zeigten den Ring (0:01). Jetzt steht die Uhr in dieser Phase, und es gibt keinen Ring.
+- **Töne:** Rechteck statt Sinus, Lautstärke 0,4 statt 0,08, höher (1320 statt 880 Hz) und länger (0,25 statt 0,18 Sek.), ohne Schalter (Entscheidung). Der Atemton bleibt weich. Weiterhin keine Takt-Töne.
+- **Leiste:** je Übung geteilt in Sätze, bei nur einem Satz in links und rechts.
+- **Ort:** Der Schalter stand unbemerkt auf „Box“, dadurch kamen Scap Pulls in die Morgenroutine. Jetzt fest: A, K, R zuhause, W und C in der Box. Der Schalter gilt nur noch für Programme (am Programm und in den Einstellungen).
+- **Gegenspieler:** Ist beim Check-in ein Bereich steif und sein Gegenspieler im letzten Selbsttest auf Stufe 1 oder 2, bekommt dieser mehr Gewicht (`OPP`, `OPPMAX`). Paare: hintere Kette ↔ Oberschenkel vorn, Gesäß ↔ Hüftbeuger. Nicht im Warm-up und nicht in Programmen. Das Zeitbudget bleibt gleich. Die Grundlage (Janda, gekreuzte Syndrome) ist schwach belegt, deshalb nur dieser kleine Schritt.
+- **Schulter-Taps:** ein Schritt pro Satz, 10 Taps im Wechsel, gemeinsam gezählt. Alte Einträge bleiben gültig, weil der Anteil sauberer Wiederholungen zählt.
+- **Texte:** Zwei Balance-Hinweise im Handstand waren vertauscht (Finger gegen Kippen Richtung Rücken, Handballen und leicht gebeugte Ellbogen gegen Zurückfallen). „Schulterblätter hochdrücken“ steht jetzt bei Overhead Squat (Stab und Stange), Snatch Balance, Hang Squat Snatch und Squat Snatch (Vorgabe des Nutzers).
+
+**Tests:** Klicktest: 1511 Bedienelemente, `errors: []`. PWA-Test: ALLE TESTS OK, mit echtem Update von 5.4.1. 49 gezielte Prüfungen (Zusatztraining zu vier Uhrzeiten, Sicherung, alte WOD-Kürzel, Suche, Fokus, Zurück-Taste, Ablauf). Gegenspieler, 28 simulierte Morgenroutinen mit steifem Gesäß und schwachem Hüftbeuger: Hüftbeuger an 28 statt 21 Tagen, Dauer unverändert (423 statt 425 Sek.). Zurück-Taste, Tastatur und Lautstärke sind nur im Testbrowser bzw. im Code geprüft, nicht auf dem Pixel in Firefox.
+
+---
+
 ## 5.4.1 – Dein Tag auf einen Blick (21. Dez. 2026)
 
 **In der App**

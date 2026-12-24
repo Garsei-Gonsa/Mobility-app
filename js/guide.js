@@ -63,8 +63,12 @@ function announce(i){
 
 /* ---------- Geführte Routine ---------- */
 var g = null, tick = null, ac = null;
-function beep(f,len){
-  try{ if(ac){ var o=ac.createOscillator(), gx=ac.createGain(); o.connect(gx); gx.connect(ac.destination); o.frequency.value=f||880; gx.gain.value=0.08; o.start(); o.stop(ac.currentTime+(len||0.18)); } }catch(e){}
+/* ab 5.4.2: lauter und mit härterem Klang (Rechteck), damit man die Signale in der Box hört. soft = weicher Ton für die Atmung */
+function beep(f,len,soft){
+  try{ if(ac){ var o=ac.createOscillator(), gx=ac.createGain(), t0=ac.currentTime, d=len||0.25, v=soft?0.25:0.4; o.connect(gx); gx.connect(ac.destination);
+    o.type = soft ? "sine" : "square"; o.frequency.value = soft ? (f||440) : (f||880)*1.5;
+    gx.gain.setValueAtTime(0.0001,t0); gx.gain.linearRampToValueAtTime(v,t0+0.01); gx.gain.setValueAtTime(v,t0+d-0.02); gx.gain.linearRampToValueAtTime(0.0001,t0+d);
+    o.start(t0); o.stop(t0+d); } }catch(e){}
   try{ if(navigator.vibrate){ navigator.vibrate(len?60:120); } }catch(e){}
 }
 function startGuide(p){
@@ -80,6 +84,7 @@ function openGuide(ng){
   enter(g.i);
   document.getElementById("guide").hidden = false;
   document.body.style.overflow = "hidden";
+  navSync();
   renderGuide();
   clearInterval(tick); tick = setInterval(onTick, 250);
 }
@@ -94,11 +99,16 @@ function next(){
   if(g.i+1 >= g.flat.length){ g.fin = true; g.phase = "fin"; clearInterval(tick); wakeOff(); beep(); say("Geschafft. "+PROGS[g.p].name+" ist durch."); renderGuide(); return; }
   enter(g.i+1); renderGuide();
 }
-function prev(){ if(g.i>0){ enter(g.i-1); renderGuide(); } }
+/* ab 5.4.2 wie beim Musikplayer: läuft die Seite oder der Satz schon länger als 3 Sek., geht es zu dessen Anfang, sonst einen Schritt zurück */
+function prev(){
+  var s = g.flat[g.i];
+  if(g.phase==="run" && s.s-g.left >= 3){ enter(g.i); } else { enter(Math.max(0,g.i-1)); }
+  renderGuide();
+}
 /* Die Zeit läuft nach der Uhr. War die App im Hintergrund eingefroren, wird höchstens die laufende Übung zu Ende gezählt. */
 function onTick(){
   if(!g || g.fin) return;
-  var now = Date.now(); if(!g.running || now<g.t){ g.t = now; return; }
+  var now = Date.now(); if(!g.running || g.phase==="reps" || now<g.t){ g.t = now; return; }
   var n = Math.floor((now-g.t)/1000); if(n<1) return;
   g.t += n*1000;
   if(n>3){ g.left = Math.max(1, g.left-(n-1)); g.t = now; n = 1; if(g.left>1){ tickOne(); if(g && !g.fin){ renderGuide(); } return; } }
@@ -112,7 +122,7 @@ function tickOne(){
     var st = g.flat[g.i], el = st.s - g.left;
     if(st.p && el>0 && el%st.p===0 && g.left>3){ beep(660,0.1); }
     if(hasPails(st) && (g.left===20 || g.left===10)){ beep(520,0.35); if(eyesOn()){ say(g.left===20 ? "Dagegen drücken. "+PAILS[st.ex][0] : "In die Dehnung ziehen. "+PAILS[st.ex][1]); } renderGuide(); return; }
-    if(st.ex==="breath"){ var bp = el % 14; if(g.left>3 && (bp===0 || bp===4 || bp===8)){ if(eyesOn()){ say(bp===0?"Einatmen":bp===4?"Halten":"Ausatmen"); } else { beep(440,0.12); } } breathUpdate(st); }
+    if(st.ex==="breath"){ var bp = el % 14; if(g.left>3 && (bp===0 || bp===4 || bp===8)){ if(eyesOn()){ say(bp===0?"Einatmen":bp===4?"Halten":"Ausatmen"); } else { beep(440,0.15,true); } } breathUpdate(st); }
     if(g.left===10 && st.s>=30 && !hasPails(st) && st.ex!=="breath"){ say("Noch zehn Sekunden."); }
     if(g.left<=3){ beep(); }
   }
@@ -126,6 +136,7 @@ function breathUpdate(st){
 function closeGuide(){
   clearInterval(tick); wakeOff(); sayStop(); g = null;
   document.getElementById("guide").hidden = true; document.body.style.overflow = "";
+  navSync();
 }
 function sideLine(s,e){
   if(!e.side) return "";
@@ -134,9 +145,18 @@ function sideLine(s,e){
   if(g && g.home){ t = t.replace("an der Wand","an der Lehne"); }
   return t;
 }
+/* Leiste: ein Abschnitt je Übung, geteilt in Sätze oder, bei nur einem Satz, in links und rechts (ab 5.4.2) */
+function segParts(k){
+  var st = g.flat.filter(function(x){ return x.exi===k; }), sides = st.some(function(x){ return /^Rechts/.test(x.label); }) ? 2 : 1;
+  return st.length>sides && st.length%sides===0 ? st.length/sides : st.length;
+}
 function segBar(s,pct){
-  var h = '<div class="segbar" role="progressbar" aria-label="Fortschritt der Routine" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'">';
-  for(var k=0;k<s.exn;k++){ var w = k<s.exi ? 100 : (k===s.exi ? Math.round(s.si/s.sn*100) : 0); h += '<i'+(k===s.exi?' class="cur"':'')+'><b style="width:'+w+'%"></b></i>'; }
+  var h = '<div class="segbar parts" role="progressbar" aria-label="Fortschritt der Routine" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'">';
+  for(var k=0;k<s.exn;k++){
+    var n = segParts(k), per = k===s.exi ? s.sn/n : 1; h += '<span>';
+    for(var p=0;p<n;p++){ var w = k<s.exi ? 100 : k>s.exi ? 0 : Math.max(0,Math.min(100,Math.round((s.si-p*per)/per*100))), cur = k===s.exi && Math.floor(s.si/per)===p; h += '<i'+(cur?' class="cur"':'')+'><b style="width:'+w+'%"></b></i>'; }
+    h += '</span>';
+  }
   return h + '</div>';
 }
 var RC = 2*Math.PI*54;
@@ -176,7 +196,7 @@ function renderGuide(){
     return;
   }
   var pct = Math.round(g.i / g.flat.length * 100), e = EX[s.ex], sl = sideLine(s,e), sm = g.how ? " sm" : "";
-  var h = '<div class="wrap"><div class="row between"><span class="muted small">'+esc(P.name)+' · Übung '+(s.exi+1)+' von '+s.exn+'</span><button class="small ghost" data-act="close">Beenden</button></div>';
+  var h = '<div class="wrap"><div class="row between" style="flex-wrap:nowrap"><span class="muted small">'+esc(P.name)+' · Übung '+(s.exi+1)+' von '+s.exn+'</span><button class="small ghost" data-act="close">Beenden</button></div>';
   h += segBar(s,pct);
   h += '<div class="grow center"><h1 class="gname">'+esc(e.name)+'</h1><p class="muted glabel">'+esc(s.label)+(s.sn>1 && s.bk==null && !P.xb?' · '+(s.si+1)+' von '+s.sn:'')+(s.lv!=null && LV[s.ex] && s.ex!=="breath" ? ' · '+lvIcon(s.lv)+' '+LVN[s.lv] : '')+'</p>';
   if(sl){ h += '<p class="small" style="margin:2px 0 0"><b>'+esc(sl)+'</b></p>'; }
@@ -185,7 +205,7 @@ function renderGuide(){
   if(showFig){ var fa = FIG[s.ex], mvg = !isHold(s.ex) && fa.length>1; h += mvg ? '<div class="gfig mv">'+fig(fa[0].p)+fig(fa[fa.length-1].p)+'</div>' : '<div class="gfig">'+fig(fa[fa.length-1].p)+'</div>'; }
   if(g.phase==="reps"){ h += '<div class="big'+sm+'">'+s.r+'<span style="font-size:36px"> Wdh.</span></div>'; }
   if(g.phase==="reps" && P.sk && s.q){ var cv = g.cnt && g.cnt[g.i]!=null ? g.cnt[g.i] : s.r; h += '<p class="small" style="margin:8px 0 6px"><b>'+esc(s.q)+'</b></p><div class="cnt" role="group" aria-label="Sauber gezählt"><button data-act="cnt" data-v="'+(cv-1)+'" aria-label="Eine weniger"'+(cv<=0?' disabled':'')+'>−</button><output aria-live="polite"><b>'+cv+'</b> von '+s.r+'</output><button data-act="cnt" data-v="'+(cv+1)+'" aria-label="Eine mehr"'+(cv>=s.r?' disabled':'')+'>+</button></div><p class="small muted" style="margin:4px 0 0">Stimmt die Zahl, einfach „Fertig“.</p>'; }
-  else { h += ringHtml(sm, g.phase==="ready" ? (g.sw?'Seite wechseln':s.rest?'Pause':'Gleich geht\'s los') : ''); }
+  else if(g.phase!=="reps"){ h += ringHtml(sm, g.phase==="ready" ? (g.sw?'Seite wechseln':s.rest?'Pause':'Gleich geht\'s los') : ''); }
   h += '</div>';
   if(s.p && e.paceNote){ h += '<p class="small" style="margin:6px 0 0"><b>'+esc(e.paceNote)+'</b></p>'; }
   if(g.phase==="run" && s.ex==="breath"){ var bpos = (s.s-g.left)%14; setTimeout(function(){ if(g && !g.fin) breathUpdate(g.flat[g.i]); }, 60); h += '<div class="breath"><div id="bcirc" class="bc '+(bpos===0?'':bpos<4?'in':bpos<8?'hold':'out')+'"></div><p id="bph" class="bph">'+(bpos<4?'Einatmen':bpos<8?'Halten':'Ausatmen')+'</p></div>'; }
