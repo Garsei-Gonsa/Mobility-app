@@ -7,6 +7,23 @@ Hinweis zu den Daten: Für die Versionen ab 12. Dezember 2026 stammen die Daten 
 
 ---
 
+## 5.9 – Hintere Kette und Hüftkontrolle (24. Dez. 2026)
+
+**In der App**
+- Ruhetag-Einheit: neu mit Beinbeuger mit Handtuch, 2 × 8 mit 1 Min. Pause, einmal pro Wochenende. Start auf Stufe 1, die Einheit bleibt bei etwa 15 Min.
+- Zusatzblock C: Stufe 4 und 5 des Einbeinstands sind jetzt Standwaage (2 × 10 Sek.) und Hip Airplane (5 Drehungen), beide mit den Fingerspitzen am Rig. Stufe 1 bis 3 sind gleich geblieben.
+
+**Was geändert wurde und warum**
+- **Anlass:** Ideen 28 und 29 aus `IDEEN.md`. Idee 27 (Step-downs) entfällt, weil Box-Pistol und langsames Absenken fast dasselbe üben. Alles vom Nutzer vorher bestätigt.
+- **Beinbeuger** (`slidecurl`, `slideItem`, `slideDay`): Bisher wurde die hintere Kette nur über die Hüfte gekräftigt (RDL), das Beugen im Knie fehlte. Direkt nach den Gelenkkreisen, die Zeit (`SLIDES`, etwa 3 Min.) geht vom Dehnen ab, die Schwerpunkte behalten ihre Haltezeit. Samstags immer, sonntags nur, wenn samstags keine Ruhetag-Einheit gemacht wurde, unter der Woche nicht (Muskelkater vor dem WOD). Zählt nicht als Dehnminuten.
+- **Startstufe** (`LVSTART`): Stufe 1 unabhängig vom Selbsttest, weil der Beweglichkeit misst und keine Kraft.
+- **Grundlage Beinbeuger:** Knees Over Toes Guy („Ham Curl“, Pappe auf glattem Boden), das Handtuch ist der eigene Ersatz. Die fünf Stufen, 2 × 8 und die Pause sind eine eigene Festlegung. Studien, alle nur Suchzusammenfassungen: [Tsaklis u. a. 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4492645) (20 Leichtathletinnen, Muskelmessung) stuft die Übung wie den Nordic als sehr intensiv ein. In einer [Messung an 19 Freizeitsportlern](https://eprints.glos.ac.uk/8862/1/8862-Cronin-%282019%29-High-density-electromyography-activity.pdf) war sie eine von neun Übungen. Langsames Ablassen verlängert die Muskelfasern, Belege begrenzt bis mittel ([Übersicht](https://pmc.ncbi.nlm.nih.gov/articles/PMC7249279/)). Eine Trainingsstudie zu genau dieser Übung wurde nicht gefunden. **Belege: schwach bis mittel.**
+- **Standwaage und Hip Airplane** (`x_scale`, `x_airplane`): eigene Figuren und Anleitungen, die Stufe gehört aber weiter zu `x_balance` (`LVOF`), deshalb keine Migration. Wer dort Stufe 4 oder 5 eingestellt hatte, behält die Zahl und bekommt die neue Übung. Grundlage: [Squat University](https://squatuniversity.com/2018/05/06/the-hip-airplane/), dort 10 Sek. Halten, dann 3 bis 5 Drehungen am Stück. Song und Yoo (20 Männer, nur Zusammenfassung): Der seitliche Gesäßmuskel arbeitet mehr als bei einbeiniger Kniebeuge. **Belege: schwach.**
+
+**Tests:** PWA-Test: ALLE TESTS OK, mit echtem Update von 5.8. Gezielte Prüfungen (46): Samstag, Sonntag mit und ohne Einheit am Samstag, Werktag, Dauer, Schwerpunkte, Startstufe, Pause, Zählen, Stufen und Karten des Einbeinstands. Klicktest: 1628 Bedienelemente, `errors: []`. Nicht auf dem Pixel getestet.
+
+---
+
 ## 5.8 – Jerk-Leiter und Bestwerte (24. Dez. 2026)
 
 **In der App**

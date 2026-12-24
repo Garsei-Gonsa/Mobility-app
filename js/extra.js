@@ -51,7 +51,7 @@ function extraProg(b){
         steps.push(x);
       }); });
     }
-    items.push({ex:id, lv:lv, steps:steps});
+    items.push({ex:d.ex||id, lv:lv, steps:steps});
   });
   return {name:"Zusatz "+b+" · "+XBLK[b].n, min:Math.max(3,Math.round(secs/60)), items:items, xb:b, home:false};
 }
@@ -90,13 +90,13 @@ function extraView(){
   var h = '<div class="stack"><div class="card hero"><p class="eyebrow" style="margin:0">'+(ok?'Heute geschafft':isTrainDay()?'Heute dran':'Als Nächstes')+' · Block '+xt.b+'</p><h2 style="margin:2px 0 0">'+esc(XBLK[xt.b].n)+'</h2><p class="muted small" style="margin:2px 0 0">ca. '+P.min+' Min. · '+P.items.length+' Übungen · in der Box</p>';
   h += '<p class="small" style="margin:8px 0 0">'+esc(XBLK[xt.b].why)+'</p>';
   h += '<button class="'+(ok?'':'primary ')+'big-btn" data-act="xstart" data-v="'+xt.b+'" style="margin-top:12px">'+(ok?'Nochmal starten':'Zusatz starten')+'</button>';
-  h += '<details class="peek"'+op("xpeek")+' style="margin:8px 0 0"><summary>Übungen ansehen</summary><ul class="plain small" style="margin-top:6px">'+P.items.map(function(it){ return '<li><b>'+esc(EX[it.ex].name)+':</b> '+esc(XL[it.ex][it.lv].t)+'</li>'; }).join('')+'</ul></details></div>';
+  h += '<details class="peek"'+op("xpeek")+' style="margin:8px 0 0"><summary>Übungen ansehen</summary><ul class="plain small" style="margin-top:6px">'+P.items.map(function(it){ return '<li><b>'+esc(EX[it.ex].name)+':</b> '+esc(LV[it.ex][it.lv])+'</li>'; }).join('')+'</ul></details></div>';
   h += xSwapHint(xt);
   if(xt.b==="B" && xPullWhy()) h += '<div class="hint">Weil '+esc(xPullWhy())+', heute Band Pull-Aparts statt Ring Rows.</div>';
   h += '<p class="muted small" style="margin:0">Freiwillig nach der Skill-Einheit, im Wechsel A, B, C. Zählt nicht für Streak und Wochenziel. Diese Woche: '+xWeek()+(xWeek()===1?' Block':' Blöcke')+'.</p>';
   XORDER.forEach(function(b){
     h += '<h3 style="margin:8px 0 0">Block '+b+': '+esc(XBLK[b].n)+'</h3>';
-    h += XBLK[b].ex.map(function(id){ return exCard(id,wk)+(XPULLALT[id] ? '<p class="small muted" style="margin:6px 0 -4px">An Tagen mit viel Zug stattdessen:</p>'+exCard(XPULLALT[id],wk) : ''); }).join('');
+    h += XBLK[b].ex.map(function(id){ var d = XL[id][levelOf(id,wk)]; return exCard(d.ex||id,wk)+(XPULLALT[id] ? '<p class="small muted" style="margin:6px 0 -4px">An Tagen mit viel Zug stattdessen:</p>'+exCard(XPULLALT[id],wk) : ''); }).join('');
   });
   return h + '</div>';
 }

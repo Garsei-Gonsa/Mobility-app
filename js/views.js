@@ -145,7 +145,7 @@ function exMatches(id){
 function exCard(id,wk){
   var e = EX[id], mm = META[id]&&META[id].m; if(mm==="x") mm = "w"; var tags = mm==="s" ? '<span class="tag">Kraft</span>' : (mm&&mm!=="c"?'<span class="tag">Warm-up</span>':'')+(mm&&mm!=="w"?'<span class="tag">Cool-down</span>':'');
   var fr = FIG[id] ? FIG[id][FIG[id].length-1] : null;
-  var html = '<details class="ex exrow"'+op("ex:"+id)+'><summary><span class="thumb" aria-hidden="true">'+(fr?fig(fr.p):'')+'</span><span class="exm"><h3>'+esc(e.name)+'</h3><span class="muted small">'+esc(e.area)+'</span><span class="etags">'+tags+'</span></span></summary><div class="body">';
+  var html = '<details class="ex exrow"'+op("ex:"+(LVOF[id]||id))+'><summary><span class="thumb" aria-hidden="true">'+(fr?fig(fr.p):'')+'</span><span class="exm"><h3>'+esc(e.name)+'</h3><span class="muted small">'+esc(e.area)+'</span><span class="etags">'+tags+'</span></span></summary><div class="body">';
   html += figsHtml(id);
   html += '<h3 style="margin-top:14px">Startposition</h3><p style="margin:6px 0 0">'+esc(e.start)+'</p>';
   html += '<h3 style="margin-top:14px">Ausführung</h3><ol class="plain">'+e.how.map(function(h){ return '<li>'+esc(h)+'</li>'; }).join('')+'</ol>';
@@ -159,7 +159,7 @@ function exCard(id,wk){
   return html;
 }
 function exListHtml(){
-  var wk = weakness(), ids = ORDM.concat(["carhip","carshoulder","carspine","carankle","rdl","legcomp"]).filter(exMatches);
+  var wk = weakness(), ids = ORDM.concat(["carhip","carshoulder","carspine","carankle","rdl","legcomp","slidecurl"]).filter(exMatches);
   if(!ids.length) return '<p class="muted">Keine Übung passt zu Suche und Filter.</p>';
   return '<p class="muted small" style="margin:0">'+ids.length+' Übungen</p>'+ids.map(function(id){ return exCard(id,wk); }).join('');
 }

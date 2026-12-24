@@ -367,3 +367,8 @@ var TFIG2 = {
     ]
   });
 })();
+/* ab 5.9: Beinbeuger mit Handtuch */
+FIG.slidecurl = [
+  {cap:"Start: Becken hoch, Fersen nah", p:{bg:FLOOR+'<rect class="prop" x="88" y="106" width="26" height="4" rx="2"/>', h:[24,100], ex:[[[34,104],[74,80]],[[74,80],[98,74],[100,104]],[[36,104],[52,106],[66,107]]], alt:"Rückenlage, das Becken ist oben, die Fersen stehen nah am Gesäß auf einem Handtuch"}},
+  {cap:"Ende: Fersen langsam weg", p:{bg:FLOOR+'<rect class="prop" x="118" y="106" width="26" height="4" rx="2"/>', h:[24,100], ex:[[[34,104],[74,93]],[[74,93],[98,97],[130,103]],[[36,104],[52,106],[66,107]]], alt:"Die Beine sind fast gestreckt, die Fersen sind weggerutscht, das Becken schwebt knapp über dem Boden"}}
+];

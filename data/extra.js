@@ -82,8 +82,9 @@ var XL = {
     {sets:1, s:30, rest:0, t:"Augen offen, 30 Sek. pro Bein."},
     {sets:1, s:20, rest:0, t:"Augen zu, eine Hand am Rig, 20 Sek. pro Bein."},
     {sets:1, s:20, rest:0, t:"Augen zu, frei, 20 Sek. pro Bein."},
-    {sets:1, s:30, rest:0, t:"Augen zu, frei, 30 Sek. pro Bein."},
-    {sets:1, s:30, rest:0, t:"Augen zu auf einer gefalteten Matte, 30 Sek. pro Bein."}
+    /* ab 5.9: ex = eigene Übung (Figur, Anleitung) für diese Stufe, die Stufe gehört weiter zu x_balance (LVOF) */
+    {ex:"x_scale", sets:2, s:10, rest:0, t:"Standwaage, Fingerspitzen am Rig, 2 × 10 Sek. pro Bein."},
+    {ex:"x_airplane", sets:1, r:5, rest:0, rt:6, t:"Hip Airplane, Fingerspitzen am Rig, 5 langsame Drehungen pro Bein."}
   ],
   x_getup:[
     {sets:1, r:5, rest:0, rt:5, t:"Hinsetzen und Aufstehen, eine Hand darf helfen, 5 ×."},
@@ -198,10 +199,26 @@ var XEX = {
     cue:"Groß machen, Fuß verwurzeln, kleine Wackler sind erlaubt.",
     side:["links stehen","rechts stehen"],
     start:"Aufrecht stehen, Hände an der Hüfte, ein Rig oder eine Box in Griffweite.",
-    how:["Ein Bein vom Boden lösen, das Knie etwa auf Hüfthöhe.","Ab Stufe 2 die Augen schließen.","Wenn du kippst, kurz abstützen und weitermachen.","Seite wechseln."],
+    how:["Ein Bein vom Boden lösen, das Knie etwa auf Hüfthöhe.","In Stufe 2 und 3 die Augen schließen.","Wenn du kippst, kurz abstützen und weitermachen.","Seite wechseln."],
     feel:"Viele kleine Ausgleichsbewegungen in Fuß, Knie und Hüfte.",
     mistake:"Die Hüfte kippt zur Seite des freien Beins. Korrektur: Gesäß des Standbeins anspannen.",
     easier:"Augen offen oder eine Hand am Rig.", q:"single leg balance eyes closed" },
+  x_scale:{ name:"Standwaage", area:"Gleichgewicht, Hüfte",
+    cue:"Körper und freies Bein bilden eine Linie, das Becken bleibt gerade.",
+    side:["links stehen","rechts stehen"],
+    start:"Auf einem Bein stehen, das Knie leicht gebeugt, die Fingerspitzen am Rig.",
+    how:["Spann den Bauch an und kipp den Oberkörper aus der Hüfte nach vorn, das freie Bein geht gestreckt nach hinten.","Kopf bis Ferse bleiben eine Linie, wie eine Wippe.","Geh nur so weit vor, wie du ruhig stehst, und halte 10 Sekunden.","Ganzer Fuß am Boden, die Zehen greifen leicht."],
+    feel:"Arbeit im Gesäß und hinten am Oberschenkel des Standbeins.",
+    mistake:"Das Becken dreht zur Seite auf. Korrektur: beide Hüftknochen zeigen zum Boden.",
+    easier:"Weniger weit vorbeugen.", q:"single leg superman hold hip airplane progression" },
+  x_airplane:{ name:"Hip Airplane", area:"Gleichgewicht, Kontrolle der Hüfte",
+    cue:"Langsam aus der Hüfte drehen: Bauchnabel zum Standbein, dann weit nach außen.",
+    side:["links stehen","rechts stehen"],
+    start:"Standwaage auf einem Bein, das Knie leicht gebeugt, die Fingerspitzen am Rig.",
+    how:["Beug dich so weit vor, wie du ruhig stehst. Waagerecht ist nicht nötig.","Dreh Becken und Oberkörper zusammen zum Standbein.","Dreh dann langsam auf, der Bauchnabel zeigt zur Seite.","Hin und zurück ist eine Wiederholung, etwa 6 Sekunden."],
+    feel:"Das Gesäß des Standbeins steuert die Drehung.",
+    mistake:"Nur die Schultern drehen. Korrektur: Das Becken führt, der Rumpf bleibt fest.",
+    easier:"Aufrechter bleiben. Zwickt es vorn in der Hüfte, nur nach außen drehen.", q:"hip airplane exercise squat university" },
   x_getup:{ name:"Aufstehen ohne Hände", area:"Beine, Hüfte, Alltagskraft",
     cue:"Ohne Hände runter und wieder hoch, kontrolliert statt schnell.",
     side:null,
@@ -237,3 +254,5 @@ var XEX = {
 };
 Object.assign(EX, XEX);
 for(var xk in XL){ LV[xk] = XL[xk].map(function(x){ return x.t; }); }
+/* ab 5.9: Übungen, deren Stufe zu einer anderen Übung gehört */
+LVOF.x_scale = LVOF.x_airplane = "x_balance"; LV.x_scale = LV.x_airplane = LV.x_balance;

@@ -38,10 +38,14 @@ function rng(seed){
 }
 var lvlOv = store.get("mob.lvl",{});
 function mainReg(id){ var r = META[id] ? META[id].r : {}, best = null, bv = -1; for(var k in r){ if(r[k]>bv){ bv = r[k]; best = k; } } return best; }
-function autoLevel(id,wk){ if(!wk.test || !wk.sc) return 2; var s = wk.sc[mainReg(id)]; return s==null ? 2 : Math.max(0, Math.min(4, s)); }
-function levelOf(id,wk){ return lvlOv[id]!=null ? lvlOv[id] : autoLevel(id,wk); }
+function autoLevel(id,wk){ if(LVSTART[id]!=null) return LVSTART[id]; if(!wk.test || !wk.sc) return 2; var s = wk.sc[mainReg(id)]; return s==null ? 2 : Math.max(0, Math.min(4, s)); }
+function levelOf(id,wk){ id = LVOF[id]||id; return lvlOv[id]!=null ? lvlOv[id] : autoLevel(id,wk); }
 /* Gegenspieler für den Check-in, nur diese Paare. OPPMAX = höchste interne Teststufe, die als schwach gilt (angezeigt Stufe 1 und 2) */
 var OPP = {post:["quad"], quad:["post"], glute:["hipflex"], hipflex:["glute"]}, OPPMAX = 1;
+/* ab 5.9: Beinbeuger mit Handtuch, 2 × 8 mit 1 Min. Pause. Nur am Wochenende, am Sonntag nur ohne Ruhetag-Einheit am Samstag. SLIDES = eingeplante Sekunden */
+var SLIDES = 170;
+function slideDay(k){ var d = keyToDate(k||dayKey()), w = d.getDay(); if(w===6) return true; if(w!==0) return false; d.setDate(d.getDate()-1); return !isDone(dayKey(d),"R"); }
+function slideItem(wk){ return {ex:"slidecurl", lv:levelOf("slidecurl",wk), dose:"2 × 8", steps:[{l:"Satz 1 von 2", r:8},{l:"Satz 2 von 2", r:8, rest:60}], why:"Kraft hinten am Oberschenkel, einmal pro Wochenende"}; }
 /* Beine heben: Schritte je Stufe (Stufe 1 und 2 mit einem Bein im Wechsel, dann 3 je Seite). COMPS = eingeplante Sekunden */
 var COMPS = 100;
 function compItem(wk){
@@ -80,6 +84,7 @@ function buildRoutine(o){
   if(withBreath){ budget -= 64; }
   /* ab 5.5: Beine heben im Langsitz, 5 × 10 Sek. im Cool-down ab 10 Min. Die Zeit geht vom Dehnen ab, der Cool-down wird nicht länger. */
   var withComp = mode==="c" && o.min>=10; if(withComp){ budget -= COMPS; }
+  if(o.slide){ budget -= SLIDES; } /* ab 5.9: Zeit geht vom Dehnen ab, die Einheit wird nicht länger */
   /* Zwei Schwerpunkte aus dem Selbsttest: feste Haltezeit, bis das Wochenziel erreicht ist. Zuerst der mit dem größeren Rückstand. */
   var foc = o.prio ? focusRegs() : [];
   if(foc.length){
@@ -136,6 +141,7 @@ function buildRoutine(o){
     var ci = items.length; for(var q5=items.length-1;q5>=0;q5--){ if((META[items[q5].ex].r.post||0)>=0.8){ ci = q5+1; break; } }
     items.splice(ci,0,compItem(wk)); total += items[ci].steps.length*20;
   }
+  if(o.slide && items.length){ items.unshift(slideItem(wk)); total += SLIDES; }
   if(carId){
     var cs = !!EX[carId].side;
     items.unshift({ex:carId, lv:levelOf(carId,wk), dose: cs ? "30 Sek. pro Seite" : "1 Min.", steps: cs ? [{l:"Links",s:30},{l:"Rechts",s:30}] : [{l:"In Bewegung bleiben",s:60}], why:"Gelenkkreise zum Start · "+REG[carTop]});
@@ -157,15 +163,15 @@ function buildWod(){
 }
 function buildDaily(){
   PROGS.A = buildRoutine({mode:"m", min:7, cars:true, prio:true, home:placeOf("A")==="home", tag:"A|"+placeOf("A"), name:"Morgenroutine", when:"Morgens"});
-  PROGS.R = buildRoutine({mode:"m", min:15, cars:true, breath:true, hold:true, prio:true, home:placeOf("R")==="home", tag:"R|"+placeOf("R"), name:"Ruhetag-Einheit", when:"Wochenende"});
+  PROGS.R = buildRoutine({mode:"m", min:15, cars:true, breath:true, hold:true, prio:true, slide:slideDay(), home:placeOf("R")==="home", tag:"R|"+placeOf("R"), name:"Ruhetag-Einheit", when:"Wochenende"});
   PROGS.K = buildRoutine({mode:"m", min:3, home:placeOf("K")==="home", tag:"K|"+placeOf("K"), name:"Kurzversion", when:"Wenig Zeit"});
   PROGS.S = buildStrength();
 }
 function saveWod(){ wod.date = dayKey(); store.set("mob.wod",wod); }
 function lvlRow(id,cur){
-  var wk = weakness(), au = autoLevel(id,wk), h = '<span class="lvrow"><span class="small muted">Stufe</span>';
+  id = LVOF[id]||id; var wk = weakness(), au = autoLevel(id,wk), h = '<span class="lvrow"><span class="small muted">Stufe</span>';
   [0,1,2,3,4].forEach(function(v){ h += '<button class="lvb" data-act="lvl" data-ex="'+id+'" data-v="'+v+'" aria-pressed="'+(cur===v)+'" aria-label="'+LVN[v]+'">'+lvIcon(v)+(v+1)+'</button>'; });
-  h += '<span class="small muted">'+(lvlOv[id]!=null ? 'von dir geändert' : (wk.test ? 'aus Selbsttest' : 'Standard'))+'</span></span>';
+  h += '<span class="small muted">'+(lvlOv[id]!=null ? 'von dir geändert' : (wk.test && LVSTART[id]==null ? 'aus Selbsttest' : 'Standard'))+'</span></span>';
   return h;
 }
 

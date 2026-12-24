@@ -1,6 +1,6 @@
 # Ideen für ein späteres inhaltliches Update
 
-Größere inhaltliche Vorschläge, ohne Versionsnummer. Runde 1 ist mit 5.5 gebaut, Runde 2 mit 5.6, Ideen 22 bis 24 mit 5.7, die Jerk-Leiter und Ideen 25 und 26 mit 5.8, alles andere ist **nicht beschlossen**. Kleine Ungereimtheiten der App gehören in `SAMMELLISTE.md`, nicht hierher. Vor dem Bauen: Rückfragen, Plan, Okay.
+Größere inhaltliche Vorschläge, ohne Versionsnummer. Runde 1 ist mit 5.5 gebaut, Runde 2 mit 5.6, Ideen 22 bis 24 mit 5.7, die Jerk-Leiter und Ideen 25 und 26 mit 5.8, Ideen 28 und 29 mit 5.9, alles andere ist **nicht beschlossen**. Kleine Ungereimtheiten der App gehören in `SAMMELLISTE.md`, nicht hierher. Vor dem Bauen: Rückfragen, Plan, Okay.
 
 **Stand der Prüfung (23. Dez. 2026):** Everett, Rippetoe und Kalym sind ganz gelesen (Kalym: Text ganz, von den Bildern nur drei der Trainingspläne), die meisten Studien jetzt im Volltext. Nicht frei zugänglich und deshalb nur als Abstract oder Zusammenfassung bekannt: Grgic 2018 (Idee 2), Lauersen 2014 (5), Sprunggelenk-Übersicht (7), Oranchuk (10), Thorborg 2016 (3), Schulter-Studie 2024 (4), Moesgaard 2022 (DUP), Oranchuk 2019 (17), West 2010 und Rønnestad 2011 (Hormone), EMG-Studie zum Hochdrücken (20), Nagao 2026, Moore und Quintero 2019, Soriano 2020 (Jerk-Leiter). Diese Stellen sind mit „(nur Abstract)“ markiert.
 
@@ -312,7 +312,8 @@ Reines Kochbuch. Gelesen: Einleitung, alle Rezepttexte und Tipps. Zutatenlisten 
 |---|---|
 | Gebaut mit 5.7 | 22 Waden, 23 Regeln, wenn etwas zwickt, 24 Knie-über-Zeh-Stufen prüfen |
 | Mit der Jerk-Leiter | 25 Außenrotation mit Drücken, 26 Überkopf-Check |
-| Gut möglich | 27 Step-downs, 28 Hip Airplane, 29 Beinbeuger mit Handtuch |
+| Gebaut mit 5.9 | 28 Hip Airplane, 29 Beinbeuger mit Handtuch |
+| Gestrichen | 27 Step-downs |
 | Eher nicht nötig | 30 Curl-up, 31 Good Morning im Sitzen, 32 Rückwärtsgehen, 33 Fußkraft, 34 Sprunggelenk-Hinweis |
 
 ### 22. Waden: hochdrücken und oben halten, gestreckt und gebeugt
@@ -353,19 +354,19 @@ Reines Kochbuch. Gelesen: Einleitung, alle Rezepttexte und Tipps. Zutatenlisten 
 - **Idee:** Seitlich auf einer Stufe stehen, das Knie langsam über die Zehen schieben, die freie Ferse tippt den Boden an, zügig wieder hoch. Steigern über Höhe und weniger Halt. In der Box als Aufwärmen für den Pistol oder in Zusatzblock C.
 - **Grund:** Übt genau den Teil, in dem der Pistol auf der Box oft wegsackt. Box-Pistol und langsames Absenken gibt es schon, der Zusatznutzen ist deshalb begrenzt.
 - **Grundlage:** KOT ([Step-ups](https://kneesovertoesguy.substack.com/p/atg-simplified-step-ups-for-knee), [letztes Viertel langsam](https://kneesovertoesguy.substack.com/p/atg-knee-ability-series-3-of-10)), Squat University ([6 Steps](https://squatuniversity.com/2016/06/24/6-steps-to-perfecting-your-pistol-squat/): von 5–10 cm bis etwa 35 cm Höhe). Studien: Eine Schräge ab 15° erhöht das Moment am Knie um etwa 40 % ([Messung](https://bjsm.bmj.com/content/bjsports/41/4/264.full.pdf)). Das ist mehr Reiz, aber auch mehr Last. Keine Studie zum Pistol. **Belege: schwach.**
-- **Zu klären:** Brauchst du es, oder reichen die Box-Stufen?
+- **Gestrichen am 24. Dez. 2026:** Die Box-Stufen reichen.
 
 ### 28. Hip Airplane
 - **Idee:** Standwaage auf einem Bein, dann das Becken langsam auf- und zudrehen. Als Stufe 4–5 des Einbeinstands in Zusatzblock C, vorher Standwaage 10 Sek. halten, mit Halt beginnen.
 - **Grund:** Der Einbeinstand übt nur ruhiges Stehen. Hier kommt die Kontrolle der Hüfte dazu, die auch der Pistol braucht.
 - **Grundlage:** Squat University ([The Hip Airplane](https://squatuniversity.com/2018/05/06/the-hip-airplane/)). Studien: Bei 20 gesunden Männern arbeitete der seitliche Gesäßmuskel mehr als bei einbeiniger Kniebeuge und Beckensenken ([Song und Yoo](https://citedrive.com/en/discovery/effects-of-modified-hip-airplane-exercise-on-gluteal-muscle-activation-in-healthy-individuals)). Mehr Muskelarbeit ist noch kein Beleg für mehr Stabilität. **Belege: schwach.**
-- **Zu klären:** Als höhere Stufe einbauen (Empfehlung), ohne neue Übung?
+- **Mit 5.9 gebaut** als Stufe 4 (Standwaage) und 5 (Hip Airplane).
 
 ### 29. Beinbeuger mit Handtuch auf glattem Boden
 - **Idee:** Rückenlage, Fersen auf einem Handtuch, Becken hoch, Fersen langsam wegschieben. Stufen: beide Beine nur runter, beide Beine hin und zurück, zwei zurück und eins weg, einbeinig. 2 × 8–10.
 - **Grund:** RDL und Dehnungen kräftigen die hintere Kette nur über die Hüfte. Das Beugen im Knie fehlt. Den Nordic Hamstring hast du abgewählt, das hier ist leichter dosierbar und braucht keinen Halt für die Füße.
 - **Grundlage:** KOT ([Ham Curl](https://kneesovertoesguy.substack.com/p/updated-atg-ham-curl-nordic-system), [Pappe auf glattem Boden](https://kneesovertoesguy.substack.com/p/atg-every-regression-counts-1f5); das Handtuch ist mein Ersatz dafür). Studien: nicht gesucht. **Belege: schwach.**
-- **Zu klären:** Ist das für dich zu nah am Nordic? Zuhause braucht es glatten Boden.
+- **Mit 5.9 gebaut:** einmal pro Wochenende in der Ruhetag-Einheit. Studien siehe `CHANGELOG.md`.
 
 ### 30. Curl-up nach McGill
 - **Idee:** Ergänzt Seitstütz und Bird Dog in Zusatzblock B zu den „Big 3“: Hände unter dem unteren Rücken, Kopf und Schultern nur leicht heben, 10 Sek. halten.
