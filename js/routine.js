@@ -42,6 +42,13 @@ function autoLevel(id,wk){ if(!wk.test || !wk.sc) return 2; var s = wk.sc[mainRe
 function levelOf(id,wk){ return lvlOv[id]!=null ? lvlOv[id] : autoLevel(id,wk); }
 /* Gegenspieler für den Check-in, nur diese Paare. OPPMAX = höchste interne Teststufe, die als schwach gilt (angezeigt Stufe 1 und 2) */
 var OPP = {post:["quad"], quad:["post"], glute:["hipflex"], hipflex:["glute"]}, OPPMAX = 1;
+/* Beine heben: Schritte je Stufe (Stufe 1 und 2 mit einem Bein im Wechsel, dann 3 je Seite). COMPS = eingeplante Sekunden */
+var COMPS = 100;
+function compItem(wk){
+  var lv = levelOf("legcomp",wk), one = lv<2, n = one ? 6 : 5, st = [];
+  for(var i=0;i<n;i++){ st.push({l:one ? (i%2 ? "Rechtes Bein" : "Linkes Bein") : "Halten", s:10, rest:i ? 10 : 0}); }
+  return {ex:"legcomp", lv:lv, dose:one ? "3 × 10 Sek. pro Bein" : "5 × 10 Sek.", steps:st, why:"Kraft in der Endposition, nach dem Dehnen"};
+}
 function buildRoutine(o){
   var day = o.day || dayKey(), mode = o.mode, wk = weakness(), demand = {}, sc = {}, rand = rng(o.tag+"|"+day);
   var prevIds = {};
@@ -71,6 +78,8 @@ function buildRoutine(o){
   if(o.cars){ var regOrd = Object.keys(REG).sort(function(a,b){ return o.focus ? ((o.focus[b]||0)-(o.focus[a]||0)) || ((sc[b]||0)-(sc[a]||0)) : (sc[b]||0)-(sc[a]||0); }); regOrd = chk.filter(function(r){ return !!REG[r]; }).concat(regOrd); regOrd.some(function(rc){ if(CARS[rc]){ carTop = rc; carId = CARS[rc]; return true; } return false; }); if(carId){ budget -= (EX[carId].side ? 74 : 64); } }
   var withBreath = (mode==="c" || o.breath);
   if(withBreath){ budget -= 64; }
+  /* ab 5.5: Beine heben im Langsitz, 5 × 10 Sek. im Cool-down ab 10 Min. Die Zeit geht vom Dehnen ab, der Cool-down wird nicht länger. */
+  var withComp = mode==="c" && o.min>=10; if(withComp){ budget -= COMPS; }
   /* Zwei Schwerpunkte aus dem Selbsttest: feste Haltezeit, bis das Wochenziel erreicht ist. Zuerst der mit dem größeren Rückstand. */
   var foc = o.prio ? focusRegs() : [];
   if(foc.length){
@@ -123,6 +132,10 @@ function buildRoutine(o){
       steps: pk.sided ? [{l:"Links",s:pk.s},{l:"Rechts",s:pk.s}] : [{l:isHold(pk.id)?"Halten":"In Bewegung bleiben",s:pk.s}],
       why: REG[pk.top] + (parts.length ? " · "+parts.join(" · ") : "")};
   });
+  if(withComp && items.length){
+    var ci = items.length; for(var q5=items.length-1;q5>=0;q5--){ if((META[items[q5].ex].r.post||0)>=0.8){ ci = q5+1; break; } }
+    items.splice(ci,0,compItem(wk)); total += items[ci].steps.length*20;
+  }
   if(carId){
     var cs = !!EX[carId].side;
     items.unshift({ex:carId, lv:levelOf(carId,wk), dose: cs ? "30 Sek. pro Seite" : "1 Min.", steps: cs ? [{l:"Links",s:30},{l:"Rechts",s:30}] : [{l:"In Bewegung bleiben",s:60}], why:"Gelenkkreise zum Start · "+REG[carTop]});
@@ -292,7 +305,7 @@ function moreList(pick){
   if(pick.p!=="K" && pick.p!=="A") rows.push(row("start","K","Kurzversion","ca. "+PROGS.K.min+" Min."+(isDone(key,"K")?" · geschafft":"")));
   if(pick.p!=="R" && !we0) rows.push(row("start","R","Ruhetag-Einheit","ca. "+PROGS.R.min+" Min."+(isDone(key,"R")?" · geschafft":"")));
   if(pick.kind!=="wod") rows.push(row("gotab","wod","Zum WOD","Warm-up"+(isDone(key,"W")?" (geschafft)":"")+" und Cool-down"+(isDone(key,"C")?" (geschafft)":"")));
-  rows.push(row("start","S","Kraft in der Dehnung","RDL in der Box, ca. "+PROGS.S.min+" Min. · "+strengthWeek()+" von "+SGOAL+" diese Woche"));
+  rows.push(row("start","S","Kraft in der Dehnung","RDL in der Box"+(rdl.wt ? ", "+kg(rdl.wt) : "")+", ca. "+PROGS.S.min+" Min. · "+strengthWeek()+" von "+SGOAL+" diese Woche"));
   if(pick.p!=="P") rows.push(row("goplan","prog", prog && PLAN[prog.id] ? PLAN[prog.id].n : "6-Wochen-Programme", prog && PLAN[prog.id] ? "Einheit "+Math.min(PSESS,prog.sessions.length+1)+" von "+PSESS+(progDoneToday()?" · heute geschafft":"") : "20 Programme für einzelne Bereiche"));
   return '<details class="ex more"'+op("more")+'><summary><span><h3>Mehr</h3><span class="muted small">'+rows.length+' weitere Routinen und Programme</span></span></summary><div class="body mlist">'+rows.join('')+'</div></details>';
 }
@@ -362,11 +375,35 @@ function placeToggle(p){ return '<div class="row" style="gap:8px"><span class="m
 if(!store.get("mob.lv5",false)){ for(var lk5 in lvlOv){ if([0,1,2].indexOf(lvlOv[lk5])>=0){ lvlOv[lk5] = lvlOv[lk5]+1; } } store.set("mob.lvl",lvlOv); store.set("mob.lv5",true); }
 
 /* ---------- 4.2: Kraft in der Dehnung, Streak-Pause, Fortsetzen, Bewegungsfiguren ---------- */
-var SGOAL = 2, SSETS = 4;
+var SGOAL = 2, SSETS = 4, SREST = 120, SSTEP = 2.5;
+/* mob.rdl (ab 5.5): {wt: Gewicht in kg für das nächste Mal, log:[{date, wt, ok}]}, nur vom Nutzer eingegeben, bleibt auf dem Gerät und in der Sicherung */
+var rdl = store.get("mob.rdl",null) || {};
+if(!(typeof rdl.wt==="number" && rdl.wt>0)) rdl.wt = null;
+if(!Array.isArray(rdl.log)) rdl.log = [];
+function saveRdl(){ store.set("mob.rdl",rdl); }
+/* Aufwärmsatz: etwa 80 %, auf 2,5 kg gerundet, nicht leichter als die leere Stange (20 kg) */
+function rdlWarm(w){ return Math.max(Math.min(20,w), Math.round(w*0.8/2.5)*2.5); }
+function parseKg(t){ var v = parseFloat(String(t).replace(",",".")); return v>0 && v<400 ? Math.round(v*100)/100 : null; }
 function buildStrength(){
-  var steps = [], lv = levelOf("rdl",weakness());
-  for(var i=1;i<=SSETS;i++){ steps.push({l:"8 langsame Wdh.", s:32, set:i, rest:i>1?60:0}); }
-  return {name:"Kraft in der Dehnung", when:"In der Box", min:5, home:false, items:[{ex:"rdl", lv:lv, dose:SSETS+" × 8 Wdh.", steps:steps, why:"Hintere Kette · 3 Sek. runter, 1 Sek. hoch"}]};
+  var w = rdl.wt, lv = levelOf("rdl",weakness()), steps = [{l:"Aufwärmsatz · 5 Wdh."+(w ? " · "+kg(rdlWarm(w)) : " · leichter"), s:20, set:0}], secs = 30;
+  for(var i=1;i<=SSETS;i++){ var rs = i>1 ? SREST : 60; steps.push({l:"Satz "+i+" von "+SSETS+" · 8 Wdh."+(w ? " · "+kg(w) : ""), s:32, set:i, rest:rs}); secs += 32 + rs; }
+  return {name:"Kraft in der Dehnung", when:"In der Box", min:Math.round(secs/60), home:false, kg:w, items:[{ex:"rdl", lv:lv, dose:SSETS+" × 8 Wdh.", steps:steps, why:"Hintere Kette · 3 Sek. runter, 1 Sek. hoch"}]};
+}
+/* Vor dem Start: Gewicht zeigen und ändern */
+function rdlPreHtml(){
+  var P = PROGS.S, w = g.w, l = rdl.log[rdl.log.length-1], lv = P.items[0].lv;
+  var h = '<div class="wrap"><div class="row between" style="flex-wrap:nowrap"><span class="muted small">'+esc(P.name)+' · ca. '+P.min+' Min.</span><button class="small ghost" data-act="close">Beenden</button></div><div class="grow center"><h1 class="gname">RDL mit Langhantel</h1><p class="muted glabel">'+SSETS+' × 8 langsam, 2 Min. Pause</p>';
+  h += '<p style="margin:14px 0 6px"><label for="rdlw"><b>Gewicht heute, mit Stange</b></label></p><div class="cnt"><button data-act="rdlstep" data-v="-1" aria-label="2,5 kg weniger"'+(w && w>SSTEP?'':' disabled')+'>−</button><span class="kgin"><input type="text" inputmode="decimal" id="rdlw" value="'+(w?String(w).replace(".",","):'')+'" placeholder="–" autocomplete="off"><span>kg</span></span><button data-act="rdlstep" data-v="1" aria-label="2,5 kg mehr">+</button></div>';
+  h += '<p class="small" id="rdlwarm" style="margin-top:12px">'+rdlWarmTxt(w)+'</p>';
+  h += '<p class="small muted" style="margin-top:10px">'+(l && l.wt ? 'Letztes Mal ('+esc(fmt(l.date))+'): '+kg(l.wt)+(l.ok===true?', alle sauber':l.ok===false?', nicht alle sauber':'') : LVN[lv]+': '+esc(LV.rdl[lv]))+'</p>';
+  return h + '</div><button class="primary big-btn" data-act="rdlgo">Starten</button></div>';
+}
+function rdlWarmTxt(w){ return w ? 'Aufwärmsatz: 5 Wdh. mit <b>'+kg(rdlWarm(w))+'</b>, danach auf '+kg(w)+' laden.' : 'Trag dein Gewicht ein, dann merkt es sich die App. Ohne Angabe geht es auch.'; }
+/* Nach dem letzten Satz: sauber? Bei Ja Vorschlag +2,5 kg */
+function rdlAskHtml(){
+  var w = PROGS.S.kg, nw = w + SSTEP;
+  if(g.rq===1) return '<div class="wrap"><div class="grow center"><h1>Alle 4 × 8 sauber?</h1><p class="muted" style="margin-top:8px">'+kg(w)+'. Sauber heißt: Rücken gerade, 3 Sek. runter, und mindestens 2 weitere Wiederholungen wären noch gegangen.</p></div><div class="herobtns"><button class="primary big-btn" data-act="rdlok" data-v="1">Ja, alle sauber</button><button class="big-btn" data-act="rdlok" data-v="0">Nein</button></div></div>';
+  return '<div class="wrap"><div class="grow center"><h1>Nächstes Mal '+kg(nw)+'?</h1><p class="muted" style="margin-top:8px">Alles war sauber, also sind 2,5 kg mehr dran. Du kannst auch noch dabei bleiben.</p></div><div class="herobtns"><button class="primary big-btn" data-act="rdlup" data-v="1">Auf '+kg(nw)+' erhöhen</button><button class="big-btn" data-act="rdlup" data-v="0">Bei '+kg(w)+' bleiben</button></div></div>';
 }
 function strengthWeek(){ return weekDays(0).filter(function(k){ return isDone(k,"S"); }).length; }
 function strengthDue(){ return strengthWeek()<SGOAL && !isDone(dayKey(),"S"); }

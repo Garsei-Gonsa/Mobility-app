@@ -139,7 +139,12 @@ table.heat td.na{color:var(--muted)}
 .grow{flex:1;display:flex;flex-direction:column;justify-content:flex-start;overflow-y:auto;min-height:0}
 .grow > :first-child{margin-top:auto}
 .grow > :last-child{margin-bottom:auto}
-.ctrl{display:grid;grid-template-columns:1fr 2fr 1fr;gap:10px}
+.ctrl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:10px}
+#guide .ctrl button{padding-left:6px;padding-right:6px}
+.pico{width:16px;height:16px;fill:currentColor;flex:0 0 auto}
+button.resume{background:var(--surface);color:var(--accent);border:2px solid var(--accent);font-weight:700}
+.kgin{display:flex;align-items:center;gap:6px;font-size:20px}
+.kgin input{width:104px;min-height:64px;text-align:center;font-family:var(--display);font-weight:700;font-size:38px;padding:4px}
 .ctrl.two{grid-template-columns:1fr 2fr}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .seg.three{grid-template-columns:repeat(3,1fr)}
@@ -272,6 +277,8 @@ select{font:inherit;font-size:15px;padding:6px 8px;border-radius:8px;border:1px 
 .ring .rt{fill:none;stroke:var(--line);stroke-width:8}
 .ring .rp{fill:none;stroke:var(--accent);stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
 .ring.ready .rp{stroke:var(--muted)}
+.ring.paused .rp{stroke:var(--muted);opacity:.35}
+.ring.paused .rnum{color:var(--muted)}
 .ring .rin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .rnum{font-family:var(--display);font-weight:700;font-size:min(64px,8vh);line-height:1;font-variant-numeric:tabular-nums}
 .ring.ready .rnum{color:var(--muted);font-size:min(72px,9vh)}

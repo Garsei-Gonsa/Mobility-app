@@ -114,7 +114,7 @@ function skillProg(id){
         steps.push(x);
       });
     }
-    items.push({ex:b.ex, lv:null, steps:steps, bonus:!!b.bonus});
+    items.push({ex:b.ex, lv:LV[b.ex] ? levelOf(b.ex,weakness()) : null, steps:steps, bonus:!!b.bonus});
   });
   return {name:S.s+"-Einheit", min:Math.max(5,Math.round(secs/60)), items:items, sk:id, st:st, wt:w, home:false};
 }

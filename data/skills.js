@@ -89,11 +89,13 @@ var SKILLS = {
       {n:"Kip-Schwung", c:"3 × 10 kontrollierte Kip-Schwünge zwischen Bogen und Hohlkörper.", sess:[
         {ex:"sk_hollow", sets:3, s:20, rest:30},
         {ex:"sk_kipswing", sets:3, r:8, rest:60, q:"Wie viele Schwünge waren ruhig und kontrolliert?", crit:true},
-        {ex:"sk_barhang", sets:2, s:20, rest:45, lab:"aktiv"}]},
+        {ex:"sk_barhang", sets:2, s:20, rest:45, lab:"aktiv"},
+        {ex:"sk_kneestrict", sets:2, r:5, rest:45, rt:5}]},
       {n:"Knie hoch", c:"10 Knie zur Brust am Stück, im Rhythmus des Kip-Schwungs.", sess:[
         {ex:"sk_kipswing", sets:2, r:8, rest:45},
         {ex:"sk_kneeraise", sets:3, r:6, rest:75, q:"Wie viele kamen sauber bis zur Brust?", crit:true},
-        {ex:"sk_hollowrock", sets:2, r:10, rest:30}]},
+        {ex:"sk_hollowrock", sets:2, r:10, rest:30},
+        {ex:"sk_kneestrict", sets:2, r:5, rest:45, rt:5}]},
       {n:"Erste T2B", c:"5 einzelne Toes-to-Bar, beide Füße berühren die Stange.", sess:[
         {ex:"sk_kneeraise", sets:2, r:6, rest:45},
         {ex:"sk_t2b", sets:4, r:3, rest:75, lab:"Singles", q:"Wie oft haben beide Füße die Stange berührt?", crit:true},
@@ -113,9 +115,9 @@ var SKILLS = {
     mob:{reg:"shoulder", reg2:"tspine", t:"Schultern und Brustwirbelsäule"},
     st:[
       {n:"Grundlage", c:"8 strikte Chest-to-Bar-Klimmzüge und 10 Dips am Barren.", sess:[
-        {ex:"sk_c2bstrict", sets:4, r:3, rest:90, q:"Wie viele kamen mit der Brust an die Stange?", crit:true},
+        {ex:"sk_c2bstrict", sets:4, r:3, rest:120, q:"Wie viele kamen mit der Brust an die Stange?", crit:true},
         {ex:"sk_dip", sets:3, r:5, rest:60, q:"Wie viele in voller Tiefe?", crit:true},
-        {ex:"sk_pullneg", sets:2, r:3, rest:60}]},
+        {ex:"sk_pullneg", sets:2, r:3, rest:120, rt:8}]},
       {n:"Kip und Chest-to-Bar", c:"3 × 5 Kipping Chest-to-Bar mit kleinem, kontrolliertem Kip.", sess:[
         {ex:"sk_kipswing", sets:2, r:8, rest:45},
         {ex:"sk_c2bkip", sets:4, r:3, rest:90, q:"Wie viele kamen mit der Brust an die Stange?", crit:true},
@@ -149,19 +151,21 @@ var SKILLS = {
       {n:"Effizient", c:"3 Rope Climbs direkt hintereinander, mit wenigen langen Zügen.", sess:[
         {ex:"sk_rope", sets:4, r:1, rest:90, rt:40, lab:"wenige Züge", q:"Mit höchstens 4 Zügen oben?", crit:true},
         {ex:"sk_rope", sets:1, r:3, rt:40, lab:"hintereinander", q:"Wie viele ohne Absetzen?", crit:true},
-        {ex:"sk_ropehang", sets:2, s:30, rest:45}]},
+        {ex:"sk_ropehang", sets:2, s:30, rest:45},
+        {ex:"sk_lsit", sets:3, s:10, rest:45}]},
       {n:"Griff und Zug", c:"5 strikte L-Sit-Klimmzüge und 45 Sek. am Seil hängen.", sess:[
-        {ex:"sk_lpull", sets:4, r:3, rest:90, q:"Wie viele strikt mit Beinen in der Waagerechten?", crit:true},
+        {ex:"sk_lpull", sets:4, r:3, rest:120, q:"Wie viele strikt mit Beinen in der Waagerechten?", crit:true},
         {ex:"sk_ropehang", sets:3, s:40, rest:60},
-        {ex:"sk_rope", sets:2, r:1, rest:90, rt:40}]},
+        {ex:"sk_rope", sets:2, r:1, rest:90, rt:40},
+        {ex:"sk_pullneg", sets:2, r:3, rest:120, rt:8}]},
       {n:"Halb Legless", c:"1 Kletterzug ohne Beine bis zur halben Höhe.", sess:[
         {ex:"sk_leglesshalf", sets:4, r:1, rest:120, rt:40, q:"Bis zur halben Höhe geschafft?", crit:true},
-        {ex:"sk_lpull", sets:3, r:3, rest:75},
+        {ex:"sk_pullneg", sets:3, r:3, rest:120, rt:8},
         {ex:"sk_ropehang", sets:2, s:45, rest:60}]},
       {n:"Legless", c:"1 Rope Climb ohne Beine bis 4,5 m.", sess:[
         {ex:"sk_legless", sets:4, r:1, rest:150, rt:50, lab:"4,5 m", q:"Ohne Beine oben angeschlagen?", crit:true},
         {ex:"sk_leglesshalf", sets:2, r:1, rest:90, rt:40},
-        {ex:"sk_lpull", sets:2, r:3, rest:60}]}
+        {ex:"sk_lpull", sets:2, r:3, rest:120}]}
     ]},
   ohs:{n:"Overhead Squat und Snatch", s:"OHS/Snatch", s2:"Snatch", grp:"bar", prep:["passthru","carshoulder"], q:"overhead squat snatch progression",
     mob:{reg:"shoulder", reg2:"tspine", t:"Schultern und Brustwirbelsäule"}, best:true,
@@ -512,3 +516,17 @@ var SKEX2 = {
     feel:"Ganzkörper, Schnelligkeit und Position.", mistake:"Die Stange schwingt vom Körper weg. Korrektur: Stange nah, Lat aktiv.", easier:"Aus dem Hang oder leichter.", q:"squat snatch technique" }
 };
 Object.assign(EX, SKEX2);
+/* ---------- Ergänzungen 5.5 (nur Übungen für die Box) ---------- */
+Object.assign(EX, {
+  sk_kneestrict:{ name:"Knie heben ohne Schwung", area:"Toes-to-Bar, strikte Kraft",
+    cue:"Ohne Schwung die Knie zur Brust, langsam ablassen.", side:null,
+    start:"Ruhiger, aktiver Hang an der Stange.",
+    how:["Drück die gestreckten Arme leicht gegen die Stange, das bremst den Schwung.","Zieh die Knie langsam zur Brust, das Becken rollt am Ende leicht ein.","Lass die Beine in etwa 3 Sekunden wieder ab.","Gelingen alle 2 × 5 ohne Schwingen, streck die Beine und heb sie bis zur Waagerechten."],
+    feel:"Bauch und Hüftbeuger arbeiten, der Körper pendelt nicht.", mistake:"Mit Schwung holen. Korrektur: unten kurz ruhig hängen, dann erst anheben.", easier:"Knie nur bis Hüfthöhe.", q:"strict hanging knee raise" },
+  sk_lsit:{ name:"L-Sit", area:"Rope Climb, Vorstufe zum L-Sit-Klimmzug",
+    cue:"Arme gestreckt, Schultern weg von den Ohren, Beine ruhig halten.", side:null,
+    start:"Zwischen zwei gleich hohen Boxen oder am Barren, die Hände neben der Hüfte.",
+    how:["Drück dich hoch, die Arme sind gestreckt, die Schultern unten.","Bring die Beine in die Position deiner Stufe und halte 10 Sekunden.","Brust aufrecht, ruhig weiteratmen.","Gelingen alle 3 × 10 Sek. ruhig, nimm beim nächsten Mal die nächste Stufe."],
+    feel:"Bauch, Hüftbeuger und Trizeps arbeiten.", mistake:"Die Schultern sinken zu den Ohren. Korrektur: Boden bzw. Box kräftig wegdrücken, leichtere Stufe.", easier:"Ein Fuß bleibt leicht am Boden.", q:"l sit progression tuck to full" }
+});
+LV.sk_lsit = ["Nur Stütz: Arme gestreckt, die Beine hängen, 10 Sek. ruhig.","Knie angezogen, Oberschenkel waagerecht.","Ein Bein gestreckt, das andere angezogen. In jedem Satz wechseln.","Beide Beine gestreckt, schräg nach unten.","Beide Beine gestreckt und waagerecht."];

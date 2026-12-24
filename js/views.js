@@ -159,7 +159,7 @@ function exCard(id,wk){
   return html;
 }
 function exListHtml(){
-  var wk = weakness(), ids = ORDM.concat(["carhip","carshoulder","carspine","carankle","rdl"]).filter(exMatches);
+  var wk = weakness(), ids = ORDM.concat(["carhip","carshoulder","carspine","carankle","rdl","legcomp"]).filter(exMatches);
   if(!ids.length) return '<p class="muted">Keine Übung passt zu Suche und Filter.</p>';
   return '<p class="muted small" style="margin:0">'+ids.length+' Übungen</p>'+ids.map(function(id){ return exCard(id,wk); }).join('');
 }
@@ -189,7 +189,7 @@ function settingsView(){
   html += '</div></div>';
   html += '<button class="card mini" data-act="changes"><span class="mt"><b>Was ist neu</b><br><span class="small muted">Version '+esc(APPVER)+' vom '+esc(CHANGELOG[0].d)+' · alle Versionen und Änderungen</span></span><span class="chev" aria-hidden="true" style="font-size:24px;color:var(--muted)">›</span></button>';
   html += '<button class="ghost" data-act="introshow" style="width:100%">Einführung ansehen</button>';
-  html += '<div class="card"><h3>So zählt die Streak</h3><ul class="plain muted small" style="margin-top:6px"><li>Eine Routine zählt nur, wenn alle Übungen bis zum Ende laufen. Überspringen macht sie ungültig.</li><li>Montag bis Freitag muss jeden Tag eine Routine gemacht werden. Samstag und Sonntag unterbrechen die Streak nicht.</li><li>Jedes erreichte Wochenziel bringt einen Streak-Schutz, du kannst höchstens 2 sammeln. Verpasst du einen Werktag, rettet ein Schutz die Streak automatisch.</li><li>Für Ferien und Krankheit trägst du unter Heute, Fortschritt eine Streak-Pause ein, auch im Voraus oder nachträglich. Diese Tage unterbrechen die Streak nicht.</li><li>Skill-Einheiten unter Training zählen nicht für Streak und Wochenziel.</li><li>Die Übungen wechseln täglich und richten sich nach deinen Schwachstellen aus dem Selbsttest.</li><li>Abzeichen für Verbesserungen im Selbsttest gibt es nur, wenn zwischen zwei Tests mindestens 3 Wochen liegen.</li></ul></div>';
+  html += '<div class="card"><h3>So zählt die Streak</h3><ul class="plain muted small" style="margin-top:6px"><li>Eine Routine zählt nur, wenn alle Übungen bis zum Ende laufen. Auslassen macht sie ungültig.</li><li>Montag bis Freitag muss jeden Tag eine Routine gemacht werden. Samstag und Sonntag unterbrechen die Streak nicht.</li><li>Jedes erreichte Wochenziel bringt einen Streak-Schutz, du kannst höchstens 2 sammeln. Verpasst du einen Werktag, rettet ein Schutz die Streak automatisch.</li><li>Für Ferien und Krankheit trägst du unter Heute, Fortschritt eine Streak-Pause ein, auch im Voraus oder nachträglich. Diese Tage unterbrechen die Streak nicht.</li><li>Skill-Einheiten unter Training zählen nicht für Streak und Wochenziel.</li><li>Die Übungen wechseln täglich und richten sich nach deinen Schwachstellen aus dem Selbsttest.</li><li>Abzeichen für Verbesserungen im Selbsttest gibt es nur, wenn zwischen zwei Tests mindestens 3 Wochen liegen.</li></ul></div>';
   } else {
   html += backupCard();
   html += persistCard();
