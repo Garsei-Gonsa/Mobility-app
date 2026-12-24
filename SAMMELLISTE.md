@@ -24,7 +24,7 @@ Format: Datum · Bereich · Beobachtung · Status (offen / geklärt / erledigt)
 - (nichts)
 
 ## Entwurf WOD-Bewegungsliste für 5.4.2 (24.12.2026, noch nicht freigegeben)
-Heute 121 Einträge. 23 davon werden zu 5 zusammengelegt, 98 bleiben, 49 kommen dazu: zusammen 152. Die neuen Namen stammen aus allgemeinem Wissen über übliche Box-Bewegungen, nicht aus einer Quelle. Belastungswerte (`PROF`, `LOADP`) werden beim Bauen festgelegt.
+Heute 121 Einträge. 25 davon werden zu 6 zusammengelegt, 96 bleiben, 47 kommen dazu: zusammen 149. Die neuen Namen stammen aus allgemeinem Wissen über übliche Box-Bewegungen, nicht aus einer Quelle. Belastungswerte (`PROF`, `LOADP`) werden beim Bauen festgelegt.
 
 **Zusammengelegt (alte Namen bleiben Suchwörter):**
 - Pull-up: Kipping, Butterfly, Strict, Chest-to-bar
@@ -32,11 +32,13 @@ Heute 121 Einträge. 23 davon werden zu 5 zusammengelegt, 98 bleiben, 49 kommen 
 - Muscle-up: Bar und Ring, Kipping und Strict
 - Handstand Push-up: alle sechs Varianten
 - Rope Climb: Basket, Wrapping, Modified, Legless
+- Front-rack Lunge: Langhantel und Kurzhantel
+- Dazu heißt „Walking Lunge“ künftig „Lunge“ und deckt auch Back Rack und Kettlebell ab (Wunsch des Nutzers: Lunges zusammenlegen). Vorschlag: Front-rack (Handgelenk, Brustwirbelsäule), Overhead (Schulter, zählt für den Skill-Tausch) und Jumping Lunge (Sprünge) bleiben eigen.
 
 **Neu:**
 - Burpees und Ganzkörper: Devil Press, Man Maker, Burpee over Bar (auch Lateral Burpee), Burpee Pull-up, Bear Crawl
-- Langhantel: Cluster, Ground to Overhead, Shoulder to Overhead, Romanian Deadlift, Box Squat, Back Rack Lunge, Bent-over Row, Hip Thrust
-- Kettlebell: Goblet Squat, Kettlebell Clean, Kettlebell Clean and Jerk, Kettlebell Deadlift, Kettlebell Lunge
+- Langhantel: Cluster, Ground to Overhead, Shoulder to Overhead, Romanian Deadlift, Box Squat, Bent-over Row, Hip Thrust
+- Kettlebell: Goblet Squat, Kettlebell Clean, Kettlebell Clean and Jerk, Kettlebell Deadlift
 - Kurzhantel: Dumbbell Clean and Jerk, Dumbbell Bench Press, Dumbbell Row, Renegade Row, Dumbbell Box Step-over, Overhead Carry
 - Beine: Box Step-over, Box Jump-over, Bulgarian Split Squat, Jumping Lunge, Jumping Squat, Cossack Squat, Wall Sit
 - Stange und Rumpf: Jumping Pull-up, Hanging Knee Raise, Plank, Hollow Hold (auch Hollow Rock), V-up (auch Tuck-up), Lying Leg Raise, Russian Twist, Mountain Climber, Superman
