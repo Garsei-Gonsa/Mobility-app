@@ -6,6 +6,7 @@ Format: Datum · Bereich · Beobachtung · Status (offen / geklärt / erledigt)
 
 ## Offen
 - 24.12.2026 · Übungen · Zu jeder Übung gibt es einen Text, wie sie leichter geht (`EX[id].easier`), die App zeigt ihn aber nirgends an. Vorschlag: unter „Ausführung anzeigen“ und in der Übungsansicht einblenden · offen (aus dem Aufräumen für 5.11, nächste sichtbare Version)
+- 25.12.2026 · Ablauf · Der Piepton ist sehr unangenehm, gewünscht ist ein angenehmerer Ton. Hintergrund: `beep()` in `js/guide.js` nutzt seit 5.4.2 einen Rechteck-Ton mit 1320 Hz, damit er in der Box laut genug ist (vorher Sinus 880 Hz, zu leise). Vorschlag: weicher Klang mit sanftem Ausklingen (Gong oder Marimba), tiefer, aber weiter laut genug · offen
 
 ## Auf dem Pixel zu prüfen (5.4.2 bis 5.11)
 - Zurück-Taste: vorige Ansicht, Rückfrage im Ablauf, keine leere Anzeige mehr
