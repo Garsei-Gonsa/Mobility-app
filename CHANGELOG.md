@@ -1,6 +1,6 @@
 # Mobility Routine – Versionshistorie und Changelog
 
-App: über GitHub Pages unter `/mobility-app/`, installiert als PWA in Firefox (ab 5.0). Bis 4.3 lief sie als claude.ai-Artifact.
+App: über GitHub Pages unter `/Mobility-app/` (großes M), installiert als PWA in Firefox (ab 5.0). Bis 4.3 lief sie als claude.ai-Artifact.
 Diese Datei ist die ausführliche Fassung. In der App steht unter Einstellungen → Über die App → „Was ist neu“ eine Kurzfassung (`var CHANGELOG` in `data/changelog.js`, bis 5.0 in `index.html`).
 
 **Quellenangaben ab 5.4.2:** „Idee 1“ bis „Idee 34“ sind die Nummern aus der Ideensammlung (`IDEEN.md`). Seitenzahlen: bei „Overcoming Gravity“ (Steven Low, 2. Auflage) und „Olympic Weightlifting“ (Greg Everett, 2. Auflage) die gedruckten, bei „Starting Strength“ (Mark Rippetoe, 3. Auflage) und „Complete Calisthenics“ (Ashley Kalym, 2014) die der PDF-Datei. „KOT“ = Knees Over Toes Guy (Ben Patrick). Belege sind eine eigene Einschätzung: **mittel** = Studien passen in etwa zur Frage, haben aber Schwächen, **schwach** = vor allem Erfahrung. „Nur Abstract“ oder „nur Suchzusammenfassung“ = nicht im Volltext gelesen. Für die Ideen 22 bis 34 gilt das für alle Studien außer Kinoshita 2023 und Smith 2017.
