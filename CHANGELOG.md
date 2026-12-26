@@ -9,6 +9,26 @@ Hinweis zu den Daten: Für die Versionen ab 12. Dezember 2026 stammen die Daten 
 
 ---
 
+## 5.13.1 – Body Battery am Morgen (26. Dez. 2026)
+
+**In der App**
+- Das Feld beim Check-in heißt jetzt „Body Battery am Morgen“ (höchster Wert nach dem Aufwachen).
+- „Was wirkt“ vergleicht die Härte der CrossFit-Stunden unter und ab dem eigenen mittleren Wert.
+- Zurück-Taste: Bei offener Tastatur schließt sie nur die Tastatur. Auf „Heute“ bleibt die installierte App offen, zum Verlassen dient die Home-Taste.
+- Ruhetag-Einheit: „Brücke mit Rauslaufen“ (2 × 6) statt Beinbeuger mit Handtuch.
+
+**Was geändert wurde und warum**
+- **Anlass:** Die Garmin-Uhr des Nutzers zeigt keine Trainingsbereitschaft an. Das wurde vor 5.13 nicht geprüft. Die Body Battery hat dieselbe Skala und wird dort angezeigt.
+- **Höchstwert am Morgen:** Der Wert sinkt über den Tag. Nur ein fester Zeitpunkt macht die Tage vergleichbar.
+- **Grenze:** Die festen 50 trennen am Morgen kaum, weil die Werte dann meist darüber liegen (Annahme). Jetzt gilt der Median der Tage mit bewerteter Stunde, angezeigt ab je drei Stunden auf beiden Seiten.
+- **Zurück-Taste** (`js/nav.js`): Auf dem Pixel erschien bei offener Tastatur ein leeres Fenster. Vermutete Ursache: „Heute“ war der unterste Eintrag, ein weiteres Zurück verließ die App, und Firefox zeigte die leere Seite darunter ([Fehlerbericht 1967825](https://bugzilla.mozilla.org/show_bug.cgi?id=1967825), dort um Version 140 als behoben geprüft). Jetzt liegt unter „Heute“ ein Wächter-Eintrag, der zurück in die App führt, nur in der installierten App und nicht im Browser-Tab. Er wirkt erst nach dem ersten Tippen, weil Browser Einträge ohne Nutzeraktion überspringen. Die Tastatur wird an der sichtbaren Höhe erkannt (unter 70 % des Bildschirms bei aktivem Textfeld).
+- **Brücke mit Rauslaufen** (`walkout`): Der Boden zuhause ist zu rau für das Handtuch. Gleicher Platz und gleiche Zeit in der Einheit, Start auf Stufe 1. Der Beinbeuger mit Handtuch bleibt unter „Übungen“, gespeicherte Stufen bleiben erhalten. Zum Rauslaufen selbst wurde keine Studie gefunden. Verwandte Brücken lagen bei Leichtathletinnen im mittleren Bereich, der Handtuch-Beinbeuger ist intensiver ([Tsaklis u. a. 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4492645), nur Suchzusammenfassung). Stufen und 2 × 6 sind eine eigene Festlegung. **Belege: schwach.**
+- **Speicher:** Feld `gr` in `mob.hist` und die Sicherung sind unverändert.
+
+**Tests:** Klicktest `errors: []`. PWA-Test: ALLE TESTS OK, mit echtem Update von 5.13. Gezielte Prüfungen aus 5.13 erneut, dazu Median bei gerader und ungerader Anzahl, gleichen Werten und zu wenigen Tagen. Zurück-Taste mit und ohne Tastatur, auf Unterseiten, im Ablauf, nach dem Neuladen und mit Einträgen aus 5.13, alles nur in Chromium mit nachgestellter Tastatur. Nicht in Firefox auf dem Pixel getestet.
+
+---
+
 ## 5.13 – Was wirkt (26. Dez. 2026)
 
 **In der App**

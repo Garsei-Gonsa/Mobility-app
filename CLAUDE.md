@@ -1,6 +1,6 @@
 # Mobility Routine – Projektkontext für Claude Code
 
-**Stand: Version 5.13 (26. Dez. 2026). Weitere Beobachtungen kommen in `SAMMELLISTE.md`, größere Ideen in `IDEEN.md`.** Diese Datei wird bei jeder neuen Version mit aktualisiert (Versionsnummer, Kurzstand, Datei-Karte). Das Repository ist öffentlich: keine persönlichen Daten hier eintragen (siehe Regel 9).
+**Stand: Version 5.13.1 (26. Dez. 2026). Weitere Beobachtungen kommen in `SAMMELLISTE.md`, größere Ideen in `IDEEN.md`.** Diese Datei wird bei jeder neuen Version mit aktualisiert (Versionsnummer, Kurzstand, Datei-Karte). Das Repository ist öffentlich: keine persönlichen Daten hier eintragen (siehe Regel 9).
 
 ## 1. Was, wer, wo
 - Persönliche Mobility-App, Ersatz für **GOWOD** (zu teuer). Der Nutzer trainiert 3× pro Woche CrossFit (Mo/Mi/Fr, jeweils 17 Uhr; er ist vorher in der Box und arbeitet an Skills). Sprache Deutsch, Anrede mit „du“. Er spricht oft per Sprache ein, Transkriptionsfehler sind möglich (z. B. „Jeffrey“ statt „jedes“).
@@ -17,13 +17,13 @@
 4. Nach jeder Version die Cache-Version im Service Worker erhöhen (`VERSION` in `sw.js`, gleich wie `APPVER`), sonst bleibt auf dem Handy die alte Fassung. Neue Dateien auch in `FILES` in `sw.js` eintragen, neue Skripte zusätzlich als `<script src>` in `index.html` an der passenden Stelle der Ladereihenfolge (siehe Abschnitt 8).
 5. Nach jeder Version diese Datei aktualisieren (Stand, Kurzstand, Datei-Karte), dann committen.
 6. Neue Übungen oder Tests vorher recherchieren (Technik, Stufen, Normwerte) und Quellen nennen.
-7. Zuhause gibt es: Matte, Handtuch, Stuhl/Sofa/Bett, Türrahmen, Treppenstufe, Besenstiel oder Band. **Keine freie Wand, keine Stange, keine Faszienrolle.** In der Box gibt es alles inkl. Stab, Band, Faszienrolle; keine Kettlebell in Mobility-Übungen.
+7. Zuhause gibt es: Matte, Handtuch, Stuhl/Sofa/Bett, Türrahmen, Treppenstufe, Besenstiel oder Band. Der Boden ist rau, nichts Rutschendes einplanen. **Keine freie Wand, keine Stange, keine Faszienrolle.** In der Box gibt es alles inkl. Stab, Band, Faszienrolle; keine Kettlebell in Mobility-Übungen.
 8. Keine Takt-Töne. Ansagen nur für Dauer und „Seite wechseln“, im Modus „Ohne Hinschauen“ mehr.
 9. Keine persönlichen Daten (Name, Beruf, Körper- und Kraftwerte) und keine Sicherungsdateien ins Repository.
 10. **Entfernt in 4.0, nicht ohne Nachfrage wieder einbauen:** eigene Routinen, Squat-Videos, Favoriten, gesperrte Übungen.
 11. Knappe, konkrete Antworten ohne Füllsätze. Annahmen offen nennen. Was nicht auf dem echten Gerät getestet werden konnte, ausdrücklich sagen.
 
-## 3. Was die App heute kann (Kurzstand 5.13)
+## 3. Was die App heute kann (Kurzstand 5.13.1)
 Einzelheiten stehen im Code (Datei-Karte in Abschnitt 8), Gründe im `CHANGELOG.md`. Hier nur, was man vor einer Änderung wissen muss.
 - **App:** installierbare PWA, komplett offline. Updates werden nur übernommen, wenn keine Routine und kein Selbsttest läuft.
 - **Navigation:** unten **Heute** (Heute/Fortschritt), **Mobility** (Routinen/Programme/Übungen/Selbsttest, `sub.mob`), **Training** (ein Unterreiter je aktivem Skill, „Zusatz“, „Alle Skills“, `sub.train`). Einstellungen am Zahnrad (Training/Gewohnheit/App/Daten, `sub.set`). Unterreiter über `topnav()`, `subnav()` nur zum Filtern. Alte Ziele lenkt `render()` über `MOBT` um.
@@ -34,16 +34,16 @@ Einzelheiten stehen im Code (Datei-Karte in Abschnitt 8), Gründe im `CHANGELOG.
 - **Zählt nicht** für Streak, Wochenziel und `mob.done`: Skill-Einheiten, 5 Min. Handstand, Zusatzblöcke.
 - **Bestwerte:** 12 Lifts (`BESTS`) in Einstellungen → Training, nur auf dem Gerät. Gerechnet wird mit OHS, Snatch, Push Press, Push/Power Jerk und Split Jerk.
 - **Schwerpunkte:** die zwei schwächsten Bereiche des letzten Selbsttests (unter Stufe 4). Feste Haltezeit, bis 8 Min. pro Seite und Woche erreicht sind. Dehnminuten zählen pro Seite.
-- **Verlauf und „Was wirkt“ (ab 5.13, `js/history.js`):** `mob.hist` speichert pro Tag WOD, Check-in, Härte der CrossFit-Stunde (1–10, bis zum nächsten Tag), Trainingsbereitschaft (nur Anzeige) und Toe Touch in cm. Einordnung erst ab drei Messpunkten, unter 2 cm gilt als gleich.
+- **Verlauf und „Was wirkt“ (ab 5.13, `js/history.js`):** `mob.hist` speichert pro Tag WOD, Check-in, Härte der CrossFit-Stunde (1–10, bis zum nächsten Tag), Body Battery am Morgen (Feld `gr`, nur Anzeige, Vergleich am eigenen Median) und Toe Touch in cm. Einordnung erst ab drei Messpunkten, unter 2 cm gilt als gleich.
 - **Kraft in der Dehnung:** RDL in der Box, 4 × 8 langsam, Ziel 2-mal pro Woche, Gewicht mit Vorschlag +2,5 kg (`mob.rdl`), etwa 10 Min.
-- **Routinen** täglich neu (Schwachstellen, Check-in, Wochenminuten, Abwechslung). Fest dabei ohne Verlängerung: Beine heben im Langsitz im Cool-down ab 10 Min. (`legcomp`), Beinbeuger mit Handtuch einmal pro Wochenende (`slidecurl`).
+- **Routinen** täglich neu (Schwachstellen, Check-in, Wochenminuten, Abwechslung). Fest dabei ohne Verlängerung: Beine heben im Langsitz im Cool-down ab 10 Min. (`legcomp`), Brücke mit Rauslaufen einmal pro Wochenende (`walkout`, ab 5.13.1; `slidecurl` nur noch unter Übungen, Boden zuhause zu rau).
 - **Geführter Ablauf:** zählt nur, wenn alle Übungen bis zum Ende laufen. 10 Sek. Vorbereitung vor jeder Übung und jedem Seitenwechsel (Ohne Hinschauen 15). Unterbrochenes lässt sich am selben Tag fortsetzen. Zurück-Taste: Rückfrage. Töne (`tone`, ab 5.12, vom Nutzer nach Hörproben gewählt): kleine Klangschale bei 3, 2, 1 und Start, tiefer als Signal in der Übung, große am Ende.
-- **Umfang:** 149 WOD-Bewegungen, 20 Programme über 6 Wochen, 75 Übungen, Selbsttest mit 11 Schritten und 13 Bewertungen (alle 4 Wochen), 36 Abzeichen, Streak mit Schutz und Pause.
+- **Umfang:** 149 WOD-Bewegungen, 20 Programme über 6 Wochen, 76 Übungen, Selbsttest mit 11 Schritten und 13 Bewertungen (alle 4 Wochen), 36 Abzeichen, Streak mit Schutz und Pause.
 - **Wenn etwas zwickt** (`painView`): reine Textseite, Schmerzgrenze 5 von 10 (Entscheidung des Nutzers), kein Schmerz-Knopf, nichts gespeichert.
 - **Ort** fest: Morgenroutine, Kurzversion, Ruhetag zuhause, Warm-up und Cool-down in der Box. Schalter nur für Programme.
 - **UI-Standards:** Tippflächen mindestens 44 px, Schrift nur 13, 14, 15, 17, 19, 21, 26, 30 px plus große Zahlen, Kontrast nach WCAG 2.2 AA, `prefers-reduced-motion` beachtet.
 - **Begriffe:** CrossFit-Stunde (nie „Training“ oder nur „Stunde“, außer auf Knöpfen), Schwerpunkt (nie „Fokus“), Startknöpfe „Starten“, WOD-Bewegungen (nicht „Übungen“), „HSW“ nur in Reitern und Wochenleiste (`skUnit`).
-- **Auf dem Pixel bestätigt (19. Dez. 2026):** Installation, dauerhafter Speicher, Bildschirm bleibt an, deutsche Sprachansage, Offline-Start. Noch offen: Liste in `SAMMELLISTE.md`.
+- **Auf dem Pixel bestätigt (19. Dez. 2026):** Installation, dauerhafter Speicher, Bildschirm bleibt an, deutsche Sprachansage, Offline-Start, seit 26. Dez. 2026 auch Sicherung als Datei speichern und einlesen. Noch offen: Liste in `SAMMELLISTE.md`.
 
 ## 4. Offene Entscheidungen und Ideen
 - **Als Nächstes:** 5.14 „Teilen an Claude“ (Idee 36) vorgesehen, noch kein Plan. Weitere Ideen in `IDEEN.md`, Beobachtungen in `SAMMELLISTE.md`.
@@ -73,7 +73,7 @@ Einzelheiten stehen im Code (Datei-Karte in Abschnitt 8), Gründe im `CHANGELOG.
 6. Nach jeder Version: `var CHANGELOG`, `CHANGELOG.md`, `VERSION` in `sw.js`, diese Datei. Dann committen.
 
 ## 7. Datenmodell
-- Alles im Browser (`localStorage`), Schlüssel `mob.*`: done (erledigte Routinen pro Tag, z. B. `{"2026-12-14":{"A":true}}`), tests, lvl (eigene Stufen), check, prog, progHist, wod, place, goal, theme, voice, eyes, stats, badges, log (Dehnsekunden, ab 4.2 pro Seite), ver (gesehene Version), lv5 (Migration erledigt), focusMan (Schwerpunkte von Hand, `{test:id, regs:[..]}`, nur gültig, solange dieser Test der letzte ist; `focus` aus 4.2 wird ignoriert), pause (Streak-Pausen als `[{from,to}]`), resume (unterbrochene Routine, nur am selben Tag gültig), sub (gewählte Unterreiter, ab 5.2 auch `mob`: routines/ex/test), intro, lastExport, persistAsked (ab 5.0, ob persist schon einmal angefragt wurde), **anchor** (ab 5.4: Wenn-dann-Satz als String, fehlt = Standardsatz, leer = aus), **extra** (ab 5.4: `{log:[{b:"A"|"B"|"C", date, lv:{id:stufe}}]}`), **train** (ab 5.3: `{days:[1,3,5], time:"17:00", ovr:{Tag:"off"|"extra"}, xt:{Tag:"HH:MM"}}`, days = getDay, xt ab 5.4.2 = Uhrzeit des zusätzlichen Trainings, fehlt bei älteren Einträgen), **skills** (ab 5.3: `{pair, st:{id:0–6}, since:{id:Tag}, wt:{"id:stufe":kg}, checks:[{id,st,date,ok,l,r}], log:[{id,st,date,wt,c:{block:sauber},n:{block:möglich},all}], mini:[{date,st}] (ab 5.6, 5 Min. Handstand), pairSince, best:{ohs,sn,pp,jk,sj,cl,cj,sp,bs,fs,dl,bp}, bestLog:[{k,kg,date}] (ab 5.8, date null = vor 5.8), oh:[{date,r}] (Überkopf-Check: ok/lat/mix/other), jart:"jk"|"sj"}` in kg, nur vom Nutzer eingegeben; log-Einträge ab 5.8 optional mit `art`), **rdl** (ab 5.5: `{wt:kg fürs nächste Mal, log:[{date, wt, ok:true|false|null}]}`, nur vom Nutzer eingegeben), **hist** (ab 5.13: `{Tag:{mv:[WOD-Kürzel], regs:[Bereiche], rpe:0–10 (0 = nicht da), gr:0–100, tt:cm}}`, alle Felder optional).
+- Alles im Browser (`localStorage`), Schlüssel `mob.*`: done (erledigte Routinen pro Tag, z. B. `{"2026-12-14":{"A":true}}`), tests, lvl (eigene Stufen), check, prog, progHist, wod, place, goal, theme, voice, eyes, stats, badges, log (Dehnsekunden, ab 4.2 pro Seite), ver (gesehene Version), lv5 (Migration erledigt), focusMan (Schwerpunkte von Hand, `{test:id, regs:[..]}`, nur gültig, solange dieser Test der letzte ist; `focus` aus 4.2 wird ignoriert), pause (Streak-Pausen als `[{from,to}]`), resume (unterbrochene Routine, nur am selben Tag gültig), sub (gewählte Unterreiter, ab 5.2 auch `mob`: routines/ex/test), intro, lastExport, persistAsked (ab 5.0, ob persist schon einmal angefragt wurde), **anchor** (ab 5.4: Wenn-dann-Satz als String, fehlt = Standardsatz, leer = aus), **extra** (ab 5.4: `{log:[{b:"A"|"B"|"C", date, lv:{id:stufe}}]}`), **train** (ab 5.3: `{days:[1,3,5], time:"17:00", ovr:{Tag:"off"|"extra"}, xt:{Tag:"HH:MM"}}`, days = getDay, xt ab 5.4.2 = Uhrzeit des zusätzlichen Trainings, fehlt bei älteren Einträgen), **skills** (ab 5.3: `{pair, st:{id:0–6}, since:{id:Tag}, wt:{"id:stufe":kg}, checks:[{id,st,date,ok,l,r}], log:[{id,st,date,wt,c:{block:sauber},n:{block:möglich},all}], mini:[{date,st}] (ab 5.6, 5 Min. Handstand), pairSince, best:{ohs,sn,pp,jk,sj,cl,cj,sp,bs,fs,dl,bp}, bestLog:[{k,kg,date}] (ab 5.8, date null = vor 5.8), oh:[{date,r}] (Überkopf-Check: ok/lat/mix/other), jart:"jk"|"sj"}` in kg, nur vom Nutzer eingegeben; log-Einträge ab 5.8 optional mit `art`), **rdl** (ab 5.5: `{wt:kg fürs nächste Mal, log:[{date, wt, ok:true|false|null}]}`, nur vom Nutzer eingegeben), **hist** (ab 5.13: `{Tag:{mv:[WOD-Kürzel], regs:[Bereiche], rpe:0–10 (0 = nicht da), gr:0–100 (Body Battery am Morgen), tt:cm}}`, alle Felder optional).
 - Sicherung (`backupObj`): `{app:"mobility-routine", v:2, created, data:{done, tests, lvl, goal, voice, theme, badges, log, prog, progHist, eyes, pause, focusMan, train, skills, anchor, extra, rdl, hist}}`. Beim Einlesen: höhere Skill-Stufe gewinnt, Logs/Checks nach id|st|date ohne Dubletten, Trainingstage nur, wenn auf dem Gerät noch keine gesetzt sind, Bestwerte und Paar nur, wenn lokal noch keine da sind. `bestLog` ohne Dubletten nach Lift|Tag, `oh` nach Tag. `anchor` nur, wenn lokal keiner gesetzt ist, `extra.log` ohne Dubletten nach Block|Tag, `rdl.wt` nur, wenn lokal keins da ist, `rdl.log` ohne Dubletten nach Tag, `hist` je Tag nur Felder, die lokal fehlen.
 - Routinen-Kürzel in `done`: A Morgenroutine, K Kurzversion, R Ruhetag, W Warm-up, C Cool-down (bis 4.1 ebenfalls W), P Programm-Einheit, S Kraft in der Dehnung. Skill-Einheiten laufen als `PROGS.X` (`key` "X"), werden aber nie in `done` gespeichert. Zusatzblöcke laufen als `PROGS.Z` (`xb` = Block), ebenfalls nie in `done`. 5 Min. Handstand läuft als `PROGS.H` (`mini`), ebenso. Im Code läuft der Cool-down als `PROGS.W` mit `wod.mode==="c"`, gespeichert wird `g.key`.
 - `wod.mins` = Dauer getrennt für w und c, gelesen über `wodMin()`.
@@ -86,7 +86,7 @@ Einzelheiten stehen im Code (Datei-Karte in Abschnitt 8), Gründe im `CHANGELOG.
 - Skills: `SKILLS[id]` (n, s = Kurzname für Reiter, s2 = sehr kurz für die Wochenleiste, grp, prep = Aufwärm-Übungen aus EX, ab 5.8 prepSets = Aufwärm-Bausteine mit Sätzen, prepIf = [{reg, ex, l}] zusätzlich bei Teststufe unter 4, q, mob = Bereiche für den Hinweis, best, st[6] = {n, c = Kriterium, side, wt, sess:[{ex, sets, r|s, side, rest, q, crit, lab, bonus, rt = Sek. pro Wdh. für die Zeitschätzung, kg = festes Gewicht, pct = Prozent von `skills.best[ref]`, ref aus `BESTS` (Standard "ohs"); ab 5.8 pct2 = obere Grenze, no = Text ohne Bestwert, pre = Pause vor dem ersten Satz, art = Übung und ref nach `skills.jart`}]}), Übungen `SKEX` und `SKEX2` (in EX übernommen), Figuren in `data/skillfigs.js`.
 - Programme: `PLANS` (id, g, n, d, f = Bereichsgewichte).
 
-## 8. Datei-Karte (Stand 5.13, in Ladereihenfolge)
+## 8. Datei-Karte (Stand 5.13.1, in Ladereihenfolge)
 Jede Datei beginnt mit einem Kopfkommentar. Abschnitte: `grep -n "^/\* -----"`.
 - `css/app.css` – Design, helles/dunkles Design, `@font-face`; am Ende **Hilfsklassen** (ab 5.11)
 - `js/core.js` – esc, dayKey, fmt, `store` (localStorage), done, tests, migrateTests, gemeinsamer Zustand (draft, vals, tab)
@@ -110,14 +110,13 @@ Jede Datei beginnt mit einem Kopfkommentar. Abschnitte: `grep -n "^/\* -----"`.
 - `js/views.js` – topnav, subnav, **mobView**, todayView, **wodCard**, exView, **settingsView**, Einführung, painView, „Was ist neu“, **render**
 - `js/backup.js` – **backupObj**, **mergeBackup**, backupCard
 - `js/guide.js` – Fortsetzen, Sprachansage, Töne (TONES, **tone**), geführter Ablauf (**startGuide**, enter, **onTick**, **renderGuide**), Bildschirm anlassen
-- `js/nav.js` – Zurück-Taste: navSync (nach jedem render, openGuide, closeGuide), popstate
+- `js/nav.js` – Zurück-Taste: navSync (nach jedem render, openGuide, closeGuide), popstate, ab 5.13.1 Wächter unter „Heute“ (nur installierte App) und kbOpen (Tastatur)
 - `js/events.js` – alle `data-act`-Knöpfe, Eingaben, Start
 - `js/pwa.js` – appIdle, swApply, Registrierung von `sw.js`, dauerhafter Speicher, Nachladen von NoSleep
 
 ## 9. Bekannte Eigenheiten
 - Lange Playwright-Läufe: Seite alle ~50 Aktionen neu öffnen (Speicher), das macht der Klicktest schon.
 - Headless-Chromium lehnt `persist()` ab, im Test steht dort deshalb „Aus“.
-- Auf dem Pixel bisher nicht geprüft: Sicherung als Datei aus der installierten App.
 
 ## 10. Trainingskontext (warum die App so ist, wie sie ist)
 - **Ziele:** allgemeine Fitness, Langlebigkeit, drei Skills: Handstand Walk, Muscle-Up, Pistol Squat. Außerdem soll die Lücke zwischen Überkopf-Stabilität und absoluter Kraft schrumpfen. Mehrjährige CrossFit-Erfahrung, die meisten WODs Rx.
