@@ -193,7 +193,6 @@ function praiseFor(info, st, cw, wasGoal, gotShield){
 function nextStreakGoal(st){ var b = BADGES.filter(function(x){ return /^s\d+$/.test(x.id); }).map(function(x){ return {n:+x.id.slice(1), name:x.n}; }).filter(function(x){ return x.n>st; }).sort(function(a,b){ return a.n-b.n; })[0]; return b ? {left:b.n-st, name:b.name} : null; }
 function cheer(){
   try{ if(navigator.vibrate) navigator.vibrate([40,40,40,40,120]); }catch(e){}
-  try{ beep(660,0.12); setTimeout(function(){ beep(880,0.12); }, 140); setTimeout(function(){ beep(1175,0.25); }, 280); }catch(e){}
 }
 function confettiHtml(){
   var cols = ["#1F4E79","#7FB0E0","#F2B134","#E0605A","#4CAF7A","#9B6BD3"], h = '<div class="confetti" aria-hidden="true">';

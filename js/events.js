@@ -108,7 +108,7 @@ document.addEventListener("click", function(ev){
   else if(a==="rdlok"){ var rl = rdl.log[rdl.log.length-1], rok = b.getAttribute("data-v")==="1"; if(rl){ rl.ok = rok; } saveRdl(); g.rq = rok ? 2 : 0; renderGuide(); }
   else if(a==="rdlup"){ if(b.getAttribute("data-v")==="1"){ rdl.wt = PROGS.S.kg + SSTEP; saveRdl(); } g.rq = 0; renderGuide(); }
   else if(a==="skip"){ if(!g.ok[g.i]){ g.skipped = true; } next(); }
-  else if(a==="go"){ if(g.phase==="ready" && !g.flat[g.i].s){ g.phase="reps"; g.left=0; renderGuide(); } else if(g.phase==="ready"){ g.phase="run"; g.left=g.flat[g.i].s; g.t=Date.now(); beep(); renderGuide(); } }
+  else if(a==="go"){ if(g.phase==="ready" && !g.flat[g.i].s){ g.phase="reps"; g.left=0; renderGuide(); } else if(g.phase==="ready"){ g.phase="run"; g.left=g.flat[g.i].s; g.t=Date.now(); tone("start"); renderGuide(); } }
   else if(a==="prev"){ prev(); }
   else if(a==="how"){ g.how=!g.how; renderGuide(); }
   else if(a==="finish"){ closeGuide(); render(); }

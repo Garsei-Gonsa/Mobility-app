@@ -1,10 +1,10 @@
 # Mobility Routine – Projektkontext für Claude Code
 
-**Stand: Version 5.11 (24. Dez. 2026). Weitere Beobachtungen kommen in `SAMMELLISTE.md`, größere Ideen in `IDEEN.md`.** Diese Datei wird bei jeder neuen Version mit aktualisiert (Versionsnummer, Kurzstand, Datei-Karte). Das Repository ist öffentlich: keine persönlichen Daten hier eintragen (siehe Regel 9).
+**Stand: Version 5.12 (26. Dez. 2026). Weitere Beobachtungen kommen in `SAMMELLISTE.md`, größere Ideen in `IDEEN.md`.** Diese Datei wird bei jeder neuen Version mit aktualisiert (Versionsnummer, Kurzstand, Datei-Karte). Das Repository ist öffentlich: keine persönlichen Daten hier eintragen (siehe Regel 9).
 
 ## 1. Was, wer, wo
 - Persönliche Mobility-App, Ersatz für **GOWOD** (zu teuer). Der Nutzer trainiert 3× pro Woche CrossFit (Mo/Mi/Fr, jeweils 17 Uhr; er ist vorher in der Box und arbeitet an Skills). Sprache Deutsch, Anrede mit „du“. Er spricht oft per Sprache ein, Transkriptionsfehler sind möglich (z. B. „Jeffrey“ statt „jedes“).
-- Gerät: **Google Pixel 10 Pro**, App als **installierte PWA in Firefox**. Veröffentlicht über **GitHub Pages** aus `main`, `/ (root)`, unter `/mobility-app/`. Deshalb sind alle Pfade relativ.
+- Gerät: **Google Pixel 10 Pro**, App als **installierte PWA in Firefox**. Veröffentlicht über **GitHub Pages** aus `main`, `/ (root)`, unter `/Mobility-app/` (großes M, sonst 404). Deshalb sind alle Pfade relativ.
 - Bis 4.3 lief die App als claude.ai-Artifact. Seit 5.0 nutzt der Nutzer nur noch die PWA und hat dort frisch angefangen (keine Daten aus dem Artifact übernommen).
 - **Ziel:** die App über Mobility hinaus zum Trainingsbegleiter für CrossFit ausbauen. Offenes in Abschnitt 4.
 
@@ -23,7 +23,7 @@
 10. **Entfernt in 4.0, nicht ohne Nachfrage wieder einbauen:** eigene Routinen, Squat-Videos, Favoriten, gesperrte Übungen.
 11. Knappe, konkrete Antworten ohne Füllsätze. Annahmen offen nennen. Was nicht auf dem echten Gerät getestet werden konnte, ausdrücklich sagen.
 
-## 3. Was die App heute kann (Kurzstand 5.11)
+## 3. Was die App heute kann (Kurzstand 5.12)
 Einzelheiten stehen im Code (Datei-Karte in Abschnitt 8), Gründe im `CHANGELOG.md`. Hier nur, was man vor einer Änderung wissen muss.
 - **App:** installierbare PWA, komplett offline. Updates werden nur übernommen, wenn keine Routine und kein Selbsttest läuft.
 - **Navigation:** unten **Heute** (Heute/Fortschritt), **Mobility** (Routinen/Programme/Übungen/Selbsttest, `sub.mob`), **Training** (ein Unterreiter je aktivem Skill, „Zusatz“, „Alle Skills“, `sub.train`). Einstellungen am Zahnrad (Training/Gewohnheit/App/Daten, `sub.set`). Unterreiter über `topnav()`, `subnav()` nur zum Filtern. Alte Ziele lenkt `render()` über `MOBT` um.
@@ -36,7 +36,7 @@ Einzelheiten stehen im Code (Datei-Karte in Abschnitt 8), Gründe im `CHANGELOG.
 - **Schwerpunkte:** die zwei schwächsten Bereiche des letzten Selbsttests (unter Stufe 4). Feste Haltezeit, bis 8 Min. pro Seite und Woche erreicht sind. Dehnminuten zählen pro Seite.
 - **Kraft in der Dehnung:** RDL in der Box, 4 × 8 langsam, Ziel 2-mal pro Woche, Gewicht mit Vorschlag +2,5 kg (`mob.rdl`), etwa 10 Min.
 - **Routinen** täglich neu (Schwachstellen, Check-in, Wochenminuten, Abwechslung). Fest dabei ohne Verlängerung: Beine heben im Langsitz im Cool-down ab 10 Min. (`legcomp`), Beinbeuger mit Handtuch einmal pro Wochenende (`slidecurl`).
-- **Geführter Ablauf:** zählt nur, wenn alle Übungen bis zum Ende laufen. 10 Sek. Vorbereitung vor jeder Übung und jedem Seitenwechsel (Ohne Hinschauen 15). Unterbrochenes lässt sich am selben Tag fortsetzen. Zurück-Taste: Rückfrage.
+- **Geführter Ablauf:** zählt nur, wenn alle Übungen bis zum Ende laufen. 10 Sek. Vorbereitung vor jeder Übung und jedem Seitenwechsel (Ohne Hinschauen 15). Unterbrochenes lässt sich am selben Tag fortsetzen. Zurück-Taste: Rückfrage. Töne (`tone`, ab 5.12, vom Nutzer nach Hörproben gewählt): kleine Klangschale bei 3, 2, 1 und Start, tiefer als Signal in der Übung, große am Ende.
 - **Umfang:** 149 WOD-Bewegungen, 20 Programme über 6 Wochen, 75 Übungen, Selbsttest mit 11 Schritten und 13 Bewertungen (alle 4 Wochen), 36 Abzeichen, Streak mit Schutz und Pause.
 - **Wenn etwas zwickt** (`painView`): reine Textseite, Schmerzgrenze 5 von 10 (Entscheidung des Nutzers), kein Schmerz-Knopf, nichts gespeichert.
 - **Ort** fest: Morgenroutine, Kurzversion, Ruhetag zuhause, Warm-up und Cool-down in der Box. Schalter nur für Programme.
@@ -84,7 +84,7 @@ Einzelheiten stehen im Code (Datei-Karte in Abschnitt 8), Gründe im `CHANGELOG.
 - Skills: `SKILLS[id]` (n, s = Kurzname für Reiter, s2 = sehr kurz für die Wochenleiste, grp, prep = Aufwärm-Übungen aus EX, ab 5.8 prepSets = Aufwärm-Bausteine mit Sätzen, prepIf = [{reg, ex, l}] zusätzlich bei Teststufe unter 4, q, mob = Bereiche für den Hinweis, best, st[6] = {n, c = Kriterium, side, wt, sess:[{ex, sets, r|s, side, rest, q, crit, lab, bonus, rt = Sek. pro Wdh. für die Zeitschätzung, kg = festes Gewicht, pct = Prozent von `skills.best[ref]`, ref aus `BESTS` (Standard "ohs"); ab 5.8 pct2 = obere Grenze, no = Text ohne Bestwert, pre = Pause vor dem ersten Satz, art = Übung und ref nach `skills.jart`}]}), Übungen `SKEX` und `SKEX2` (in EX übernommen), Figuren in `data/skillfigs.js`.
 - Programme: `PLANS` (id, g, n, d, f = Bereichsgewichte).
 
-## 8. Datei-Karte (Stand 5.11, in Ladereihenfolge)
+## 8. Datei-Karte (Stand 5.12, in Ladereihenfolge)
 Jede Datei beginnt mit einem Kopfkommentar. Abschnitte: `grep -n "^/\* -----"`.
 - `css/app.css` – Design, helles/dunkles Design, `@font-face`; am Ende **Hilfsklassen** (ab 5.11)
 - `js/core.js` – esc, dayKey, fmt, `store` (localStorage), done, tests, migrateTests, gemeinsamer Zustand (draft, vals, tab)
@@ -106,7 +106,7 @@ Jede Datei beginnt mit einem Kopfkommentar. Abschnitte: `grep -n "^/\* -----"`.
 - `js/extra.js` – **xToday** (Wechsel und Tausch), **extraProg**/startExtra, extraFinHtml, **extraView**, mergeExtra
 - `js/views.js` – topnav, subnav, **mobView**, todayView, **wodCard**, exView, **settingsView**, Einführung, painView, „Was ist neu“, **render**
 - `js/backup.js` – **backupObj**, **mergeBackup**, backupCard
-- `js/guide.js` – Fortsetzen, Sprachansage, geführter Ablauf (**startGuide**, enter, **onTick**, **renderGuide**), Bildschirm anlassen
+- `js/guide.js` – Fortsetzen, Sprachansage, Töne (TONES, **tone**), geführter Ablauf (**startGuide**, enter, **onTick**, **renderGuide**), Bildschirm anlassen
 - `js/nav.js` – Zurück-Taste: navSync (nach jedem render, openGuide, closeGuide), popstate
 - `js/events.js` – alle `data-act`-Knöpfe, Eingaben, Start
 - `js/pwa.js` – appIdle, swApply, Registrierung von `sw.js`, dauerhafter Speicher, Nachladen von NoSleep
