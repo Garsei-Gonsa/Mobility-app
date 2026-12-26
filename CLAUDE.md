@@ -46,7 +46,8 @@ Einzelheiten stehen im Code (Datei-Karte in Abschnitt 8), Gründe im `CHANGELOG.
 - **Auf dem Pixel bestätigt (19. Dez. 2026):** Installation, dauerhafter Speicher, Bildschirm bleibt an, deutsche Sprachansage, Offline-Start, seit 26. Dez. 2026 auch Sicherung als Datei speichern und einlesen. Noch offen: Liste in `SAMMELLISTE.md`.
 
 ## 4. Offene Entscheidungen und Ideen
-- **Als Nächstes:** 5.14 „Teilen an Claude“ (Idee 36) vorgesehen, noch kein Plan. Weitere Ideen in `IDEEN.md`, Beobachtungen in `SAMMELLISTE.md`.
+- **Testphase (Entscheidung des Nutzers, 26. Dez. 2026):** Vor der nächsten Version wird 5.13.1 mehrere Wochen ausgiebig getestet. Bis dahin nur Beobachtungen in `SAMMELLISTE.md` sammeln, nichts Neues bauen oder vorschlagen. Bei Fehlern, die stören oder Daten gefährden, nachfragen, ob eine Korrekturversion kommen soll.
+- **Danach:** 5.14 „Teilen an Claude“ (Idee 36) vorgesehen, noch kein Plan. Weitere Ideen in `IDEEN.md`, Beobachtungen in `SAMMELLISTE.md`.
 - **Langfristig (Entscheidung des Nutzers, 26. Dez. 2026):** PWA, bis alles rund läuft, danach APK, auch für Garmin-Daten (Idee 37). Bis dahin nichts bauen, was den Umstieg erschwert.
 - **Zurückgestellt:** Trainingstagebuch (die Box nutzt Octiv, keine bekannte Schnittstelle für Mitglieder), Kalender-Anbindung (bräuchte OAuth und eigenes Cloud-Projekt).
 - **KI:** zuerst „Teilen an Claude“ (Idee 36), direkt in der App erst bei echter Nutzung und mit Kostenabsicherung.
