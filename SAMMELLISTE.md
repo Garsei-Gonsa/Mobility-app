@@ -5,11 +5,11 @@ Beobachtungen des Nutzers aus dem Alltag mit 5.4.2 bis 5.13.1. Gebaut wird erst,
 Format: Datum · Bereich · Beobachtung · Status (offen / geklärt / erledigt)
 
 ## Offen
-- 26.12.2026 · Zurück-Taste · Bei offener Tastatur schließt sie nicht die Tastatur, sondern es erscheint ein leeres Fenster · offen, für 5.13.1 vorgeschlagen
-- 26.12.2026 · Ruhetag · Beinbeuger mit Handtuch geht nicht, der Boden ist zu rau · offen, Ersatz für 5.13.1 vorgeschlagen
+- (nichts)
 
 ## Auf dem Pixel zu prüfen (5.4.2 bis 5.13.1)
 - Zurück-Taste: nach der Korrektur noch einmal, mit und ohne offene Tastatur
+- Brücke mit Rauslaufen (ab 5.13.1): Stufe 1 passt, keine Krämpfe
 - Härte-Frage nach dem Cool-down erscheint und ist gut bedienbar
 - Neue Töne (ab 5.12): kleine und große Klangschale in der Box laut genug, Ansage am Ende verständlich
 - RDL: Gewicht eintippen, Tastatur verdeckt „Starten“ nicht
@@ -21,3 +21,4 @@ Auf dem Pixel bestätigt (26. Dez. 2026): Tastatur bleibt bei der WOD-Suche offe
 Erledigt mit 5.4.2: alle Punkte vom 21. bis 24.12.2026, siehe `CHANGELOG.md`.
 Erledigt mit 5.5: Pause/Weiter-Knopf (mittig, Pausiert sichtbar anders).
 Erledigt mit 5.12: angenehmere Töne im Ablauf, Text „Leichter“ bei jeder Übung.
+Erledigt mit 5.13.1: Zurück-Taste bei offener Tastatur (Prüfung auf dem Pixel offen), Ersatz für den Beinbeuger mit Handtuch.

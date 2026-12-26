@@ -159,7 +159,7 @@ function exCard(id,wk){
   return html;
 }
 function exListHtml(){
-  var wk = weakness(), ids = ORDM.concat(["carhip","carshoulder","carspine","carankle","rdl","legcomp","slidecurl"]).filter(exMatches);
+  var wk = weakness(), ids = ORDM.concat(["carhip","carshoulder","carspine","carankle","rdl","legcomp","walkout","slidecurl"]).filter(exMatches);
   if(!ids.length) return '<p class="muted">Keine Übung passt zu Suche und Filter.</p>';
   return '<p class="muted small m0">'+ids.length+' Übungen</p>'+ids.map(function(id){ return exCard(id,wk); }).join('');
 }

@@ -42,10 +42,10 @@ function autoLevel(id,wk){ if(LVSTART[id]!=null) return LVSTART[id]; if(!wk.test
 function levelOf(id,wk){ id = LVOF[id]||id; return lvlOv[id]!=null ? lvlOv[id] : autoLevel(id,wk); }
 /* Gegenspieler für den Check-in, nur diese Paare. OPPMAX = höchste interne Teststufe, die als schwach gilt (angezeigt Stufe 1 und 2) */
 var OPP = {post:["quad"], quad:["post"], glute:["hipflex"], hipflex:["glute"]}, OPPMAX = 1;
-/* ab 5.9: Beinbeuger mit Handtuch, 2 × 8 mit 1 Min. Pause. Nur am Wochenende, am Sonntag nur ohne Ruhetag-Einheit am Samstag. SLIDES = eingeplante Sekunden */
+/* ab 5.9: Kraft hinten am Oberschenkel, ab 5.13.1 Brücke mit Rauslaufen (2 × 6, 1 Min. Pause) statt Beinbeuger mit Handtuch, weil der eine glatte Fläche braucht. Nur am Wochenende, am Sonntag nur ohne Ruhetag-Einheit am Samstag. SLIDES = eingeplante Sekunden */
 var SLIDES = 170;
 function slideDay(k){ var d = keyToDate(k||dayKey()), w = d.getDay(); if(w===6) return true; if(w!==0) return false; d.setDate(d.getDate()-1); return !isDone(dayKey(d),"R"); }
-function slideItem(wk){ return {ex:"slidecurl", lv:levelOf("slidecurl",wk), dose:"2 × 8", steps:[{l:"Satz 1 von 2", r:8},{l:"Satz 2 von 2", r:8, rest:60}], why:"Kraft hinten am Oberschenkel, einmal pro Wochenende"}; }
+function slideItem(wk){ return {ex:"walkout", lv:levelOf("walkout",wk), dose:"2 × 6", steps:[{l:"Satz 1 von 2", r:6},{l:"Satz 2 von 2", r:6, rest:60}], why:"Kraft hinten am Oberschenkel, einmal pro Wochenende"}; }
 /* Beine heben: Schritte je Stufe (Stufe 1 und 2 mit einem Bein im Wechsel, dann 3 je Seite). COMPS = eingeplante Sekunden */
 var COMPS = 100;
 function compItem(wk){

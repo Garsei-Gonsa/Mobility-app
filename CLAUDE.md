@@ -17,7 +17,7 @@
 4. Nach jeder Version die Cache-Version im Service Worker erhöhen (`VERSION` in `sw.js`, gleich wie `APPVER`), sonst bleibt auf dem Handy die alte Fassung. Neue Dateien auch in `FILES` in `sw.js` eintragen, neue Skripte zusätzlich als `<script src>` in `index.html` an der passenden Stelle der Ladereihenfolge (siehe Abschnitt 8).
 5. Nach jeder Version diese Datei aktualisieren (Stand, Kurzstand, Datei-Karte), dann committen.
 6. Neue Übungen oder Tests vorher recherchieren (Technik, Stufen, Normwerte) und Quellen nennen.
-7. Zuhause gibt es: Matte, Handtuch, Stuhl/Sofa/Bett, Türrahmen, Treppenstufe, Besenstiel oder Band. **Keine freie Wand, keine Stange, keine Faszienrolle.** In der Box gibt es alles inkl. Stab, Band, Faszienrolle; keine Kettlebell in Mobility-Übungen.
+7. Zuhause gibt es: Matte, Handtuch, Stuhl/Sofa/Bett, Türrahmen, Treppenstufe, Besenstiel oder Band. Der Boden ist rau, nichts Rutschendes einplanen. **Keine freie Wand, keine Stange, keine Faszienrolle.** In der Box gibt es alles inkl. Stab, Band, Faszienrolle; keine Kettlebell in Mobility-Übungen.
 8. Keine Takt-Töne. Ansagen nur für Dauer und „Seite wechseln“, im Modus „Ohne Hinschauen“ mehr.
 9. Keine persönlichen Daten (Name, Beruf, Körper- und Kraftwerte) und keine Sicherungsdateien ins Repository.
 10. **Entfernt in 4.0, nicht ohne Nachfrage wieder einbauen:** eigene Routinen, Squat-Videos, Favoriten, gesperrte Übungen.
@@ -36,14 +36,14 @@ Einzelheiten stehen im Code (Datei-Karte in Abschnitt 8), Gründe im `CHANGELOG.
 - **Schwerpunkte:** die zwei schwächsten Bereiche des letzten Selbsttests (unter Stufe 4). Feste Haltezeit, bis 8 Min. pro Seite und Woche erreicht sind. Dehnminuten zählen pro Seite.
 - **Verlauf und „Was wirkt“ (ab 5.13, `js/history.js`):** `mob.hist` speichert pro Tag WOD, Check-in, Härte der CrossFit-Stunde (1–10, bis zum nächsten Tag), Body Battery am Morgen (Feld `gr`, nur Anzeige, Vergleich am eigenen Median) und Toe Touch in cm. Einordnung erst ab drei Messpunkten, unter 2 cm gilt als gleich.
 - **Kraft in der Dehnung:** RDL in der Box, 4 × 8 langsam, Ziel 2-mal pro Woche, Gewicht mit Vorschlag +2,5 kg (`mob.rdl`), etwa 10 Min.
-- **Routinen** täglich neu (Schwachstellen, Check-in, Wochenminuten, Abwechslung). Fest dabei ohne Verlängerung: Beine heben im Langsitz im Cool-down ab 10 Min. (`legcomp`), Beinbeuger mit Handtuch einmal pro Wochenende (`slidecurl`).
+- **Routinen** täglich neu (Schwachstellen, Check-in, Wochenminuten, Abwechslung). Fest dabei ohne Verlängerung: Beine heben im Langsitz im Cool-down ab 10 Min. (`legcomp`), Brücke mit Rauslaufen einmal pro Wochenende (`walkout`, ab 5.13.1; `slidecurl` nur noch unter Übungen, Boden zuhause zu rau).
 - **Geführter Ablauf:** zählt nur, wenn alle Übungen bis zum Ende laufen. 10 Sek. Vorbereitung vor jeder Übung und jedem Seitenwechsel (Ohne Hinschauen 15). Unterbrochenes lässt sich am selben Tag fortsetzen. Zurück-Taste: Rückfrage. Töne (`tone`, ab 5.12, vom Nutzer nach Hörproben gewählt): kleine Klangschale bei 3, 2, 1 und Start, tiefer als Signal in der Übung, große am Ende.
-- **Umfang:** 149 WOD-Bewegungen, 20 Programme über 6 Wochen, 75 Übungen, Selbsttest mit 11 Schritten und 13 Bewertungen (alle 4 Wochen), 36 Abzeichen, Streak mit Schutz und Pause.
+- **Umfang:** 149 WOD-Bewegungen, 20 Programme über 6 Wochen, 76 Übungen, Selbsttest mit 11 Schritten und 13 Bewertungen (alle 4 Wochen), 36 Abzeichen, Streak mit Schutz und Pause.
 - **Wenn etwas zwickt** (`painView`): reine Textseite, Schmerzgrenze 5 von 10 (Entscheidung des Nutzers), kein Schmerz-Knopf, nichts gespeichert.
 - **Ort** fest: Morgenroutine, Kurzversion, Ruhetag zuhause, Warm-up und Cool-down in der Box. Schalter nur für Programme.
 - **UI-Standards:** Tippflächen mindestens 44 px, Schrift nur 13, 14, 15, 17, 19, 21, 26, 30 px plus große Zahlen, Kontrast nach WCAG 2.2 AA, `prefers-reduced-motion` beachtet.
 - **Begriffe:** CrossFit-Stunde (nie „Training“ oder nur „Stunde“, außer auf Knöpfen), Schwerpunkt (nie „Fokus“), Startknöpfe „Starten“, WOD-Bewegungen (nicht „Übungen“), „HSW“ nur in Reitern und Wochenleiste (`skUnit`).
-- **Auf dem Pixel bestätigt (19. Dez. 2026):** Installation, dauerhafter Speicher, Bildschirm bleibt an, deutsche Sprachansage, Offline-Start. Noch offen: Liste in `SAMMELLISTE.md`.
+- **Auf dem Pixel bestätigt (19. Dez. 2026):** Installation, dauerhafter Speicher, Bildschirm bleibt an, deutsche Sprachansage, Offline-Start, seit 26. Dez. 2026 auch Sicherung als Datei speichern und einlesen. Noch offen: Liste in `SAMMELLISTE.md`.
 
 ## 4. Offene Entscheidungen und Ideen
 - **Als Nächstes:** 5.14 „Teilen an Claude“ (Idee 36) vorgesehen, noch kein Plan. Weitere Ideen in `IDEEN.md`, Beobachtungen in `SAMMELLISTE.md`.
@@ -110,14 +110,13 @@ Jede Datei beginnt mit einem Kopfkommentar. Abschnitte: `grep -n "^/\* -----"`.
 - `js/views.js` – topnav, subnav, **mobView**, todayView, **wodCard**, exView, **settingsView**, Einführung, painView, „Was ist neu“, **render**
 - `js/backup.js` – **backupObj**, **mergeBackup**, backupCard
 - `js/guide.js` – Fortsetzen, Sprachansage, Töne (TONES, **tone**), geführter Ablauf (**startGuide**, enter, **onTick**, **renderGuide**), Bildschirm anlassen
-- `js/nav.js` – Zurück-Taste: navSync (nach jedem render, openGuide, closeGuide), popstate
+- `js/nav.js` – Zurück-Taste: navSync (nach jedem render, openGuide, closeGuide), popstate, ab 5.13.1 Wächter unter „Heute“ (nur installierte App) und kbOpen (Tastatur)
 - `js/events.js` – alle `data-act`-Knöpfe, Eingaben, Start
 - `js/pwa.js` – appIdle, swApply, Registrierung von `sw.js`, dauerhafter Speicher, Nachladen von NoSleep
 
 ## 9. Bekannte Eigenheiten
 - Lange Playwright-Läufe: Seite alle ~50 Aktionen neu öffnen (Speicher), das macht der Klicktest schon.
 - Headless-Chromium lehnt `persist()` ab, im Test steht dort deshalb „Aus“.
-- Auf dem Pixel bisher nicht geprüft: Sicherung als Datei aus der installierten App.
 
 ## 10. Trainingskontext (warum die App so ist, wie sie ist)
 - **Ziele:** allgemeine Fitness, Langlebigkeit, drei Skills: Handstand Walk, Muscle-Up, Pistol Squat. Außerdem soll die Lücke zwischen Überkopf-Stabilität und absoluter Kraft schrumpfen. Mehrjährige CrossFit-Erfahrung, die meisten WODs Rx.
