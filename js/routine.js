@@ -268,7 +268,7 @@ function bodyMap(sel){
 }
 function checkCard(){
   var sel = todayCheck();
-  var h = '<details class="ex chk"'+op("chk")+'><summary><span><h3>Was ist heute steif?</h3><span class="muted small">'+(sel.length?'Heute steif: '+sel.map(function(r){ return esc(REG[r]); }).join(', '):'Antippen, dann passen sich alle Routinen heute an')+'<br>Dazu: Trainingsbereitschaft der Uhr'+(histGet(dayKey(),"gr")!==undefined?' ('+histGet(dayKey(),"gr")+')':'')+'</span></span></summary><div class="body">';
+  var h = '<details class="ex chk"'+op("chk")+'><summary><span><h3>Was ist heute steif?</h3><span class="muted small">'+(sel.length?'Heute steif: '+sel.map(function(r){ return esc(REG[r]); }).join(', '):'Antippen, dann passen sich alle Routinen heute an')+'<br>Dazu: Body Battery am Morgen'+(histGet(dayKey(),"gr")!==undefined?' ('+histGet(dayKey(),"gr")+')':'')+'</span></span></summary><div class="body">';
   h += bodyMap(sel)+'<p class="small muted center m6-0">'+(sel.length?'Ausgewählt: <b>'+sel.map(function(r){ return esc(REG[r]); }).join(', ')+'</b>':'Tippe auf die Kreise. Links siehst du dich von vorn, rechts von hinten.')+'</p>'+(sel.length?'<button class="small ghost mt8" data-act="chkclear">Zurücksetzen</button>':'')+readyHtml()+'<button class="small ghost mt8 w100" data-act="pain">Schmerzt es? Wenn etwas zwickt ›</button></div></details>';
   return h;
 }

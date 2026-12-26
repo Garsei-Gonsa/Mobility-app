@@ -9,6 +9,22 @@ Hinweis zu den Daten: Für die Versionen ab 12. Dezember 2026 stammen die Daten 
 
 ---
 
+## 5.13.1 – Body Battery am Morgen (26. Dez. 2026)
+
+**In der App**
+- Das Feld beim Check-in heißt jetzt „Body Battery am Morgen“ (höchster Wert nach dem Aufwachen).
+- „Was wirkt“ vergleicht die Härte der CrossFit-Stunden unter und ab dem eigenen mittleren Wert.
+
+**Was geändert wurde und warum**
+- **Anlass:** Die Garmin-Uhr des Nutzers zeigt keine Trainingsbereitschaft an. Das wurde vor 5.13 nicht geprüft. Die Body Battery hat dieselbe Skala und wird dort angezeigt.
+- **Höchstwert am Morgen:** Der Wert sinkt über den Tag. Nur ein fester Zeitpunkt macht die Tage vergleichbar.
+- **Grenze:** Die festen 50 trennen am Morgen kaum, weil die Werte dann meist darüber liegen (Annahme). Jetzt gilt der Median der Tage mit bewerteter Stunde, angezeigt ab je drei Stunden auf beiden Seiten.
+- **Speicher:** Feld `gr` in `mob.hist` und die Sicherung sind unverändert.
+
+**Tests:** Klicktest `errors: []`. PWA-Test: ALLE TESTS OK, mit echtem Update von 5.13. Gezielte Prüfungen aus 5.13 erneut, dazu Median bei gerader und ungerader Anzahl, gleichen Werten und zu wenigen Tagen. Nicht auf dem Pixel getestet.
+
+---
+
 ## 5.13 – Was wirkt (26. Dez. 2026)
 
 **In der App**

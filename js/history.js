@@ -1,7 +1,7 @@
-/* js/history.js – Verlauf (ab 5.13): Zustand mob.hist (pro Tag WOD, Check-in, Härte, Trainingsbereitschaft, Toe Touch), Frage zur Härte der CrossFit-Stunde, Karte „Was wirkt“ unter Fortschritt. */
+/* js/history.js – Verlauf (ab 5.13): Zustand mob.hist (pro Tag WOD, Check-in, Härte, Body Battery am Morgen, Toe Touch), Frage zur Härte der CrossFit-Stunde, Karte „Was wirkt“ unter Fortschritt. */
 
 /* ---------- Zustand ----------
-   {Tag:{mv:[WOD-Bewegungen], regs:[steife Bereiche], rpe:1–10 (0 = keine Stunde), gr:0–100 (Trainingsbereitschaft), tt:cm (Toe Touch zwischendurch)}}, alle Felder optional */
+   {Tag:{mv:[WOD-Bewegungen], regs:[steife Bereiche], rpe:1–10 (0 = keine Stunde), gr:0–100 (Body Battery am Morgen), tt:cm (Toe Touch zwischendurch)}}, alle Felder optional */
 var hist = store.get("mob.hist",null), HDAY = /^\d{4}-\d{2}-\d{2}$/;
 if(!hist || typeof hist!=="object" || Array.isArray(hist)){
   hist = {};
@@ -75,10 +75,10 @@ function rpeCard(){
 }
 function rpeRefresh(el,k){ if(g){ el.outerHTML = rpeBox(k); } else { keepScroll(render); } }
 
-/* ---------- Trainingsbereitschaft von der Uhr, nur gespeichert und angezeigt ---------- */
+/* ---------- Body Battery am Morgen von der Garmin-Uhr, nur gespeichert und angezeigt ---------- */
 function readyHtml(){
   var v = histGet(dayKey(),"gr");
-  return '<label class="blk mt12" for="grin"><b>Trainingsbereitschaft der Garmin-Uhr</b><span class="small muted blk">0 bis 100, freiwillig. Wird nur gespeichert, dein Training ändert sich dadurch nicht.</span></label><input type="text" id="grin" class="mt6" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="z. B. 65" value="'+(v===undefined?'':v)+'">';
+  return '<label class="blk mt12" for="grin"><b>Body Battery am Morgen</b><span class="small muted blk">Höchster Wert nach dem Aufwachen, 0 bis 100. In Garmin Connect die Zahl an der Spitze der Kurve. Freiwillig, dein Training ändert sich dadurch nicht.</span></label><input type="text" id="grin" class="mt6" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="z. B. 70" value="'+(v===undefined?'':v)+'">';
 }
 
 /* ---------- Toe Touch in cm: aus dem Selbsttest und zwischendurch ---------- */
@@ -173,15 +173,18 @@ function planDone(){
   if(rd && (rs || rdl.log.length)){ out.push({n:"RDL", of:rd, d:Math.min(rs,rd)}); }
   return out;
 }
+/* Grenze für „eher niedrig“: der mittlere Wert (Median) an Tagen mit bewerteter Stunde, aufgerundet auf eine ganze Zahl */
+function median(a){ var s = a.slice().sort(function(x,y){ return x-y; }), m = s.length>>1; return s.length%2 ? s[m] : (s[m-1]+s[m])/2; }
 function monthHtml(){
   var t = dayKey(), days = []; for(var i=27;i>=0;i--){ days.push(dayPlus(t,-i)); }
   var rp = days.filter(function(k){ return histGet(k,"rpe")>0; }), gr = days.filter(function(k){ return histGet(k,"gr")!==undefined; });
   var R = function(k){ return histGet(k,"rpe"); }, h = '<h3 class="mt16">Letzte 4 Wochen</h3><ul class="plain small mt6">';
   h += '<li><b>Härte der Stunden:</b> '+(rp.length ? 'im Schnitt '+de1(avg(rp.map(R)))+' von 10 ('+rp.length+(rp.length===1?' Stunde)':' Stunden)') : 'noch nichts eingetragen')+'</li>';
   if(gr.length){
-    h += '<li><b>Trainingsbereitschaft:</b> im Schnitt '+Math.round(avg(gr.map(function(k){ return histGet(k,"gr"); })))+' ('+gr.length+(gr.length===1?' Tag)':' Tage)');
-    var lo = rp.filter(function(k){ return histGet(k,"gr")<50; }), hi = rp.filter(function(k){ return histGet(k,"gr")>=50; });
-    if(lo.length>=3 && hi.length>=3){ h += '. Unter 50 fühlten sich Stunden im Schnitt wie '+de1(avg(lo.map(R)))+' an, ab 50 wie '+de1(avg(hi.map(R))); }
+    h += '<li><b>Body Battery am Morgen:</b> im Schnitt '+Math.round(avg(gr.map(function(k){ return histGet(k,"gr"); })))+' ('+gr.length+(gr.length===1?' Tag)':' Tage)');
+    var both = rp.filter(function(k){ return histGet(k,"gr")!==undefined; }), cut = both.length ? Math.ceil(median(both.map(function(k){ return histGet(k,"gr"); }))) : 0;
+    var lo = both.filter(function(k){ return histGet(k,"gr")<cut; }), hi = both.filter(function(k){ return histGet(k,"gr")>=cut; });
+    if(lo.length>=3 && hi.length>=3){ h += '. Unter '+cut+' (dein mittlerer Wert) fühlten sich Stunden im Schnitt wie '+de1(avg(lo.map(R)))+' an, ab '+cut+' wie '+de1(avg(hi.map(R))); }
     h += '</li>';
   }
   var sr = topOf(days,"regs",3), mv = topOf(days,"mv",3);

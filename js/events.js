@@ -162,7 +162,7 @@ document.addEventListener("change", function(ev){
     else if(String(ev.target.value).trim()==="" && !(ev.target.validity && ev.target.validity.badInput)){ setBest(bk, null); toast("Bestwert geleert, der Verlauf bleibt"); }
     else { toast("Bitte 1 bis 400 kg eingeben"); }
     keepScroll(render); return; }
-  if(ev.target && ev.target.id==="grin"){ var gv=String(ev.target.value).trim(), gn=/^\d{1,3}$/.test(gv) ? parseInt(gv,10) : -1; if(gv===""){ histSet(dayKey(),"gr",null); toast("Trainingsbereitschaft entfernt"); } else if(gn>=0 && gn<=100){ histSet(dayKey(),"gr",gn); toast("Trainingsbereitschaft: "+gn); } else { toast("Bitte 0 bis 100 eingeben"); } openMap.chk=true; keepScroll(render); return; }
+  if(ev.target && ev.target.id==="grin"){ var gv=String(ev.target.value).trim(), gn=/^\d{1,3}$/.test(gv) ? parseInt(gv,10) : -1; if(gv===""){ histSet(dayKey(),"gr",null); toast("Body Battery entfernt"); } else if(gn>=0 && gn<=100){ histSet(dayKey(),"gr",gn); toast("Body Battery: "+gn); } else { toast("Bitte 0 bis 100 eingeben"); } openMap.chk=true; keepScroll(render); return; }
   if(ev.target && ev.target.id==="anchor"){ anchor = String(ev.target.value).trim().slice(0,90); store.set("mob.anchor",anchor); keepScroll(render); toast(anchor ? "Satz gespeichert" : "Satz ausgeblendet"); return; }
   if(ev.target && ev.target.id==="ttime" && /^\d{2}:\d{2}$/.test(ev.target.value)){ train.time = ev.target.value; saveTrain(); keepScroll(render); toast("Beginn der CrossFit-Stunde: "+timeTxt(train.time)); return; }
   if(ev.target && ev.target.id==="impfile" && ev.target.files && ev.target.files[0]){
