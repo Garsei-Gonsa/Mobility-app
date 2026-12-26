@@ -16,13 +16,14 @@ Größere inhaltliche Vorschläge, **nicht beschlossen**. Kleine Ungereimtheiten
 - Squat University (98 Artikel gesichtet, 27 ganz und 7 teilweise gelesen) und Knees Over Toes Guy, „KOT“ (108 gesichtet, 60 ganz gelesen), nur kostenlose Artikel, keine Videos und Bücher. KOT stützt sich fast nur auf eigene Erfahrung, beide verkaufen Produkte. Die Studien zu den Ideen 30 bis 34 sind **nur als Zusammenfassung aus der Suche** bekannt, vor dem Bauen die wichtigste ganz lesen.
 
 ## Vorgemerkt: OHS/Snatch-Leiter
-Wenn der Nutzer diese Leiter startet.
+Wenn der Nutzer diese Leiter startet (am 26. Dez. 2026 bestätigt: warten).
 
 ### 6. Zug-Übungen in der OHS/Snatch-Leiter
 - **Idee:** In Stufe 2 oder 3 zwei kurze Technik-Übungen vor dem Hang Snatch: Mid-Hang Snatch Pull (strecken, Arme bleiben locker) und Tall Snatch (aus dem Stand unter die Stange ziehen).
 - **Grund:** Das Buch baut in der Reihenfolge Position, Bewegung, Tempo, Last auf. In der App folgt auf die leere Stange direkt der Hang Squat Snatch mit 50 %, das Strecken und das Ziehen unter die Stange werden bis auf den Muscle Snatch nicht einzeln geübt. Rippetoe lehrt ebenfalls von oben nach unten (erst aus dem Hang, dann vom Boden), mit echter Stange statt Stab und nur 1–2 Wiederholungen. Studien helfen hier kaum: Zum Snatch habe ich keine gefunden. Die Übersicht zu Teil- und Ganzübung umfasst nur 3 Studien mit medizinischen Handgriffen, ohne gesicherten Unterschied ([Sattelmayer u. a. 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4714441/)). Es bleibt also Trainerpraxis. Deshalb nur als kurzer Einstieg, der ganze Snatch bleibt der Hauptteil.
 - **Für die Fehlertexte:** Everett sucht immer den frühesten Fehler zuerst. Stange vorn verloren: meist Gewicht zu weit vorn schon beim Start. Beim Aufstehen verloren: unten 2–3 Sek. halten, dann die Stange hochdrücken und mit dem Körper folgen.
 - **Grundlage:** Everett S. 86–93 (Mid-Hang Pull, Tall Snatch) und S. 199–201 (Fehlerbilder), Rippetoe Kap. 6, PDF-S. 262–271. Studien: Sattelmayer 2016 (Volltext, keine Sportbewegungen). **Belege: schwach (Trainerpraxis).**
+- **Vorschlag (noch nicht bestätigt):** In Stufe 3 anstelle des Hang Power Snatch, damit die Einheit etwa gleich lang bleibt.
 - **Zu klären:** Stufe 2 oder 3? Was fällt weg, damit die Einheit nicht länger wird? Zwei neue Figuren.
 
 ### 9. Snatch-Drücken in der Hocke (Sots Press)
@@ -30,6 +31,7 @@ Wenn der Nutzer diese Leiter startet.
 - **Grund:** Trainiert Hüfte, Brustwirbelsäule und Schulter in genau der Position, die gebraucht wird. Everett nennt die Übung ausdrücklich als Aufwärmen vor dem Snatch. Krafttraining über den vollen Bewegungsumfang verbessert die Beweglichkeit ähnlich wie Dehnen ([Afonso u. a. 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8067745/)). Das sind 11 sehr unterschiedliche Studien, viele mit Untrainierten oder Älteren. Zur Übung selbst keine Studie gefunden.
 - **Einstieg laut Buch:** Die Stange in der Hocke zuerst nur über Kopf halten und ein Stück absenken.
 - **Grundlage:** Everett S. 366. Studien: Afonso 2021 (Volltext). **Belege: mittel für das Prinzip, keine Studie zur Übung.**
+- **Vorschlag (noch nicht bestätigt):** In Stufe 2 anstelle des Snatch-Grip-Press, nur bei guten Testwerten in Schulter und Brustwirbelsäule.
 - **Zu klären:** Sehr anspruchsvoll, ab welcher Teststufe in Schulter und Brustwirbelsäule anbieten?
 
 ## Danach: Leiter Ring Muscle-Up
@@ -40,6 +42,8 @@ Erst wenn der Bar Muscle-Up regelmäßig klappt.
 - Studie mit 10 Männern: An den Ringen arbeiten Unterarm, Bizeps und Trizeps mehr als an der Stange. Die Autoren raten, zuerst den Bar Muscle-Up zu lernen und den False Grip gezielt zu kräftigen ([2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10824315/), Volltext, alle mit Schwung). Das stützt die geplante Reihenfolge Bar vor Ring.
 
 ## Offen, eher nicht nötig
+Vorschlag vom 26. Dez. 2026, noch nicht bestätigt: 30, 31, 32 und 34 streichen, aus 33 nur den Hinweis „gern barfuß“ übernehmen.
+
 ### 30. Curl-up nach McGill
 - **Idee:** Ergänzt Seitstütz und Bird Dog in Zusatzblock B zu den „Big 3“: Hände unter dem unteren Rücken, Kopf und Schultern nur leicht heben, 10 Sek. halten.
 - **Grundlage:** Squat University ([McGill Big 3](https://squatuniversity.com/2018/06/21/the-mcgill-big-3-for-core-stability/), nur Auszug). Studien: Bei Rückenschmerzen etwa so gut wie übliche Physiotherapie ([2018](https://pubmed.ncbi.nlm.nih.gov/29706690/)), kleine Studien mit gemischten Ergebnissen, kein Beleg für Vorbeugung. **Belege: schwach.**
