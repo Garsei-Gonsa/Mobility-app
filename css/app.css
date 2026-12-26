@@ -463,6 +463,22 @@ h3+span.small{display:block}
 .dpgo{margin:4px 0 12px}
 .dph{display:block;margin-top:4px;color:var(--ink)}
 
+/* 5.13: Härte der CrossFit-Stunde, Toe Touch, „Was wirkt“ */
+.dplan .rpe{border-top:1px solid var(--line);padding:12px 0}
+.cele .rpe{width:100%;max-width:420px;margin:16px auto 0;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-align:left}
+.rpeg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0 6px}
+.rpeg button{min-width:0;min-height:48px;padding:0;font-size:17px;font-weight:600}
+.rpeg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.ttbox{background:var(--accent-soft);border-radius:12px;padding:12px}
+.ttrow{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:8px}
+.effr{border-top:1px solid var(--line);padding:12px 0}
+.wkb{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:6px;text-align:center;font-size:13px;color:var(--muted)}
+.wkb div{display:flex;flex-direction:column;align-items:center;gap:2px}
+.wkb b{color:var(--ink)}
+.wkc{display:flex;align-items:flex-end;width:100%;height:48px;border-bottom:2px solid var(--line)}
+.wkc i{display:block;width:100%;min-height:2px;border-radius:4px 4px 0 0;background:var(--muted)}
+.wkc i.on{background:var(--good)}
+
 /* ---------- 5.11: Hilfsklassen statt einzelner style-Angaben. mtN = Abstand oben, mA-B = oben A und unten B (n = minus), !important wie vorher inline ---------- */
 .blk{display:block!important}
 .fs21{font-size:21px!important}

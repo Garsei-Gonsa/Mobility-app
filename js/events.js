@@ -24,10 +24,15 @@ document.addEventListener("click", function(ev){
   if(bmap){ var nz = nearestZone(bmap, ev.clientX, ev.clientY); b = nz && bmap.querySelector('[data-act="chk"][data-v="'+nz+'"]'); }
   if(!b) return;
   var a = b.getAttribute("data-act");
+  /* Tageswechsel bei offener App: erst die Ansicht erneuern, sonst landet das WOD von gestern im neuen Tag */
+  if(!g && viewDay!==dayKey() && appIdle()){ render(); return; }
   if(a==="start"){ var sp=b.getAttribute("data-p"); if(sp==="W"){ buildWod(); } else { buildDaily(); } startGuide(sp); }
   else if(a==="chk"){ var cr=b.getAttribute("data-v"), cl=todayCheck().slice(), ci=cl.indexOf(cr); if(ci>=0){ cl.splice(ci,1); } else { cl.push(cr); } setCheck(cl); openMap.chk=true; keepScroll(render); toast(ci>=0 ? REG[cr]+" entfernt" : "Heute steif: "+REG[cr]); }
   else if(a==="pstart"){ var pid=b.getAttribute("data-v"); if(prog && progArm!==pid){ progArm=pid; keepScroll(render); return; } var lt=sortedTests().slice(-1)[0]; prog={id:pid, start:dayKey(), startTest: lt?lt.id:null, sessions:[]}; store.set("mob.prog",prog); progArm=null; render(); window.scrollTo(0,0); toast("Programm gestartet: "+PLAN[pid].n); }
   else if(a==="pstop"){ if(progArm!=="stop"){ progArm="stop"; keepScroll(render); return; } prog=null; store.set("mob.prog",null); progArm=null; keepScroll(render); toast("Programm beendet"); }
+  else if(a==="rpe" || a==="rpeedit"){ var rb=b.closest(".rpe"), rd=rb.getAttribute("data-day"); if(a==="rpe"){ histSet(rd,"rpe",parseInt(b.getAttribute("data-v"),10)); rpeEdit=""; } else { rpeEdit=rd; } rpeRefresh(rb,rd); if(a==="rpe"){ toast("Gespeichert"); } }
+  else if(a==="ttsave"){ ttSave(); }
+  else if(a==="ttedit"){ ttEdit=true; keepScroll(render); }
   else if(a==="chkclear"){ setCheck([]); keepScroll(render); }
   else if(a==="sub"){ var sk=b.getAttribute("data-k"), sv=b.getAttribute("data-v"); if(sk==="wod"){ wod.mode=sv; saveWod(); } else { sub[sk]=sv; store.set("mob.sub",sub); } if(sk==="train"){ skView=null; skChk={}; if(tab!=="train"){ tab="train"; } } if(tab!=="today" && sk==="today"){ tab="today"; } render(); window.scrollTo(0,0); }
   else if(a==="bakfile"){ doDownload(); }
@@ -157,6 +162,7 @@ document.addEventListener("change", function(ev){
     else if(String(ev.target.value).trim()==="" && !(ev.target.validity && ev.target.validity.badInput)){ setBest(bk, null); toast("Bestwert geleert, der Verlauf bleibt"); }
     else { toast("Bitte 1 bis 400 kg eingeben"); }
     keepScroll(render); return; }
+  if(ev.target && ev.target.id==="grin"){ var gv=String(ev.target.value).trim(), gn=/^\d{1,3}$/.test(gv) ? parseInt(gv,10) : -1; if(gv===""){ histSet(dayKey(),"gr",null); toast("Trainingsbereitschaft entfernt"); } else if(gn>=0 && gn<=100){ histSet(dayKey(),"gr",gn); toast("Trainingsbereitschaft: "+gn); } else { toast("Bitte 0 bis 100 eingeben"); } openMap.chk=true; keepScroll(render); return; }
   if(ev.target && ev.target.id==="anchor"){ anchor = String(ev.target.value).trim().slice(0,90); store.set("mob.anchor",anchor); keepScroll(render); toast(anchor ? "Satz gespeichert" : "Satz ausgeblendet"); return; }
   if(ev.target && ev.target.id==="ttime" && /^\d{2}:\d{2}$/.test(ev.target.value)){ train.time = ev.target.value; saveTrain(); keepScroll(render); toast("Beginn der CrossFit-Stunde: "+timeTxt(train.time)); return; }
   if(ev.target && ev.target.id==="impfile" && ev.target.files && ev.target.files[0]){

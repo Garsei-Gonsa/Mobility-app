@@ -1,15 +1,16 @@
 # Sammelliste für die nächste Version
 
-Beobachtungen des Nutzers aus dem Alltag mit 5.4.2 bis 5.12. Gebaut wird erst, wenn der Nutzer es sagt: Punkte gebündelt mit Rückfragen klären, dann alles in einer Version umsetzen. Nur App-Beobachtungen, keine persönlichen Daten (Repository ist öffentlich).
+Beobachtungen des Nutzers aus dem Alltag mit 5.4.2 bis 5.13. Gebaut wird erst, wenn der Nutzer es sagt: Punkte gebündelt mit Rückfragen klären, dann alles in einer Version umsetzen. Nur App-Beobachtungen, keine persönlichen Daten (Repository ist öffentlich).
 
 Format: Datum · Bereich · Beobachtung · Status (offen / geklärt / erledigt)
 
 ## Offen
 - (nichts)
 
-## Auf dem Pixel zu prüfen (5.4.2 bis 5.12)
+## Auf dem Pixel zu prüfen (5.4.2 bis 5.13)
 - Zurück-Taste: vorige Ansicht, Rückfrage im Ablauf, keine leere Anzeige mehr
 - Neue Töne (ab 5.12): kleine und große Klangschale in der Box laut genug, Ansage am Ende verständlich
+- „Was wirkt“ und Härte-Frage (ab 5.13): gut lesbar, Tastatur verdeckt die Felder für cm und Trainingsbereitschaft nicht
 - Tastatur bleibt beim Eintragen mehrerer WOD-Übungen offen
 - RDL: Gewicht eintippen, Tastatur verdeckt „Starten“ nicht
 - Zusatzblock C: Wadenheben auf der Hantelscheibe, Höhe und Halt am Rig passen, Dauer etwa 8 Min.

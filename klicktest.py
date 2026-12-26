@@ -33,7 +33,9 @@ VIEWS = [("today","today","heute"),("today","today","fort"),("wod","wod","w"),("
          ("train","train","jerk","skills.pair=['jerk','pistol'];skills.st.jerk=4;skills.best.jk=100;"),("train","train","jerk","skills.pair=['jerk','pistol'];skills.st.jerk=5;skView={k:'oh',id:'jerk'};skChk={a:'n',b:'mix'};"),
          ("settings","set","training","openMap.bests=true;openMap['pr:jk']=true;skills.best.jk=100;skills.bestLog=[{k:'jk',kg:90,date:'2026-10-01'},{k:'jk',kg:100,date:'2026-12-01'}];"),
          ("train","train","extra"),("train","train","extra","extra.log=[{b:'A',date:'2026-12-01',lv:{}}];wod.mv=[];"),("today","today","fort","extra.log=[{b:'A',date:dayKey(),lv:{}}];"),
-         ("today","today","heute","train.days=[0,1,2,3,4,5,6];train.ovr={};")]
+         ("today","today","heute","train.days=[0,1,2,3,4,5,6];train.ovr={};"),
+         ("today","today","heute","train.days=[0,1,2,3,4,5,6];train.ovr={};train.time='00:00';TRAIN_LEN=0;histSet(dayPlus(dayKey(),-1),'mv',['snatch']);histSet(dayPlus(dayKey(),-1),'rpe',null);openMap.chk=true;"),
+         ("today","today","fort","focusMan={test:1,regs:['post','add']};openMap.effx=true;histSet(dayKey(),'tt',7);")]
 
 if len(sys.argv) > 2:
     _k, _n = map(int, sys.argv[2].split('/')); VIEWS = VIEWS[_k-1::_n]

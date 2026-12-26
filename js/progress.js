@@ -212,6 +212,7 @@ function celebrateHtml(P){
   h += '<div class="cstats"><div><b>'+Math.round(c.secs/60)+'</b><span>Minuten</span></div><div><b>'+st+'</b><span>'+(st===1?'Tag':'Tage')+' Streak</span></div><div><b>'+cw+'/'+goal+'</b><span>Wochenziel</span></div></div>';
   if(nx){ h += '<p class="small muted m12-0">Noch '+nx.left+' '+(nx.left===1?'Tag':'Tage')+' bis „'+esc(nx.name)+'“</p>'; }
   if(c.nb && c.nb.length){ h += c.nb.map(function(b,i){ return '<div class="newbadge" style="animation-delay:'+(0.5+i*0.25)+'s"><span class="bi" aria-hidden="true">★</span><div><span class="small">Neues Abzeichen</span><b>'+esc(b.n)+'</b><span class="small muted">'+esc(b.d)+'</span></div></div>'; }).join(''); }
+  if(g.key==="C"){ h += rpeBox(dayKey()); }
   h += tomorrowHtml()+'<p class="small muted m14-0">'+esc(P.name)+' ist gespeichert.</p></div><div class="ctrl two onecol"><button class="primary" data-act="finish">Schließen</button></div></div>';
   return h;
 }

@@ -9,6 +9,32 @@ Hinweis zu den Daten: Für die Versionen ab 12. Dezember 2026 stammen die Daten 
 
 ---
 
+## 5.13 – Was wirkt (26. Dez. 2026)
+
+**In der App**
+- Neue Karte „Was wirkt“ unter Heute, Fortschritt: Testwerte, Dehnminuten und RDL nebeneinander, dazu die letzten 4 Wochen (Härte, Trainingsbereitschaft, oft steif, oft im WOD, gemacht von geplant).
+- WOD und Check-in werden pro Tag gespeichert.
+- Nach der CrossFit-Stunde ein Tipp von 1 bis 10, auch noch am nächsten Tag.
+- Beim Check-in ein Feld für die Trainingsbereitschaft der Garmin-Uhr.
+- Toe Touch in cm: im Selbsttest deutlicher, zwischendurch alle 2 Wochen.
+
+**Was geändert wurde und warum**
+- **Anlass:** Der Nutzer will sehen, was wirkt. WOD und Check-in gab es bis 5.12 nur für den aktuellen Tag, nachträglich war nichts auswertbar. Plan mit vier Empfehlungen bestätigt.
+- **Neuer Schlüssel `mob.hist`** (`js/history.js`), ein Eintrag pro Tag, alle Felder optional: `mv`, `regs`, `rpe` (0 = nicht da), `gr`, `tt`. In `backupObj` und `mergeBackup` aufgenommen (beim Einlesen gewinnt das Gerät je Tag und Feld, ungültige Werte werden verworfen). Beim ersten Start werden das letzte WOD und der letzte Check-in übernommen. Bestehende Schlüssel sind unverändert.
+- **Härte:** auf dem Abschluss des Cool-downs, sonst nach der Stunde in „Dein Tag“ unter dem Startknopf. Für gestern nur, wenn die App da benutzt wurde. Kein Nachtragen danach, weil die Erinnerung ungenau wird.
+- **Trainingsbereitschaft:** wird nur gespeichert und angezeigt, ändert kein Training. Ob die App etwas daraus ableiten soll, wird nach etwa 6 Wochen entschieden.
+- **Einordnung:** erst ab drei Messpunkten, verglichen über höchstens 120 Tage. Beim Toe Touch gelten Unterschiede unter 2 cm als gleich (eigene Schätzung, keine passende Studie gefunden). „Genug gedehnt“ heißt mindestens 80 % des Wochenziels, Streak-Pausen zählen nicht mit. Die Karte sagt ausdrücklich, dass das kein Beweis ist.
+- **„Am ehesten fällt aus“** lässt das Warm-up weg, weil es nur etwa vor jeder zweiten Stunde geplant ist.
+- **Tageswechsel** (`dayFresh`): Blieb die App über Nacht im Hintergrund offen, galt das WOD von gestern weiter als WOD von heute. Jetzt erneuert sich die Ansicht, sonst wäre der Verlauf falsch.
+
+**Quellen** (nur als Zusammenfassung aus der Suche bekannt)
+- Rückmeldung bei Selbstbeobachtung: etwas mehr Bewegung, d = 0,29 ([Metaanalyse 2023](https://ijbnpa.biomedcentral.com/articles/10.1186/s12966-023-01555-6)).
+- Frage zur Härte der Einheit bei funktionellem Training brauchbar ([2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6162408/)). Laut einer Studie von 2025 (24 Personen) prägt das Ende der Stunde den Wert stark.
+
+**Tests:** Klicktest: 1805 Bedienelemente, `errors: []`. PWA-Test: ALLE TESTS OK, mit echtem Update von 5.12. Gezielte Prüfungen: Übernahme aus 5.12, alle Eingaben mit ungültigen Werten, Grenze bei 2 cm, Tageswechsel, Nachtragen, Sicherung hin und zurück samt alter und fehlerhafter Datei, 360 und 412 px Breite. Nicht auf dem Pixel getestet.
+
+---
+
 ## 5.12 – Angenehmere Töne (26. Dez. 2026)
 
 **In der App**
