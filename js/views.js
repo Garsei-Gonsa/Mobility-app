@@ -53,7 +53,7 @@ function todayView(){
   var html = topnav("today",[["heute","Heute"],["fort","Fortschritt"]],cur,"Heute")+'<div class="stack">';
   if(badgeMsg){ html += '<div class="card good"><b>Neues Abzeichen:</b> '+esc(badgeMsg)+'</div>'; badgeMsg = ""; }
   if(cur==="fort"){
-    html += motivationCard() + habitCard() + extraWeekCard() + pauseCard() + minutesCard();
+    html += motivationCard() + habitCard() + effectCard() + extraWeekCard() + pauseCard() + minutesCard();
     var e = earnedIds();
     var nextB = BADGES.filter(function(b){ return e.indexOf(b.id)<0; })[0];
     html += '<details class="ex"'+op("badges")+'><summary><span><h3>Abzeichen</h3><span class="muted small">'+e.length+' von '+BADGES.length+' erreicht'+(nextB?' · Nächstes: '+esc(nextB.n):'')+'</span></span></summary><div class="body"><div class="badges">';
@@ -73,7 +73,7 @@ function todayView(){
   else if(pick.p){ html += bigCard(pick.p, pick.eye, pick.title); }
   else { html += infoHero(pick); }
   html += trainNote();
-  html += dayPlanCard(pick, ph);
+  html += dayPlanCard(pick, ph) + rpeCard();
   if(wodLow){ html += wodCard(); }
   html += testDueCard();
   html += checkCard();
@@ -254,7 +254,7 @@ function renderIntro(){
 
 /* ---------- Render ---------- */
 function render(){
-  wodDirty = false;
+  dayFresh(); wodDirty = false;
   var now = new Date();
   document.getElementById("dateline").textContent = DAYS[now.getDay()]+", "+fmt(dayKey(now));
   /* Ab 5.2: Workout, Programme, Übungen und Selbsttest liegen unter „Mobility“. Alte Ziele werden hier umgelenkt. */

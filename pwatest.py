@@ -132,7 +132,7 @@ with sync_playwright() as p:
     new_backup = json.loads(pg.evaluate("()=>backupJSON()"))
     check(sorted(new_backup) == sorted(old_backup) and new_backup["v"] == old_backup["v"] and new_backup["app"] == old_backup["app"], "Sicherungsformat gleich (Kopf)")
     added = set(new_backup["data"]) - set(old_backup["data"])   # ab 5.3: train, skills; ab 5.4: anchor, extra
-    check(set(old_backup["data"]) <= set(new_backup["data"]) and added <= {"train", "skills", "anchor", "extra", "rdl"}, "Sicherungsformat gleich, nur erwartete neue Felder (%s)" % sorted(added))
+    check(set(old_backup["data"]) <= set(new_backup["data"]) and added <= {"train", "skills", "anchor", "extra", "rdl", "hist"}, "Sicherungsformat gleich, nur erwartete neue Felder (%s)" % sorted(added))
     for k in old_backup["data"]:
         check(new_backup["data"][k] == old_backup["data"][k], "Sicherung Feld %s gleicher Inhalt" % k)
     c.close()

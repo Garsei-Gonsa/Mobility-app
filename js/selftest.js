@@ -97,6 +97,7 @@ function testStep(){
   html += '<div class="bar" style="margin:6px 0 12px"><i style="width:'+pct+'%"></i></div>';
   if(tstep===0){ html += '<details class="ex mb12"'+op("howto")+'><summary><span><h3>So testest du</h3><span class="muted small">'+STEPS.length+' Tests, etwa 12 Minuten, alle 4 Wochen</span></span></summary><div class="body"><ul class="plain muted mt10"><li>Immer zur gleichen Tageszeit, nicht direkt nach dem Workout.</li><li>Bei Tests mit zwei Seiten bewertest du links und rechts getrennt. Die schlechtere Seite zählt.</li><li>Thomas-Test, Wand-Reach und Overhead Squat am besten per Handyvideo von der Seite prüfen.</li></ul></div></details>'; }
   html += '<div class="card"><div class="row between"><div><h2 class="m0">'+esc(t.name)+'</h2><span class="muted small">'+esc(t.area)+'</span></div><a class="btn small ghost" href="'+yt(t.q)+'" target="_blank" rel="noopener noreferrer">Video</a></div>'+(tfig(t.id)?'<div class="tfig">'+fig(tfig(t.id))+'</div>':'')+'<p class="m8-0">'+esc(t.how)+'</p>';
+  if(t.id==="t1"){ html += '<div class="ttbox"><label for="val-t1"><b>Abstand zum Boden in cm</b><span class="small muted blk">Freiwillig, aber genauer als die Stufen: So siehst du unter Fortschritt, was wirkt. Finger am Boden = 0.</span></label><input type="text" id="val-t1" class="mt6" data-val="t1" value="'+esc(vals.t1||"")+'" inputmode="decimal" autocomplete="off" placeholder="cm"></div>'; }
   [t].concat(subs).forEach(function(tt, si){
     var d2 = draft[tt.id];
     if(subs.length){ html += '<h3 class="subtest">'+(si+1)+'. '+esc(tt.part||tt.name)+'</h3>'+(si>0?'<p class="small muted m2-0">'+esc(tt.how)+'</p>':''); }
@@ -106,7 +107,7 @@ function testStep(){
       if(dd.l!=null && dd.r!=null && dd.l!==dd.r){ html += '<div class="note">Seitenunterschied: links '+RAMP[dd.l]+', rechts '+RAMP[dd.r]+'. Die schlechtere Seite zählt.</div>'; }
     } else { html += ratingButtons(tt,"",d2); }
   });
-  if(t.unit){ html += '<label class="small muted blk mt10" for="val-'+t.id+'">Messwert (optional): '+esc(t.unit)+'</label><input type="text" id="val-'+t.id+'" data-val="'+t.id+'" value="'+esc(vals[t.id]||"")+'" inputmode="decimal" autocomplete="off">'; }
+  if(t.unit && t.id!=="t1"){ html += '<label class="small muted blk mt10" for="val-'+t.id+'">Messwert (optional): '+esc(t.unit)+'</label><input type="text" id="val-'+t.id+'" data-val="'+t.id+'" value="'+esc(vals[t.id]||"")+'" inputmode="decimal" autocomplete="off">'; }
   html += '</div><div class="ctrl two mt12"><button data-act="tstep" data-v="-1"'+(tstep===0?' disabled':'')+'>Zurück</button><button class="primary" data-act="tstep" data-v="1"'+([t].concat(subs).every(isRated)?'':' disabled')+'>'+(tstep===n-1?'Zur Übersicht':'Weiter')+'</button></div>';
   return html;
 }

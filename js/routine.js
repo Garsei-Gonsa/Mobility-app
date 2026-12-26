@@ -167,7 +167,7 @@ function buildDaily(){
   PROGS.K = buildRoutine({mode:"m", min:3, home:placeOf("K")==="home", tag:"K|"+placeOf("K"), name:"Kurzversion", when:"Wenig Zeit"});
   PROGS.S = buildStrength();
 }
-function saveWod(){ wod.date = dayKey(); store.set("mob.wod",wod); }
+function saveWod(){ wod.date = dayKey(); store.set("mob.wod",wod); histSet(wod.date,"mv",wod.mv); }
 function lvlRow(id,cur){
   id = LVOF[id]||id; var wk = weakness(), au = autoLevel(id,wk), h = '<span class="lvrow"><span class="small muted">Stufe</span>';
   [0,1,2,3,4].forEach(function(v){ h += '<button class="lvb" data-act="lvl" data-ex="'+id+'" data-v="'+v+'" aria-pressed="'+(cur===v)+'" aria-label="'+LVN[v]+'">'+lvIcon(v)+(v+1)+'</button>'; });
@@ -244,7 +244,7 @@ function pailsPhase(st,left){ if(!hasPails(st)) return 0; return left>20 ? 0 : l
 
 /* ---------- Check-in und Ruhetag ---------- */
 function todayCheck(){ var c = store.get("mob.check",null); return (c && c.date===dayKey()) ? c.regs : []; }
-function setCheck(regs){ store.set("mob.check",{date:dayKey(), regs:regs}); }
+function setCheck(regs){ store.set("mob.check",{date:dayKey(), regs:regs}); histSet(dayKey(),"regs",regs); }
 var BODYZ = [
   ["neck",80,50],["shoulder",50,64],["shoulder",110,64],["wrist",20,160],["wrist",140,160],["hipflex",62,135],["hipflex",98,135],["add",80,168],["quad",58,205],["quad",102,205],["ankle",63,262],["ankle",97,262],
   ["neck",240,50],["shoulder",210,64],["shoulder",270,64],["tspine",240,88],["lback",240,126],["hiprot",200,144],["hiprot",280,144],["glute",223,170],["glute",257,170],["post",221,214],["post",259,214]
@@ -268,8 +268,8 @@ function bodyMap(sel){
 }
 function checkCard(){
   var sel = todayCheck();
-  var h = '<details class="ex chk"'+op("chk")+'><summary><span><h3>Was ist heute steif?</h3><span class="muted small">'+(sel.length?'Heute steif: '+sel.map(function(r){ return esc(REG[r]); }).join(', '):'Antippen, dann passen sich alle Routinen heute an')+'</span></span></summary><div class="body">';
-  h += bodyMap(sel)+'<p class="small muted center m6-0">'+(sel.length?'Ausgewählt: <b>'+sel.map(function(r){ return esc(REG[r]); }).join(', ')+'</b>':'Tippe auf die Kreise. Links siehst du dich von vorn, rechts von hinten.')+'</p>'+(sel.length?'<button class="small ghost mt8" data-act="chkclear">Zurücksetzen</button>':'')+'<button class="small ghost mt8 w100" data-act="pain">Schmerzt es? Wenn etwas zwickt ›</button></div></details>';
+  var h = '<details class="ex chk"'+op("chk")+'><summary><span><h3>Was ist heute steif?</h3><span class="muted small">'+(sel.length?'Heute steif: '+sel.map(function(r){ return esc(REG[r]); }).join(', '):'Antippen, dann passen sich alle Routinen heute an')+'<br>Dazu: Trainingsbereitschaft der Uhr'+(histGet(dayKey(),"gr")!==undefined?' ('+histGet(dayKey(),"gr")+')':'')+'</span></span></summary><div class="body">';
+  h += bodyMap(sel)+'<p class="small muted center m6-0">'+(sel.length?'Ausgewählt: <b>'+sel.map(function(r){ return esc(REG[r]); }).join(', ')+'</b>':'Tippe auf die Kreise. Links siehst du dich von vorn, rechts von hinten.')+'</p>'+(sel.length?'<button class="small ghost mt8" data-act="chkclear">Zurücksetzen</button>':'')+readyHtml()+'<button class="small ghost mt8 w100" data-act="pain">Schmerzt es? Wenn etwas zwickt ›</button></div></details>';
   return h;
 }
 
@@ -351,6 +351,7 @@ function dayPlanCard(pick, ph){
     else { h += '<div class="dprow info'+(r.ok?' done':'')+'">'+inner+'</div>'; }
     if(isNow && ph){ h += nowBtn(r.k); } /* ab 5.10: rund um die CrossFit-Stunde startet man direkt hier */
   });
+  if(isTrainDay() && rpeDue(dayKey())){ h += rpeBox(dayKey()); } /* ab 5.13, unter dem Startknopf des Cool-downs */
   if(xtOpen && (canX || train.ovr[dayKey()]==="extra")){ h += extraForm(); }
   else if(canX){ h += '<button class="dprow" data-act="trainextra" data-v="1"><span class="dpi add" aria-hidden="true">+</span><span class="mt"><b>Zusätzliche CrossFit-Stunde</b><br><span class="small muted">mit Uhrzeit eintragen</span></span><span class="chev" aria-hidden="true">›</span></button>'; }
   return h + '</div>';
