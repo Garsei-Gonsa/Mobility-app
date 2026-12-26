@@ -8,7 +8,6 @@ Format: Datum · Bereich · Beobachtung · Status (offen / geklärt / erledigt)
 - (nichts)
 
 ## Auf dem Pixel zu prüfen (5.4.2 bis 5.13.1)
-- Zurück-Taste: nach der Korrektur noch einmal, mit und ohne offene Tastatur
 - Brücke mit Rauslaufen (ab 5.13.1): Stufe 1 passt, keine Krämpfe
 - Härte-Frage nach dem Cool-down erscheint und ist gut bedienbar
 - Neue Töne (ab 5.12): kleine und große Klangschale in der Box laut genug, Ansage am Ende verständlich
@@ -17,8 +16,8 @@ Format: Datum · Bereich · Beobachtung · Status (offen / geklärt / erledigt)
 - Jerk-Einheit: Dauer und Gewichte passen, Außenrotation mit Band am Rig machbar
 - „Dein Tag“ vor und nach der CrossFit-Stunde: Startknopf führt zum Richtigen, Uhrzeit-Feld in Firefox gut bedienbar
 
-Auf dem Pixel bestätigt (26. Dez. 2026): Tastatur bleibt bei der WOD-Suche offen, Felder für cm, Body Battery und Bestwerte bleiben sichtbar, Sicherung als Datei gespeichert und wieder eingelesen.
+Auf dem Pixel bestätigt (26. Dez. 2026): Tastatur bleibt bei der WOD-Suche offen, Felder für cm, Body Battery und Bestwerte bleiben sichtbar, Sicherung als Datei gespeichert und wieder eingelesen. Mit 5.13.1: Zurück-Taste klappt, die App bleibt offen.
 Erledigt mit 5.4.2: alle Punkte vom 21. bis 24.12.2026, siehe `CHANGELOG.md`.
 Erledigt mit 5.5: Pause/Weiter-Knopf (mittig, Pausiert sichtbar anders).
 Erledigt mit 5.12: angenehmere Töne im Ablauf, Text „Leichter“ bei jeder Übung.
-Erledigt mit 5.13.1: Zurück-Taste bei offener Tastatur (Prüfung auf dem Pixel offen), Ersatz für den Beinbeuger mit Handtuch.
+Erledigt mit 5.13.1: Zurück-Taste bei offener Tastatur, Ersatz für den Beinbeuger mit Handtuch.
