@@ -14,7 +14,7 @@ function resumeCard(){
 }
 function resumeGuide(){
   var r = getResume(); if(!r){ render(); return; }
-  try{ var C = window.AudioContext||window.webkitAudioContext; if(C && !ac){ ac = new C(); } if(ac && ac.resume){ ac.resume(); } }catch(e){}
+  audioOn();
   PROGS[r.g.p] = r.P;
   openGuide(Object.assign({phase:"ready", left:3, running:true, fin:false, how:false}, r.g));
 }
@@ -67,16 +67,50 @@ function announce(i){
 
 /* ---------- Geführte Routine ---------- */
 var g = null, tick = null, ac = null;
-/* ab 5.4.2: lauter und mit härterem Klang (Rechteck), damit man die Signale in der Box hört. soft = weicher Ton für die Atmung */
-function beep(f,len,soft){
-  try{ if(ac){ var o=ac.createOscillator(), gx=ac.createGain(), t0=ac.currentTime, d=len||0.25, v=soft?0.25:0.4; o.connect(gx); gx.connect(ac.destination);
-    o.type = soft ? "sine" : "square"; o.frequency.value = soft ? (f||440) : (f||880)*1.5;
+/* ---------- Töne (ab 5.12) ----------
+   Klangschalen, aus Teiltönen gerechnet und einmal je Ton im Speicher gehalten.
+   p = [Frequenz, Anteil, Ausklingzeit in Sek., Einschwingen in Sek.], l = Länge in Sek., m = Tonhöhe, k = so viel länger. Spitze 0,9, damit es in der Box laut genug ist.
+   tick = letzte drei Sekunden, start = Übung beginnt, sig = Signal während der Übung, end = Routine zu Ende */
+var BOWL = [[880,1,0.13,0.004],[889,0.4,0.13,0.004],[2430,0.35,0.07,0.003]];
+var TONES = {
+  tick:{p:BOWL, l:0.6, m:1, k:1}, start:{p:BOWL, l:1.5, m:1.335, k:2.5}, sig:{p:BOWL, l:0.9, m:0.75, k:1.5},
+  end:{p:[[587,1,0.7,0.004],[593,0.5,0.7,0.004],[1620,0.45,0.4,0.004],[3100,0.15,0.18,0.004]], l:2.6, m:1, k:1}
+};
+var toneBuf = {};
+function toneData(t, rate){
+  var n = Math.round(t.l*rate), d = new Float32Array(n), top = 0, i, v;
+  for(i=0;i<n;i++){
+    var s = i/rate; v = 0;
+    for(var j=0;j<t.p.length;j++){ var q = t.p[j]; v += q[1]*Math.min(1,s/q[3])*Math.exp(-s/(q[2]*t.k))*Math.sin(2*Math.PI*q[0]*t.m*s); }
+    d[i] = v*Math.min(1,(t.l-s)/0.05); top = Math.max(top,Math.abs(d[i]));
+  }
+  for(i=0;i<n;i++){ d[i] *= 0.9/top; }
+  return d;
+}
+/* bei jedem Start aufrufen: der Browser erlaubt Ton erst nach einem Tippen. Rechnet die Töne vorab */
+function audioOn(){
+  try{ var C = window.AudioContext||window.webkitAudioContext; if(C && !ac){ ac = new C(); setTimeout(function(){ try{ Object.keys(TONES).forEach(toneOf); }catch(e){} }, 50); } if(ac && ac.resume){ ac.resume(); } }catch(e){}
+}
+function toneOf(id){
+  if(!toneBuf[id]){ var d = toneData(TONES[id], ac.sampleRate), b = ac.createBuffer(1, d.length, ac.sampleRate); b.getChannelData(0).set(d); toneBuf[id] = b; }
+  return toneBuf[id];
+}
+function tone(id){
+  try{ if(ac){ var o = ac.createBufferSource(); o.buffer = toneOf(id); o.connect(ac.destination); o.start(); } }catch(e){}
+  try{ if(navigator.vibrate){ navigator.vibrate(id==="sig"?60:120); } }catch(e){}
+}
+/* Ansage am Ende erst nach 1 Sek., damit die Klangschale sie nicht überdeckt */
+function doneSay(run){ setTimeout(function(){ if(g===run){ say("Geschafft. "+PROGS[run.p].name+" ist durch."); } }, 1000); }
+/* leiser, weicher Ton für die Atmung */
+function breathTone(){
+  try{ if(ac){ var o=ac.createOscillator(), gx=ac.createGain(), t0=ac.currentTime, d=0.15, v=0.25; o.connect(gx); gx.connect(ac.destination);
+    o.type = "sine"; o.frequency.value = 440;
     gx.gain.setValueAtTime(0.0001,t0); gx.gain.linearRampToValueAtTime(v,t0+0.01); gx.gain.setValueAtTime(v,t0+d-0.02); gx.gain.linearRampToValueAtTime(0.0001,t0+d);
     o.start(t0); o.stop(t0+d); } }catch(e){}
-  try{ if(navigator.vibrate){ navigator.vibrate(len?60:120); } }catch(e){}
+  try{ if(navigator.vibrate){ navigator.vibrate(60); } }catch(e){}
 }
 function startGuide(p, go){
-  try{ var C = window.AudioContext||window.webkitAudioContext; if(C && !ac){ ac = new C(); } if(ac && ac.resume){ ac.resume(); } }catch(e){}
+  audioOn();
   var flat = [];
   PROGS[p].items.forEach(function(it,ei){ it.steps.forEach(function(st,si){ flat.push({ex:it.ex, lv:it.lv, exi:ei, exn:PROGS[p].items.length, label:st.l, s:st.s, r:st.r, p:st.p, rest:st.rest, set:st.set, si:si, sn:it.steps.length, bk:st.bk, q:st.q}); }); });
   if(p==="S" && !go){ openGuide({p:p, key:p, flat:flat, i:0, pre:true, w:rdl.wt, phase:"ready", left:10, running:false, fin:false, ok:{}}); return; } /* ab 5.5: erst das Gewicht */
@@ -101,7 +135,7 @@ function enter(i){
   announce(i);
 }
 function next(){
-  if(g.i+1 >= g.flat.length){ g.fin = true; g.phase = "fin"; clearInterval(tick); wakeOff(); beep(); say("Geschafft. "+PROGS[g.p].name+" ist durch."); renderGuide(); return; }
+  if(g.i+1 >= g.flat.length){ g.fin = true; g.phase = "fin"; clearInterval(tick); wakeOff(); tone("end"); doneSay(g); renderGuide(); return; }
   enter(g.i+1); renderGuide();
 }
 /* ab 5.4.2 wie beim Musikplayer: läuft die Seite oder der Satz schon länger als 3 Sek., geht es zu dessen Anfang, sonst einen Schritt zurück */
@@ -121,15 +155,15 @@ function onTick(){
   while(n-- > 0 && g && !g.fin && g.i===i0 && g.phase===ph0){ tickOne(); }
 }
 function tickOne(){
-  if(g.phase==="ready"){ g.left--; if(g.left<=0 && !g.flat[g.i].s){ g.phase="reps"; g.left=0; beep(); renderGuide(); return; } if(g.left<=0){ g.phase="run"; g.t=Date.now(); g.left=g.flat[g.i].s; beep(); if(g.flat[g.i].ex==="breath" && eyesOn()){ say("Einatmen"); } renderGuide(); return; } }
+  if(g.phase==="ready"){ g.left--; if(g.left<=0 && !g.flat[g.i].s){ g.phase="reps"; g.left=0; tone("start"); renderGuide(); return; } if(g.left<=0){ g.phase="run"; g.t=Date.now(); g.left=g.flat[g.i].s; tone("start"); if(g.flat[g.i].ex==="breath" && eyesOn()){ say("Einatmen"); } renderGuide(); return; } }
   else if(g.phase==="run"){
     g.left--; if(g.left<=0){ g.ok[g.i] = true; try{ logStep(g.flat[g.i].ex, g.flat[g.i].s); }catch(e){} next(); return; }
     var st = g.flat[g.i], el = st.s - g.left;
-    if(st.p && el>0 && el%st.p===0 && g.left>3){ beep(660,0.1); }
-    if(hasPails(st) && (g.left===20 || g.left===10)){ beep(520,0.35); if(eyesOn()){ say(g.left===20 ? "Dagegen drücken. "+PAILS[st.ex][0] : "In die Dehnung ziehen. "+PAILS[st.ex][1]); } renderGuide(); return; }
-    if(st.ex==="breath"){ var bp = el % 14; if(g.left>3 && (bp===0 || bp===4 || bp===8)){ if(eyesOn()){ say(bp===0?"Einatmen":bp===4?"Halten":"Ausatmen"); } else { beep(440,0.15,true); } } breathUpdate(st); }
+    if(st.p && el>0 && el%st.p===0 && g.left>3){ tone("sig"); }
+    if(hasPails(st) && (g.left===20 || g.left===10)){ tone("sig"); if(eyesOn()){ say(g.left===20 ? "Dagegen drücken. "+PAILS[st.ex][0] : "In die Dehnung ziehen. "+PAILS[st.ex][1]); } renderGuide(); return; }
+    if(st.ex==="breath"){ var bp = el % 14; if(g.left>3 && (bp===0 || bp===4 || bp===8)){ if(eyesOn()){ say(bp===0?"Einatmen":bp===4?"Halten":"Ausatmen"); } else { breathTone(); } } breathUpdate(st); }
     if(g.left===10 && st.s>=30 && !hasPails(st) && st.ex!=="breath"){ say("Noch zehn Sekunden."); }
-    if(g.left<=3){ beep(); }
+    if(g.left<=3){ tone("tick"); }
   }
   var t = document.getElementById("gtime"); if(t){ t.textContent = g.phase==="ready" ? String(g.left) : mmss(g.left); } ringUpd();
 }
@@ -225,7 +259,7 @@ function renderGuide(){
   if(g.how){
     h += '<div class="card tl mt14">'+figsHtml(s.ex)+'<p class="m12-0"><b>Startposition</b></p><p style="margin:2px 0 10px">'+esc(e.start)+'</p><b>Ausführung</b><ol class="plain">';
     e.how.forEach(function(x){ h += '<li>'+esc(x)+'</li>'; });
-    h += '</ol>'+(s.lv!=null && LV[s.ex] ? '<p class="m8-0"><b>'+LVN[s.lv]+':</b> '+esc(LV[s.ex][s.lv])+'</p>' : '')+'<div class="note"><b>Typischer Fehler:</b> '+esc(e.mistake)+'</div>'+(e.tip ? '<div class="note"><b>Tiefe:</b> '+esc(e.tip)+'</div>' : '')+'</div>';
+    h += '</ol>'+(s.lv!=null && LV[s.ex] ? '<p class="m8-0"><b>'+LVN[s.lv]+':</b> '+esc(LV[s.ex][s.lv])+'</p>' : '')+'<div class="note"><b>Typischer Fehler:</b> '+esc(e.mistake)+'</div>'+(e.easier ? '<div class="note"><b>Leichter:</b> '+esc(e.easier)+'</div>' : '')+(e.tip ? '<div class="note"><b>Tiefe:</b> '+esc(e.tip)+'</div>' : '')+'</div>';
   }
   h += '<div class="row" style="justify-content:center;margin-top:10px"><button class="small ghost" data-act="how">'+(g.how?"Ausführung verbergen":"Ausführung anzeigen")+'</button>';
   if(canSpeak()){ var vm = vmode(); h += '<button class="small ghost" data-act="vmode" aria-label="Ansage wechseln, aktuell '+VMN[vm]+'">Ansage: '+VMN[vm]+'</button>'; }

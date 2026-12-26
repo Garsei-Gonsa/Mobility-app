@@ -2,6 +2,7 @@
 
 /* ---------- Versionshistorie ---------- */
 var CHANGELOG = [
+  {v:"5.12", d:"26. Dez. 2026", t:"Angenehmere Töne", items:["Neue Töne im Ablauf: eine kleine Klangschale für die letzten drei Sekunden und den Start, eine große am Ende der Routine. Der harte Piepton ist weg.","Signale während einer Übung klingen genauso weich, nur etwas tiefer. Die drei Jubeltöne am Ende fallen weg.","Jede Übung zeigt jetzt, wie es leichter geht: unter Übungen und im Ablauf unter „Ausführung anzeigen“."]},
   {v:"5.11", d:"24. Dez. 2026", t:"Hinter den Kulissen", items:["Intern aufgeräumt, für dich ändert sich nichts."]},
   {v:"5.10", d:"24. Dez. 2026", t:"Aufgeräumt", items:["Heute: Vor und nach der CrossFit-Stunde startest du Skill, Warm-up und Cool-down direkt in „Dein Tag“. Die doppelte Karte ist weg.","Einstellungen: neuer Unterreiter Gewohnheit mit Wochenziel, Morgenroutine und Streak-Regeln. Die Ansagen stehen jetzt unter App.","Klarere Begriffe: Die Stunde in der Box heißt überall CrossFit-Stunde, Startknöpfe heißen „Starten“.","Einheitlichere Schriftgrößen, größere Tippflächen."]},
   {v:"5.9", d:"24. Dez. 2026", t:"Hintere Kette und Hüftkontrolle", items:["Ruhetag-Einheit: neu mit Beinbeuger mit Handtuch, 2 × 8, einmal pro Wochenende. Du startest auf Stufe 1. Die Einheit wird nicht länger.","Zusatzblock C: Stufe 4 und 5 beim Einbeinstand sind jetzt Standwaage und Hip Airplane, mit den Fingerspitzen am Rig."]},

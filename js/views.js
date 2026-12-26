@@ -151,7 +151,7 @@ function exCard(id,wk){
   html += '<h3 class="mt14">Ausführung</h3><ol class="plain">'+e.how.map(function(h){ return '<li>'+esc(h)+'</li>'; }).join('')+'</ol>';
   if(e.side){ html += '<p class="muted small m8-0">Seitenangabe: Links = '+esc(e.side[0])+'. Rechts = '+esc(e.side[1])+'.</p>'; }
   html += '<h3 class="mt14">Das solltest du spüren</h3><p class="m6-0">'+esc(e.feel)+'</p>';
-  html += '<div class="note"><b>Typischer Fehler:</b> '+esc(e.mistake)+'</div>'+(e.tip ? '<div class="note"><b>Tiefe:</b> '+esc(e.tip)+'</div>' : '');
+  html += '<div class="note"><b>Typischer Fehler:</b> '+esc(e.mistake)+'</div>'+(e.easier ? '<div class="note"><b>Leichter:</b> '+esc(e.easier)+'</div>' : '')+(e.tip ? '<div class="note"><b>Tiefe:</b> '+esc(e.tip)+'</div>' : '');
   if(HOMENOTE[id]){ html += '<p class="small m10-0"><b>'+esc(HOMENOTE[id])+'</b></p>'; }
   if(EQ[id]){ html += '<p class="small muted m10-0">Braucht '+(EQ[id]==="bb"?'eine Langhantel':EQ[id]==="roll"?'eine Faszienrolle':'eine Klimmzugstange')+' und kommt deshalb in Routinen für Zuhause nicht vor.</p>'; }
   if(LV[id]){ var cl = levelOf(id,wk); html += '<h3 class="mt14">Stufen</h3><ul class="plain mt6">'+[0,1,2,3,4].map(function(v){ return '<li'+(v===cl?' style="font-weight:600"':'')+'><b>'+lvIcon(v)+' '+LVN[v]+':</b> '+esc(LV[id][v])+'</li>'; }).join('')+'</ul><div class="mt6">'+lvlRow(id,cl)+'</div>'; }

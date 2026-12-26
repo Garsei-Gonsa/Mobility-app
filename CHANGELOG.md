@@ -9,6 +9,26 @@ Hinweis zu den Daten: Für die Versionen ab 12. Dezember 2026 stammen die Daten 
 
 ---
 
+## 5.12 – Angenehmere Töne (26. Dez. 2026)
+
+**In der App**
+- Neue Töne im Ablauf: kleine Klangschale für die letzten drei Sekunden und den Start, große Klangschale am Ende der Routine.
+- Signale während einer Übung klingen genauso weich, nur etwas tiefer. Die drei Jubeltöne am Ende fallen weg.
+- Jede Übung zeigt, wie es leichter geht: unter Übungen und im Ablauf unter „Ausführung anzeigen“.
+
+**Was geändert wurde und warum**
+- **Anlass:** Der Rechteck-Ton aus 5.4.2 (1320 Hz) war laut genug, aber sehr unangenehm. Der Nutzer hat die neuen Töne nach zwei Runden Hörproben auf dem Handy ausgewählt. Plan vorher bestätigt.
+- **Töne** (`TONES`, `toneData`, `tone` in `js/guide.js`, ersetzt `beep`): aus Teiltönen gerechnet, keine Tondateien. `tick` (880, 889, 2430 Hz) bei 3, 2, 1. `start` ist derselbe Klang, 1,335-mal so hoch und 2,5-mal so lang. `sig` ist 0,75-mal so hoch, einmal angetippt, für Anspannen in der Endposition und Wechsel innerhalb einer Übung. `end` (587, 593, 1620, 3100 Hz) klingt etwa 2,5 Sek. nach. Sie werden beim ersten Start einmal vorab gerechnet.
+- **Lautstärke:** Spitze 0,9. Nach Gehör gewichtet gerechnet etwa 3 bis 4 dB leiser als der alte Ton, aber etwa 14 dB lauter als der weiche Ton vor 5.4.2, der in der Box zu leise war. Weiterhin keine Takt-Töne.
+- **Ende:** Die drei Jubeltöne (`cheer`) entfallen, weil sie in die ausklingende Klangschale gepiept hätten. Konfetti und Vibration bleiben. Die Ansage „Geschafft“ kommt 1 Sek. später (`doneSay`), damit man sie versteht.
+- **Atemton:** unverändert (`breathTone`).
+- **„Leichter“** (`EX[id].easier`): Die Texte gab es schon, sie wurden nie angezeigt. Sechs davon nannten nur Rack, Wand oder Bank und passen jetzt auch zuhause (Stuhllehne, Türrahmen, gefaltetes Handtuch) oder sind klarer.
+- **Daten:** kein Speicherformat geändert.
+
+**Tests:** Klicktest: 1735 Bedienelemente, `errors: []`. PWA-Test: ALLE TESTS OK, mit echtem Update von 5.11. Gezielte Prüfungen (13): Töne gleich den Hörproben, ganze Morgenroutine durchgelaufen (drei Töne je Zeit-Übung, ein Startton je Schritt, einmal Klangschale am Ende), Signal in der Endposition, Ansage, „Leichter“ bei jeder Übung. Klang und Lautstärke im Ablauf nicht auf dem Pixel getestet.
+
+---
+
 ## 5.11 – Hinter den Kulissen (24. Dez. 2026)
 
 **In der App**
