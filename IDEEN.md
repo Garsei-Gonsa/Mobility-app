@@ -2,7 +2,7 @@
 
 Größere inhaltliche Vorschläge, **nicht beschlossen**. Kleine Ungereimtheiten der App gehören in `SAMMELLISTE.md`. Vor dem Bauen: Rückfragen, Plan, Okay.
 
-- **Gebaute Ideen** stehen samt Quellen im `CHANGELOG.md`: 8 (5.4.2), 2, 3, 11, 12, 16, 17, 18 (5.5), 1, 5, 7, 13 (5.6), 22, 23, 24 (5.7), Jerk-Leiter, 25, 26 (5.8), 28, 29 (5.9). Nach dem Bauen eine Idee hier entfernen und ihre Quellen dorthin übernehmen. Neue Ideen ab Nummer 35.
+- **Gebaute Ideen** stehen samt Quellen im `CHANGELOG.md`: 8 (5.4.2), 2, 3, 11, 12, 16, 17, 18 (5.5), 1, 5, 7, 13 (5.6), 22, 23, 24 (5.7), Jerk-Leiter, 25, 26 (5.8), 28, 29 (5.9). Nach dem Bauen eine Idee hier entfernen und ihre Quellen dorthin übernehmen. Neue Ideen ab Nummer 38.
 - **Grundlage zuerst:** Wird über eine Idee gesprochen, immer zuerst Buchstellen und Studien nennen, auch wenn sie dünn sind, und die Idee beim Namen nennen, nicht nur mit Nummer.
 - **Belege** sind eine eigene Einschätzung: **mittel** = Studien passen in etwa zur Frage, haben aber Schwächen, **schwach** = vor allem Erfahrung aus Büchern. „Nur Abstract“ = nicht im Volltext gelesen.
 - **Zeitgrenzen (Nutzer):** Skill-Einheiten bis 30 Min., Mobility-Routinen höchstens 15 Min.
@@ -14,6 +14,25 @@ Größere inhaltliche Vorschläge, **nicht beschlossen**. Kleine Ungereimtheiten
 - „Complete Calisthenics“ (Ashley Kalym, 2014): Text ganz, PDF-Seitenzahlen. Nennt keine einzige Studie.
 - „Feeding the Frasers“ (Sammy Moniz): Kochbuch, keine Idee für die App. Ernährung wäre ein neues Thema.
 - Squat University (98 Artikel gesichtet, 27 ganz und 7 teilweise gelesen) und Knees Over Toes Guy, „KOT“ (108 gesichtet, 60 ganz gelesen), nur kostenlose Artikel, keine Videos und Bücher. KOT stützt sich fast nur auf eigene Erfahrung, beide verkaufen Produkte. Die Studien zu den Ideen 30 bis 34 sind **nur als Zusammenfassung aus der Suche** bekannt, vor dem Bauen die wichtigste ganz lesen.
+
+## Richtung: Daten, KI, APK (26. Dez. 2026)
+Die Studien hier sind **nur als Zusammenfassung aus der Suche** bekannt.
+
+### 35. Verlauf und Auswertung
+- **Status:** Plan für 5.13 in Abstimmung.
+- **Idee:** WODs und Check-ins behalten (heute nur für den aktuellen Tag gespeichert), 1 Tipp zur Härte der CrossFit-Stunde (1–10), Auswertung unter Fortschritt.
+- **Grundlage:** Rückmeldung in Programmen mit Selbstbeobachtung: etwas mehr Bewegung, d = 0,29 ([Metaanalyse 2023](https://ijbnpa.biomedcentral.com/articles/10.1186/s12966-023-01555-6)). Härte-Frage als Maß der Belastung bei ähnlichem Training brauchbar ([2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6162408/)). **Belege: mittel.**
+
+### 36. Teilen an Claude
+- **Idee:** Ein Knopf stellt Daten (ohne Name) und eine Frage als Text zusammen, vor dem Teilen sichtbar. KI erklärt nur und ändert keine Stufen oder Gewichte.
+- **Später vielleicht direkt in der App:** erst, wenn das Teilen etwa 4 Wochen genutzt wird. Dann eigener API-Schlüssel nur auf dem Gerät, nie im Repository und nie in der Sicherung, Ausgabenlimit im API-Konto, Tageslimit in der App. Ohne eigenen Schlüssel ist die Funktion aus, andere Nutzer verursachen also keine Kosten.
+- **Grundlage:** [Übersicht über 52 Arbeiten](https://www.jssm.org/jssm-25-1078.xml-Fulltext): kein gesicherter Vorteil von KI-Trainingsplänen. Chatbots steigern Bewegung nur kurzfristig ([Vorabdruck 2026](https://www.alphaxiv.org/abs/10.64898/2026.11.13.26358176)). **Belege: schwach.**
+
+### 37. APK mit Garmin-Daten
+- **Entscheidung des Nutzers:** PWA, bis die App rund ist und alle umsetzbaren Funktionen hat. Danach auf Dauer eine APK, auch für Garmin-Daten. Wichtig sind dem Nutzer Trainingsbereitschaft und Erholung.
+- **Haken:** Garmin gibt laut mehreren Seiten Schlaf, Herzfrequenz, Schritte, Gewicht und Aktivitäten an Health Connect weiter, HRV-Status und Body Battery nicht, Trainingsbereitschaft ist nirgends als geteilt genannt ([Liste](https://garminrumors.com/garmin-clarifies-what-data-its-sharing-with-google-health-connect-heres-the-full-list/), [FitMesh](https://www.fitmesh.fit/en/blog/garmin-body-battery-health-connect)). Vor dem Bau auf dem Handy in den Health-Connect-Berechtigungen prüfen. Ausweg: Zahl von Hand eintragen.
+- **Belege:** Keine unabhängige Prüfung der Garmin-Trainingsbereitschaft gefunden. Training nach HRV brachte im Ausdauersport höchstens einen kleinen Vorteil ([Übersicht](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8507742/)). **Schwach.**
+- **Beim Umstieg:** Die APK hat einen eigenen Speicher, die Daten kommen über die Sicherungsdatei hinüber.
 
 ## Vorgemerkt: OHS/Snatch-Leiter
 Wenn der Nutzer diese Leiter startet (am 26. Dez. 2026 bestätigt: warten).

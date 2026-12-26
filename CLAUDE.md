@@ -45,9 +45,10 @@ Einzelheiten stehen im Code (Datei-Karte in Abschnitt 8), Gründe im `CHANGELOG.
 - **Auf dem Pixel bestätigt (19. Dez. 2026):** Installation, dauerhafter Speicher, Bildschirm bleibt an, deutsche Sprachansage, Offline-Start. Noch offen: Liste in `SAMMELLISTE.md`.
 
 ## 4. Offene Entscheidungen und Ideen
-- **Als Nächstes:** kein Plan beschlossen. Offene Punkte in `SAMMELLISTE.md`, größere Ideen in `IDEEN.md` (OHS/Snatch-Ergänzungen, wenn der Nutzer die Leiter startet, danach Ring Muscle-Up).
+- **Als Nächstes:** 5.13 „Verlauf und Auswertung“ (Idee 35) in Abstimmung, noch kein Okay. Weitere Ideen in `IDEEN.md`, Beobachtungen in `SAMMELLISTE.md`.
+- **Langfristig (Entscheidung des Nutzers, 26. Dez. 2026):** PWA, bis alles rund läuft, danach APK, auch für Garmin-Daten (Idee 37). Bis dahin nichts bauen, was den Umstieg erschwert.
 - **Zurückgestellt:** Trainingstagebuch (die Box nutzt Octiv, keine bekannte Schnittstelle für Mitglieder), Kalender-Anbindung (bräuchte OAuth und eigenes Cloud-Projekt).
-- **Wartet auf Klärung durch den Nutzer:** KI-Coach (API-Schlüssel, Kosten, nur online), Garmin-Daten (keine offene Schnittstelle für Privatpersonen, in der PWA nur Datei-Import, automatisch nur per APK über Health Connect).
+- **KI:** zuerst „Teilen an Claude“ (Idee 36), direkt in der App erst bei echter Nutzung und mit Kostenabsicherung.
 - **Verworfen, nicht wieder vorschlagen:** nur 4 Reiter / Programme unter „Mehr“, Stufenwahl hinter „Stufe ändern“, Streak/Wochenziel/Schutz bündeln, Programme- und Übungen-Seite kürzen, weniger Abzeichen, Dehnminuten zugeklappt, Routine zählt ab 80 %, Erinnerungen (Sicherung, täglich), Nordic Hamstring, Copenhagen Adduction, Step-downs, Schmerz-Knopf, Hook Grip, Front Rack, Handpflege, frühere Handstand-Erklärung, Frog Stand, Scapula Dips am Stuhl.
 
 ## 5. Technik (PWA)
