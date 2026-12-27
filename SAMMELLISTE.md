@@ -5,7 +5,7 @@ Beobachtungen des Nutzers aus dem Alltag mit 5.4.2 bis 5.13.1. Gebaut wird erst,
 Format: Datum · Bereich · Beobachtung · Status (offen / geklärt / erledigt)
 
 ## Offen
-- 27.12.2026 · Streak-Ziele · „Noch x Tage bis 2 Wochen“ stimmt nicht, wenn auch am Wochenende geübt wird: Die Ziele rechnen 5 Tage als Woche, die Streak zählt aber Samstag und Sonntag mit (bei 7 Tagen pro Woche kommen „2 Wochen“ schon am Mittwoch der zweiten Woche). Betrifft alle Wochen- und Monatsziele samt Abzeichen (`nextStreakGoal`, s5 bis s60 in `js/progress.js`) · Ursache geklärt, Vorschlag: für diese Ziele nur Werktage zählen, noch nicht bestätigt
+- 27.12.2026 · Streak-Ziele · „Noch x Tage bis 2 Wochen“ stimmt nicht, wenn auch am Wochenende geübt wird: Die Ziele rechnen 5 Tage als Woche, die Streak zählt aber Samstag und Sonntag mit (bei 7 Tagen pro Woche kommen „2 Wochen“ schon am Mittwoch der zweiten Woche). Betrifft alle Wochen- und Monatsziele samt Abzeichen (`nextStreakGoal`, s5 bis s60 in `js/progress.js`) · geklärt: für diese Ziele nur Werktage zählen, Text „Noch x Werktage bis …“, Streak selbst zählt weiter alle Tage, „Hundert“ bleibt bei Tagen, schon erreichte Abzeichen bleiben erhalten. Umsetzen nach der Testphase (vom Nutzer bestätigt)
 
 ## Auf dem Pixel zu prüfen (5.4.2 bis 5.13.1)
 - Brücke mit Rauslaufen (ab 5.13.1): Stufe 1 passt, keine Krämpfe
