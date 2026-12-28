@@ -15,6 +15,15 @@ Größere inhaltliche Vorschläge, **nicht beschlossen**. Kleine Ungereimtheiten
 - „Feeding the Frasers“ (Sammy Moniz): Kochbuch, keine Idee für die App. Ernährung wäre ein neues Thema.
 - Squat University (98 Artikel gesichtet, 27 ganz und 7 teilweise gelesen) und Knees Over Toes Guy, „KOT“ (108 gesichtet, 60 ganz gelesen), nur kostenlose Artikel, keine Videos und Bücher. KOT stützt sich fast nur auf eigene Erfahrung, beide verkaufen Produkte. Die Studien zu den Ideen 30 bis 34 sind **nur als Zusammenfassung aus der Suche** bekannt, vor dem Bauen die wichtigste ganz lesen.
 
+## Lektüre zur CrossFit-Methodik (vorgeschlagen am 28. Dez. 2026, noch nicht gelesen)
+Auswahl nach Suchergebnissen und Allgemeinwissen, Inhalte vor dem Auswerten nicht geprüft. Dateien bleiben außerhalb des Repositorys (Urheberrecht).
+1. **CrossFit Level 2 Training Guide** (kostenlos, [offizielles PDF](https://library.crossfit.com/free/pdf/CFJ_English_L2_TrainingGuide.pdf)): Bewegungsfehler, Aufbau von Stunden, Programmierung. Fragen an den Text: Warm-up und Skill-Teil vor dem WOD, Fehlertexte, Reihenfolge der Skills.
+2. **CrossFit Level 1 Training Guide** (kostenlos, [Seite](https://www.crossfit.com/l1-training-guide/)): Grundlagen, neun Grundbewegungen, Skalieren. Fragen: Was bedeutet „Mechanik, Konstanz, dann Intensität“ für die Stufen, wie viel Zusatzarbeit passt neben drei Stunden?
+3. **Schlegel 2020, CrossFit als gleichzeitiges Kraft- und Ausdauertraining** ([Übersicht](https://pmc.ncbi.nlm.nih.gov/articles/PMC7675627)): Gegenprobe zur Methodik. Fragen: Reihenfolge und Abstand von Kraft, Skill und WOD.
+4. **„Becoming a Supple Leopard“** (Kelly Starrett, kostenpflichtig): Mobility nach Positionen. Fragen: Tests und Übungen für Überkopf und hintere Kette. Viel Trainererfahrung, Erklärungen zu Gewebe und Faszien kritisch prüfen.
+- **Nur bei Bedarf:** „Concurrent Aerobic and Strength Training“ (Schumann, Rønnestad; Fachbuch), „Practical Programming for Strength Training“ (Rippetoe; reine Kraftplanung).
+- **Eher nicht:** „Chasing Excellence“ (Ben Bergeron): Mentales und Wettkampf, wenig für die App.
+
 ## Richtung: Daten, KI, APK (26. Dez. 2026)
 Die Studien hier sind **nur als Zusammenfassung aus der Suche** bekannt.
 
