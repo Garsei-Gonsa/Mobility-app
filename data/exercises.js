@@ -69,6 +69,14 @@ var EX = {
 
 /* ---------- Warm-up / Cool-down: zusätzliche Übungen ---------- */
 Object.assign(EX, {
+  bandhinge:{ name:"Vorbeuge mit Band und Knie-Strecken", area:"Hintere Kette, dynamisch",
+    cue:"Rücken lang, vorderes Knie beugen und strecken, Gesäß nach hinten.",
+    side:["linkes Bein vorn","rechtes Bein vorn"],
+    start:"Ein Band auf Hüfthöhe am Rig befestigen und um die Hüfte des vorderen Beins legen. Mit dem Rücken zum Rig ein Stück nach vorn gehen, bis das Band zieht. Der vordere Fuß steht knapp vor dem hinteren.",
+    how:["Beuge dich mit geradem Rücken aus der Hüfte nach vorn und stütze die Hände auf eine Box oder den Boden.","Streck das vordere Knie und schieb das Gesäß nach hinten, bis du hinten am Oberschenkel Zug spürst.","Beuge das Knie wieder und wiederhole das ruhig, etwa 20-mal pro Seite.","Das Gewicht bleibt auf der Ferse des vorderen Fußes."],
+    feel:"Zug hinten am Oberschenkel, der beim Strecken kommt und beim Beugen nachlässt.",
+    mistake:"Der Rücken wird rund, um den Boden zu erreichen. Korrektur: Hände höher auf eine Box.",
+    easier:"Ohne Band oder die Hände höher abstützen.", q:"banded hamstring floss hinge" },
   legswing:{ name:"Beinpendel", area:"Hintere Kette und Hüftbeuger, dynamisch",
     cue:"Locker schwingen, Oberkörper ruhig, Schwung langsam größer werden lassen.",
     side:["linkes Bein schwingt","rechtes Bein schwingt"],
@@ -129,7 +137,7 @@ Object.assign(EX, {
     cue:"Gesäß zu den Fersen, Brust sinkt zwischen den Armen.",
     side:null,
     start:"Knie vor einer Bank oder Box. Die Ellbogen liegen etwa schulterbreit auf der Kante, die Hände sind über dem Kopf zusammen.",
-    how:["Schiebe das Gesäß nach hinten Richtung Fersen.","Lass die Brust zwischen den Armen Richtung Boden sinken.","Der Kopf liegt zwischen den Oberarmen, der Rücken bleibt lang.","Atme ruhig aus und sinke mit jedem Ausatmen ein wenig tiefer."],
+    how:["Schiebe das Gesäß nach hinten Richtung Fersen.","Lass die Brust zwischen den Armen Richtung Boden sinken.","Der Kopf liegt zwischen den Oberarmen, der Rücken bleibt lang.","Atme ruhig aus und sinke mit jedem Ausatmen ein wenig tiefer.","Für mehr Überkopf-Drehung: Halte einen Stab mit den Handflächen zu dir und zieh die Hände auseinander. Die Ellbogen bleiben eng."],
     feel:"Dehnung an den Seiten des Oberkörpers, unter den Achseln und in den Schultern.",
     mistake:"Du fällst ins Hohlkreuz. Korrektur: Bauch leicht anspannen und das Gesäß weiter nach hinten schieben.",
     easier:"Ohne Bank: Kinderhaltung mit gestreckten Armen auf dem Boden.", q:"bench lat stretch kneeling" },
@@ -265,6 +273,7 @@ var LV = {
   "hip9090":["Auf einem Kissen sitzen, Hände hinten abstützen.", "Hände hinter dem Körper abstützen, aufrecht bleiben.", "Mit langem Rücken leicht nach vorn neigen.", "Weit nach vorn über das vordere Bein neigen, danach zum hinteren Bein drehen. Die letzten 20 Sek.: 10 Sek. dagegen drücken, 10 Sek. in die Dehnung ziehen.", "Weit nach vorn neigen, danach ohne Hände zum hinteren Bein drehen und dort ablegen. Die letzten 20 Sek.: 10 Sek. dagegen drücken, 10 Sek. in die Dehnung ziehen."],
   "thread":["Arm nur zur Seite öffnen, ohne unter dem Körper durchzuführen.", "Arm nur halb unter dem Körper durchführen, Kopf bleibt oben.", "Wie beschrieben: Schulter und Ohr Richtung Boden.", "Schulter ganz ablegen, oben den Arm 3 Sekunden zur Decke halten.", "Schulter ganz ablegen, zusätzlich das Gesäß Richtung Fersen schieben."],
   "hang":["Hände an der Stange, Füße mit vollem Gewicht am Boden, nur leicht nach unten sinken.", "Füße bleiben leicht auf dem Boden oder einer Box.", "Frei hängen, 20 bis 30 Sekunden am Stück.", "Frei hängen ohne Pause, zum Schluss einarmig abwechselnd entlasten.", "Frei hängen, Schulterblätter abwechselnd aktiv nach unten ziehen und wieder lösen."],
+  "bandhinge":["Ohne Band, Hände auf einer hohen Box, das Knie nur ein Stück strecken.", "Leichtes Band, Hände auf einer hohen Box.", "Leichtes Band, Hände auf einer niedrigen Box, das Knie jedes Mal ganz strecken.", "Hände am Boden, das Knie ganz strecken und 1 Sekunde halten.", "Strafferes Band, Hände am Boden, gestreckt 2 Sekunden halten und das Gesäß weit nach hinten schieben."],
   "legswing":["Mit beiden Händen festhalten, sehr kleine Schwünge.", "Kleine Schwünge bis Kniehöhe.", "Schwünge bis Hüfthöhe.", "Große Schwünge, Bein bleibt gestreckt, Oberkörper ganz ruhig.", "Große Schwünge, nur mit den Fingerspitzen festhalten, oben 1 Sekunde halten."],
   "ankrock":["Im Vierfüßlerstand, Fuß weit vorn, nur leicht nach vorn wippen.", "Vorderen Fuß näher am hinteren Knie, kleine Bewegung.", "Wie beschrieben, unten 2 Sekunden halten.", "Fuß weiter vorn, unten 3 Sekunden halten, Knie auch leicht nach außen lenken.", "Fuß weit vorn, unten 5 Sekunden halten, mit Gewicht auf dem vorderen Knie."],
   "passthru":["Band mit sehr weitem Griff, nur bis über den Kopf.", "Band statt Stab, sehr weiter Griff, nur bis über den Kopf.", "Stab mit weitem Griff, ganz nach hinten.", "Griff enger, langsam mit 2 Sekunden Halt hinter dem Körper.", "Sehr enger Griff, langsam, hinten 3 Sekunden halten."],
@@ -340,6 +349,7 @@ var META = {
   catcow:{m:"w", r:{tspine:1, post:0.3}},
   wrist:{m:"b", r:{wrist:1}},
   legswing:{m:"w", r:{post:1, hipflex:0.8}},
+  bandhinge:{m:"w", wo:1, r:{post:1}}, /* ab 5.14, wo = nur im Warm-up zum WOD */
   wgs:{m:"w", r:{hipflex:1, tspine:0.8, post:0.4}},
   slrdl:{m:"w", r:{post:1, hiprot:0.3}},
   hipswitch:{m:"w", r:{hiprot:1}},
@@ -373,7 +383,7 @@ var META = {
   lat:{m:"c", r:{shoulder:1, tspine:0.8}},
   pec:{m:"c", r:{shoulder:0.7}}
 };
-var ORDW = ["catcow", "pelvtilt", "neckrot", "chintuck", "armcircle", "wrist", "wristpu", "forearm", "legswing", "latswing", "addrock", "atgsplit", "revnordic", "tibraise", "inchworm", "pedaldog", "wgs", "bridge", "firehydrant", "slrdl", "jcurl", "hipswitch", "lift9090", "cossack", "copen", "pancakelift", "ankrock", "heeldrop", "squathold", "thread", "openbook", "rollts", "rollquad", "glroll", "passthru", "floorslide", "swimmer", "bander", "proneoh", "scappull", "scappush", "hang", "doorhang"];
+var ORDW = ["catcow", "pelvtilt", "neckrot", "chintuck", "armcircle", "wrist", "wristpu", "forearm", "legswing", "latswing", "addrock", "atgsplit", "revnordic", "tibraise", "inchworm", "bandhinge", "pedaldog", "wgs", "bridge", "firehydrant", "slrdl", "jcurl", "hipswitch", "lift9090", "cossack", "copen", "pancakelift", "ankrock", "heeldrop", "squathold", "thread", "openbook", "rollts", "rollquad", "glroll", "passthru", "floorslide", "swimmer", "bander", "proneoh", "scappull", "scappush", "hang", "doorhang"];
 var ORDC = ["fold", "supham", "straddle", "butterfly", "frog", "squathold", "pedaldog", "couch", "kneelhf", "lizard", "rollquad", "quadstand", "heelsit", "hip9090", "pigeon", "chairfig4", "glroll", "fig4", "calf", "heeldrop", "twist", "kneehug", "childpose", "sphinx", "openbook", "rollts", "lat", "thread", "pec", "crossbody", "necklat", "towel", "hang", "doorhang", "wrist", "forearm"];
 var ORDM = ORDW.concat(ORDC).filter(function(id,i,a){ return a.indexOf(id)===i; });
 var DUR = {w:{side:[30,40,45], one:[45,60,75]}, c:{side:[45,60,90], one:[60,90,120]}};
@@ -454,7 +464,7 @@ Object.assign(META, {
 });
 
 /* ---------- Zuhause ohne Gym-Ausrüstung ---------- */
-var EQ = {hang:"bar", scappull:"bar"};
+var EQ = {hang:"bar", scappull:"bar", bandhinge:"band"};
 var HOMENOTE = {
   couch:"Zuhause: Schienbein an die Rückenlehne von Sofa oder Bett, Knie auf das Polster.",
   calf:"Zuhause: Hände an den Türrahmen. Oder Ballen auf eine Treppenstufe und die Ferse absenken.",

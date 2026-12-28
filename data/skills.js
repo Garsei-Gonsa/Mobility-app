@@ -171,18 +171,21 @@ var SKILLS = {
     prepIf:[{reg:"tspine", ex:"rollts", l:"Zum Aufwärmen"},{reg:"ankle", ex:"squathold", l:"Gewicht abwechselnd auf ein Knie"}], q:"overhead squat snatch progression",
     mob:{reg:"shoulder", reg2:"tspine", t:"Schultern und Brustwirbelsäule"}, best:true,
     st:[
-      {n:"Position mit Stab", c:"5 Overhead Squats mit Stab und 3 Sek. Pause unten, der Stab bleibt über dem Mittelfuß.", sess:[
+      {n:"Position mit Stab", c:"5 Overhead Squats mit Stab und 3 Sek. Pause unten, der Stab bleibt über dem Mittelfuß.", ord:[0,3,1,2], sess:[
         {ex:"passthru", sets:2, r:10, rest:30, lab:"mit Stab"},
         {ex:"sk_ohspvc", sets:4, r:5, rest:45, rt:7, q:"Wie viele mit Stab über dem Mittelfuß und Pause unten?", crit:true},
-        {ex:"sk_musclesnatch", sets:2, r:5, rest:45, lab:"mit Stab"}]},
+        {ex:"sk_musclesnatch", sets:2, r:5, rest:45, lab:"mit Stab"},
+        {ex:"sk_passsq", sets:1, r:3, rt:20, pre:30, lab:"mit Stab"}]},
       {n:"Leere Stange", c:"5 saubere Snatch Balance und 5 Overhead Squats mit Pause, leere Stange.", sess:[
         {ex:"sk_snbal", sets:4, r:3, rest:60, rt:7, lab:"leere Stange", q:"Wie viele sauber gefangen?", crit:true},
         {ex:"sk_ohs", sets:3, r:5, rest:60, rt:7, lab:"leere Stange", q:"Wie viele mit Pause und stabiler Stange?", crit:true},
-        {ex:"sk_sgpress", sets:2, r:6, rest:45}]},
-      {n:"Technik", c:"5 × 2 Hang Squat Snatch bei 50 % deines Snatch-Bestwerts, Fang in voller Tiefe.", sess:[
+        {ex:"sk_sgpress", sets:2, r:6, rest:45, alt:{ex:"sk_sots", r:4, rt:7, lab:"mit Stab", regs:["shoulder","tspine"]}}]},
+      {n:"Technik", c:"5 × 2 Hang Squat Snatch bei 50 % deines Snatch-Bestwerts, Fang in voller Tiefe.", ord:[3,4,0,1,2], sess:[
         {ex:"sk_hps", sets:3, r:3, rest:60, rt:7, lab:"leicht"},
         {ex:"sk_hss", sets:5, r:2, rest:75, rt:8, pct:50, ref:"sn", q:"Wie viele in voller Tiefe gefangen?", crit:true},
-        {ex:"sk_ohs", sets:2, r:3, rest:60, rt:7}]},
+        {ex:"sk_ohs", sets:2, r:3, rest:60, rt:7},
+        {ex:"sk_midpull", sets:2, r:3, rest:45, lab:"leere Stange"},
+        {ex:"sk_tallsn", sets:2, r:3, rest:45, pre:45, lab:"Stab oder leere Stange"}]},
       {n:"OHS mit Last", c:"3 × 3 Overhead Squats mit Pause bei 75 % deines OHS-Bestwerts.", sess:[
         {ex:"sk_ohs", sets:2, r:3, rest:60, rt:7, lab:"Aufwärmen, leicht ansteigend"},
         {ex:"sk_ohs", sets:4, r:3, rest:120, rt:8, pct:75, q:"Wie viele mit Pause und stabiler Stange?", crit:true},
@@ -566,6 +569,30 @@ Object.assign(EX, {
     feel:"Bauch, Hüftbeuger und Trizeps arbeiten.", mistake:"Die Schultern sinken zu den Ohren. Korrektur: Boden bzw. Box kräftig wegdrücken, leichtere Stufe.", easier:"Ein Fuß bleibt leicht am Boden.", q:"l sit progression tuck to full" }
 });
 LV.sk_lsit = ["Nur Stütz: Arme gestreckt, die Beine hängen, 10 Sek. ruhig.","Knie angezogen, Oberschenkel waagerecht.","Ein Bein gestreckt, das andere angezogen. In jedem Satz wechseln.","Beide Beine gestreckt, schräg nach unten.","Beide Beine gestreckt und waagerecht."];
+
+/* ---------- Ergänzungen 5.14: OHS/Snatch-Leiter. Quellen: Everett S. 86–93 und 366, CrossFit Level 1 Guide S. 112–114 ---------- */
+Object.assign(EX, {
+  sk_passsq:{ name:"Pass-Throughs in der Hocke", area:"Overhead Squat, Schulter",
+    cue:"Auf mehreren Höhen anhalten, den Stab mit gestreckten Armen langsam vor und zurück führen.", side:null,
+    start:"Stand hüftbreit, ein Stab mit weitem Griff über dem Kopf.",
+    how:["Geh ein Stück in die Kniebeuge und halte an.","Führ den Stab mit gestreckten Armen langsam vor und zurück, so weit es ohne Ruck geht.","Halte ihn kurz über dem Mittelfuß an.","Mach das auf drei Höhen, zuletzt ganz unten. Das ist eine Wiederholung."],
+    feel:"Schultern und Brustwirbelsäule, unten auch Hüfte und Sprunggelenke.", mistake:"Die Arme beugen sich oder der Stab wird gerissen. Korrektur: weiter greifen, kleinerer Bogen.", easier:"Nur bis zur halben Tiefe oder mit Band.", q:"overhead squat pass through pvc" },
+  sk_midpull:{ name:"Mid-Hang Snatch Pull", area:"Snatch, Strecken",
+    cue:"Beine und Hüfte schnell strecken, die Arme bleiben locker und lang.", side:null,
+    start:"Snatch-Griff, die Stange am mittleren Oberschenkel, Knie leicht gebeugt, Schultern knapp vor der Stange.",
+    how:["Drück dich mit den Beinen vom Boden weg und streck die Hüfte schnell.","Halte die Stange mit dem Lat nah am Körper, bis sie die Hüfte berührt.","Die Arme ziehen nicht. Die Füße springen nicht.","Oben nicht stehen bleiben, gleich zurück in die Startposition."],
+    feel:"Beine und Gesäß machen die Arbeit.", mistake:"Mit den Armen ziehen oder die Schultern bewusst hochreißen. Korrektur: langsamer, Arme locker lassen.", easier:"Langsam mit Stab.", q:"mid hang snatch pull" },
+  sk_tallsn:{ name:"Tall Snatch", area:"Snatch, unter die Stange ziehen",
+    cue:"Aus dem Stand schnell unter die Stange ziehen, ohne vorher Schwung zu holen.", side:null,
+    start:"Aufrecht auf ganzen Füßen stehen, Stab oder leere Stange im Snatch-Griff an der Hüfte, Ellbogen nach außen gedreht.",
+    how:["Setz die Füße in die Kniebeugenstellung und zieh dich gleichzeitig unter die Stange.","Die Ellbogen gehen hoch und nach außen, die Stange bleibt nah am Körper.","Fang sie mit gestreckten Armen in der Viertel-Kniebeuge.","Klappt das sicher, geh nach dem Fangen bis in die volle Tiefe."],
+    feel:"Schnelle Füße und ein schneller Zug unter die Stange.", mistake:"Die Stange schwingt nach vorn. Korrektur: Arme vorher locker, Ellbogen zur Seite ziehen.", easier:"Muscle Snatch mit Stab.", q:"tall snatch drill" },
+  sk_sots:{ name:"Snatch-Drücken in der Hocke", area:"Snatch, Schulter und Brustwirbelsäule",
+    cue:"Ganz unten sitzen bleiben und den Stab gerade nach oben drücken.", side:null,
+    start:"Tiefe Kniebeuge, ein Stab im Snatch-Griff gestreckt über dem Kopf.",
+    how:["Senk den Stab langsam ein Stück Richtung Nacken, die Brust bleibt oben.","Drück ihn gerade nach oben, bis die Arme gestreckt sind.","Schulterblätter mit hochdrücken, kurz halten.","Geh mit jeder Wiederholung nur so tief, wie du ruhig sitzen bleibst."],
+    feel:"Schultern, oberer Rücken und Hüfte arbeiten zusammen.", mistake:"Der Oberkörper kippt nach vorn. Korrektur: kürzerer Weg, Fersen auf eine kleine Scheibe.", easier:"Den Stab unten nur gestreckt halten.", q:"snatch grip sots press pvc" }
+});
 
 /* ---------- Übungen der Jerk-Leiter (ab 5.8), Technik nach Everett, „Olympic Weightlifting“, S. 157–176 und 207–212 ---------- */
 Object.assign(EX, {

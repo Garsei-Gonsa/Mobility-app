@@ -9,6 +9,34 @@ Hinweis zu den Daten: Für die Versionen ab 12. Dezember 2026 stammen die Daten 
 
 ---
 
+## 5.14 – Kraft über Kopf (28. Dez. 2026)
+
+**In der App**
+- Bestwerte: neue Zeile „Kraft über Kopf“, der Overhead Squat in Prozent des Back Squats, mit Verlauf.
+- Heute: Karte „Ruhig wieder einsteigen“ nach 7 Tagen ohne eingetragene CrossFit-Stunde, Skill-Einheit oder RDL. „Verstanden“ blendet sie für diese Pause aus.
+- RDL: Hinweis auf einen anderen Tag, wenn im heutigen WOD schon viel für die hintere Kette steht. Starten geht weiter.
+- Neue Übung im Warm-up: „Vorbeuge mit Band und Knie-Strecken“ mit fünf Stufen. Lat-Dehnung: Variante mit Stab und gedrehtem Arm.
+- OHS/Snatch-Leiter: Stufe 1 mit einem Satz Pass-Throughs in der Hocke, Stufe 2 mit Snatch-Drücken in der Hocke bei guten Testwerten, Stufe 3 mit Mid-Hang Snatch Pull und Tall Snatch.
+- Einbeinstand: Hinweis „gern barfuß“.
+
+**Was geändert wurde und warum**
+- **Kraft über Kopf** (Idee 38, `ohsGap`): Der CrossFit Level 1 Guide (S. 116) nutzt den Vergleich mit der Kniebeuge: Nähern sich die Werte an, kommt mehr Kraft über Kopf an. Einen Zielwert nennt er nicht, deshalb keine Note. Gerechnet wird nur mit dem Back Squat, nicht mit dem Mittel aus Back und Front Squat (vom Nutzer so bestätigt). **Belege: schwach.**
+- **Wiedereinstieg** (Idee 39, `backInfo`, `backCard`): Der Level 1 Guide (S. 151–153) zählt Rückkehrer zu den Gefährdeten für Rhabdomyolyse (selten, aber ernst) und nennt GHD Sit-ups, Jumping Pull-ups und langsames Ablassen. Die 7 Tage hat der Nutzer festgelegt, im Buch steht keine Zahl. Die Karte bleibt bis eine Woche nach der Rückkehr. Morgenroutine und Ruhetag-Einheit zählen nicht. **Belege: schwach.**
+- **RDL passend zum WOD** (Idee 40, `HINGE`, `rdlHint`): gilt für Deadlift-Varianten, Good Morning, Kettlebell Swing, GHD-Rückenstrecker, Tire Flip und schwere Sandsack-Übungen. Kommt in dieser Woche noch ein Trainingstag, nennt die App ihn, sonst rät sie zu weniger Gewicht oder Weglassen. Die Auswahl ist eine eigene Einschätzung. Grundlage: Schlegel 2020, S. 675 und 677. **Belege: schwach.**
+- **Vorbeuge mit Band** (Idee 41, `bandhinge`): nur im Warm-up in der Box (`META.wo`). Starrett S. 1027–1034, [Guillot 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6370967) (23 Rugbyspieler, 5 Wochen Bandübungen), [Metaanalyse 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC11801537) zu verwandten Techniken (13 Studien, verkürzte Beinrückseite). Beide nur Abstract. Ob das Band selbst etwas bringt, ist offen. **Belege: schwach bis mittel.**
+- **Lat-Dehnung** (Idee 42): Starrett S. 754–757, keine passende Studie gefunden. Deshalb nur ein Zusatz, keine neue Übung. **Belege: schwach.**
+- **Zug-Übungen in Stufe 3** (Idee 6): Everett S. 86–93. Der Nutzer wollte sie zusätzlich zum Hang Power Snatch, die Einheit dauert damit etwa 22 Min. Laut Everett bleiben die Arme beim Strecken locker, die Schultern werden nicht bewusst hochgezogen. Keine Studie zum Snatch gefunden. **Belege: schwach.**
+- **Snatch-Drücken in der Hocke** (Idee 9): Everett S. 366. Ersetzt das Snatch-Grip-Press nur, wenn Schulter und Brustwirbelsäule im letzten Selbsttest mindestens Stufe 4 haben. Mit Stab. [Afonso u. a. 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8067745/) stützt nur das Prinzip (Kraft über den vollen Weg macht beweglicher). **Belege: mittel für das Prinzip, keine Studie zur Übung.**
+- **Pass-Throughs in der Hocke:** Level 1 Guide S. 112–114, als zusätzlicher Satz. **Belege: schwach.**
+- **Gern barfuß** (aus Idee 33): [Übersicht 2025](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12609320/). **Belege: schwach.**
+- **Technik:** Neue Bausteine stehen in `sess` hinten, die Reihenfolge im Ablauf regelt `ord`. So passen ältere Einträge in `skills.log` weiter. `alt` tauscht eine Übung nach Testwerten (`sessOf`).
+- **Speicher:** neu ist nur `mob.back` (weggetippter Hinweis, nur auf dem Gerät, nicht in der Sicherung).
+- **Einmalig:** Weil eine Übung dazukam, würfelt die App die Routinen am Tag des Updates neu.
+
+**Tests:** Klicktest `errors: []` in allen vier Teilen. PWA-Test: ALLE TESTS OK, mit echtem Update von 5.13.1. Gezielte Prüfungen: Reihenfolge der Bausteine in Stufe 1 bis 3, Snatch-Drücken mit guten, schwachen und fehlenden Testwerten, Verlauf der Bestwerte, Pausen von 6 und 7 Tagen, Rückkehr und Wegtippen, RDL-Hinweis mitten in der Woche und am Freitag, Band-Übung nur im Warm-up. Alles in Chromium, nicht in Firefox auf dem Pixel.
+
+---
+
 ## 5.13.1 – Body Battery am Morgen (26. Dez. 2026)
 
 **In der App**

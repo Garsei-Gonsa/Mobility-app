@@ -78,7 +78,7 @@ function buildRoutine(o){
   var dside = mode==="m" ? 45 : DUR[mode].side[mi], done1 = mode==="m" ? 60 : DUR[mode].one[mi];
   var budget = o.min*60, total = 0, picked = [], tried = {}, thr = mode==="m" ? 0.15 : 0.5;
   var carId = null, carTop = null;
-  order.forEach(function(id){ if(o.home && EQ[id]) tried[id] = 1; });
+  order.forEach(function(id){ if((o.home && EQ[id]) || (mode!=="w" && META[id].wo)) tried[id] = 1; });
   if(o.cars){ var regOrd = Object.keys(REG).sort(function(a,b){ return o.focus ? ((o.focus[b]||0)-(o.focus[a]||0)) || ((sc[b]||0)-(sc[a]||0)) : (sc[b]||0)-(sc[a]||0); }); regOrd = chk.filter(function(r){ return !!REG[r]; }).concat(regOrd); regOrd.some(function(rc){ if(CARS[rc]){ carTop = rc; carId = CARS[rc]; return true; } return false; }); if(carId){ budget -= (EX[carId].side ? 74 : 64); } }
   var withBreath = (mode==="c" || o.breath);
   if(withBreath){ budget -= 64; }
@@ -291,7 +291,7 @@ function heroPick(){
   if(!isDone(key,"W") && !isDone(key,"C")) return {kind:"wod"};
   return {kind:"done"};
 }
-function strengthBtn(){ return strengthDue() ? '<button data-act="start" data-p="S">Kraft in der Dehnung ('+(strengthWeek()+1)+' von '+SGOAL+')</button>' : ''; }
+function strengthBtn(){ return strengthDue() ? '<button data-act="start" data-p="S">Kraft in der Dehnung ('+(strengthWeek()+1)+' von '+SGOAL+')</button>'+rdlHintHtml() : ''; }
 function infoHero(pick){
   if(pick.kind==="cool"){
     var has = wod.mv.length>0;
@@ -311,7 +311,7 @@ function moreList(pick){
   if(pick.p!=="K" && pick.p!=="A") rows.push(row("start","K","Kurzversion","ca. "+PROGS.K.min+" Min."+(isDone(key,"K")?" · geschafft":"")));
   if(pick.p!=="R" && !we0) rows.push(row("start","R","Ruhetag-Einheit","ca. "+PROGS.R.min+" Min."+(isDone(key,"R")?" · geschafft":"")));
   if(pick.kind!=="wod") rows.push(row("gotab","wod","Zum WOD","Warm-up"+(isDone(key,"W")?" (geschafft)":"")+" und Cool-down"+(isDone(key,"C")?" (geschafft)":"")));
-  rows.push(row("start","S","Kraft in der Dehnung","RDL in der Box"+(rdl.wt ? ", "+kg(rdl.wt) : "")+", ca. "+PROGS.S.min+" Min. · "+strengthWeek()+" von "+SGOAL+" diese Woche"));
+  rows.push(row("start","S","Kraft in der Dehnung","RDL in der Box"+(rdl.wt ? ", "+kg(rdl.wt) : "")+", ca. "+PROGS.S.min+" Min. · "+strengthWeek()+" von "+SGOAL+" diese Woche"+(rdlHint() ? "<br>"+rdlHint() : "")));
   if(pick.p!=="P") rows.push(row("goplan","prog", prog && PLAN[prog.id] ? PLAN[prog.id].n : "6-Wochen-Programme", prog && PLAN[prog.id] ? "Einheit "+Math.min(PSESS,prog.sessions.length+1)+" von "+PSESS+(progDoneToday()?" · heute geschafft":"") : "20 Programme für einzelne Bereiche"));
   return '<details class="ex more"'+op("more")+'><summary><span><h3>Mehr</h3><span class="muted small">'+rows.length+' weitere Routinen und Programme</span></span></summary><div class="body mlist">'+rows.join('')+'</div></details>';
 }
@@ -383,6 +383,16 @@ function placeToggle(p){ return '<div class="row gap8"><span class="muted small"
 if(!store.get("mob.lv5",false)){ for(var lk5 in lvlOv){ if([0,1,2].indexOf(lvlOv[lk5])>=0){ lvlOv[lk5] = lvlOv[lk5]+1; } } store.set("mob.lvl",lvlOv); store.set("mob.lv5",true); }
 
 /* ---------- 4.2: Kraft in der Dehnung, Streak-Pause, Fortsetzen, Bewegungsfiguren ---------- */
+/* ab 5.14: Steht im heutigen WOD schon viel für die hintere Kette (HINGE = Profile), rät die App beim RDL zu einem anderen Tag. Nur ein Hinweis */
+var HINGE = {DL:1, SUMO:1, GOOD:1, KBS:1, GHDB:1, TIRE:1, SBCL:1};
+function rdlHint(){
+  if(wod.date!==dayKey() || isDone(dayKey(),"S")) return "";
+  var n = wod.mv.filter(function(id){ return MV[id] && HINGE[MV[id].p]; }).map(function(id){ return MV[id].n; });
+  if(!n.length) return "";
+  var nd = nextTrainDay(), inWk = nd && weekDays(0).indexOf(dayKey(nd))>=0;
+  return 'Im WOD '+(n.length>1?'sind':'ist')+' heute schon '+esc(n.slice(0,2).join(" und "))+'. Das belastet die hintere Kette stark. '+(inWk ? 'Mach den RDL lieber am '+DAYS[nd.getDay()]+'.' : 'Lass den RDL heute lieber weg oder nimm deutlich weniger Gewicht.');
+}
+function rdlHintHtml(){ var t = strengthDue() ? rdlHint() : ""; return t ? '<p class="small muted m0">'+t+'</p>' : ''; }
 var SGOAL = 2, SSETS = 4, SREST = 120, SSTEP = 2.5;
 /* mob.rdl (ab 5.5): {wt: Gewicht in kg für das nächste Mal, log:[{date, wt, ok}]}, nur vom Nutzer eingegeben, bleibt auf dem Gerät und in der Sicherung */
 var rdl = store.get("mob.rdl",null) || {};
@@ -403,7 +413,7 @@ function rdlPreHtml(){
   var h = '<div class="wrap"><div class="row between nw"><span class="muted small">'+esc(P.name)+' · ca. '+P.min+' Min.</span><button class="small ghost" data-act="close">Beenden</button></div><div class="grow center"><h1 class="gname">RDL mit Langhantel</h1><p class="muted glabel">'+SSETS+' × 8 langsam, 2 Min. Pause</p>';
   h += '<p class="m14-6"><label for="rdlw"><b>Gewicht heute, mit Stange</b></label></p><div class="cnt"><button data-act="rdlstep" data-v="-1" aria-label="2,5 kg weniger"'+(w && w>SSTEP?'':' disabled')+'>−</button><span class="kgin"><input type="text" inputmode="decimal" id="rdlw" value="'+(w?String(w).replace(".",","):'')+'" placeholder="–" autocomplete="off"><span>kg</span></span><button data-act="rdlstep" data-v="1" aria-label="2,5 kg mehr">+</button></div>';
   h += '<p class="small mt12" id="rdlwarm">'+rdlWarmTxt(w)+'</p>';
-  h += '<p class="small muted mt10">'+(l && l.wt ? 'Letztes Mal ('+esc(fmt(l.date))+'): '+kg(l.wt)+(l.ok===true?', alle sauber':l.ok===false?', nicht alle sauber':'') : LVN[lv]+': '+esc(LV.rdl[lv]))+'</p>';
+  h += '<p class="small muted mt10">'+(l && l.wt ? 'Letztes Mal ('+esc(fmt(l.date))+'): '+kg(l.wt)+(l.ok===true?', alle sauber':l.ok===false?', nicht alle sauber':'') : LVN[lv]+': '+esc(LV.rdl[lv]))+'</p>'+(rdlHint() ? '<div class="note tl">'+rdlHint()+'</div>' : '');
   return h + '</div><button class="primary big-btn" data-act="rdlgo">Starten</button></div>';
 }
 function rdlWarmTxt(w){ return w ? 'Aufwärmsatz: 5 Wdh. mit <b>'+kg(rdlWarm(w))+'</b>, danach auf '+kg(w)+' laden.' : 'Trag dein Gewicht ein, dann merkt es sich die App. Ohne Angabe geht es auch.'; }

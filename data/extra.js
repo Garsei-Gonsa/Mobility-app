@@ -198,7 +198,7 @@ var XEX = {
   x_balance:{ name:"Einbeinstand", area:"Gleichgewicht, Fuß und Hüfte",
     cue:"Groß machen, Fuß verwurzeln, kleine Wackler sind erlaubt.",
     side:["links stehen","rechts stehen"],
-    start:"Aufrecht stehen, Hände an der Hüfte, ein Rig oder eine Box in Griffweite.",
+    start:"Aufrecht stehen, gern barfuß, Hände an der Hüfte, ein Rig oder eine Box in Griffweite.",
     how:["Ein Bein vom Boden lösen, das Knie etwa auf Hüfthöhe.","In Stufe 2 und 3 die Augen schließen.","Wenn du kippst, kurz abstützen und weitermachen.","Seite wechseln."],
     feel:"Viele kleine Ausgleichsbewegungen in Fuß, Knie und Hüfte.",
     mistake:"Die Hüfte kippt zur Seite des freien Beins. Korrektur: Gesäß des Standbeins anspannen.",

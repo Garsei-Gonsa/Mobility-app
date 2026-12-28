@@ -11,7 +11,8 @@ Format: Datum · Bereich · Beobachtung · Status (offen / geklärt / erledigt)
 - 28.12.2026 · Morgenroutine · Inchworm auf Stufe 3 (gestreckte Beine bis zur Stützposition) ist direkt nach dem Aufstehen zu heftig · geklärt (vom Nutzer bestätigt): In Morgenroutine und Kurzversion Inchworm höchstens Stufe 2, Jefferson Curl höchstens Stufe 1, beide möglichst nicht als Einstieg. Eigene niedrigere Stufen gelten weiter, im Warm-up in der Box bleibt alles unverändert. Umsetzen nach der Testphase, vorher Studien zur Beugung des unteren Rückens direkt nach dem Aufstehen prüfen
 - 28.12.2026 · Geführter Ablauf · Der Ring um den Countdown bewegt sich ungleichmäßig (Spracheingabe „Robert“, vermutlich der Timer gemeint) · Vermutete Ursache: Der Ring springt pro Sekunde einen Schritt weiter (`ringUpd`), die App prüft die Zeit aber nur alle 250 ms (`onTick`), Schritt und Animation von 1 Sek. passen dann nicht genau aufeinander. In Chromium nicht nachgestellt, dort läuft er gleichmäßig, auf dem Pixel in Firefox also offen. Laut Nutzer ruckelt er jede Sekunde, unterschiedlich stark und in ungleichen Abständen, das passt zur Vermutung. Vorschlag: Ring über die ganze Restzeit durchgehend laufen lassen, noch nicht bestätigt
 
-## Auf dem Pixel zu prüfen (5.4.2 bis 5.13.1)
+## Auf dem Pixel zu prüfen (5.4.2 bis 5.14)
+- Neu in 5.14: Vorbeuge mit Band am Rig machbar, Hinweis beim RDL verständlich, „Kraft über Kopf“ bei den Bestwerten stimmt
 - Brücke mit Rauslaufen (ab 5.13.1): Stufe 1 passt, keine Krämpfe
 - Härte-Frage nach dem Cool-down erscheint und ist gut bedienbar
 - Neue Töne (ab 5.12): kleine und große Klangschale in der Box laut genug, Ansage am Ende verständlich

@@ -305,3 +305,20 @@ Object.assign(FIG, {
     {cap:"2. Beine lang, Rücken bleibt flach", p:skBody({hip:[92,104], neck:[62,104], head:[51,103], hand:[31,104], hand2:[32,106], ad:-1, ad2:-1, foot:[140,106], foot2:[140,108], kd:1, kd2:1, leg:24, bg:GROUND, alt:"Rückenlage mit gestreckten Beinen, die Arme liegen gestreckt über dem Kopf"})}
   ]
 });
+/* ---------- Ergänzungen 5.14 ---------- */
+FIG.sk_passsq = [
+  {cap:"Halbe Höhe: Stab nach hinten führen", p:skOhs(0.5, {pvc:true, hand:[62,38], alt:"Halbe Kniebeuge, der Stab ist mit gestreckten Armen leicht hinter dem Kopf"})},
+  {cap:"Unten: über dem Mittelfuß anhalten", p:skOhs(1, {pvc:true, alt:"Tiefe Kniebeuge, der Stab ruhig über dem Mittelfuß"})}
+];
+FIG.sk_midpull = [
+  {cap:"Start: Stange am mittleren Oberschenkel", p:skHangBar({hip:[78,62], neck:[98,40], hand:[95,72], alt:"Vorgebeugt, die Stange am mittleren Oberschenkel, Arme gestreckt"})},
+  {cap:"Strecken, Arme bleiben lang", p:skHangBar({hip:[91,57], neck:[86,29], hand:[94,60], alt:"Hüfte und Beine gestreckt, die Stange an der Hüfte, Arme gestreckt"})}
+];
+FIG.sk_tallsn = [
+  {cap:"Start: aufrecht, Stange an der Hüfte", p:skHangBar({hip:[90,57], neck:[90,28], hand:[95,59], alt:"Aufrechter Stand, die Stange an der Hüfte"})},
+  {cap:"Fang in der Viertel-Kniebeuge", p:skOhs(0.35, {alt:"Fang mit gestreckten Armen in der Viertel-Kniebeuge"})}
+];
+FIG.sk_sots = [
+  {cap:"Unten sitzen, Stab abgesenkt", p:skOhs(1, {pvc:true, hand:[74,64], alt:"Tiefe Kniebeuge, der Stab ist hinter den Kopf abgesenkt"})},
+  {cap:"Gerade nach oben drücken", p:skOhs(1, {pvc:true, alt:"Tiefe Kniebeuge, der Stab gestreckt über dem Kopf"})}
+];

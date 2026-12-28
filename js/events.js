@@ -67,6 +67,7 @@ document.addEventListener("click", function(ev){
   else if(a==="asklater"){ saveResume(); closeGuide(); render(); window.scrollTo(0,0); }
   else if(a==="askdrop"){ clearResume(); closeGuide(); render(); }
   else if(a==="focauto"){ focusMan = null; store.set("mob.focusMan",null); keepScroll(render); toast("Schwerpunkte nach Selbsttest"); }
+  else if(a==="backok"){ store.set("mob.back",b.getAttribute("data-v")); keepScroll(render); }
   else if(a==="pzadd"){ addPause(); }
   else if(a==="pzdel"){ delPause(parseInt(b.getAttribute("data-i"),10)); }
   else if(a==="wodedit"){ tab="today"; sub.today="heute"; store.set("mob.sub",sub); wodOpen=true; render(); var wc=document.getElementById("wodcard"); if(wc && wc.scrollIntoView){ try{ wc.scrollIntoView({block:"start"}); }catch(e){} } var wi=document.getElementById("wsearch"); if(wi){ try{ wi.focus({preventScroll:true}); }catch(e){} } }

@@ -199,6 +199,28 @@ function monthHtml(){
   }
   return h;
 }
+/* ---------- Ruhiger Wiedereinstieg (ab 5.14): nach 7 Tagen ohne CrossFit-Stunde, Skill-Einheit oder RDL ---------- */
+/* mob.back = letzter Tag vor der Pause, für die der Hinweis weggetippt ist. Nur auf diesem Gerät, nicht in der Sicherung */
+var BACKD = 7;
+function dayDiff(a,b){ return Math.round((keyToDate(b)-keyToDate(a))/86400000); }
+function boxDays(){
+  var s = {}, k, now = dayKey();
+  for(k in done){ if(done[k] && (done[k].W || done[k].C || done[k].S)) s[k] = 1; }
+  for(k in hist){ if((hist[k].mv||[]).length || hist[k].rpe>0) s[k] = 1; }
+  skills.log.forEach(function(l){ s[l.date] = 1; });
+  return Object.keys(s).filter(function(d){ return d<=now; }).sort();
+}
+/* null oder {from: letzter Tag vor der Pause, n: Tage bis heute bzw. bis zur Rückkehr, back: Tag der Rückkehr oder null} */
+function backInfo(){
+  var d = boxDays(), now = dayKey(); if(!d.length) return null;
+  var l = d[d.length-1]; if(dayDiff(l,now)>=BACKD) return {from:l, n:dayDiff(l,now), back:null};
+  for(var i=d.length-1;i>0 && dayDiff(d[i],now)<BACKD;i--){ if(dayDiff(d[i-1],d[i])>=BACKD) return {from:d[i-1], n:dayDiff(d[i-1],d[i]), back:d[i]}; }
+  return null;
+}
+function backCard(){
+  var b = backInfo(); if(!b || store.get("mob.back","")===b.from) return "";
+  return '<div class="card" id="backcard"><h3>Ruhig wieder einsteigen</h3><p class="small m4-0">'+(b.back ? 'Vor deiner Rückkehr am '+esc(fmt(b.back))+' lagen '+b.n+' Tage Pause.' : 'Seit '+b.n+' Tagen ist keine CrossFit-Stunde, Skill-Einheit und kein RDL eingetragen.')+' Mach die erste Woche leichter: weniger Gewicht und weniger Wiederholungen als sonst.</p><p class="small muted m4-0">Vorsicht bei GHD Sit-ups, Jumping Pull-ups und langsamem Ablassen. Deine Stufen bleiben, wie sie sind.</p><button class="w100 mt10" data-act="backok" data-v="'+b.from+'">Verstanden</button></div>';
+}
 function effectCard(){
   var f = focusRegs(), h = '<div class="card" id="effect"><h3>Was wirkt</h3><p class="small muted m4-10">Test, Dehnzeit und Kraft nebeneinander. Das zeigt Zusammenhänge, keinen Beweis.</p>';
   if(!latestTest()){ h += '<p class="m0">Der erste Selbsttest ist dein Startwert.</p><button class="w100 mt10" data-act="gotest">Zum Selbsttest</button>'; }
