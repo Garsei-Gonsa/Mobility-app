@@ -2,7 +2,7 @@
 
 Größere inhaltliche Vorschläge, **nicht beschlossen**. Kleine Ungereimtheiten der App gehören in `SAMMELLISTE.md`. Vor dem Bauen: Rückfragen, Plan, Okay.
 
-- **Gebaute Ideen** stehen samt Quellen im `CHANGELOG.md`: 8 (5.4.2), 2, 3, 11, 12, 16, 17, 18 (5.5), 1, 5, 7, 13 (5.6), 22, 23, 24 (5.7), Jerk-Leiter, 25, 26 (5.8), 28, 29 (5.9), 35 (5.13). Nach dem Bauen eine Idee hier entfernen und ihre Quellen dorthin übernehmen. Neue Ideen ab Nummer 40.
+- **Gebaute Ideen** stehen samt Quellen im `CHANGELOG.md`: 8 (5.4.2), 2, 3, 11, 12, 16, 17, 18 (5.5), 1, 5, 7, 13 (5.6), 22, 23, 24 (5.7), Jerk-Leiter, 25, 26 (5.8), 28, 29 (5.9), 35 (5.13). Nach dem Bauen eine Idee hier entfernen und ihre Quellen dorthin übernehmen. Neue Ideen ab Nummer 41.
 - **Grundlage zuerst:** Wird über eine Idee gesprochen, immer zuerst Buchstellen und Studien nennen, auch wenn sie dünn sind, und die Idee beim Namen nennen, nicht nur mit Nummer.
 - **Belege** sind eine eigene Einschätzung: **mittel** = Studien passen in etwa zur Frage, haben aber Schwächen, **schwach** = vor allem Erfahrung aus Büchern. „Nur Abstract“ = nicht im Volltext gelesen.
 - **Zeitgrenzen (Nutzer):** Skill-Einheiten bis 30 Min., Mobility-Routinen höchstens 15 Min.
@@ -27,6 +27,8 @@ Dateien bleiben außerhalb des Repositorys (Urheberrecht). Beide Guides sind Eig
 4. **„Becoming a Supple Leopard“** (Kelly Starrett, 2. Auflage 2015): liegt vor, noch nicht ausgewertet. Fragen: Tests und Übungen für Überkopf und hintere Kette. Erklärungen zu Gewebe und Faszien kritisch prüfen.
 - **Nur bei Bedarf:** „Concurrent Aerobic and Strength Training“ (Schumann, Rønnestad), „Practical Programming for Strength Training“ (Rippetoe). **Eher nicht:** „Chasing Excellence“ (Bergeron).
 
+Die Ideen 38 bis 40 hat der Nutzer am 28. Dez. 2026 für die Liste bestätigt, gebaut wird erst nach der Testphase und einem Plan.
+
 **Was die Guides an der App stützen:** Schwächen gezielt und in kleinen Portionen üben, regelmäßig neu prüfen und dann zur nächsten wechseln (L2 S. 52–53), Skill-Arbeit vor dem WOD ohne Vorermüdung (L2 S. 53, 68; passt zum Skill-Tausch), Zusatzarbeit als Skill statt als zweites Workout und nur langsam mehr (L2 S. 59), Technik und Beständigkeit vor Last (L1 S. 77), Schultern über Kopf aktiv gegen die Last drücken (L2 S. 29–30).
 
 ### 38. Lücke zwischen Kniebeuge und Overhead Squat anzeigen
@@ -40,6 +42,12 @@ Dateien bleiben außerhalb des Repositorys (Urheberrecht). Beide Guides sind Eig
 - **Grund:** L1 zählt Rückkehrer nach einer Pause zu den am stärksten Gefährdeten für Rhabdomyolyse (selten, aber ernst).
 - **Grundlage:** L1 S. 151–153. Keine Studie gesucht. **Belege: schwach.**
 - **Zu klären:** Ab wie vielen Tagen Pause? Nur Hinweis oder auch eine leichtere Skill-Einheit?
+
+### 40. RDL passend zum WOD
+- **Idee:** Belastet das WOD die hintere Kette stark (zum Beispiel Deadlift, viele Kettlebell Swings), rät die App, „Kraft in der Dehnung“ auf einen anderen Tag zu legen. Nur ein Hinweis, Starten bleibt möglich.
+- **Grund:** Skills werden je nach WOD getauscht, der RDL wird immer gleich angeboten.
+- **Grundlage:** Schlegel 2020, S. 675 und 677 (Volltext). **Belege: schwach**, eine passende Studie fehlt laut Autor.
+- **Zu klären:** Ab welcher Belastung? Was, wenn sonst das Ziel von 2-mal pro Woche nicht mehr zu schaffen ist?
 
 ## Richtung: Daten, KI, APK (26. Dez. 2026)
 Die Studien hier sind **nur als Zusammenfassung aus der Suche** bekannt.
