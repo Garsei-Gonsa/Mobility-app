@@ -2,7 +2,7 @@
 
 Größere inhaltliche Vorschläge, **nicht beschlossen**. Kleine Ungereimtheiten der App gehören in `SAMMELLISTE.md`. Vor dem Bauen: Rückfragen, Plan, Okay.
 
-- **Gebaute Ideen** stehen samt Quellen im `CHANGELOG.md`: 8 (5.4.2), 2, 3, 11, 12, 16, 17, 18 (5.5), 1, 5, 7, 13 (5.6), 22, 23, 24 (5.7), Jerk-Leiter, 25, 26 (5.8), 28, 29 (5.9), 35 (5.13). Nach dem Bauen eine Idee hier entfernen und ihre Quellen dorthin übernehmen. Neue Ideen ab Nummer 38.
+- **Gebaute Ideen** stehen samt Quellen im `CHANGELOG.md`: 8 (5.4.2), 2, 3, 11, 12, 16, 17, 18 (5.5), 1, 5, 7, 13 (5.6), 22, 23, 24 (5.7), Jerk-Leiter, 25, 26 (5.8), 28, 29 (5.9), 35 (5.13). Nach dem Bauen eine Idee hier entfernen und ihre Quellen dorthin übernehmen. Neue Ideen ab Nummer 40.
 - **Grundlage zuerst:** Wird über eine Idee gesprochen, immer zuerst Buchstellen und Studien nennen, auch wenn sie dünn sind, und die Idee beim Namen nennen, nicht nur mit Nummer.
 - **Belege** sind eine eigene Einschätzung: **mittel** = Studien passen in etwa zur Frage, haben aber Schwächen, **schwach** = vor allem Erfahrung aus Büchern. „Nur Abstract“ = nicht im Volltext gelesen.
 - **Zeitgrenzen (Nutzer):** Skill-Einheiten bis 30 Min., Mobility-Routinen höchstens 15 Min.
@@ -15,14 +15,27 @@ Größere inhaltliche Vorschläge, **nicht beschlossen**. Kleine Ungereimtheiten
 - „Feeding the Frasers“ (Sammy Moniz): Kochbuch, keine Idee für die App. Ernährung wäre ein neues Thema.
 - Squat University (98 Artikel gesichtet, 27 ganz und 7 teilweise gelesen) und Knees Over Toes Guy, „KOT“ (108 gesichtet, 60 ganz gelesen), nur kostenlose Artikel, keine Videos und Bücher. KOT stützt sich fast nur auf eigene Erfahrung, beide verkaufen Produkte. Die Studien zu den Ideen 30 bis 34 sind **nur als Zusammenfassung aus der Suche** bekannt, vor dem Bauen die wichtigste ganz lesen.
 
-## Lektüre zur CrossFit-Methodik (vorgeschlagen am 28. Dez. 2026, noch nicht gelesen)
-Auswahl nach Suchergebnissen und Allgemeinwissen, Inhalte vor dem Auswerten nicht geprüft. Dateien bleiben außerhalb des Repositorys (Urheberrecht).
-1. **CrossFit Level 2 Training Guide** (kostenlos, [offizielles PDF](https://library.crossfit.com/free/pdf/CFJ_English_L2_TrainingGuide.pdf)): Bewegungsfehler, Aufbau von Stunden, Programmierung. Fragen an den Text: Warm-up und Skill-Teil vor dem WOD, Fehlertexte, Reihenfolge der Skills.
-2. **CrossFit Level 1 Training Guide** (kostenlos, [Seite](https://www.crossfit.com/l1-training-guide/)): Grundlagen, neun Grundbewegungen, Skalieren. Fragen: Was bedeutet „Mechanik, Konstanz, dann Intensität“ für die Stufen, wie viel Zusatzarbeit passt neben drei Stunden?
-3. **Schlegel 2020, CrossFit als gleichzeitiges Kraft- und Ausdauertraining** ([Übersicht](https://pmc.ncbi.nlm.nih.gov/articles/PMC7675627)): Gegenprobe zur Methodik. Fragen: Reihenfolge und Abstand von Kraft, Skill und WOD.
-4. **„Becoming a Supple Leopard“** (Kelly Starrett, kostenpflichtig): Mobility nach Positionen. Fragen: Tests und Übungen für Überkopf und hintere Kette. Viel Trainererfahrung, Erklärungen zu Gewebe und Faszien kritisch prüfen.
-- **Nur bei Bedarf:** „Concurrent Aerobic and Strength Training“ (Schumann, Rønnestad; Fachbuch), „Practical Programming for Strength Training“ (Rippetoe; reine Kraftplanung).
-- **Eher nicht:** „Chasing Excellence“ (Ben Bergeron): Mentales und Wettkampf, wenig für die App.
+## Lektüre zur CrossFit-Methodik (Stand 28. Dez. 2026)
+Dateien bleiben außerhalb des Repositorys (Urheberrecht). Beide Guides sind Eigendarstellung des Anbieters ohne Studienbelege im gelesenen Text.
+1. **CrossFit Level 2 Training Guide** ([offizielles PDF](https://library.crossfit.com/free/pdf/CFJ_English_L2_TrainingGuide.pdf), 2020): gelesen sind Bewegungsthemen, Programmierung, Skalieren, Warm-up und Stundenaufbau (S. 25–32, 50–80), Rest nur überflogen oder nicht gelesen.
+2. **CrossFit Level 1 Training Guide** ([PDF](https://library.crossfit.com/free/pdf/CFJ_English_Level1_TrainingGuide.pdf), 2020): gelesen sind Technik, Programmierung, Skalieren, Overhead Squat, Sicherheit, Pull-up, Muscle-Up und Snatch. Nicht gelesen: Ernährung, übrige Bewegungen, Berufliches.
+3. **Schlegel 2020, CrossFit als gleichzeitiges Kraft- und Ausdauertraining** ([Übersicht](https://pmc.ncbi.nlm.nih.gov/articles/PMC7675627)): **nur Abstract.** Empfehlungen aus dem gleichzeitigen Training lassen sich nur teilweise übertragen. Volltext hier nicht erreichbar. Offen: Reihenfolge und Abstand von Kraft, Skill und WOD.
+4. **„Becoming a Supple Leopard“** (Kelly Starrett, 2. Auflage 2015): liegt vor, noch nicht ausgewertet. Fragen: Tests und Übungen für Überkopf und hintere Kette. Erklärungen zu Gewebe und Faszien kritisch prüfen.
+- **Nur bei Bedarf:** „Concurrent Aerobic and Strength Training“ (Schumann, Rønnestad), „Practical Programming for Strength Training“ (Rippetoe). **Eher nicht:** „Chasing Excellence“ (Bergeron).
+
+**Was die Guides an der App stützen:** Schwächen gezielt und in kleinen Portionen üben, regelmäßig neu prüfen und dann zur nächsten wechseln (L2 S. 52–53), Skill-Arbeit vor dem WOD ohne Vorermüdung (L2 S. 53, 68; passt zum Skill-Tausch), Zusatzarbeit als Skill statt als zweites Workout und nur langsam mehr (L2 S. 59), Technik und Beständigkeit vor Last (L1 S. 77), Schultern über Kopf aktiv gegen die Last drücken (L2 S. 29–30).
+
+### 38. Lücke zwischen Kniebeuge und Overhead Squat anzeigen
+- **Idee:** Bei den Bestwerten eine Zeile „Overhead Squat in % des Mittels aus Back und Front Squat“, mit Verlauf. Alle drei Werte gibt es in der App schon.
+- **Grund:** L1 nutzt genau diesen Vergleich: Nähern sich die Werte an, kommt die Kraft über Kopf an, gehen sie auseinander, wächst nur die Kraft in Beinen und Rumpf. Passt zum Ziel, diese Lücke zu verkleinern.
+- **Grundlage:** L1 S. 116. Keine Studie gesucht. **Belege: schwach (Trainermeinung).** Kein Zielwert genannt, also nur den eigenen Verlauf zeigen, keine Note. Das im Text behauptete höhere Verletzungsrisiko nicht übernehmen.
+- **Zu klären:** Nur sinnvoll, wenn die drei Werte zeitlich nah beieinander liegen.
+
+### 39. Ruhiger Wiedereinstieg nach einer Pause
+- **Idee:** Nach längerer Pause (Streak-Pause) ein Hinweis auf „Heute“: erste CrossFit-Stunden mit weniger Gewicht und Umfang, Vorsicht bei GHD Sit-ups, Jumping Pull-ups und langsamem Ablassen.
+- **Grund:** L1 zählt Rückkehrer nach einer Pause zu den am stärksten Gefährdeten für Rhabdomyolyse (selten, aber ernst).
+- **Grundlage:** L1 S. 151–153. Keine Studie gesucht. **Belege: schwach.**
+- **Zu klären:** Ab wie vielen Tagen Pause? Nur Hinweis oder auch eine leichtere Skill-Einheit?
 
 ## Richtung: Daten, KI, APK (26. Dez. 2026)
 Die Studien hier sind **nur als Zusammenfassung aus der Suche** bekannt.
@@ -59,7 +72,12 @@ Wenn der Nutzer diese Leiter startet (am 26. Dez. 2026 bestätigt: warten).
 - **Vorschlag (noch nicht bestätigt):** In Stufe 2 anstelle des Snatch-Grip-Press, nur bei guten Testwerten in Schulter und Brustwirbelsäule.
 - **Zu klären:** Sehr anspruchsvoll, ab welcher Teststufe in Schulter und Brustwirbelsäule anbieten?
 
+### Ohne Nummer: Pass-Throughs in der Hocke (Stufe 1)
+- **Idee:** Den Stab nicht nur im Stehen, sondern auf mehreren Höhen bis unten in der Hocke vor und zurück führen und über dem Mittelfuß anhalten, auch mit geschlossenen Augen.
+- **Grundlage:** L1 S. 112–114. **Belege: schwach (Trainerpraxis).** Einfacher als Snatch-Drücken in der Hocke, könnte dessen Vorstufe sein.
+
 ## Danach: Leiter Ring Muscle-Up
+- Level 1 Guide (S. 232–235): Stütz, Ring-Dip, False Grip, Muscle-Up im Knien, dann ganz. Strikt vor Kipping.
 Erst wenn der Bar Muscle-Up regelmäßig klappt.
 - Basis laut Buch: 5 Klimmzüge mit der Brust zu den Ringen und 5 tiefe Ring-Dips. Danach False Grip, Übergang mit Fußhilfe, langsames Ablassen.
 - Widerspruch: Rippetoe hält Ring-Dips für gefährlich, ohne Studie dazu. Er will 8–10 strikte Klimmzüge vor dem Kipping. Für die Leiter heißt das: Ring-Dips erst nach stabilem Stütz an den Ringen und nur so tief wie schmerzfrei.
