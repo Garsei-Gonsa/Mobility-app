@@ -27,7 +27,7 @@ Dateien bleiben außerhalb des Repositorys (Urheberrecht). Beide Guides sind Eig
 4. **„Becoming a Supple Leopard“** (Kelly Starrett, 2. Auflage 2015, PDF-Seitenzahlen): gelesen sind Overhead Squat (S. 357–371), der größte Teil des Mobility-Kapitels (S. 228–246, 260–272), Schnelltests in Auszügen (S. 170–205), Schulter über Kopf (S. 690–700, 735–766) und Beinrückseite (S. 1012–1038). Rest nicht gelesen. Nennt in diesen Teilen keine einzige Studie beim Namen. Erfahrungsbuch eines Physiotherapeuten.
 - **Nur bei Bedarf:** „Concurrent Aerobic and Strength Training“ (Schumann, Rønnestad), „Practical Programming for Strength Training“ (Rippetoe). **Eher nicht:** „Chasing Excellence“ (Bergeron).
 
-Die Ideen 38 bis 40 hat der Nutzer am 28. Dez. 2026 für die Liste bestätigt, gebaut wird erst nach der Testphase und einem Plan.
+Die Ideen 38 bis 42 hat der Nutzer am 28. Dez. 2026 für die Liste bestätigt, gebaut wird erst nach der Testphase und einem Plan.
 
 **Was die Guides an der App stützen:** Schwächen gezielt und in kleinen Portionen üben, regelmäßig neu prüfen und dann zur nächsten wechseln (L2 S. 52–53), Skill-Arbeit vor dem WOD ohne Vorermüdung (L2 S. 53, 68; passt zum Skill-Tausch), Zusatzarbeit als Skill statt als zweites Workout und nur langsam mehr (L2 S. 59), Technik und Beständigkeit vor Last (L1 S. 77), Schultern über Kopf aktiv gegen die Last drücken (L2 S. 29–30).
 
@@ -49,13 +49,13 @@ Die Ideen 38 bis 40 hat der Nutzer am 28. Dez. 2026 für die Liste bestätigt, g
 - **Grundlage:** Schlegel 2020, S. 675 und 677 (Volltext). **Belege: schwach**, eine passende Studie fehlt laut Autor.
 - **Zu klären:** Ab welcher Belastung? Was, wenn sonst das Ziel von 2-mal pro Woche nicht mehr zu schaffen ist?
 
-### 41. Vorbeuge mit Band und Knie-Strecken (vorgeschlagen, nicht bestätigt)
+### 41. Vorbeuge mit Band und Knie-Strecken
 - **Idee:** Für Warm-up in der Box: Band um die Hüfte, mit geradem Rücken nach vorn beugen, Hände am Boden oder auf einer Kiste, das vordere Knie 20–50-mal beugen und strecken.
 - **Grund:** Aktive Übung für die hintere Kette im Stehen, nah am Deadlift. Die App hat dafür im Warm-up vor allem Beinpendel und Inchworm.
 - **Grundlage:** Starrett S. 1027–1034. Studien: 5 Wochen Übungen mit Bandzug verbesserten bei 23 Rugbyspielern die Rumpfbeuge im Sitzen ([Guillot 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6370967)). Verwandte Technik mit rhythmischem Strecken: kurzfristig besser als statisches Dehnen, 13 Studien, nur Menschen mit verkürzter Beinrückseite ([2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC11801537)). Beide nur Abstract. **Belege: schwach bis mittel.**
 - **Zu klären:** Ersetzt sie etwas im Warm-up? Ob das Band selbst etwas bringt, ist offen. Ohne Band auch zuhause möglich.
 
-### 42. Überkopf-Dehnung mit Band und gedrehtem Arm (vorgeschlagen, nicht bestätigt)
+### 42. Überkopf-Dehnung mit Band und gedrehtem Arm
 - **Idee:** In der Box: Band am Rack, Handfläche nach oben, Gesäß zurück, Schulter lang ziehen. Dazu bei der Lat-Dehnung an der Bank die Variante mit Stab, Handflächen zum Körper.
 - **Grund:** Starrett übt die Drehung des Arms nach außen mit, weil sie beim Halten über Kopf gebraucht wird. Die vorhandenen Dehnungen sagen dazu nichts.
 - **Grundlage:** Starrett S. 745–757. Keine passende Studie für die Schulter bei Gesunden gefunden. **Belege: schwach.**
