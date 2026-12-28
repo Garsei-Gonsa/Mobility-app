@@ -2,7 +2,7 @@
 
 Größere inhaltliche Vorschläge, **nicht beschlossen**. Kleine Ungereimtheiten der App gehören in `SAMMELLISTE.md`. Vor dem Bauen: Rückfragen, Plan, Okay.
 
-- **Gebaute Ideen** stehen samt Quellen im `CHANGELOG.md`: 8 (5.4.2), 2, 3, 11, 12, 16, 17, 18 (5.5), 1, 5, 7, 13 (5.6), 22, 23, 24 (5.7), Jerk-Leiter, 25, 26 (5.8), 28, 29 (5.9), 35 (5.13). Nach dem Bauen eine Idee hier entfernen und ihre Quellen dorthin übernehmen. Neue Ideen ab Nummer 41.
+- **Gebaute Ideen** stehen samt Quellen im `CHANGELOG.md`: 8 (5.4.2), 2, 3, 11, 12, 16, 17, 18 (5.5), 1, 5, 7, 13 (5.6), 22, 23, 24 (5.7), Jerk-Leiter, 25, 26 (5.8), 28, 29 (5.9), 35 (5.13). Nach dem Bauen eine Idee hier entfernen und ihre Quellen dorthin übernehmen. Neue Ideen ab Nummer 43.
 - **Grundlage zuerst:** Wird über eine Idee gesprochen, immer zuerst Buchstellen und Studien nennen, auch wenn sie dünn sind, und die Idee beim Namen nennen, nicht nur mit Nummer.
 - **Belege** sind eine eigene Einschätzung: **mittel** = Studien passen in etwa zur Frage, haben aber Schwächen, **schwach** = vor allem Erfahrung aus Büchern. „Nur Abstract“ = nicht im Volltext gelesen.
 - **Zeitgrenzen (Nutzer):** Skill-Einheiten bis 30 Min., Mobility-Routinen höchstens 15 Min.
@@ -24,7 +24,7 @@ Dateien bleiben außerhalb des Repositorys (Urheberrecht). Beide Guides sind Eig
    - **Örtliche Belastung beachten**, Ober- und Unterkörper mischen (S. 677). Stützt den Skill-Tausch. Der Autor sagt selbst, dass eine passende Studie dazu fehlt (S. 675).
    - **Mindestens 2–3 Einheiten pro Woche** für eine Fähigkeit (S. 676, nach Bishop 2019). Passt zum RDL-Ziel von 2-mal pro Woche, gilt aber nicht eigens dafür.
    - **Über 48 Std. Abstand** nur für reine Ausdauer- oder Muskelaufbau-Einheiten (S. 677), für gemischte WODs laut Autor eher nicht nötig (S. 676). Kein Grund zur Änderung.
-4. **„Becoming a Supple Leopard“** (Kelly Starrett, 2. Auflage 2015): liegt vor, noch nicht ausgewertet. Fragen: Tests und Übungen für Überkopf und hintere Kette. Erklärungen zu Gewebe und Faszien kritisch prüfen.
+4. **„Becoming a Supple Leopard“** (Kelly Starrett, 2. Auflage 2015, PDF-Seitenzahlen): gelesen sind Overhead Squat (S. 357–371), der größte Teil des Mobility-Kapitels (S. 228–246, 260–272), Schnelltests in Auszügen (S. 170–205), Schulter über Kopf (S. 690–700, 735–766) und Beinrückseite (S. 1012–1038). Rest nicht gelesen. Nennt in diesen Teilen keine einzige Studie beim Namen. Erfahrungsbuch eines Physiotherapeuten.
 - **Nur bei Bedarf:** „Concurrent Aerobic and Strength Training“ (Schumann, Rønnestad), „Practical Programming for Strength Training“ (Rippetoe). **Eher nicht:** „Chasing Excellence“ (Bergeron).
 
 Die Ideen 38 bis 40 hat der Nutzer am 28. Dez. 2026 für die Liste bestätigt, gebaut wird erst nach der Testphase und einem Plan.
@@ -48,6 +48,18 @@ Die Ideen 38 bis 40 hat der Nutzer am 28. Dez. 2026 für die Liste bestätigt, g
 - **Grund:** Skills werden je nach WOD getauscht, der RDL wird immer gleich angeboten.
 - **Grundlage:** Schlegel 2020, S. 675 und 677 (Volltext). **Belege: schwach**, eine passende Studie fehlt laut Autor.
 - **Zu klären:** Ab welcher Belastung? Was, wenn sonst das Ziel von 2-mal pro Woche nicht mehr zu schaffen ist?
+
+### 41. Vorbeuge mit Band und Knie-Strecken (vorgeschlagen, nicht bestätigt)
+- **Idee:** Für Warm-up in der Box: Band um die Hüfte, mit geradem Rücken nach vorn beugen, Hände am Boden oder auf einer Kiste, das vordere Knie 20–50-mal beugen und strecken.
+- **Grund:** Aktive Übung für die hintere Kette im Stehen, nah am Deadlift. Die App hat dafür im Warm-up vor allem Beinpendel und Inchworm.
+- **Grundlage:** Starrett S. 1027–1034. Studien: 5 Wochen Übungen mit Bandzug verbesserten bei 23 Rugbyspielern die Rumpfbeuge im Sitzen ([Guillot 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6370967)). Verwandte Technik mit rhythmischem Strecken: kurzfristig besser als statisches Dehnen, 13 Studien, nur Menschen mit verkürzter Beinrückseite ([2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC11801537)). Beide nur Abstract. **Belege: schwach bis mittel.**
+- **Zu klären:** Ersetzt sie etwas im Warm-up? Ob das Band selbst etwas bringt, ist offen. Ohne Band auch zuhause möglich.
+
+### 42. Überkopf-Dehnung mit Band und gedrehtem Arm (vorgeschlagen, nicht bestätigt)
+- **Idee:** In der Box: Band am Rack, Handfläche nach oben, Gesäß zurück, Schulter lang ziehen. Dazu bei der Lat-Dehnung an der Bank die Variante mit Stab, Handflächen zum Körper.
+- **Grund:** Starrett übt die Drehung des Arms nach außen mit, weil sie beim Halten über Kopf gebraucht wird. Die vorhandenen Dehnungen sagen dazu nichts.
+- **Grundlage:** Starrett S. 745–757. Keine passende Studie für die Schulter bei Gesunden gefunden. **Belege: schwach.**
+- **Zu klären:** Neue Übung oder nur ein Zusatz bei der Lat-Dehnung? Der Zusatz wäre einfacher.
 
 ## Richtung: Daten, KI, APK (26. Dez. 2026)
 Die Studien hier sind **nur als Zusammenfassung aus der Suche** bekannt.
@@ -168,7 +180,14 @@ Vorschlag vom 26. Dez. 2026, noch nicht bestätigt: 30, 31, 32 und 34 streichen,
 - **Feste Kraftziele nach Körpergewicht (KOT-Standards):** eigene Zahlen des Autors, keine Norm.
 - **Ganze Reha-Programme** für Sehnen, Rücken oder Hamstring: gehören nach einer Diagnose in die Physiotherapie. Die Regeln daraus stehen in der App unter „Wenn etwas zwickt“.
 
+**Starrett**
+- **Voodoo Floss Band:** Einmalig etwas beweglicher, kleine bis mittlere Effekte, Wirkweise unklar ([Übersicht 2021, 24 Studien](https://pmc.ncbi.nlm.nih.gov/articles/PMC8176205), nur Abstract). Zusätzliches Gerät, das Gelenke abschnürt.
+- **Hartes Ausrollen mit Ball, Langhantel oder Partner:** Die Erklärung mit verklebten Gleitschichten ist nicht belegt, siehe Rollen unter Everett.
+- **Vor und nach jeder Einheit testen:** Zeigt vor allem den kurzen Effekt des Aufwärmens. Für Fortschritt sind der Selbsttest alle 4 Wochen und der Toe Touch aussagekräftiger.
+
 ## Behauptungen, die nicht oder schlecht belegt sind
+- **„Statisches Dehnen wirkt nicht“** (Starrett S. 229–231, 270): Für die Beweglichkeit falsch, siehe [Konrad u. a. 2024, 77 Studien](https://pmc.ncbi.nlm.nih.gov/articles/PMC10980866/). Richtig bleibt, dass Kraft in der neuen Weite dazugehört, dafür gibt es den RDL.
+- **„Unter 2 Min. pro Position ändert sich nichts“** (Starrett S. 264): Das Buch nennt keine Quelle. Die App rechnet in Minuten pro Woche.
 - **„Calisthenics verletzt kaum“:** Eine Umfrage unter 93 Street-Workout-Sportlern zeigt 62 % Verletzte im Jahr ([2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8209839/)). Eine größere Umfrage mit 543 Personen habe ich bewusst nicht benutzt: Sie untersucht eine australische Turn- und Tanzsportart gleichen Namens.
 - **„Beintraining macht über Hormone den ganzen Körper stärker“:** Widersprüchlich, eher nein. In einer Studie wuchs der Armmuskel mit und ohne vorheriges Beintraining gleich ([West u. a. 2010](https://pubmed.ncbi.nlm.nih.gov/19910330/)), eine andere fand Vorteile ([Rønnestad u. a. 2011](https://pubmed.ncbi.nlm.nih.gov/21327794/)). Beide nur als Abstract.
 - **„Rollen löst Narbengewebe“:** Nicht belegt, siehe Rollen unter Everett.
@@ -183,7 +202,7 @@ Vorschlag vom 26. Dez. 2026, noch nicht bestätigt: 30, 31, 32 und 34 streichen,
 ## Hintergrund
 - **Runder Rücken unter Last:** KOT übt ihn bewusst, Squat University warnt davor. Eine Übersicht fand keinen Zusammenhang zwischen rundem Rücken beim Heben und Rückenschmerz, aber auf schwacher Datenlage ([Saraceni 2020](https://www.physio-network.com/review/to-flex-or-not-to-flex-is-there-a-relationship-between-lumbar-spine-flexion-during-lifting-and-low-back-pain-a-systematic-review-with-meta-analysis/), Zusammenfassung). Für die App: Jefferson Curl leicht und langsam lassen, RDL mit geradem Rücken.
 - **Knie über die Zehen:** KOT sucht es, Squat University hält das Schienbein beim Lernen des Pistols lange senkrecht. In voller Tiefe geht es ohne Knie nach vorn nicht. Die Pistol-Leiter kann bleiben, wie sie ist.
-- **Schulterblätter über Kopf:** Squat University warnt vor zu viel Hochziehen beim Armheben. Everett und der Nutzer wollen sie über Kopf aktiv hochgedrückt. **Keine Änderung:** Die Warnung gilt dem Heben der Arme, nicht dem Tragen einer Last.
+- **Schulterblätter über Kopf:** Squat University warnt vor zu viel Hochziehen beim Armheben. Everett und der Nutzer wollen sie über Kopf aktiv hochgedrückt. **Keine Änderung:** Die Warnung gilt dem Heben der Arme, nicht dem Tragen einer Last. Starrett lehnt das Hochziehen auch beim Overhead Squat ab und will nur „Achseln nach vorn“ (S. 366–367), beide CrossFit-Guides verlangen beides: hochdrücken und Achseln nach vorn. Eine Messung mit 26 Personen zeigt: Hochziehen mit Armen über Kopf aktiviert den oberen Trapez gleich stark, die Gegenspieler weniger ([2016](https://pubmed.ncbi.nlm.nih.gov/26409441/), nur Abstract). Das misst Muskeln, nicht Sicherheit, spricht aber nicht gegen den Hinweis der App.
 - Tiefe Hocke und Knie über den Zehen: In 14 von 15 Studien kein Zusammenhang mit Verletzungen ([Übersicht 2024](https://www.frontiersin.org/articles/10.3389/fspor.2024.1477796/full)).
 - Dehnen im Warm-up kurz halten: bis 60 Sek. pro Muskel kostet es im vollständigen Aufwärmen praktisch keine Kraft ([Chaabene 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6895680/)).
 - Kraft in der Dehnung mit Gewicht statt nur Dehnen (RDL).
