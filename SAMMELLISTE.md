@@ -6,6 +6,8 @@ Format: Datum · Bereich · Beobachtung · Status (offen / geklärt / erledigt)
 
 ## Offen
 - 27.12.2026 · Streak-Ziele · „Noch x Tage bis 2 Wochen“ stimmt nicht, wenn auch am Wochenende geübt wird: Die Ziele rechnen 5 Tage als Woche, die Streak zählt aber Samstag und Sonntag mit (bei 7 Tagen pro Woche kommen „2 Wochen“ schon am Mittwoch der zweiten Woche). Betrifft alle Wochen- und Monatsziele samt Abzeichen (`nextStreakGoal`, s5 bis s60 in `js/progress.js`) · geklärt: für diese Ziele nur Werktage zählen, Text „Noch x Werktage bis …“, Streak selbst zählt weiter alle Tage, „Hundert“ bleibt bei Tagen, schon erreichte Abzeichen bleiben erhalten. Umsetzen nach der Testphase (vom Nutzer bestätigt)
+- 28.12.2026 · WOD-Eingabe · Beim Eintippen der Bewegungen ging „Was ist heute steif?“ auf · Wahrscheinliche Ursache im Testbrowser nachgestellt: Nach dem Antippen eines Vorschlags verschwindet die Liste, die Seite rutscht hoch, und ein zweiter Tipp an derselben Stelle trifft die Karte darunter. Vorschlag: Tipps auf andere Karten kurz nach dem Hinzufügen ignorieren und den Platz der Liste bis zur nächsten Eingabe freihalten, noch nicht bestätigt
+- 28.12.2026 · Skills · Bezeichnung vereinheitlichen: Jerk steht unter „Drücken über Kopf“, OHS/Snatch unter „Langhantel über Kopf“ (`SKGRP`, `grp` in `data/skills.js`) · Rückfrage offen, ob nur der Name oder auch die Paarung (Jerk und OHS/Snatch nicht gleichzeitig) geändert wird
 
 ## Auf dem Pixel zu prüfen (5.4.2 bis 5.13.1)
 - Brücke mit Rauslaufen (ab 5.13.1): Stufe 1 passt, keine Krämpfe
