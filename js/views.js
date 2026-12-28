@@ -62,7 +62,7 @@ function todayView(){
     return html + '</div>';
   }
   var pick = heroPick(), ph = trainPhase();
-  html += resumeCard();
+  html += resumeCard() + backCard();
   /* ab 5.3: an Trainingstagen vor und nach der Stunde steht die WOD-Eingabe oben, ab 5.10 direkt über „Dein Tag“ */
   var wodTop = !!ph || wodOpen || pick.kind==="cool" || (pick.kind==="wod" && wod.mv.length>0);
   var wodLow = !wodTop && (isTrainDay() || wod.mv.length>0);
@@ -153,7 +153,7 @@ function exCard(id,wk){
   html += '<h3 class="mt14">Das solltest du spüren</h3><p class="m6-0">'+esc(e.feel)+'</p>';
   html += '<div class="note"><b>Typischer Fehler:</b> '+esc(e.mistake)+'</div>'+(e.easier ? '<div class="note"><b>Leichter:</b> '+esc(e.easier)+'</div>' : '')+(e.tip ? '<div class="note"><b>Tiefe:</b> '+esc(e.tip)+'</div>' : '');
   if(HOMENOTE[id]){ html += '<p class="small m10-0"><b>'+esc(HOMENOTE[id])+'</b></p>'; }
-  if(EQ[id]){ html += '<p class="small muted m10-0">Braucht '+(EQ[id]==="bb"?'eine Langhantel':EQ[id]==="roll"?'eine Faszienrolle':'eine Klimmzugstange')+' und kommt deshalb in Routinen für Zuhause nicht vor.</p>'; }
+  if(EQ[id]){ html += '<p class="small muted m10-0">Braucht '+(EQ[id]==="bb"?'eine Langhantel':EQ[id]==="roll"?'eine Faszienrolle':EQ[id]==="band"?'ein Band am Rig':'eine Klimmzugstange')+' und kommt deshalb in Routinen für Zuhause nicht vor.</p>'; }
   if(LV[id]){ var cl = levelOf(id,wk); html += '<h3 class="mt14">Stufen</h3><ul class="plain mt6">'+[0,1,2,3,4].map(function(v){ return '<li'+(v===cl?' style="font-weight:600"':'')+'><b>'+lvIcon(v)+' '+LVN[v]+':</b> '+esc(LV[id][v])+'</li>'; }).join('')+'</ul><div class="mt6">'+lvlRow(id,cl)+'</div>'; }
   html += '<p class="m14-0"><a class="btn primary" href="'+yt(e.q)+'" target="_blank" rel="noopener noreferrer">Video auf YouTube ansehen</a></p></div></details>';
   return html;

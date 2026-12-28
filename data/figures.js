@@ -92,6 +92,10 @@ function figsHtml(id){
 var BAR = '<line class="prop" x1="40" y1="12" x2="120" y2="12" style="stroke-width:6"/>';
 function frontBody(){ return [[[64,36],[96,36]],[[80,31],[80,72]],[[72,72],[88,72]],[[74,72],[71,90],[70,108]],[[86,72],[89,90],[90,108]]]; }
 Object.assign(FIG, {
+  bandhinge:[
+    {cap:"Knie gebeugt, Hände auf der Box", p:{bg:GROUND+'<rect class="prop" x="112" y="84" width="30" height="26" rx="2"/><line class="prop" x1="8" y1="60" x2="60" y2="62"/>', p:[62,62], n:[94,54], h:[105,50], leg2:[[62,62],[58,86],[52,108],[62,108]], ex:[[[62,62],[84,82],[74,108],[86,108]]], arm:[[94,54],[106,68],[118,83]], alt:"Vorgebeugt mit geradem Rücken, Hände auf einer Box, Band um die Hüfte zieht nach hinten, vorderes Knie gebeugt"}},
+    {cap:"Knie gestreckt, Gesäß nach hinten", p:{bg:GROUND+'<rect class="prop" x="112" y="84" width="30" height="26" rx="2"/><line class="prop" x1="8" y1="60" x2="52" y2="56"/>', p:[54,56], n:[87,58], h:[98,59], leg2:[[54,56],[52,83],[50,108],[60,108]], ex:[[[54,56],[64,82],[74,108],[86,108]]], arm:[[87,58],[102,71],[118,83]], hl:[62,70], alt:"Gleiche Haltung, das vordere Knie ist gestreckt, das Gesäß weiter hinten"}}
+  ],
   legswing:[
     {cap:"Bein schwingt nach vorn", p:{bg:GROUND, p:[80,56], n:[80,26], h:[80,15], leg2:[[80,56],[81,82],[80,108],[90,108]], ex:[[[80,56],[98,74],[116,92]]], arm:[[80,28],[86,44],[90,58]], hl:[90,67], alt:"Stand auf einem Bein, das andere Bein schwingt gestreckt nach vorn"}},
     {cap:"Bein schwingt nach hinten", p:{bg:GROUND, p:[80,56], n:[80,26], h:[80,15], leg2:[[80,56],[81,82],[80,108],[90,108]], ex:[[[80,56],[66,77],[52,96]]], arm:[[80,28],[86,44],[90,58]], hl:[76,62], alt:"Stand auf einem Bein, das andere Bein schwingt nach hinten"}}

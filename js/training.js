@@ -120,8 +120,18 @@ function bEx(b){ return b.art ? JART[jart()][1] : b.ex; }
 function skillProg(id){
   var S = SKILLS[id], st = skStage(id), L = S.st[Math.min(st==null?0:st,5)], items = [], w = skWeight(id), secs = 0;
   prepItems(id).forEach(function(it){ items.push(it); it.steps.forEach(function(x){ secs += (x.s ? x.s+10 : 15+x.r*6) + (x.rest||0); }); });
-  L.sess.forEach(function(b,bi){ var r = blockItem(b,bi,w); items.push(r.item); secs += r.secs; });
+  sessOf(L).forEach(function(x){ var r = blockItem(x.b,x.bi,w); items.push(r.item); secs += r.secs; });
   return {name:skUnit(id), min:Math.max(5,Math.round(secs/60)), items:items, sk:id, st:st, wt:w, art:L.art?jart():null, home:false};
+}
+/* ab 5.14: Bausteine in der Reihenfolge des Ablaufs. L.ord = Reihenfolge, wenn neue Bausteine hinten angefügt sind (bi bleibt gleich, danach zählt skills.log).
+   b.alt = andere Übung, wenn alle Bereiche in alt.regs im letzten Selbsttest mindestens Stufe 4 haben */
+function sessOf(L){
+  var t = latestTest(), sc = t ? regScores(t) : {};
+  return (L.ord || L.sess.map(function(b,i){ return i; })).map(function(i){
+    var b = L.sess[i];
+    if(b.alt && b.alt.regs.every(function(r){ return sc[r]!=null && sc[r]>=3; })) b = Object.assign({}, b, b.alt);
+    return {b:b, bi:i};
+  });
 }
 /* Ein Baustein mit Sätzen, Seiten und Pausen. bi = Nummer für skills.log, null = wird nicht gezählt */
 function blockItem(b, bi, w){
@@ -283,7 +293,7 @@ function skExView(id){
   h += '<div class="card"><h3>'+esc(L.n)+'</h3><p class="small m4-0"><b>Ziel:</b> '+esc(L.c)+'</p></div>';
   h += '<p class="eyebrow m4-0">Aufwärmen</p>'+prepItems(id).map(function(it){ return exCard(it.ex,wk); }).join('');
   h += '<p class="eyebrow m8-0">Einheit</p>';
-  L.sess.forEach(function(b){ h += '<p class="small muted m6-n4">'+b.sets+' × '+(b.s?b.s+' Sek.':b.r+(b.r===1?' Wdh.':' Wdh.'))+(b.side?' pro Seite':'')+(b.rest?' · '+b.rest+' Sek. Pause':'')+(b.bonus?' · nur wenn Zeit ist':'')+'</p>'+exCard(bEx(b),wk); });
+  sessOf(L).forEach(function(x){ var b = x.b; h += '<p class="small muted m6-n4">'+b.sets+' × '+(b.s?b.s+' Sek.':b.r+(b.r===1?' Wdh.':' Wdh.'))+(b.side?' pro Seite':'')+(b.rest?' · '+b.rest+' Sek. Pause':'')+(b.bonus?' · nur wenn Zeit ist':'')+'</p>'+exCard(bEx(b),wk); });
   var ch = skills.checks.filter(function(c){ return c.id===id; }).slice(-5).reverse();
   var ls = skills.log.filter(function(l){ return l.id===id; }).slice(-5).reverse(), mi = id==="hsw" ? skills.mini.slice(-5).reverse() : [];
   if(ch.length || ls.length || mi.length){
@@ -430,6 +440,26 @@ function delBest(k, i){
 }
 var bestDel = "";
 function bestInput(k, n, pre){ return '<div class="row between"><label for="'+pre+k+'">'+esc(n)+'</label><span style="white-space:nowrap"><input type="number" id="'+pre+k+'" data-best="'+k+'" inputmode="decimal" min="0" max="400" step="2.5" value="'+(skills.best[k]||'')+'"> kg</span></div>'; }
+/* ab 5.14: Overhead Squat in % des Back Squats, nur eigener Verlauf, keine Note. Ein Punkt je Tag, ab dem beide Werte bekannt sind */
+function ohsGap(){
+  var b = skills.best; if(!b.ohs || !b.bs) return [];
+  var ev = skills.bestLog.filter(function(l){ return l.k==="ohs" || l.k==="bs"; }).sort(function(x,y){ return (x.date||"")<(y.date||"") ? -1 : (x.date||"")>(y.date||"") ? 1 : 0; });
+  var cur = {}, pts = [], pct = function(o,s){ return Math.round(o/s*100); };
+  ev.forEach(function(l,i){ cur[l.k] = l.kg; var nx = ev[i+1]; if(nx && (nx.date||"")===(l.date||"")) return; if(cur.ohs && cur.bs) pts.push({date:l.date||null, p:pct(cur.ohs,cur.bs)}); });
+  var now = pct(b.ohs,b.bs); if(!pts.length || pts[pts.length-1].p!==now) pts.push({date:null, p:now});
+  return pts.filter(function(x,i){ return i===0 || x.p!==pts[i-1].p; });
+}
+function ohsGapHtml(){
+  var p = ohsGap(), h = '<p class="eyebrow m14-6">Kraft über Kopf</p>';
+  if(!p.length) return h + '<p class="small muted m0">Trag Overhead Squat und Back Squat ein, dann siehst du hier, wie viel deiner Kraft über Kopf ankommt.</p>';
+  h += '<p class="m0">Dein Overhead Squat liegt bei <b>'+p[p.length-1].p+' %</b> deines Back Squats.</p><p class="small muted m4-0">Steigt der Wert, kommt mehr Kraft über Kopf an. Keine Note, und nur aussagekräftig, wenn beide Werte etwa gleich alt sind.</p>';
+  if(p.length>1){
+    h += '<details class="peek"'+op("ohsgap")+'><summary class="small">Verlauf ('+p.length+')</summary>';
+    for(var i=p.length-1;i>=0;i--){ var d = i>0 ? p[i].p-p[i-1].p : 0; h += '<div class="crow"><span>'+(p[i].date?esc(fmt(p[i].date)):'ohne Datum')+'</span><span><b>'+p[i].p+' %</b>'+(d?' <span class="small muted">'+(d>0?'+':'−')+Math.abs(d)+'</span>':'')+'</span></div>'; }
+    h += '</details>';
+  }
+  return h;
+}
 function bestsCard(){
   var n = BESTS.filter(function(b){ return skills.best[b[0]]; }).length;
   var row = function(b){
@@ -443,7 +473,7 @@ function bestsCard(){
     }
     return h + '</div>';
   };
-  return '<details class="ex"'+op("bests")+'><summary><span><h3>Bestwerte (PRs)</h3><span class="muted small">'+n+' von '+BESTS.length+' eingetragen</span></span></summary><div class="body best" style="margin:0;border:0"><p class="eyebrow m0-6">Damit rechnet die App</p>'+BESTS.filter(function(b){ return b[2]; }).map(row).join('')+'<p class="eyebrow m14-6">Zum Nachsehen</p>'+BESTS.filter(function(b){ return !b[2]; }).map(row).join('')+'<p class="small muted m8-0">Ein neuer Wert bekommt das heutige Datum. Alles bleibt auf diesem Handy und kommt in die Sicherung.</p></div></details>';
+  return '<details class="ex"'+op("bests")+'><summary><span><h3>Bestwerte (PRs)</h3><span class="muted small">'+n+' von '+BESTS.length+' eingetragen</span></span></summary><div class="body best" style="margin:0;border:0"><p class="eyebrow m0-6">Damit rechnet die App</p>'+BESTS.filter(function(b){ return b[2]; }).map(row).join('')+ohsGapHtml()+'<p class="eyebrow m14-6">Zum Nachsehen</p>'+BESTS.filter(function(b){ return !b[2]; }).map(row).join('')+'<p class="small muted m8-0">Ein neuer Wert bekommt das heutige Datum. Alles bleibt auf diesem Handy und kommt in die Sicherung.</p></div></details>';
 }
 /* Eingabe am Pfad: nur die Werte, mit denen diese Stufe rechnet */
 function bestCard(id, st){
