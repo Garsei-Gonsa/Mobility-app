@@ -27,7 +27,7 @@ Dateien bleiben außerhalb des Repositorys (Urheberrecht). Beide Guides sind Eig
 4. **„Becoming a Supple Leopard“** (Kelly Starrett, 2. Auflage 2015, PDF-Seitenzahlen): gelesen sind Overhead Squat (S. 357–371), der größte Teil des Mobility-Kapitels (S. 228–246, 260–272), Schnelltests in Auszügen (S. 170–205), Schulter über Kopf (S. 690–700, 735–766) und Beinrückseite (S. 1012–1038). Rest nicht gelesen. Nennt in diesen Teilen keine einzige Studie beim Namen. Erfahrungsbuch eines Physiotherapeuten.
 - **Nur bei Bedarf:** „Concurrent Aerobic and Strength Training“ (Schumann, Rønnestad), „Practical Programming for Strength Training“ (Rippetoe). **Eher nicht:** „Chasing Excellence“ (Bergeron).
 
-Die Ideen 38 bis 42 hat der Nutzer am 28. Dez. 2026 für die Liste bestätigt, gebaut wird erst nach der Testphase und einem Plan.
+Die Ideen 38 bis 42 hat der Nutzer am 28. Dez. 2026 für die Liste bestätigt, gebaut wird nach Rückfragen und einem Plan, auch während der Testphase.
 
 **Was die Guides an der App stützen:** Schwächen gezielt und in kleinen Portionen üben, regelmäßig neu prüfen und dann zur nächsten wechseln (L2 S. 52–53), Skill-Arbeit vor dem WOD ohne Vorermüdung (L2 S. 53, 68; passt zum Skill-Tausch), Zusatzarbeit als Skill statt als zweites Workout und nur langsam mehr (L2 S. 59), Technik und Beständigkeit vor Last (L1 S. 77), Schultern über Kopf aktiv gegen die Last drücken (L2 S. 29–30).
 
