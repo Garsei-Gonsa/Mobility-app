@@ -2,7 +2,7 @@
 
 Größere inhaltliche Vorschläge, **nicht beschlossen**. Kleine Ungereimtheiten der App gehören in `SAMMELLISTE.md`. Vor dem Bauen: Rückfragen, Plan, Okay.
 
-- **Gebaute Ideen** stehen samt Quellen im `CHANGELOG.md`: 8 (5.4.2), 2, 3, 11, 12, 16, 17, 18 (5.5), 1, 5, 7, 13 (5.6), 22, 23, 24 (5.7), Jerk-Leiter, 25, 26 (5.8), 28, 29 (5.9), 35 (5.13), 6, 9, 33 (nur „gern barfuß“), 38 bis 42 und Pass-Throughs in der Hocke (5.14). Nach dem Bauen eine Idee hier entfernen und ihre Quellen dorthin übernehmen. Neue Ideen ab Nummer 43.
+- **Gebaute Ideen** stehen samt Quellen im `CHANGELOG.md`: 8 (5.4.2), 2, 3, 11, 12, 16, 17, 18 (5.5), 1, 5, 7, 13 (5.6), 22, 23, 24 (5.7), Jerk-Leiter, 25, 26 (5.8), 28, 29 (5.9), 35 (5.13), 6, 9, 33 (nur „gern barfuß“), 38 bis 42 und Pass-Throughs in der Hocke (5.14). Nach dem Bauen eine Idee hier entfernen und ihre Quellen dorthin übernehmen. Neue Ideen ab Nummer 44.
 - **Grundlage zuerst:** Wird über eine Idee gesprochen, immer zuerst Buchstellen und Studien nennen, auch wenn sie dünn sind, und die Idee beim Namen nennen, nicht nur mit Nummer.
 - **Belege** sind eine eigene Einschätzung: **mittel** = Studien passen in etwa zur Frage, haben aber Schwächen, **schwach** = vor allem Erfahrung aus Büchern. „Nur Abstract“ = nicht im Volltext gelesen.
 - **Zeitgrenzen (Nutzer):** Skill-Einheiten bis 30 Min., Mobility-Routinen höchstens 15 Min.
@@ -47,6 +47,12 @@ Die Studien hier sind **nur als Zusammenfassung aus der Suche** bekannt.
 - **Belege:** Keine unabhängige Prüfung der Garmin-Trainingsbereitschaft gefunden. Training nach HRV brachte im Ausdauersport höchstens einen kleinen Vorteil ([Übersicht](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8507742/)). **Schwach.**
 - **Wann (Vorschlag, noch nicht bestätigt):** Claude prüft nach jeder Version diese Punkte und schlägt den Umstieg vor, der Nutzer entscheidet, ob es sich fertig anfühlt. (1) 4 Wochen Nutzung ab 5.14 ohne Fehler, der eine Korrekturversion braucht. (2) Prüfliste fürs Pixel abgehakt. (3) In `SAMMELLISTE.md` nichts Wichtiges offen. (4) Alle größeren Ideen gebaut, gestrichen oder bewusst auf nach der APK verschoben. (5) Speicherformat in dieser Zeit unverändert, Sicherung auf dem Pixel gespeichert und wieder eingelesen. (6) Geklärt, welche Garmin-Daten wirklich ankommen.
 - **Beim Umstieg:** Die APK hat einen eigenen Speicher, die Daten kommen über die Sicherungsdatei hinüber.
+
+### 43. App in Rust neu schreiben
+- **Idee des Nutzers (1. Jan. 2027)** für die finale App.
+- **Einschätzung:** technisch möglich, aber nicht empfohlen. Rust lohnt sich bei viel Rechenarbeit und als Ersatz für C/C++. Diese App rechnet wenig. Alles müsste neu geschrieben und getestet werden, ohne dass der Nutzer etwas davon merkt. Töne im Hintergrund und Gesundheitsdaten laufen über Android-Schnittstellen, für die Kotlin oder Java der übliche Weg ist.
+- **Empfehlung für die APK:** die vorhandene App in eine Android-Hülle packen (z. B. Capacitor) und nur Hintergrund-Töne und Garmin-Daten in Kotlin ergänzen. Tauri (Hülle in Rust, Oberfläche bleibt) wäre der Mittelweg. Beides vor dem Bauen noch recherchieren und vergleichen.
+- **Status:** nicht entschieden, gehört zum APK-Gespräch (Idee 37).
 
 ## Danach: Leiter Ring Muscle-Up
 - Level 1 Guide (S. 232–235): Stütz, Ring-Dip, False Grip, Muscle-Up im Knien, dann ganz. Strikt vor Kipping.
