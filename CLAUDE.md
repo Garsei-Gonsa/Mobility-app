@@ -1,6 +1,6 @@
 # Mobility Routine – Projektkontext für Claude Code
 
-**Stand: Version 5.16 (2. Jan. 2027). Weitere Beobachtungen kommen in `SAMMELLISTE.md`, größere Ideen in `IDEEN.md`.** Diese Datei wird bei jeder neuen Version mit aktualisiert (Versionsnummer, Kurzstand, Datei-Karte). Das Repository ist öffentlich: keine persönlichen Daten hier eintragen (siehe Regel 9).
+**Stand: Version 5.16.1 (2. Jan. 2027). Weitere Beobachtungen kommen in `SAMMELLISTE.md`, größere Ideen in `IDEEN.md`.** Diese Datei wird bei jeder neuen Version mit aktualisiert (Versionsnummer, Kurzstand, Datei-Karte). Das Repository ist öffentlich: keine persönlichen Daten hier eintragen (siehe Regel 9).
 
 ## 1. Was, wer, wo
 - Persönliche Mobility-App, Ersatz für **GOWOD** (zu teuer). Der Nutzer trainiert 3× pro Woche CrossFit (Mo/Mi/Fr, jeweils 17 Uhr; er ist vorher in der Box und arbeitet an Skills). Sprache Deutsch, Anrede mit „du“. Er spricht oft per Sprache ein, Transkriptionsfehler sind möglich (z. B. „Jeffrey“ statt „jedes“).
@@ -23,7 +23,7 @@
 10. **Entfernt in 4.0, nicht ohne Nachfrage wieder einbauen:** eigene Routinen, Squat-Videos, Favoriten, gesperrte Übungen.
 11. Knappe, konkrete Antworten ohne Füllsätze. Annahmen offen nennen. Was nicht auf dem echten Gerät getestet werden konnte, ausdrücklich sagen.
 
-## 3. Was die App heute kann (Kurzstand 5.16)
+## 3. Was die App heute kann (Kurzstand 5.16.1)
 Einzelheiten stehen im Code (Datei-Karte in Abschnitt 8), Gründe im `CHANGELOG.md`. Hier nur, was man vor einer Änderung wissen muss.
 - **App:** installierbare PWA, komplett offline. Updates werden nur übernommen, wenn keine Routine und kein Selbsttest läuft.
 - **Navigation:** unten **Heute** (Heute/Fortschritt), **Mobility** (Routinen/Programme/Übungen/Selbsttest, `sub.mob`), **Training** (ein Unterreiter je aktivem Skill, „Zusatz“, „Alle Skills“, `sub.train`). Einstellungen am Zahnrad (Training/Gewohnheit/App/Daten, `sub.set`). Unterreiter über `topnav()`, `subnav()` nur zum Filtern. Alte Ziele lenkt `render()` über `MOBT` um.
@@ -38,7 +38,7 @@ Einzelheiten stehen im Code (Datei-Karte in Abschnitt 8), Gründe im `CHANGELOG.
 - **Kraft in der Dehnung:** RDL in der Box, 4 × 8 langsam, Ziel 2-mal pro Woche, Gewicht mit Vorschlag +2,5 kg (`mob.rdl`), etwa 10 Min. Ab 5.14 Hinweis auf einen anderen Tag, wenn das WOD die hintere Kette stark belastet (`rdlHint`).
 - **Wiedereinstieg (ab 5.14):** Nach 7 Tagen ohne CrossFit-Stunde, Skill-Einheit oder RDL Karte auf Heute, bis eine Woche nach der Rückkehr, wegtippbar (`backCard`).
 - **Routinen** täglich neu (Schwachstellen, Check-in, Wochenminuten, Abwechslung). Ab 5.15: Spätere Routinen zählen mit, was heute schon gedehnt ist, und meiden diese Übungen (`noteDay`, `dayBefore`), eine erledigte Routine ändert sich nicht mehr. Morgens (A, K) ohne Jefferson Curl, Schneidersitz-Vorbeuge und Squat to Stand (`MOUT`), zehn Übungen höchstens Stufe 2 (`MCAP`). Ab 5.16 hat jeder Bereich zuhause mindestens 5 Dehnungen, die als Schwerpunkt zählen (Gewicht ab 0,8), Nacken 4, Handgelenk 3. Die stehende Vorbeuge bleibt morgens (Entscheidung des Nutzers). Fest dabei ohne Verlängerung: Beine heben im Langsitz im Cool-down ab 10 Min. (`legcomp`), Brücke mit Rauslaufen einmal pro Wochenende (`walkout`, ab 5.13.1; `slidecurl` nur noch unter Übungen, Boden zuhause zu rau).
-- **Geführter Ablauf:** zählt nur, wenn alle Übungen bis zum Ende laufen. 10 Sek. Vorbereitung vor jeder Übung und jedem Seitenwechsel (Ohne Hinschauen 15). Unterbrochenes lässt sich am selben Tag fortsetzen. Ab 5.15 stehen Kopf und Knöpfe fest, nur `.gs` scrollt. Zurück-Taste: Rückfrage. Töne (`tone`, ab 5.12, vom Nutzer nach Hörproben gewählt): kleine Klangschale bei 3, 2, 1 und Start, tiefer als Signal in der Übung, große am Ende.
+- **Geführter Ablauf:** zählt nur, wenn alle Übungen bis zum Ende laufen („Fertig“ bei Wiederholungen gilt als erledigt). „Auslassen“ reagiert in der ersten Sekunde nach dem Start nicht (`justStarted`). 10 Sek. Vorbereitung vor jeder Übung und jedem Seitenwechsel (Ohne Hinschauen 15). Unterbrochenes lässt sich am selben Tag fortsetzen. Ab 5.15 stehen Kopf und Knöpfe fest, nur `.gs` scrollt. Zurück-Taste: Rückfrage. Töne (`tone`, ab 5.12, vom Nutzer nach Hörproben gewählt): kleine Klangschale bei 3, 2, 1 und Start, tiefer als Signal in der Übung, große am Ende.
 - **Umfang:** 149 WOD-Bewegungen, 20 Programme über 6 Wochen, 105 Übungen, Selbsttest mit 11 Schritten und 13 Bewertungen (alle 4 Wochen), 36 Abzeichen, Streak mit Schutz und Pause.
 - **Wenn etwas zwickt** (`painView`): reine Textseite, Schmerzgrenze 5 von 10 (Entscheidung des Nutzers), kein Schmerz-Knopf, nichts gespeichert.
 - **Ort** fest: Morgenroutine, Kurzversion, Ruhetag zuhause, Warm-up und Cool-down in der Box. Schalter nur für Programme.
@@ -48,7 +48,7 @@ Einzelheiten stehen im Code (Datei-Karte in Abschnitt 8), Gründe im `CHANGELOG.
 
 ## 4. Offene Entscheidungen und Ideen
 - **Testphase und Ideen (Entscheidung des Nutzers, 28. Dez. 2026, ersetzt die vom 26. Dez.):** Die Ideen aus `IDEEN.md` werden direkt umgesetzt, wie immer nach Rückfragen, Plan und Okay. Nur `SAMMELLISTE.md` läuft über die mehrwöchige Testphase weiter: Beobachtungen sammeln, erst danach umsetzen. Bei Fehlern, die stören oder Daten gefährden, nachfragen, ob eine Korrekturversion kommen soll.
-- **Als Nächstes:** keine Version geplant, alle Ideen außer den wartenden sind gebaut. Die 4 Wochen ab 5.14 laufen weiter (APK-Gespräch frühestens 25. Jan. 2027). Kommt eine Korrekturversion, beginnen sie neu. **Es warten (Entscheidung des Nutzers, 28. Dez. 2026):** „Teilen an Claude“ (Idee 36) und Garmin, bis Testphase und Sammelliste zeigen, welche Daten sich lohnen. Ring Muscle-Up, bis der Bar Muscle-Up klappt. APK frühestens nach 4 Wochen ab 5.14.
+- **Als Nächstes:** keine Version geplant, alle Ideen außer den wartenden sind gebaut. Die 4 Wochen ab 5.14 laufen weiter (APK-Gespräch frühestens 25. Jan. 2027). Die Korrekturversion 5.16.1 setzt sie nicht zurück (Entscheidung des Nutzers, 2. Jan. 2027). Kommt ein neuer Fehler dazu, nachfragen. **Es warten (Entscheidung des Nutzers, 28. Dez. 2026):** „Teilen an Claude“ (Idee 36) und Garmin, bis Testphase und Sammelliste zeigen, welche Daten sich lohnen. Ring Muscle-Up, bis der Bar Muscle-Up klappt. APK frühestens nach 4 Wochen ab 5.14.
 - **Langfristig (Entscheidung des Nutzers, 26. Dez. 2026):** PWA, bis alles rund läuft, danach APK, auch für Garmin-Daten (Idee 37). Bis dahin nichts bauen, was den Umstieg erschwert.
 - **Zurückgestellt:** Trainingstagebuch (die Box nutzt Octiv, keine bekannte Schnittstelle für Mitglieder), Kalender-Anbindung (bräuchte OAuth und eigenes Cloud-Projekt).
 - **KI:** zuerst „Teilen an Claude“ (Idee 36), direkt in der App erst bei echter Nutzung und mit Kostenabsicherung.
@@ -70,6 +70,7 @@ Einzelheiten stehen im Code (Datei-Karte in Abschnitt 8), Gründe im `CHANGELOG.
 5. Testen vor jedem Abschluss:
    - Klicktest: `python3 klicktest.py index.html`, braucht Playwright mit Chromium (`pip install playwright --break-system-packages`), etwa 5 bis 8 Minuten; schneller in vier Teilen nebeneinander (`python3 klicktest.py index.html 1/4` bis `4/4`). Erwartet wird `errors: []`. „NO CHANGE“ bei bereits gewählten Knöpfen, Kreisen in zugeklappten Bereichen, `pzadd` und `persist` ist normal.
    - PWA-Test: `python3 pwatest.py`, etwa 1,5 Minuten. Prüft Offline-Start, Update ohne Unterbrechung einer Routine, echtes Update von der letzten veröffentlichten Version (aus git), Datenübernahme aus der letzten Version ohne Service Worker und das Einlesen einer Sicherung. Erwartet wird „ALLE TESTS OK“.
+   - Ablauftest: `node ablauftest.js` (ab 5.16.1, etwa 10 Sek.). Spielt alle Routinen, Programme, Skill-Einheiten und Zusatzblöcke komplett durch und prüft, ob sie zählen. Erwartet wird „ALLES OK“.
    - Vergleichstest für Umbauten ohne sichtbare Änderung: `node vergleichstest.js <alter-ordner> alt.json`, `node vergleichstest.js . neu.json`, `node vergleichstest.js --diff alt.json neu.json` (braucht Node-Playwright). Vergleicht alle Inhalte, den Quelltext jeder Funktion, Routinen zu festen Zeiten und das HTML jeder Ansicht. Erwartet: „0 Unterschiede“ (bis auf gewollte, z. B. `IGNORE=var.CHANGELOG,var.APPVER`).
    - Für Uhrzeiten `page.clock.install(time=...)`. In Testdaten `mob.ver` auf `APPVER` setzen, sonst verdeckt das „Was ist neu“-Fenster die Knöpfe.
 6. Nach jeder Version: `var CHANGELOG`, `CHANGELOG.md`, `VERSION` in `sw.js`, diese Datei. Dann committen.
@@ -88,7 +89,7 @@ Einzelheiten stehen im Code (Datei-Karte in Abschnitt 8), Gründe im `CHANGELOG.
 - Skills: `SKILLS[id]` (n, s = Kurzname für Reiter, s2 = sehr kurz für die Wochenleiste, grp, prep = Aufwärm-Übungen aus EX, ab 5.8 prepSets = Aufwärm-Bausteine mit Sätzen, prepIf = [{reg, ex, l}] zusätzlich bei Teststufe unter 4, q, mob = Bereiche für den Hinweis, best, st[6] = {n, c = Kriterium, side, wt, sess:[{ex, sets, r|s, side, rest, q, crit, lab, bonus, rt = Sek. pro Wdh. für die Zeitschätzung, kg = festes Gewicht, pct = Prozent von `skills.best[ref]`, ref aus `BESTS` (Standard "ohs"); ab 5.8 pct2 = obere Grenze, no = Text ohne Bestwert, pre = Pause vor dem ersten Satz, art = Übung und ref nach `skills.jart`; ab 5.14 alt = andere Übung ab Teststufe 4 in alt.regs}], ab 5.14 optional ord = Reihenfolge im Ablauf (`sessOf`)}), Übungen `SKEX` und `SKEX2` (in EX übernommen), Figuren in `data/skillfigs.js`.
 - Programme: `PLANS` (id, g, n, d, f = Bereichsgewichte).
 
-## 8. Datei-Karte (Stand 5.16, in Ladereihenfolge)
+## 8. Datei-Karte (Stand 5.16.1, in Ladereihenfolge)
 Jede Datei beginnt mit einem Kopfkommentar. Abschnitte: `grep -n "^/\* -----"`.
 - `css/app.css` – Design, helles/dunkles Design, `@font-face`; am Ende **Hilfsklassen** (ab 5.11)
 - `js/core.js` – esc, dayKey, fmt, `store` (localStorage), done, tests, migrateTests, gemeinsamer Zustand (draft, vals, tab)
@@ -128,7 +129,7 @@ Jede Datei beginnt mit einem Kopfkommentar. Abschnitte: `grep -n "^/\* -----"`.
 - **Wissenschaftliche Grundlagen** (Details im `CHANGELOG.md`): Ingram u. a. 2025 (kein Zusatznutzen über 10 Min. Dehnen pro Muskelgruppe und Woche), Konrad u. a. 2022 (Rollen nur für Oberschenkel, nicht Wade), Studie PMC11212372 (Straight-Leg Deadlift und Jefferson Curl), Carlisle u. a. 2021 (Wahlmöglichkeit und Dranbleiben).
 
 ## 11. Weitere Dateien
-- `klicktest.py`, `pwatest.py`, `vergleichstest.js` – Tests (Abschnitt 6)
+- `klicktest.py`, `pwatest.py`, `ablauftest.js`, `vergleichstest.js` – Tests (Abschnitt 6)
 - `SAMMELLISTE.md` – Beobachtungen des Nutzers für die nächste Version, Prüfliste fürs Pixel
 - `IDEEN.md` – offene und gestrichene größere Ideen mit Studien. Gebaute Ideen dort entfernen, Quellen in den `CHANGELOG.md` übernehmen
 - `CHANGELOG.md` – Entscheidungen, Gründe, Quellen und Tests je Version (bei „warum ist das so?“ dort nachsehen), vor 5.0 als Kurzfassung
