@@ -23,10 +23,9 @@ Format: Datum · Bereich · Beobachtung · Status (offen / geklärt / erledigt)
 - 02.01.2027 · Übungen · Echse Stufe 4 ist zu schwer, die Unterarme kommen noch nicht auf den Boden · Ursache: Stufe 3 endet mit den Händen am Boden, Stufe 4 verlangt schon die Unterarme am Boden oder auf einem Kissen, dazu kommt das Anspannen am Ende · Vorschlag: Stufe 4 Unterarme auf hoher Unterlage (dicker Kissenstapel, in der Box Hantelscheiben oder gerollte Matte), Stufe 5 Unterarme am Boden · offen, bis dahin Stufe 3 von Hand wählen
 - 02.01.2027 · Geführter Ablauf · „Nicht gezählt“ nach übersprungenen Übungen ist missverständlich, die Dehnminuten zählen trotzdem (`logStep` schreibt nach jeder fertigen Dehnung) · geklärt (vom Nutzer bestätigt): Zusatz wie „Deine Dehnminuten sind trotzdem gespeichert“, nur wenn wirklich welche gespeichert wurden · nach der Testphase
 - 02.01.2027 · Routinen · Nach einer Routine mit übersprungenen Übungen wissen spätere Routinen am selben Tag nicht, was schon gedehnt ist, Übungen können doppelt kommen · Ursache: `noteDay` läuft nur bei vollständigen Routinen · geklärt (vom Nutzer bestätigt): jede fertige Übung berücksichtigen. Streak und Wochenziel weiter nur bei vollständigen Routinen. Beim Bauen auch abgebrochene Routinen mitprüfen, Fortsetzen darf sich nicht ändern · nach der Testphase
-- 02.01.2027 · **Fehler** · Die Ruhetag-Einheit zählt am Wochenende nie, obwohl alles gemacht wurde · Ursache nachgestellt: „Fertig“ bei Übungen mit Wiederholungen (`next` in `js/events.js`) setzt `g.ok` nur bei Skills, Zusatzblöcken und 5 Min. Handstand, nicht in normalen Routinen. Betroffen: Brücke mit Rauslaufen, davor Beinbeuger mit Handtuch, also seit 5.9. Alle anderen Routinen und die Ruhetag-Einheit an Werktagen zählen richtig · Vorschlag für eine Korrekturversion: „Fertig“ immer als erledigt werten, Test ergänzen, der jede Routine komplett durchspielt · offen
-- 02.01.2027 · Geführter Ablauf · „Starten“ und „Auslassen“ liegen an derselben Stelle, ein zweiter Tipp direkt nach „Starten“ überspringt die Übung und die Routine zählt nicht (aus dem Code gelesen) · Vorschlag: „Auslassen“ in der ersten Sekunde nach „Starten“ nicht annehmen · offen
 
-## Auf dem Pixel zu prüfen (5.4.2 bis 5.16)
+## Auf dem Pixel zu prüfen (5.4.2 bis 5.16.1)
+- Neu in 5.16.1: Ruhetag-Einheit am Wochenende zählt nach „Fertig“ bei der Brücke mit Rauslaufen
 - Neue Dehnungen zuhause (ab 5.15): mit Türrahmen, Stuhl und Treppenstufe machbar
 - Abgleich am selben Tag (ab 5.15): Cool-down bringt andere Übungen als der Morgen
 - Neue Töne (ab 5.12): Ansage am Ende verständlich (Lautstärke in der Box vom Nutzer am 28. Dez. 2026 bestätigt)
@@ -42,3 +41,4 @@ Erledigt mit 5.12: angenehmere Töne im Ablauf, Text „Leichter“ bei jeder Ü
 Erledigt mit 5.13.1: Zurück-Taste bei offener Tastatur, Ersatz für den Beinbeuger mit Handtuch.
 Erledigt mit 5.15: Morgengrenzen für Inchworm und Jefferson Curl, Knöpfe im Ablauf fest unten, Abgleich der Routinen am selben Tag.
 Erledigt mit 5.16: großer Abstand oben im Ablauf.
+Erledigt mit 5.16.1: Ruhetag-Einheit zählt am Wochenende, Doppeltipp auf „Starten“ überspringt nichts mehr.

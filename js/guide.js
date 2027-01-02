@@ -134,6 +134,8 @@ function enter(i){
   if(hasProgress()){ saveResume(); }
   announce(i);
 }
+/* ab 5.16.1: „Auslassen“ liegt an derselben Stelle wie „Starten“. In der ersten Sekunde nach dem Start zählt ein Tipp dort als Doppeltipp */
+function justStarted(){ var d = Date.now()-(g.t0||0); return d>=0 && d<1000; }
 function next(){
   if(g.i+1 >= g.flat.length){ g.fin = true; g.phase = "fin"; clearInterval(tick); wakeOff(); tone("end"); doneSay(g); renderGuide(); return; }
   enter(g.i+1); renderGuide();
@@ -155,7 +157,7 @@ function onTick(){
   while(n-- > 0 && g && !g.fin && g.i===i0 && g.phase===ph0){ tickOne(); }
 }
 function tickOne(){
-  if(g.phase==="ready"){ g.left--; if(g.left<=0 && !g.flat[g.i].s){ g.phase="reps"; g.left=0; tone("start"); renderGuide(); return; } if(g.left<=0){ g.phase="run"; g.t=Date.now(); g.left=g.flat[g.i].s; tone("start"); if(g.flat[g.i].ex==="breath" && eyesOn()){ say("Einatmen"); } renderGuide(); return; } }
+  if(g.phase==="ready"){ g.left--; if(g.left<=0 && !g.flat[g.i].s){ g.phase="reps"; g.left=0; g.t0=Date.now(); tone("start"); renderGuide(); return; } if(g.left<=0){ g.phase="run"; g.t=g.t0=Date.now(); g.left=g.flat[g.i].s; tone("start"); if(g.flat[g.i].ex==="breath" && eyesOn()){ say("Einatmen"); } renderGuide(); return; } }
   else if(g.phase==="run"){
     g.left--; if(g.left<=0){ g.ok[g.i] = true; try{ logStep(g.flat[g.i].ex, g.flat[g.i].s); }catch(e){} next(); return; }
     var st = g.flat[g.i], el = st.s - g.left;

@@ -9,6 +9,23 @@ Hinweis zu den Daten: Für die Versionen ab 12. Dezember 2026 stammen die Daten 
 
 ---
 
+## 5.16.1 – Ruhetag zählt wieder (2. Jan. 2027)
+
+**In der App**
+- Behoben: Die Ruhetag-Einheit zählt auch am Wochenende, wenn alle Übungen gemacht sind.
+- „Auslassen“ reagiert in der ersten Sekunde nach dem Start einer Übung nicht.
+
+**Was geändert wurde und warum**
+- **Ursache:** Übungen mit Wiederholungen beendet man mit „Fertig“ (`next`). Als erledigt (`g.ok`) galt das nur bei Skill-Einheiten, Zusatzblöcken und 5 Min. Handstand, nicht in normalen Routinen. Dort gibt es Wiederholungen nur am Wochenende: seit 5.9 beim Beinbeuger mit Handtuch, seit 5.13.1 bei der Brücke mit Rauslaufen. Der RDL war nicht betroffen, seine Sätze laufen nach Zeit. Jetzt gilt „Fertig“ überall als erledigt.
+- **Doppeltipp:** „Starten“ und „Auslassen“ liegen an derselben Stelle. Ein zweiter Tipp, auch genau beim automatischen Start, übersprang die Übung (`justStarted`).
+- **Nicht nachgetragen:** frühere Ruhetag-Einheiten vom Wochenende. Die App hat nicht gespeichert, ob sie vollständig waren.
+- **Neuer Test** `ablauftest.js`: spielt jede Routine an vier Wochentagen in allen Stufen, alle Programme, Skill-Einheiten und Zusatzblöcke komplett durch und prüft, ob sie zählen. Die bisherigen Tests hatten das nicht geprüft.
+- **Speicher:** unverändert.
+
+**Tests:** Ablauftest: mit 5.16 zwölf Fehler (genau diese beiden Ursachen), mit 5.16.1 keiner. Klicktest `errors: []` in allen vier Teilen, PWA-Test: ALLE TESTS OK. Alles in Chromium, nicht in Firefox auf dem Pixel.
+
+---
+
 ## 5.16 – Große Auswahl (2. Jan. 2027)
 
 **In der App**
