@@ -87,6 +87,27 @@ Die Studien hier sind **nur als Zusammenfassung aus der Suche** bekannt.
 - **Morgens (vom Nutzer bestätigt):** (c), (d), (e), (h) und (i) gehen auch steif nach dem Aufstehen, (a), (b), (f) und (g) auf höchstens Stufe 2. Ruhig halten, kein Schmerz.
 - **Wann:** nach der Testphase zusammen mit dem Abgleich am selben Tag. Beim Bauen noch nötig: Gewichte je Bereich, vollständige Texte und Figuren.
 
+### 45. Übungen aus ähnlichen Apps
+- **Wunsch des Nutzers (2. Jan. 2027):** schauen, welche sinnvollen Übungen ähnliche Apps noch haben, alle gefundenen Listen gründlich sichten.
+- **Gesichtet:** GOWOD (alle 49 öffentlich gezeigten Übungen und die Übungen aus 133 Artikeln, die App selbst nennt über 300), Bend (alle 100 Routinen mit 200 Übungen), Pliability (460 Artikel, daraus die Übungsnamen aus den Überschriften, nicht jede Beschreibung), dazu acht Artikel zu Pliability-Routinen bei Coach und Fit&Well. Nicht gesichtet: Inhalte hinter Anmeldung, GMB (Seite lehnt automatische Abrufe ab), The Ready State und StretchIt (keine öffentliche Übungsliste gefunden).
+- **Aufgenommen (vom Nutzer bestätigt, 2. Jan. 2027):**
+  - **Squat to Stand** ([GOWOD](https://www.gowod.app/mobility-exercises/squat-to-stand)): Finger unter die Zehen, aus der tiefen Hocke die Knie strecken und zurück. Fast gleich wie der in Studien geprüfte „Jack-knife stretch“ (Knöchel umfassen, Brust an die Oberschenkel, Knie strecken, 5 Sek. halten). Warm-up, hintere Kette.
+  - **Trizeps-Dehnung** ([GOWOD](https://www.gowod.app/mobility-exercises/manual-triceps-stretch), auch Bend und Pliability): Hand flach auf den oberen Rücken, andere Hand zieht den Ellbogen nach innen und unten, Bauch fest.
+  - **Welpenstellung** ([GOWOD](https://www.gowod.app/mobility-exercises/the-prayer-stretch) mit Gesäß auf den Fersen, als „Puppy Pose“ auch bei [Bend](https://bend.com/routines/expert) und Pliability): Arme weit nach vorn, Brust sinkt zum Boden. Ähnlich der Lat-Dehnung an der Bank, geht aber ohne Bank.
+- **Weitere Lücken nach der Sichtung (nicht bestätigt):**
+  - **Hocke mit Drehung** (GOWOD in drei Routinen, auch Pliability): in der tiefen Hocke eine Hand am Boden, anderer Arm zur Decke. Hüfte, Sprunggelenk und Brustwirbelsäule, passt zu Overhead Squat und Snatch.
+  - **Umgekehrter Tisch** (GOWOD, ähnlich Reverse Plank bei Bend): im Sitzen Hände hinter dem Körper, Arme gestreckt, Brust hoch. Schulter nach hinten, die bisher nur am Rande vorkommt, passt zum Stütz beim Muscle-Up.
+  - **Ausfallschritt mit Seitneigung** (GOWOD, Bend, Pliability): keine eigene Übung, sondern eine höhere Stufe der knienden Hüftbeuger-Dehnung.
+- **Studien (nur Abstracts, gesucht am 2. Jan. 2027):**
+  - Squat to Stand: [Pilotstudie 2013](https://pubmed.ncbi.nlm.nih.gov/23412177/) (8 Erwachsene, 4 Wochen täglich 2 × 5 Wiederholungen mit 5 Sek. Halten: Finger-Boden-Abstand im Mittel 22 cm besser, ohne Kontrollgruppe). [Sofortwirkung 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8190268/) (12 Personen, 3 × 20 Sek.: Knie weiter streckbar). [Vergleich 2019](https://pubmed.ncbi.nlm.nih.gov/31136870/) (randomisiert, nur Titel lesbar: gleich gut wie aktives Kniestrecken).
+  - Trizeps-Dehnung: keine Studie zur Wirkung auf die Beweglichkeit über Kopf gefunden.
+  - Welpenstellung: keine Studie zu genau dieser Übung. [Messung 2021](https://pubmed.ncbi.nlm.nih.gov/33618168/) (14 Männer: Latissimus mit Arm oben am stärksten gedehnt, wenn der Oberkörper zur Gegenseite dreht, unterer Teil auch bei Seitneigung). Spricht für eine Variante mit Händen zur Seite und stützt die Seitneigung im Ausfallschritt. [Übersicht Yoga 2024](https://pubmed.ncbi.nlm.nih.gov/39593648/) (8 Studien: zur Schulter nur wenig Belege).
+  - Schulter nach hinten: [Studie 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10235143/) (38 Personen, 7 Wochen, 3 × 15 Min. Brustdehnung pro Woche: Schulter etwa 6 % weiter nach hinten). Geprüft wurden Brustdehnungen, nicht der umgekehrte Tisch.
+  - Hocke mit Drehung: keine Studie gefunden.
+- **Einschätzung:** Squat to Stand schwach bis mittel belegt, am passendsten zur hinteren Kette. Die anderen schwach oder gar nicht, sie schließen vor allem Lücken in der Auswahl.
+- **Geprüft, nicht empfohlen:** zu ähnlich (Kobra, Sattel, Kang Squat, Drehen im Vierfüßlerstand, Taube mit Band), braucht freie Wand (Wall Hang, Wandtwist, Beine an die Wand), viel Druck auf den Nacken (Pflug, Schulterstand), Halte-Kraftübungen ohne Mobility-Nutzen (Planks, Crunches).
+- **Noch offen:** Stufen 1 bis 5. Bauen zusammen mit Idee 44 nach der Testphase.
+
 ## Danach: Leiter Ring Muscle-Up
 - Level 1 Guide (S. 232–235): Stütz, Ring-Dip, False Grip, Muscle-Up im Knien, dann ganz. Strikt vor Kipping.
 Erst wenn der Bar Muscle-Up klappt (vom Nutzer am 28. Dez. 2026 bestätigt).
