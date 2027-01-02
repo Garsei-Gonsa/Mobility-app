@@ -9,6 +9,34 @@ Hinweis zu den Daten: Für die Versionen ab 12. Dezember 2026 stammen die Daten 
 
 ---
 
+## 5.15 – Mehr Abwechslung (2. Jan. 2027)
+
+**In der App**
+- Neun neue gehaltene Dehnungen: Halber Spagat im Knien, Ferse auf dem Stuhl, Beinrückseite am Türrahmen, Drehung im Fersensitz, Strecken über der Handtuchrolle, Knie über die Zehen halten, Wade an der Stufe mit gebeugtem Knie, Vorbeuge im Schneidersitz, Drehsitz am Boden. Zusammen 86 Übungen.
+- Die Dehnungen für die Schwerpunkte wechseln. Haltezeit und Ziel (8 Min. pro Seite und Woche) bleiben.
+- Spätere Routinen am selben Tag zählen mit, was schon gedehnt ist, und meiden diese Übungen.
+- Morgenroutine und Kurzversion: ohne Jefferson Curl und Vorbeuge im Schneidersitz. Inchworm, Halber Spagat, Ferse auf dem Stuhl, Knie über die Zehen und Wade an der Stufe höchstens Stufe 2, der Inchworm nie als erste Übung nach den Gelenkkreisen.
+- Ablauf: Kopf und Knöpfe stehen fest, nur der Inhalt dazwischen scrollt. „Jetzt starten“ heißt „Starten“.
+
+**Was geändert wurde und warum**
+- **Neue Dehnungen** (Idee 44): Auswahl, Technik und Stufen sind vom Nutzer bestätigt, die Stufen eine eigene Einschätzung. Sie laufen auch im Cool-down in der Box, mit eigenen Hinweisen für dort (`BOXNOTE`). Die liegende Drehdehnung zählt beim unteren Rücken jetzt auch als Schwerpunkt-Übung (Gewicht 0,8 statt 0,7).
+  - Hintere Kette: [Sullivan 1992](https://pubmed.ncbi.nlm.nih.gov/1470022/) (20 Personen: nur mit nach vorn gekipptem Becken deutlich beweglicher, die Methode war weniger wichtig), [Dosis-Auswertung 2026](https://pubmed.ncbi.nlm.nih.gov/42551249/) (84 Studien), [Übersicht 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10407730/) (27 Studien, langfristig gehalten besser als dynamisch), [Decoster 2004](https://pmc.ncbi.nlm.nih.gov/articles/PMC535525/) (Stehen und Liegen gleich gut). **Belege: mittel.**
+  - Sprunggelenk: [Übersicht 2018](https://pubmed.ncbi.nlm.nih.gov/29223884/) (20 Studien, im Mittel etwa 5 Grad mehr). **Belege: mittel**, kein Vergleich der beiden Übungen gefunden.
+  - Brustwirbelsäule: [Vergleich 2024](https://pubmed.ncbi.nlm.nih.gov/38902213/) (39 Personen, ohne Gruppe ohne Übung), [Messung 2011](https://pubmed.ncbi.nlm.nih.gov/21335925/) (40 Personen). **Belege: schwach.**
+  - Unterer Rücken: [Studie 2026](https://pubmed.ncbi.nlm.nih.gov/42617536/) (22 Männer, ohne Kontrollgruppe), [MRT-Studie 2007](https://pmc.ncbi.nlm.nih.gov/articles/PMC2223353/) (die Lendenwirbelsäule dreht selbst nur wenig). Zu Schneidersitz und Drehsitz keine Studie zur Beweglichkeit gefunden. **Belege: schwach.**
+  - Abwechslung: [Studie 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6934277/) (21 trainierte Männer, Krafttraining: mehr Motivation bei gleichem Kraftzuwachs). Nur auf Dehnen übertragen. **Belege: schwach.** Alle Studien nur Abstract.
+- **Morgengrenzen** (`MCAP`, `MOUT`, `dayLevel`): [Adams 1987](https://pubmed.ncbi.nlm.nih.gov/3589804/) (21 Personen und Präparate: Biegebelastung der Bandscheiben morgens deutlich höher), [Snook 1998](https://pubmed.ncbi.nlm.nih.gov/9854759/) (85 Personen mit Rückenschmerzen: weniger Schmerzen ohne Beugen am Morgen), [Tagesverlauf 2010](https://pubmed.ncbi.nlm.nih.gov/20508446/) (direkt nach dem Aufwachen am steifsten). Zu sanftem Dehnen bei Gesunden nichts gefunden, also Vorsicht und kein Beweis. Die stehende Vorbeuge bleibt morgens drin (Entscheidung des Nutzers). Eigene niedrigere Stufen gelten weiter, Ruhetag-Einheit, Warm-up und Cool-down sind nicht betroffen.
+- **Abgleich am selben Tag** (`noteDay`, `dayBefore`): Gezählte Routinen merken sich Übungen und Sekunden pro Bereich. Eine erledigte Routine ändert sich nachträglich nicht, für sie gilt nur, was vorher fertig war. Gelenkkreise wechseln ebenfalls, außer im Warm-up und bei heute steifen Bereichen. Der Cool-down füllt seine Zeit weiter auf, obwohl schon Gedehntes den Bedarf senkt.
+- **Abwechslung von Tag zu Tag:** zählt jetzt, was wirklich gemacht wurde. Vorher wurden die Vortage nur nachgerechnet und trafen die echten Routinen oft nicht. Dehnungen pro Seite sind in der Auswahl kaum noch im Nachteil (0,85 statt 0,7, bei Schwerpunkten gar nicht mehr).
+- **Knöpfe:** Passt der Inhalt nicht auf den Bildschirm, stehen Figur und Ring nebeneinander.
+- **Stufen morgens:** Bei begrenzten Übungen zeigen die Stufen-Knöpfe in der Morgenroutine die eigene Stufe, mit Hinweis auf die Grenze.
+- **Speicher:** neu ist nur `mob.dayex` (höchstens 4 Tage, nur auf dem Gerät, nicht in der Sicherung).
+- **Nicht geändert:** Der Hinweis „Becken nach vorn kippen“ für vorhandene Dehnungen wurde geprüft. Im Grätschsitz steht er schon, in der hängenden Vorbeuge und im Liegen passt er nicht zur Ausführung.
+
+**Tests:** Klicktest `errors: []` in allen vier Teilen. PWA-Test: ALLE TESTS OK, mit echtem Update von 5.14. Sechs simulierte Wochen, alt gegen neu, mit zwei Schwerpunkt-Paaren und ohne Selbsttest: Wiederholungen am selben Tag vorher etwa jede vierte Übung, jetzt keine. In der Morgenroutine keine Übung vom Vortag (vorher etwa jede zehnte). Jede Schwerpunkt-Dehnung kommt etwa halb so oft wie vorher, dafür sind es neun statt vier. Morgengrenzen immer eingehalten, Dauer der Routinen gleich bis etwa 1 Min. länger im Cool-down. Die Minuten für die Schwerpunkte bleiben über dem Ziel von 8, schwanken aber leicht (hintere Kette im Modell 9,8 statt 10,5). Knöpfe: 1224 Zustände aller Übungen in drei Bildschirmgrößen, immer dieselbe Höhe. Auf 412 × 821 und 412 × 870 ist ohne geöffnete Ausführung kein Scrollen nötig, auf 360 × 640 bei einigen Übungen schon. Abschluss, Unterbrechen, Neuladen und Fortsetzen geprüft. Alles in Chromium, nicht in Firefox auf dem Pixel.
+
+---
+
 ## 5.14 – Kraft über Kopf (28. Dez. 2026)
 
 **In der App**

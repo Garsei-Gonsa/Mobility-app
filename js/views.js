@@ -36,7 +36,8 @@ function itemList(P,ctx){
     h += '<details class="itm"'+op((ctx||"x")+":"+it.ex)+'><summary><span class="nm">'+esc(EX[it.ex].name)+'</span><span class="meta"><span class="tag">'+lvIcon(it.lv)+' '+LVN[it.lv]+'</span> '+esc(it.dose)+'</span></summary><div class="ib">';
     h += '<p class="small muted m0">'+esc(it.why)+'</p>';
     if(LV[it.ex]){ h += '<p class="small m6-0"><b>'+LVN[it.lv]+':</b> '+esc(LV[it.ex][it.lv])+'</p>'; }
-    h += lvlRow(it.ex,it.lv)+'</div></details>';
+    if(it.own!=null){ h += '<p class="small muted m6-0">Morgens höchstens '+LVN[it.lv]+', sonst gilt deine Stufe:</p>'; }
+    h += lvlRow(it.ex,it.own!=null ? it.own : it.lv)+'</div></details>';
   });
   return h + '</div>';
 }
@@ -153,6 +154,7 @@ function exCard(id,wk){
   html += '<h3 class="mt14">Das solltest du spüren</h3><p class="m6-0">'+esc(e.feel)+'</p>';
   html += '<div class="note"><b>Typischer Fehler:</b> '+esc(e.mistake)+'</div>'+(e.easier ? '<div class="note"><b>Leichter:</b> '+esc(e.easier)+'</div>' : '')+(e.tip ? '<div class="note"><b>Tiefe:</b> '+esc(e.tip)+'</div>' : '');
   if(HOMENOTE[id]){ html += '<p class="small m10-0"><b>'+esc(HOMENOTE[id])+'</b></p>'; }
+  if(BOXNOTE[id]){ html += '<p class="small m10-0"><b>'+esc(BOXNOTE[id])+'</b></p>'; }
   if(EQ[id]){ html += '<p class="small muted m10-0">Braucht '+(EQ[id]==="bb"?'eine Langhantel':EQ[id]==="roll"?'eine Faszienrolle':EQ[id]==="band"?'ein Band am Rig':'eine Klimmzugstange')+' und kommt deshalb in Routinen für Zuhause nicht vor.</p>'; }
   if(LV[id]){ var cl = levelOf(id,wk); html += '<h3 class="mt14">Stufen</h3><ul class="plain mt6">'+[0,1,2,3,4].map(function(v){ return '<li'+(v===cl?' style="font-weight:600"':'')+'><b>'+lvIcon(v)+' '+LVN[v]+':</b> '+esc(LV[id][v])+'</li>'; }).join('')+'</ul><div class="mt6">'+lvlRow(id,cl)+'</div>'; }
   html += '<p class="m14-0"><a class="btn primary" href="'+yt(e.q)+'" target="_blank" rel="noopener noreferrer">Video auf YouTube ansehen</a></p></div></details>';

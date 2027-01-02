@@ -8,7 +8,7 @@ function progSession(){
   if(!prog || !PLAN[prog.id]) return null;
   var n = prog.sessions.length; if(n>=PSESS) return null;
   var pl = PLAN[prog.id], sh = progShift(n);
-  var r = buildRoutine({mode:"m", min:12, cars:true, focus:pl.f, home:placeOf("P")==="home", tag:"P:"+prog.id+":"+n+":"+placeOf("P"), day:"s"+n, noPrev:true, name:pl.n+" · Einheit "+(n+1), when:"Programm"});
+  var r = buildRoutine({key:"P", mode:"m", min:12, cars:true, focus:pl.f, home:placeOf("P")==="home", tag:"P:"+prog.id+":"+n+":"+placeOf("P"), day:"s"+n, noPrev:true, name:pl.n+" · Einheit "+(n+1), when:"Programm"});
   r.items.forEach(function(it){ it.lv = Math.min(4, it.lv + sh); });
   return r;
 }
