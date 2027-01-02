@@ -525,3 +525,5 @@ h3+span.small{display:block}
 #guide .tight .gstage .ring{margin:0;width:min(160px,40vw)}
 #guide .tight .gstage .ring.sm{width:110px}
 #guide .tight .gstage .rnum,#guide .tight .gstage .ring.ready .rnum{font-size:44px}
+/* 5.16: freier Platz im Ablauf gleichmäßig oben und unten, unabhängig davon, welches Element zuletzt kommt oder ausgeblendet ist */
+#guide .wrap.run > .gs::before,#guide .wrap.run > .gs::after{content:"";flex:1 1 0}

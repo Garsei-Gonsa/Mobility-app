@@ -408,3 +408,34 @@ FIG.walkout = [
     sitrot:[{cap:"Zum aufgestellten Knie drehen", p:{bg:FLOOR, h:[58,43], ex:[[[60,103],[58,54]],[[60,103],[94,105],[130,106],[132,97]],[[60,103],[84,70],[94,107],[106,107]],[[58,58],[74,78],[90,68]],[[58,58],[44,80],[36,106]]], hl:[58,90], alt:"Sitz am Boden, ein Bein lang, das andere aufgestellt, Oberkörper dreht zum Knie"}}]
   });
 })();
+
+/* ---------- 5.16: 19 Übungen (Idee 45) ---------- */
+(function(){
+  var EDGE3 = '<polyline class="prop" points="8,122 78,122 78,98 152,98" style="fill:none"/><line class="prop" x1="112" y1="98" x2="112" y2="44"/>';
+  var SEAT = FLOOR+'<polyline class="prop" points="44,110 44,84 82,84 82,110" style="fill:none"/><line class="prop" x1="44" y1="84" x2="44" y2="48"/>';
+  Object.assign(FIG, {
+    sqstand:[
+      {cap:"Unten: tiefe Hocke, Hände am Fuß", p:{bg:GROUND, h:[101,61], ex:[[[64,93],[91,68]],[[64,93],[98,80],[80,108],[96,108]],[[90,70],[104,88],[96,105]]], alt:"Tiefe Hocke, Hände greifen die Füße"}},
+      {cap:"Oben: Knie strecken, Hände bleiben", p:{bg:GROUND, h:[106,91], ex:[[[72,60],[98,82]],[[72,60],[83,84],[80,108],[96,108]],[[97,82],[92,95],[96,105]]], hl:[76,72], alt:"Gesäß oben, Knie fast gestreckt, Hände bleiben an den Füßen, Brust nah an den Oberschenkeln"}}],
+    squatrot:[
+      {cap:"Start: tiefe Hocke, Hand am Boden", p:{bg:GROUND, h:[100,56], ex:[[[68,93],[90,66]],[[68,93],[98,82],[80,108],[96,108]],[[90,68],[108,86],[112,106]],[[90,68],[88,84],[100,78]]], alt:"Tiefe Hocke, eine Hand am Boden"}},
+      {cap:"Ende: Arm zur Decke drehen", p:{bg:GROUND, h:[101,55], ex:[[[68,93],[90,66]],[[68,93],[98,82],[80,108],[96,108]],[[90,68],[108,86],[112,106]],[[90,68],[85,44],[82,20]]], hl:[80,78], alt:"Tiefe Hocke, ein Arm zeigt zur Decke, Oberkörper aufgedreht"}}],
+    handcirc:[{cap:"Gewicht im Kreis über die Hände", p:{bg:GROUND+'<ellipse class="prop" cx="102" cy="88" rx="18" ry="7" style="fill:none"/>', h:[113,60], ex:[[[66,70],[102,68]],[[102,68],[102,88],[102,108],[114,108]],[[66,70],[66,108],[36,108]]], hl:[102,104], alt:"Vierfüßlerstand, das Gewicht kreist über den flachen Händen"}}],
+    tricep:[{cap:"Ellbogen oben, Hand am Rücken (von vorn)", p:{bg:GROUND, h:[80,22], ex:frontBody().concat([[[96,36],[104,8],[88,33]],[[64,36],[62,10],[101,8]]]), hl:[101,22], alt:"Von vorn: ein Ellbogen zeigt nach oben, die andere Hand zieht ihn sanft nach innen"}}],
+    puppy:[{cap:"Hüfte über den Knien, Brust sinkt", p:{bg:FLOOR, h:[99,100], ex:[[[56,70],[88,94]],[[56,70],[56,108],[26,108]],[[88,94],[112,103],[140,107]]], hl:[88,94], alt:"Kniestand, Arme weit nach vorn, Brust sinkt zum Boden"}}],
+    revtable:[{cap:"Hände hinten, Brust hoch", p:{bg:FLOOR, h:[58,51], ex:[[[84,102],[64,62]],[[84,102],[106,80],[118,108],[130,108]],[[64,64],[52,86],[44,107]]], hl:[66,68], alt:"Sitz am Boden, Füße aufgestellt, Hände hinter dem Körper, Brust angehoben"}}],
+    quadside:[{cap:"Seitlage von oben, Ferse zum Gesäß", p:{bg:'', h:[22,58], ex:[[[34,58],[84,60]],[[84,58],[112,50],[140,50]],[[84,62],[112,72],[86,86]],[[40,60],[60,78],[85,86]]], hl:[98,66], alt:"Seitlage von oben gesehen, oberes Knie gebeugt, die Hand zieht den Fuß zum Gesäß"}}],
+    quadprone:[{cap:"Handtuch um den Fuß, Becken unten", p:{bg:FLOOR+'<line class="prop" x1="62" y1="78" x2="100" y2="74"/>', h:[22,98], ex:[[[34,103],[84,104]],[[84,104],[138,107]],[[84,104],[118,106],[102,72]],[[38,102],[46,86],[62,78]]], hl:[102,105], alt:"Bauchlage, ein Knie gebeugt, ein Handtuch zieht die Ferse zum Gesäß"}}],
+    happybaby:[{cap:"Knie zu den Achseln, Füße greifen", p:{bg:FLOOR, h:[24,98], ex:[[[34,103],[88,103]],[[88,103],[66,78],[76,46],[64,43]],[[40,101],[56,72],[73,50]]], hl:[86,98], alt:"Rückenlage, Knie Richtung Achseln, Hände an den Füßen"}}],
+    kneeopp:[{cap:"Knie schräg zur Gegenschulter", p:{bg:FLOOR, h:[24,99], ex:[[[34,104],[80,104]],[[80,104],[108,106],[138,106]],[[80,104],[62,74],[86,64]],[[40,102],[48,82],[64,74]]], hl:[78,99], alt:"Rückenlage, ein Knie wird schräg zur Gegenschulter gezogen, das andere Bein liegt lang"}}],
+    suppbfly:[{cap:"Rückenlage von oben, Knie sinken", p:{bg:'', h:[80,14], ex:[[[80,25],[80,62]],[[66,30],[94,30]],[[72,62],[88,62]],[[72,62],[42,78],[76,104]],[[88,62],[118,78],[84,104]],[[66,30],[56,48],[52,64]],[[94,30],[104,48],[108,64]]], hl:[57,71], alt:"Rückenlage von oben gesehen, Fußsohlen zusammen, Knie nach außen"}}],
+    sidelunge:[{cap:"Ein Bein lang, Gesäß hinten", p:{bg:GROUND, h:[56,34], ex:[[[42,48],[70,48]],[[57,44],[62,80]],[[54,80],[72,80]],[[54,80],[34,82],[40,108],[30,108]],[[72,80],[102,94],[130,108],[140,106]],[[42,48],[42,62],[54,68]],[[70,48],[68,62],[54,68]]], hl:[88,88], alt:"Von vorn: seitlicher Ausfallschritt, ein Knie gebeugt, das andere Bein gestreckt"}}],
+    hipstand:[{cap:"Schrittstellung, Becken kippen", p:{bg:GROUND, h:[78,17], ex:[[[79,58],[78,28]],[[79,58],[102,76],[100,108],[112,108]],[[79,58],[62,82],[42,100],[48,109]],[[78,30],[88,44],[84,56]]], hl:[75,64], alt:"Schrittstellung, hintere Ferse angehoben, Oberkörper aufrecht"}}],
+    calfstep:[{cap:"Ferse unter die Stufe, Knie lang", p:{bg:EDGE3, h:[73,14], ex:[[[71,56],[72,25]],[[71,56],[73,80],[72,104],[88,96]],[[72,28],[88,44],[110,50]]], hl:[73,88], alt:"Fußballen auf der Stufe, Ferse tiefer als die Stufenkante, Knie gestreckt, Hand am Geländer"}}],
+    levator:[{cap:"Im Sitzen, Nase Richtung Achsel", p:{bg:SEAT, h:[75,36], ex:[[[62,80],[62,46]],[[62,80],[96,82],[94,108],[106,108]],[[62,48],[70,62],[84,76]]], hl:[63,40], alt:"Sitz auf einem Stuhl, Kopf schräg nach vorn gesenkt"}}],
+    scalene:[{cap:"Kopf neigen, Hand am Schlüsselbein", p:{bg:GROUND, h:[69,23], ex:frontBody().concat([[[64,36],[62,58],[86,42]],[[96,36],[100,56],[100,74]]]), hl:[88,31], alt:"Von vorn: Kopf zur Seite geneigt, eine Hand liegt auf dem Schlüsselbein der anderen Seite"}}],
+    chinchest:[{cap:"Kinn sinkt zur Brust", p:{bg:GROUND, h:[91,29], ex:[[[80,62],[80,34]],[[80,62],[80,86],[80,108],[92,108]],[[80,36],[80,52],[82,66]]], hl:[80,30], alt:"Aufrechter Stand, der Kopf ist nach vorn gesenkt"}}],
+    handback:[{cap:"Handrücken am Boden, Finger zu den Knien", p:{bg:FLOOR, h:[100,54], ex:[[[54,84],[88,64]],[[54,84],[70,108],[38,108]],[[88,66],[94,86],[100,106],[86,108]]], hl:[98,100], alt:"Kniestand, Handrücken am Boden, Finger zeigen zu den Knien"}}],
+    palms:[{cap:"Handflächen vor der Brust (von vorn)", p:{bg:GROUND, h:[80,20], ex:frontBody().concat([[[64,36],[50,58],[78,58],[79,44]],[[96,36],[110,58],[82,58],[81,44]]]), hl:[80,60], alt:"Von vorn: Handflächen vor der Brust zusammen, Ellbogen nach außen"}}]
+  });
+})();

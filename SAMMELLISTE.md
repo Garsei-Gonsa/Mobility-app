@@ -18,8 +18,9 @@ Format: Datum · Bereich · Beobachtung · Status (offen / geklärt / erledigt)
 - 01.01.2027 · Heute · Die Ruhetag-Einheit soll an Tagen ohne CrossFit-Stunde automatisch auf Heute vorgeschlagen werden, nicht erst gesucht werden müssen · Ursache: `heroPick` und `dayPlan` zeigen sie nur am Wochenende, werktags steckt sie unter „Mehr“. Nach der Morgenroutine fragt die App stattdessen „CrossFit-Stunde heute?“ · geklärt (vom Nutzer bestätigt, zusätzlich zur Morgenroutine und danach): an jedem Werktag ohne Stunde (auch bei „Keine Stunde“) nach Morgenroutine und fälliger Programm-Einheit oben als Empfehlung, dazu als freiwillige Zeile in „Dein Tag“. Eine zusätzliche Stunde lässt sich weiter in „Dein Tag“ eintragen
 - 02.01.2027 · Heute · Am Wochenende taucht die Morgenroutine nur unter „Mehr“ auf · Ursache: `heroPick` und `dayPlan` zeigen am Wochenende nur die Ruhetag-Einheit · geklärt (vom Nutzer bestätigt): gleicher Ablauf wie an Werktagen ohne CrossFit-Stunde, vormittags zuerst die Morgenroutine, danach die Ruhetag-Einheit, beide als Zeile in „Dein Tag“. Am Wochenende bleiben beide freiwillig, ohne „Morgenroutine nachholen“
 
-## Auf dem Pixel zu prüfen (5.4.2 bis 5.15)
-- Neu in 5.15: Knöpfe im Ablauf immer an derselben Stelle und der Inhalt darüber gut lesbar, neue Dehnungen verständlich und Stufen passend, Türrahmen und Stuhl zuhause sowie Pfosten und Sprungbox in der Box machbar, Cool-down wiederholt nichts vom Morgen
+## Auf dem Pixel zu prüfen (5.4.2 bis 5.16)
+- Neu in 5.16: Abstand oben im Ablauf weg, 19 neue Übungen verständlich und Stufen passend, Handrücken am Boden und umgekehrter Tisch ohne Schmerz
+- Neu in 5.15: neue Dehnungen verständlich und Stufen passend, Türrahmen und Stuhl zuhause sowie Pfosten und Sprungbox in der Box machbar, Cool-down wiederholt nichts vom Morgen (Ansicht im Ablauf vom Nutzer am Pixel angesehen: passt bis auf den Abstand oben, behoben mit 5.16)
 - Neu in 5.14: Vorbeuge mit Band am Rig machbar, Hinweis beim RDL verständlich, „Kraft über Kopf“ bei den Bestwerten stimmt
 - Brücke mit Rauslaufen (ab 5.13.1): Stufe 1 passt, keine Krämpfe
 - Härte-Frage nach dem Cool-down erscheint und ist gut bedienbar
@@ -35,3 +36,4 @@ Erledigt mit 5.5: Pause/Weiter-Knopf (mittig, Pausiert sichtbar anders).
 Erledigt mit 5.12: angenehmere Töne im Ablauf, Text „Leichter“ bei jeder Übung.
 Erledigt mit 5.13.1: Zurück-Taste bei offener Tastatur, Ersatz für den Beinbeuger mit Handtuch.
 Erledigt mit 5.15: Morgengrenzen für Inchworm und Jefferson Curl, Knöpfe im Ablauf fest unten, Abgleich der Routinen am selben Tag.
+Erledigt mit 5.16: großer Abstand oben im Ablauf.
