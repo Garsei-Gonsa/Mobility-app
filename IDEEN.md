@@ -60,7 +60,7 @@ Die Studien hier sind **nur als Zusammenfassung aus der Suche** bekannt.
 - **Frage des Nutzers (2. Jan. 2027):** größere Auswahl an Übungen für jede Muskelgruppe?
 - **Geprüft (gehaltene Dehnungen zuhause, Gewicht ab 0,8):** Handgelenke 1, Nacken 1, hintere Kette 2, unterer Rücken 2, Sprunggelenk 2, Brustwirbelsäule 2, Gesäß 3, Adduktoren 3, Oberschenkel vorn 3, Schulter 3, Hüftbeuger 4, Hüftrotation 4. Dynamische Übungen kommen dazu.
 - **Wunsch des Nutzers (2. Jan. 2027):** hintere Kette zuerst, dazu Brustwirbelsäule, Sprunggelenk und unterer Rücken.
-- **Vorschlag nach der Recherche, nicht bestätigt (9 gehaltene Dehnungen, alle zuhause machbar):**
+- **Auswahl (vom Nutzer bestätigt, 2. Jan. 2027), 9 gehaltene Dehnungen, alle zuhause machbar:**
   - **Hintere Kette:** (a) Halber Spagat im Knien, vorderes Bein lang, Becken nach vorn gekippt. (b) Ferse auf dem Stuhl, im Stand mit geradem Rücken aus der Hüfte vorbeugen, Stuhl darf nicht rutschen. (c) Beinrückseite am Türrahmen im Liegen, ein Bein lehnt gestreckt am Rahmen, das andere liegt durch die Tür (statt Vorbeuge im Langsitz, die ist dem Nutzer morgens zu schwer).
   - **Brustwirbelsäule:** (d) Drehung im Fersensitz, eine Hand am Hinterkopf, Ellbogen zur Decke. (e) Strecken im Liegen über ein eingerolltes Handtuch quer unter dem oberen Rücken, Hände am Hinterkopf (statt Stuhllehne, der Nutzer will am Boden üben).
   - **Sprunggelenk:** (f) Halb kniend, Knie über die Zehen schieben und halten, Ferse unten. (g) Wade an der Stufe mit gebeugtem Knie (Soleus).
@@ -74,7 +74,18 @@ Die Studien hier sind **nur als Zusammenfassung aus der Suche** bekannt.
   - Abwechslung: [Studie 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6934277/) (21 trainierte Männer, Krafttraining 8 Wochen: wechselnde Übungen steigerten die Motivation bei gleichem Kraftzuwachs). Auf Dehnen nur übertragbar.
 - **Einschätzung:** mittel für regelmäßiges statisches Dehnen an Beinrückseite und Wade, schwach für Brustwirbelsäule und unteren Rücken. Dass genau diese Übungen besser sind als die vorhandenen, ist nicht belegt, sie bringen vor allem Auswahl.
 - **Auch für vorhandene Übungen:** Hinweis „Becken nach vorn kippen, Rücken lang“ bei den Dehnungen der Beinrückseite prüfen (Sullivan 1992).
-- **Noch offen:** Stufen 1 bis 5 je Übung, Texte und Figuren.
+- **Entwurf Technik und Stufen 1 bis 5 (eigene Einschätzung, nicht bestätigt):**
+  - **(a) Halber Spagat im Knien:** hinteres Knie weich unterlegt, vordere Ferse am Boden, Becken nach vorn kippen, Rücken lang. 1 Hände auf dem Stuhl, vorderes Knie deutlich gebeugt. 2 Hände auf dem Stuhl, Knie leicht gebeugt. 3 Hände am Boden, Knie fast gestreckt. 4 Bein gestreckt, Fußspitze zu dir. 5 Brust Richtung Schienbein, Rücken lang.
+  - **(b) Ferse auf dem Stuhl:** Stuhl gegen etwas Festes stellen, Becken gerade, aus der Hüfte vorbeugen. 1 Ferse auf der Treppenstufe, Knie gebeugt. 2 Ferse auf der Treppenstufe, Bein lang. 3 Ferse auf dem Stuhl, Knie leicht gebeugt, aufrecht. 4 Bein gestreckt, leicht vorbeugen. 5 weiter vorbeugen, Fußspitze zu dir.
+  - **(c) Türrahmen im Liegen:** Gesäß Richtung Rahmen, ein Bein lehnt daran, das andere liegt durch die Tür. 1 Gesäß weit weg, beide Knie gebeugt. 2 oberes Bein fast gestreckt, unteres angestellt. 3 beide Beine gestreckt. 4 näher am Rahmen, Fußspitze zu dir. 5 Gesäß direkt am Rahmen, Ferse löst sich leicht vom Rahmen.
+  - **(d) Drehung im Fersensitz:** Gesäß auf den Fersen, ein Unterarm am Boden, andere Hand am Hinterkopf, Ellbogen Richtung Decke, Gesäß bleibt unten. 1 Kissen zwischen Gesäß und Fersen, kleine Drehung. 2 ohne Kissen. 3 Ellbogen auf Schulterhöhe. 4 Ellbogen über Schulterhöhe. 5 oberer Arm gestreckt zur Decke.
+  - **(e) Handtuchrolle:** quer unter den Schulterblättern, Knie angestellt, Rippen unten, nicht unter Nacken oder unteren Rücken. 1 dünne Rolle, Kopf auf einem Kissen. 2 dünne Rolle, Hände am Hinterkopf. 3 dicke Rolle, Hände am Hinterkopf. 4 dicke Rolle, Arme über den Kopf. 5 dazu Besenstiel schulterbreit über dem Kopf.
+  - **(f) Knie über die Zehen, halb kniend:** Ferse fest am Boden, Knie über die mittleren Zehen. 1 Knie nur bis über die Zehen, Hände am Stuhl. 2 etwas weiter. 3 Unterarme mit Gewicht auf dem Knie. 4 Fuß weiter hinten, Ferse bleibt unten. 5 Knie so weit wie möglich, Oberkörper auf dem Oberschenkel.
+  - **(g) Wade an der Stufe, Knie gebeugt:** Ballen auf der Treppenstufe, Ferse sinkt, Hand am Geländer. 1 beide Füße, kleine Bewegung. 2 beide Füße, tiefer. 3 ein Fuß, der andere hilft. 4 ein Fuß, tief. 5 ein Fuß, tief, Knie deutlich nach vorn.
+  - **(h) Vorbeuge im Schneidersitz:** erst aufrecht, dann den Rücken rund werden lassen, Kopf locker. 1 auf einem Kissen, Hände auf dem Stuhl. 2 auf einem Kissen, Hände am Boden. 3 ohne Kissen. 4 Unterarme am Boden. 5 Stirn Richtung Boden.
+  - **(i) Drehsitz:** aufrecht bleiben, Drehung beginnt unten, nicht am Arm reißen. 1 auf einem Kissen, unteres Bein lang, Hand am Knie. 2 ohne Kissen. 3 Arm umfasst das Knie. 4 Ellbogen außen am Knie. 5 unteres Bein angewinkelt, Ellbogen außen am Knie.
+- **Morgens (Vorschlag):** (c), (d), (e), (h) und (i) gehen auch steif nach dem Aufstehen, (a), (b), (f) und (g) auf höchstens Stufe 2. Ruhig halten, kein Schmerz.
+- **Noch offen:** Okay zu den Stufen, danach Gewichte je Bereich, vollständige Texte und Figuren beim Bauen.
 
 ## Danach: Leiter Ring Muscle-Up
 - Level 1 Guide (S. 232–235): Stütz, Ring-Dip, False Grip, Muscle-Up im Knien, dann ganz. Strikt vor Kipping.
