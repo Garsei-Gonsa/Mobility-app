@@ -47,6 +47,10 @@ Die Studien hier sind **nur als Zusammenfassung aus der Suche** bekannt.
 - **Belege:** Keine unabhängige Prüfung der Garmin-Trainingsbereitschaft gefunden. Training nach HRV brachte im Ausdauersport höchstens einen kleinen Vorteil ([Übersicht](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8507742/)). **Schwach.**
 - **Wann (Vorschlag, noch nicht bestätigt):** Claude prüft nach jeder Version diese Punkte und schlägt den Umstieg vor, der Nutzer entscheidet, ob es sich fertig anfühlt. (1) 4 Wochen Nutzung ab 5.14 ohne Fehler, der eine Korrekturversion braucht. (2) Prüfliste fürs Pixel abgehakt. (3) In `SAMMELLISTE.md` nichts Wichtiges offen. (4) Alle größeren Ideen gebaut, gestrichen oder bewusst auf nach der APK verschoben. (5) Speicherformat in dieser Zeit unverändert, Sicherung auf dem Pixel gespeichert und wieder eingelesen. (6) Geklärt, welche Garmin-Daten wirklich ankommen.
 - **Beim Umstieg:** Die APK hat einen eigenen Speicher, die Daten kommen über die Sicherungsdatei hinüber.
+- **Sicherheit (vom Nutzer am 2. Jan. 2027 aufgenommen):**
+  - Signaturschlüssel nie ins Repository, an zwei sicheren Orten aufbewahren. Ohne ihn sind keine Updates möglich, mit ihm ließen sich gefälschte Updates bauen.
+  - Nur die Android-Rechte anfordern, die die App wirklich braucht.
+  - Zugangsdaten für Garmin oder KI nie in den Code, sondern in den geschützten Speicher von Android (Keystore).
 
 ### 43. App in Rust neu schreiben
 - **Idee des Nutzers (1. Jan. 2027)** für die finale App.
