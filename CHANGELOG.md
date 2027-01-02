@@ -9,6 +9,37 @@ Hinweis zu den Daten: Für die Versionen ab 12. Dezember 2026 stammen die Daten 
 
 ---
 
+## 5.16 – Große Auswahl (2. Jan. 2027)
+
+**In der App**
+- 19 neue Übungen, zusammen 105. Bewegungen (auch im Warm-up): Squat to Stand, Hocke mit Drehung, Handkreise am Boden. Gehalten: Trizeps-Dehnung, Welpenstellung, umgekehrter Tisch, Oberschenkel in Seitlage und in Bauchlage, Happy Baby, Knie zur Gegenschulter, Schmetterling im Liegen, seitlicher Ausfallschritt, Hüftbeuger im Stand, Wade an der Stufe mit gestrecktem Knie, Nacken schräg nach vorn, Hals seitlich vorn, Kinn zur Brust, Handrücken am Boden, Handflächen zusammen.
+- Kniende Hüftbeuger-Dehnung: Die Seitneigung stand ab Stufe 4 schon im Stufentext, jetzt auch in der Ausführung.
+- Morgenroutine und Kurzversion: ohne Squat to Stand. Hocke mit Drehung, umgekehrter Tisch, seitlicher Ausfallschritt, Wade an der Stufe und Handrücken am Boden höchstens Stufe 2.
+- Ablauf: Der freie Platz verteilt sich wieder gleichmäßig oben und unten.
+
+**Was geändert wurde und warum**
+- **Auswahl** (Idee 45, vom Nutzer bestätigt): Der Selbsttest kann jeden der 12 Bereiche zum Schwerpunkt machen. Ziel waren mindestens 5 gehaltene Dehnungen zuhause pro Bereich (Gewicht ab 0,8), bei Nacken und Handgelenk 4 Übungen. Erreicht: alle 5, Schulter 6, Nacken 4, Handgelenk 3 gehaltene und die Handkreise.
+- **Gesichtet:** GOWOD (alle 49 öffentlich gezeigten Übungen und die Übungen aus 133 Artikeln, die App selbst nennt über 300), Bend (alle 100 Routinen mit 200 Übungen), Pliability (460 Artikel, daraus die Übungsnamen aus den Überschriften, nicht jede Beschreibung), dazu acht Artikel zu Pliability-Routinen bei Coach und Fit&Well. Nicht gesichtet: Inhalte hinter Anmeldung, GMB (Seite lehnt automatische Abrufe ab), The Ready State und StretchIt (keine öffentliche Übungsliste gefunden).
+- **Squat to Stand morgens weggelassen** (Entscheidung des Nutzers): beugt den Rücken wiederholt stark, siehe die Studien bei 5.15.
+- **Stufen:** eigene Einschätzung, vom Nutzer bestätigt.
+- **Studien (nur Abstracts):**
+  - Nacken: [Levator-Dehnung 2017](https://pubmed.ncbi.nlm.nih.gov/28578252/) (24 Studierende: im Sitzen wirksamer als im Vierfüßlerstand oder in Bauchlage). Dagegen [Studie 2022](https://pubmed.ncbi.nlm.nih.gov/35859360/) (48 ältere Frauen, 12 Wochen: Schulter beweglicher, Nacken nicht).
+  - Hüftbeuger: [Dosis 2021](https://pubmed.ncbi.nlm.nih.gov/31232167/) (26 Männer: schon 1 Min. senkt die Steifigkeit, 5 × 1 Min. mehr).
+  - Oberschenkel vorn: [Messung 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC12935568/) (Hüfte gestreckt und Knie gebeugt spannt alle Abschnitte). Spricht dafür, in Seit- und Bauchlage die Hüfte gestreckt zu halten.
+  - Handgelenk: [Studie 2025](https://pubmed.ncbi.nlm.nih.gov/40015283/) (ältere Frauen: 30 Sek. machen sofort beweglicher, ohne Verlust an Griffkraft).
+  - Squat to Stand: [Pilotstudie 2013](https://pubmed.ncbi.nlm.nih.gov/23412177/) (8 Erwachsene, 4 Wochen täglich 2 × 5 Wiederholungen mit 5 Sek. Halten: Finger-Boden-Abstand im Mittel 22 cm besser, ohne Kontrollgruppe). [Sofortwirkung 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8190268/) (12 Personen, 3 × 20 Sek.: Knie weiter streckbar). [Vergleich 2019](https://pubmed.ncbi.nlm.nih.gov/31136870/) (randomisiert, nur Titel lesbar: gleich gut wie aktives Kniestrecken).
+  - Trizeps-Dehnung: keine Studie zur Wirkung auf die Beweglichkeit über Kopf gefunden.
+  - Welpenstellung: keine Studie zu genau dieser Übung. [Messung 2021](https://pubmed.ncbi.nlm.nih.gov/33618168/) (14 Männer: Latissimus mit Arm oben am stärksten gedehnt, wenn der Oberkörper zur Gegenseite dreht, unterer Teil auch bei Seitneigung). Spricht für eine Variante mit Händen zur Seite und stützt die Seitneigung im Ausfallschritt. [Übersicht Yoga 2024](https://pubmed.ncbi.nlm.nih.gov/39593648/) (8 Studien: zur Schulter nur wenig Belege).
+  - Schulter nach hinten: [Studie 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10235143/) (38 Personen, 7 Wochen, 3 × 15 Min. Brustdehnung pro Woche: Schulter etwa 6 % weiter nach hinten). Geprüft wurden Brustdehnungen, nicht der umgekehrte Tisch.
+  - Hocke mit Drehung: keine Studie gefunden.
+- **Belege:** Squat to Stand schwach bis mittel, die anderen schwach oder gar nicht. Sie bringen vor allem Auswahl.
+- **Abstand im Ablauf:** In 5.15 stand der Hinweis zum Bildschirm als letztes Element im scrollenden Teil, sein fester unterer Abstand hob das Zentrieren auf. Jetzt teilen sich zwei unsichtbare Flächen (`.gs::before`, `.gs::after`) den Platz, egal welches Element zuletzt steht.
+- **Speicher:** unverändert.
+
+**Tests:** Klicktest `errors: []` in allen vier Teilen. PWA-Test: ALLE TESTS OK, mit echtem Update von 5.15. Sechs simulierte Wochen mit sechs Schwerpunkt-Paaren und ohne Selbsttest: keine Übung doppelt am selben Tag, keine vom Vortag in der Morgenroutine, Morgengrenzen immer eingehalten, Schwerpunkte über 8 Min. pro Seite und Woche, Cool-down so lang wie in 5.14. Squat to Stand kam im Modell im Warm-up regelmäßig vor, in der Ruhetag-Einheit gar nicht, weil dort gehaltene Dehnungen Vorrang haben. Abstand im Ablauf: alle Übungen in vier Bildschirmgrößen, oben und unten gleich. Alles in Chromium, nicht in Firefox auf dem Pixel.
+
+---
+
 ## 5.15 – Mehr Abwechslung (2. Jan. 2027)
 
 **In der App**
