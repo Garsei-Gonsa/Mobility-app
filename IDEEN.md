@@ -59,9 +59,21 @@ Die Studien hier sind **nur als Zusammenfassung aus der Suche** bekannt.
 ### 44. Mehr Übungen für Bereiche mit wenig Auswahl
 - **Frage des Nutzers (2. Jan. 2027):** größere Auswahl an Übungen für jede Muskelgruppe?
 - **Geprüft (gehaltene Dehnungen zuhause, Gewicht ab 0,8):** Handgelenke 1, Nacken 1, hintere Kette 2, unterer Rücken 2, Sprunggelenk 2, Brustwirbelsäule 2, Gesäß 3, Adduktoren 3, Oberschenkel vorn 3, Schulter 3, Hüftbeuger 4, Hüftrotation 4. Dynamische Übungen kommen dazu.
-- **Vorschlag, nicht bestätigt:** gezielt statt überall. Zuerst 2 bis 3 neue Dehnungen für die hintere Kette (gemeinsamer Begrenzer), danach je 1 bis 2 für Brustwirbelsäule und Sprunggelenk. Nacken, Handgelenke und unterer Rücken haben dynamische Alternativen und reichen vorerst. Hängt mit dem Abgleich am selben Tag zusammen (`SAMMELLISTE.md`), weil bei zwei Dehnungen kaum ausgewichen werden kann.
-- **Vor dem Bauen:** Technik, Stufen und Studien recherchieren (Regel 6), nur Übungen ohne freie Wand, Stange und rutschenden Boden (Regel 7).
-- **Belege:** noch nicht gesucht.
+- **Wunsch des Nutzers (2. Jan. 2027):** hintere Kette zuerst, dazu Brustwirbelsäule, Sprunggelenk und unterer Rücken.
+- **Vorschlag nach der Recherche, nicht bestätigt (9 gehaltene Dehnungen, alle zuhause machbar):**
+  - **Hintere Kette:** (a) Halber Spagat im Knien, vorderes Bein lang, Becken nach vorn gekippt. (b) Ferse auf dem Stuhl, im Stand mit geradem Rücken aus der Hüfte vorbeugen, Stuhl darf nicht rutschen. (c) Vorbeuge im Langsitz, erhöht auf Kissen oder gefaltetem Handtuch.
+  - **Brustwirbelsäule:** (d) Drehung im Fersensitz, eine Hand am Hinterkopf, Ellbogen zur Decke. (e) Strecken über die Stuhllehne, Hände am Hinterkopf, Handtuch über der Lehne, Bewegung nur im oberen Rücken.
+  - **Sprunggelenk:** (f) Halb kniend, Knie über die Zehen schieben und halten, Ferse unten. (g) Wade an der Stufe mit gebeugtem Knie (Soleus).
+  - **Unterer Rücken:** (h) Vorbeuge auf dem Stuhl, Oberkörper zwischen die Knie hängen lassen. (i) Seitneigung im Sitzen, passt zum Selbsttest Seitneigung.
+- **Studien (alle nur Abstract):**
+  - Hintere Kette: [Sullivan 1992](https://pubmed.ncbi.nlm.nih.gov/1470022/) (20 Personen: nur mit nach vorn gekipptem Becken deutlich beweglicher, die Dehnmethode war weniger wichtig). [Dosis-Auswertung 2026](https://pubmed.ncbi.nlm.nih.gov/42551249/) (84 Studien: wiederholtes Dehnen mit zusammen etwa 70 Min. brachte eher spürbare Fortschritte als eine kurze Einheit, Qualität sehr niedrig bis hoch). [Übersicht 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10407730/) (27 Studien: langfristig gehalten besser als dynamisch).
+  - Brustwirbelsäule: [Vergleich 2024](https://pubmed.ncbi.nlm.nih.gov/38902213/) (39 Personen: Drehung im Vierfüßlerstand und im Stehen nach 2 Wochen gleich gut, ohne Gruppe ohne Übung). [Messung 2011](https://pubmed.ncbi.nlm.nih.gov/21335925/) (40 Personen: Strecken geht im Vierfüßlerstand und in Bauchlage weiter als im Sitzen). Spricht für (d) vor (e).
+  - Sprunggelenk: [Übersicht 2018](https://pubmed.ncbi.nlm.nih.gov/29223884/) (20 Studien: regelmäßiges statisches Dehnen im Mittel etwa 5 Grad mehr). Kein Vergleich von (f) und (g) gefunden.
+  - Unterer Rücken: [Studie 2026](https://pubmed.ncbi.nlm.nih.gov/42617536/) (22 Männer: 3 Min. Vorbeugen gehalten, sofort beweglicher, Muskel nicht weicher, ohne Kontrollgruppe). Zu (i) keine Studie gefunden.
+  - Abwechslung: [Studie 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6934277/) (21 trainierte Männer, Krafttraining 8 Wochen: wechselnde Übungen steigerten die Motivation bei gleichem Kraftzuwachs). Auf Dehnen nur übertragbar.
+- **Einschätzung:** mittel für regelmäßiges statisches Dehnen an Beinrückseite und Wade, schwach für Brustwirbelsäule und unteren Rücken. Dass genau diese Übungen besser sind als die vorhandenen, ist nicht belegt, sie bringen vor allem Auswahl.
+- **Auch für vorhandene Übungen:** Hinweis „Becken nach vorn kippen, Rücken lang“ bei den Dehnungen der Beinrückseite prüfen (Sullivan 1992).
+- **Noch offen:** Stufen 1 bis 5 je Übung, Texte und Figuren.
 
 ## Danach: Leiter Ring Muscle-Up
 - Level 1 Guide (S. 232–235): Stütz, Ring-Dip, False Grip, Muscle-Up im Knien, dann ganz. Strikt vor Kipping.
