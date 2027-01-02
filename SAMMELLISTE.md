@@ -21,13 +21,12 @@ Format: Datum · Bereich · Beobachtung · Status (offen / geklärt / erledigt)
 ## Auf dem Pixel zu prüfen (5.4.2 bis 5.16)
 - Neue Dehnungen zuhause (ab 5.15): mit Türrahmen, Stuhl und Treppenstufe machbar
 - Abgleich am selben Tag (ab 5.15): Cool-down bringt andere Übungen als der Morgen
-- „Kraft über Kopf“ bei den Bestwerten (ab 5.14): Prozentzahl stimmt
 - Neue Töne (ab 5.12): Ansage am Ende verständlich (Lautstärke in der Box vom Nutzer am 28. Dez. 2026 bestätigt)
 - RDL: Gewicht eintippen, Tastatur verdeckt „Starten“ nicht, Hinweis bei Deadlifts im WOD verständlich (ab 5.14)
 - Zusatzblock C: Wadenheben auf der Hantelscheibe, Höhe und Halt am Rig passen, Dauer etwa 8 Min.
 - Jerk-Einheit: Dauer und Gewichte passen, Außenrotation mit Band am Rig machbar (nur prüfbar, wenn Jerk einer der beiden aktiven Skills ist)
 
-Vom Nutzer geprüft und passend (2.1.2027): Abstand oben im Ablauf weg, neue Dehnungen verständlich mit passenden Stufen, Handrücken am Boden und umgekehrter Tisch ohne Schmerz, Brücke mit Rauslaufen auf Stufe 1, „Dein Tag“ mit Startknopf und Uhrzeit-Feld, Vorbeuge mit Band am Rig, neue Dehnungen in der Box mit Pfosten und Sprungbox, Härte-Frage nach dem Cool-down.
+Vom Nutzer geprüft und passend (2.1.2027): Abstand oben im Ablauf weg, neue Dehnungen verständlich mit passenden Stufen, Handrücken am Boden und umgekehrter Tisch ohne Schmerz, Brücke mit Rauslaufen auf Stufe 1, „Dein Tag“ mit Startknopf und Uhrzeit-Feld, Vorbeuge mit Band am Rig, neue Dehnungen in der Box mit Pfosten und Sprungbox, Härte-Frage nach dem Cool-down, Prozentzahl bei „Kraft über Kopf“.
 Auf dem Pixel bestätigt (26. Dez. 2026): Tastatur bleibt bei der WOD-Suche offen, Felder für cm, Body Battery und Bestwerte bleiben sichtbar, Sicherung als Datei gespeichert und wieder eingelesen. Mit 5.13.1: Zurück-Taste klappt, die App bleibt offen.
 Erledigt mit 5.4.2: alle Punkte vom 21. bis 24.12.2026, siehe `CHANGELOG.md`.
 Erledigt mit 5.5: Pause/Weiter-Knopf (mittig, Pausiert sichtbar anders).
