@@ -42,7 +42,7 @@ var PSESS = 18, PPERWK = 3;
     JUMP:{quad:2, glute:2}, ROW:{lback:2, quad:1, glute:1}, RUN:{quad:1, glute:1}, BIKE:{quad:3, glute:1}, SKI:{lback:2}
   };
   for(var k in AUG){ if(PROF[k]) Object.assign(PROF[k], AUG[k]); }
-  var MADD = {pigeon:{glute:0.9}, fig4:{glute:1}, hip9090:{glute:0.5}, bridge:{glute:0.7, quad:0.3}, catcow:{lback:0.8, neck:0.3}, twist:{lback:0.7},
+  var MADD = {pigeon:{glute:0.9}, fig4:{glute:1}, hip9090:{glute:0.5}, bridge:{glute:0.7, quad:0.3}, catcow:{lback:0.8, neck:0.3}, twist:{lback:0.8},
     jcurl:{lback:0.6}, slrdl:{lback:0.3, glute:0.3}, fold:{lback:0.4}, inchworm:{lback:0.3}, couch:{quad:0.9}, quadstand:{quad:1.1}, kneelhf:{quad:0.4},
     rollquad:{quad:1}, atgsplit:{quad:0.7}, squathold:{lback:0.3, quad:0.3}, cossack:{glute:0.3}, lat:{lback:0.3}, carspine:{lback:0.6, neck:0.5},
     carhip:{glute:0.6}, thread:{neck:0.3}, lizard:{glute:0.3}, wgs:{glute:0.3}, legswing:{glute:0.3}};

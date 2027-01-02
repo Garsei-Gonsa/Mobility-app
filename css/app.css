@@ -514,3 +514,14 @@ h3+span.small{display:block}
 .tl{text-align:left!important}
 .topal{align-items:flex-start!important}
 .w100{width:100%!important}
+/* 5.15: Im Ablauf stehen Kopf und Knöpfe fest, nur .gs scrollt */
+#guide .wrap.run{flex:1 1 0;height:100%}
+#guide .wrap.run > *{flex:0 0 auto}
+#guide .wrap.run > .gs{flex:1 1 0;min-height:0;overscroll-behavior:contain}
+#guide .wrap.run .ctrl button{height:56px;min-height:56px;white-space:nowrap}
+#guide .tight .gstage{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;margin-top:6px}
+#guide .tight .gstage > p,#guide .tight .gstage > .cnt{flex-basis:100%}
+#guide .tight .gstage .gfig{margin:0;width:min(170px,42vw,22vh)}
+#guide .tight .gstage .ring{margin:0;width:min(160px,40vw)}
+#guide .tight .gstage .ring.sm{width:110px}
+#guide .tight .gstage .rnum,#guide .tight .gstage .ring.ready .rnum{font-size:44px}

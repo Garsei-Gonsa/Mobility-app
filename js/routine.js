@@ -53,11 +53,31 @@ function compItem(wk){
   for(var i=0;i<n;i++){ st.push({l:one ? (i%2 ? "Rechtes Bein" : "Linkes Bein") : "Halten", s:10, rest:i ? 10 : 0}); }
   return {ex:"legcomp", lv:lv, dose:one ? "3 × 10 Sek. pro Bein" : "5 × 10 Sek.", steps:st, why:"Kraft in der Endposition, nach dem Dehnen"};
 }
+/* ab 5.15: Was ging heute und an den letzten Tagen wirklich durch? mob.dayex = {Tag:{Kürzel:{n:Reihenfolge, ex:[ids], s:{Bereich:Sek. pro Seite}}}}, höchstens 4 Tage, nur auf diesem Gerät.
+   Geschrieben beim Abschluss einer gezählten Routine. Spätere Routinen zählen das mit und meiden diese Übungen. Die eigene Routine bleibt unverändert: Für sie gilt nur, was vorher fertig war. */
+var dayEx = store.get("mob.dayex",{});
+function noteDay(key,items){
+  var k = dayKey(), d = dayEx[k] = dayEx[k]||{}; if(d[key]) return;
+  var s = {};
+  items.forEach(function(it){ if(!isHold(it.ex)) return; var sec = it.steps.reduce(function(a,x){ return a+(x.s||0); },0); if(EX[it.ex].side) sec /= 2; for(var r in META[it.ex].r){ if(META[it.ex].r[r]>=0.5) s[r] = (s[r]||0)+sec; } });
+  d[key] = {n:Object.keys(d).length+1, ex:items.map(function(it){ return it.ex; }), s:s};
+  Object.keys(dayEx).sort().slice(0,-4).forEach(function(x){ delete dayEx[x]; });
+  store.set("mob.dayex",dayEx);
+}
+function dayBefore(key){
+  var d = dayEx[dayKey()]||{}, own = d[key], out = {ex:{}, s:{}}; if(!key) return out;
+  for(var k in d){ if(k===key || (own && d[k].n>own.n)) continue; d[k].ex.forEach(function(id){ out.ex[id] = 1; }); for(var r in d[k].s){ out.s[r] = (out.s[r]||0)+d[k].s[r]; } }
+  return out;
+}
+/* ab 5.15: Morgengrenzen, siehe MCAP und MOUT */
+function isMorn(key){ return key==="A" || key==="K"; }
+function dayLevel(id,wk,key){ var l = levelOf(id,wk); return isMorn(key) && MCAP[id]!=null ? Math.min(l,MCAP[id]) : l; }
 function buildRoutine(o){
   var day = o.day || dayKey(), mode = o.mode, wk = weakness(), demand = {}, sc = {}, rand = rng(o.tag+"|"+day);
   var prevIds = {};
-  if(!o.noPrev){ [1,2,3].forEach(function(back){ var yd = new Date(day+"T12:00:00"); yd.setDate(yd.getDate()-back); var pr = buildRoutine({mode:o.mode, min:o.min, mv:o.mv, tag:o.tag, day:dayKey(yd), noPrev:true, noChk:true, home:o.home, focus:null, prio:o.prio}); var pen = [0,0.35,0.6,0.8][back]; pr.items.forEach(function(it){ prevIds[it.ex] = Math.min(prevIds[it.ex]||1, pen); }); }); }
+  if(!o.noPrev){ [1,2,3].forEach(function(back){ var yd = new Date(day+"T12:00:00"); yd.setDate(yd.getDate()-back); var real = (dayEx[dayKey(yd)]||{})[o.key], pr = real ? {items:real.ex.map(function(id){ return {ex:id}; })} : buildRoutine({mode:o.mode, min:o.min, mv:o.mv, tag:o.tag, morn:isMorn(o.key), day:dayKey(yd), noPrev:true, noChk:true, home:o.home, focus:null, prio:o.prio}); var pen = [0,0.35,0.6,0.8][back]; pr.items.forEach(function(it){ prevIds[it.ex] = Math.min(prevIds[it.ex]||1, pen); }); }); }
   (o.mv||[]).forEach(function(id){ var m = MV[id]; if(!m) return; for(var r in m.r){ demand[r] = (demand[r]||0) + m.r[r]; } });
+  var bef = dayBefore(o.key), wkSec = function(){ var w = weekSecs(true); for(var x in bef.s){ w[x] = (w[x]||0)+bef.s[x]; } return w; };
   for(var r in REG){
     var d = demand[r]||0, wv = wk.w[r]||0;
     sc[r] = mode==="w" ? d*(1+0.5*wv) : mode==="c" ? d + wv*1.5 : 0.4 + wv*1.5;
@@ -65,7 +85,7 @@ function buildRoutine(o){
   if(o.focus){ for(var rf in REG){ sc[rf] = sc[rf]*0.3 + (o.focus[rf]||0)*2; } }
   var chk = o.noChk ? [] : todayCheck();
   if(mode!=="w" && !o.focus){
-    var wsec = weekSecs(true);
+    var wsec = wkSec();
     for(var rr in REG){ var tg = regTarget(rr,wk), def = Math.max(0, tg-(wsec[rr]||0))/tg; sc[rr] *= (0.15 + 1.5*def); }
   }
   var order = mode==="w" ? ORDW : mode==="c" ? ORDC : ORDM;
@@ -74,12 +94,14 @@ function buildRoutine(o){
   var opp = {};
   if(mode!=="w" && !o.focus){ chk.forEach(function(r){ (OPP[r]||[]).forEach(function(x){ if(chk.indexOf(x)<0 && !opp[x] && wk.sc[x]!=null && wk.sc[x]<=OPPMAX){ opp[x] = r; sc[x] = (sc[x]||0)*1.3 + 1.6; } }); }); }
   var jit = {}; order.forEach(function(id){ jit[id] = (0.5 + rand()) * (prevIds[id] || 1) * (o.hold ? (isHold(id) ? 1.8 : 0.7) : 1); });
+  /* ab 5.15: heute schon gemachte Übungen hinten anstellen. Zählt nur für die Reihenfolge, nicht für die Schwelle thr, sonst würde die Routine kürzer */
+  var again = function(id){ return bef.ex[id] ? 0.15 : 1; };
   var mi = Math.max(0, MINS.indexOf(o.min));
   var dside = mode==="m" ? 45 : DUR[mode].side[mi], done1 = mode==="m" ? 60 : DUR[mode].one[mi];
-  var budget = o.min*60, total = 0, picked = [], tried = {}, thr = mode==="m" ? 0.15 : 0.5;
+  var budget = o.min*60, total = 0, picked = [], tried = {}, thr = mode==="m" ? 0.15 : (mode==="c" && Object.keys(bef.s).length) ? 0.2 : 0.5; /* heute schon Gedehntes senkt den Bedarf, der Cool-down soll trotzdem gleich lang bleiben */
   var carId = null, carTop = null;
-  order.forEach(function(id){ if((o.home && EQ[id]) || (mode!=="w" && META[id].wo)) tried[id] = 1; });
-  if(o.cars){ var regOrd = Object.keys(REG).sort(function(a,b){ return o.focus ? ((o.focus[b]||0)-(o.focus[a]||0)) || ((sc[b]||0)-(sc[a]||0)) : (sc[b]||0)-(sc[a]||0); }); regOrd = chk.filter(function(r){ return !!REG[r]; }).concat(regOrd); regOrd.some(function(rc){ if(CARS[rc]){ carTop = rc; carId = CARS[rc]; return true; } return false; }); if(carId){ budget -= (EX[carId].side ? 74 : 64); } }
+  order.forEach(function(id){ if((o.home && EQ[id]) || (mode!=="w" && META[id].wo) || ((o.morn || isMorn(o.key)) && MOUT[id])) tried[id] = 1; });
+  if(o.cars){ var regOrd = Object.keys(REG).sort(function(a,b){ return o.focus ? ((o.focus[b]||0)-(o.focus[a]||0)) || ((sc[b]||0)-(sc[a]||0)) : (sc[b]||0)-(sc[a]||0); }); if(mode!=="w"){ regOrd = regOrd.filter(function(r){ return !bef.ex[CARS[r]]; }).concat(regOrd); } regOrd = chk.filter(function(r){ return !!REG[r]; }).concat(regOrd); regOrd.some(function(rc){ if(CARS[rc]){ carTop = rc; carId = CARS[rc]; return true; } return false; }); if(carId){ budget -= (EX[carId].side ? 74 : 64); } }
   var withBreath = (mode==="c" || o.breath);
   if(withBreath){ budget -= 64; }
   /* ab 5.5: Beine heben im Langsitz, 5 × 10 Sek. im Cool-down ab 10 Min. Die Zeit geht vom Dehnen ab, der Cool-down wird nicht länger. */
@@ -88,13 +110,12 @@ function buildRoutine(o){
   /* Zwei Schwerpunkte aus dem Selbsttest: feste Haltezeit, bis das Wochenziel erreicht ist. Zuerst der mit dem größeren Rückstand. */
   var foc = o.prio ? focusRegs() : [];
   if(foc.length){
-    var fw = o.noPrev ? {} : weekSecs(true), fLeft = {}, fNum = mode==="c" ? (o.min>=15 ? 4 : o.min>=10 ? 3 : 1) : (o.min>=12 ? 3 : 1);
+    var fw = o.noPrev ? {} : wkSec(), fLeft = {}, fNum = mode==="c" ? (o.min>=15 ? 4 : o.min>=10 ? 3 : 1) : (o.min>=12 ? 3 : 1);
     foc.forEach(function(r){ fLeft[r] = FOCUS_T - (fw[r]||0); });
     while(fNum-- > 0){
       var fr = foc.filter(function(r){ return fLeft[r]>0; }).sort(function(a,b){ return fLeft[b]-fLeft[a]; })[0];
       if(!fr) break;
-      var fv = function(id){ return jit[id]*(EX[id].side ? 0.6 : 1); };
-      var fid = order.filter(function(id){ return !tried[id] && isStretch(id) && (META[id].r[fr]||0)>=0.8; }).sort(function(a,b){ return fv(b)-fv(a); })[0];
+      var fid = order.filter(function(id){ return !tried[id] && isStretch(id) && (META[id].r[fr]||0)>=0.8; }).sort(function(a,b){ return jit[b]*again(b)-jit[a]*again(a); })[0]; /* ab 5.15 ohne Nachteil für Dehnungen pro Seite, sonst wechseln die Schwerpunkt-Übungen kaum */
       if(!fid){ fLeft[fr] = 0; fNum++; continue; }
       var fs = Math.min(60, META[fid].cap||60), fsd = !!EX[fid].side, fc = fsd ? 2*fs+14 : fs+4;
       tried[fid] = 1;
@@ -109,10 +130,10 @@ function buildRoutine(o){
     order.forEach(function(id){
       if(tried[id]) return;
       var v = 0, mr = META[id].r; for(var r in mr){ v += mr[r]*(sc[r]||0); }
-      v *= jit[id]; if(mode!=="w" && EX[id].side){ v *= 0.7; } /* beidseitig gleichzeitig ist zeitsparender */
+      v *= jit[id]; if(mode!=="w" && EX[id].side){ v *= 0.85; } v *= again(id); /* beidseitig gleichzeitig ist zeitsparender */
       if(v>bv){ bv = v; best = id; }
     });
-    if(!best || bv<thr) break;
+    if(!best || bv/again(best)<thr) break;
     tried[best] = 1;
     var sided = !!EX[best].side, s = sided ? dside : done1;
     if(META[best].cap && s>META[best].cap){ s = META[best].cap; }
@@ -125,6 +146,8 @@ function buildRoutine(o){
     for(var r3 in mr2){ sc[r3] = (sc[r3]||0) * (1 - (chk.indexOf(r3)>=0 ? 0.4 : 0.65)*Math.min(1,mr2[r3])); }
   }
   picked.sort(function(a,b){ return order.indexOf(a.id) - order.indexOf(b.id); });
+  /* ab 5.15: morgens nicht mit dem Inchworm einsteigen */
+  if(isMorn(o.key) && picked.length>1 && picked[0].id==="inchworm"){ picked.splice(1,0,picked.shift()); }
   var items = picked.map(function(pk){
     var parts = [], mvs = (o.mv||[]).filter(function(id){ return (MV[id].r[pk.top]||0)>=2; });
     if(!mvs.length){ mvs = (o.mv||[]).filter(function(id){ return (MV[id].r[pk.top]||0)>=1; }); }
@@ -132,8 +155,10 @@ function buildRoutine(o){
     if(wk.src[pk.top]){ parts.push("Selbsttest: "+wk.src[pk.top]); }
     if(pk.foc){ parts.unshift("dein Schwerpunkt"); }
     if(chk.indexOf(pk.top)>=0){ parts.unshift("heute steif"); }
-    else if(opp[pk.top]){ parts.unshift("Gegenspieler von "+REG[opp[pk.top]]); }
-    return {ex:pk.id, lv:levelOf(pk.id,wk), dose: pk.sided ? pk.s+" Sek. pro Seite" : (pk.s%60===0 ? (pk.s/60)+" Min." : pk.s+" Sek."),
+    if(dayLevel(pk.id,wk,o.key)<levelOf(pk.id,wk)){ parts.push("morgens leichter"); }
+    if(chk.indexOf(pk.top)<0 && opp[pk.top]){ parts.unshift("Gegenspieler von "+REG[opp[pk.top]]); }
+    var own = levelOf(pk.id,wk), dl = dayLevel(pk.id,wk,o.key);
+    return {ex:pk.id, lv:dl, own:dl<own ? own : undefined, dose: pk.sided ? pk.s+" Sek. pro Seite" : (pk.s%60===0 ? (pk.s/60)+" Min." : pk.s+" Sek."),
       steps: pk.sided ? [{l:"Links",s:pk.s},{l:"Rechts",s:pk.s}] : [{l:isHold(pk.id)?"Halten":"In Bewegung bleiben",s:pk.s}],
       why: REG[pk.top] + (parts.length ? " · "+parts.join(" · ") : "")};
   });
@@ -156,15 +181,15 @@ function buildRoutine(o){
 }
 function wodMin(){ return (wod.mins && wod.mins[wod.mode]) || wod.min || 10; }
 function buildWod(){
-  var r = buildRoutine({mode:wod.mode, min:wodMin(), prio:wod.mode==="c", mv:wod.mv, cars:wod.mode==="w", home:placeOf("W")==="home", tag:wod.mode+"|"+wodMin()+"|"+placeOf("W")+"|"+wod.mv.join(","),
+  var r = buildRoutine({key:wod.mode==="c"?"C":"W", mode:wod.mode, min:wodMin(), prio:wod.mode==="c", mv:wod.mv, cars:wod.mode==="w", home:placeOf("W")==="home", tag:wod.mode+"|"+wodMin()+"|"+placeOf("W")+"|"+wod.mv.join(","),
     name: wod.mode==="w" ? "Warm-up" : "Cool-down", when: wod.mode==="w" ? "Vor dem Workout" : "Nach dem Workout"});
   PROGS.W = r;
   return {prog:r, wk:r.wk, total:r.total};
 }
 function buildDaily(){
-  PROGS.A = buildRoutine({mode:"m", min:7, cars:true, prio:true, home:placeOf("A")==="home", tag:"A|"+placeOf("A"), name:"Morgenroutine", when:"Morgens"});
-  PROGS.R = buildRoutine({mode:"m", min:15, cars:true, breath:true, hold:true, prio:true, slide:slideDay(), home:placeOf("R")==="home", tag:"R|"+placeOf("R"), name:"Ruhetag-Einheit", when:"Wochenende"});
-  PROGS.K = buildRoutine({mode:"m", min:3, home:placeOf("K")==="home", tag:"K|"+placeOf("K"), name:"Kurzversion", when:"Wenig Zeit"});
+  PROGS.A = buildRoutine({key:"A", mode:"m", min:7, cars:true, prio:true, home:placeOf("A")==="home", tag:"A|"+placeOf("A"), name:"Morgenroutine", when:"Morgens"});
+  PROGS.R = buildRoutine({key:"R", mode:"m", min:15, cars:true, breath:true, hold:true, prio:true, slide:slideDay(), home:placeOf("R")==="home", tag:"R|"+placeOf("R"), name:"Ruhetag-Einheit", when:"Wochenende"});
+  PROGS.K = buildRoutine({key:"K", mode:"m", min:3, home:placeOf("K")==="home", tag:"K|"+placeOf("K"), name:"Kurzversion", when:"Wenig Zeit"});
   PROGS.S = buildStrength();
 }
 function saveWod(){ wod.date = dayKey(); store.set("mob.wod",wod); histSet(wod.date,"mv",wod.mv); }

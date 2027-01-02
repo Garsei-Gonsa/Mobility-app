@@ -381,3 +381,30 @@ FIG.walkout = [
   {cap:"Start: Becken hoch, Fersen nah", p:{bg:FLOOR, h:[24,100], ex:[[[34,104],[74,80]],[[74,80],[98,74],[100,106],[107,99]],[[36,104],[52,106],[66,107]]], alt:"Rückenlage, das Becken ist oben, die Fersen stehen nah am Gesäß, die Zehen zeigen hoch"}},
   {cap:"Mit kleinen Schritten hinaus und zurück", p:{bg:FLOOR, h:[24,100], ex:[[[34,104],[74,90]],[[74,90],[100,92],[126,106],[131,98]],[[74,90],[97,87],[114,106],[119,98]],[[36,104],[52,106],[66,107]]], alt:"Die Fersen sind in Schritten nach vorn gelaufen, ein Fuß ist weiter vorn, das Becken bleibt oben"}}
 ];
+
+/* ---------- 5.15: Neun Dehnungen (Idee 44) ---------- */
+(function(){
+  var CHAIR = FLOOR+'<polyline class="prop" points="98,110 98,82 128,82 128,110" style="fill:none"/><line class="prop" x1="128" y1="82" x2="128" y2="48"/>';
+  var EDGE2 = '<polyline class="prop" points="8,122 78,122 78,98 152,98" style="fill:none"/><line class="prop" x1="112" y1="98" x2="112" y2="44"/>';
+  Object.assign(FIG, {
+    halfsplit:[
+      {cap:"Start: aufrecht, Bein vorn", p:{bg:FLOOR, h:[62,27], ex:[[[62,74],[62,38]],[[62,74],[58,108],[30,108]],[[62,74],[88,90],[112,106],[116,96]],[[62,40],[70,58],[78,74]]], alt:"Kniestand, ein Bein nach vorn gestellt, Ferse am Boden, Oberkörper aufrecht"}},
+      {cap:"Ende: Becken gekippt, Rücken lang", p:{bg:FLOOR, h:[101,50], ex:[[[60,72],[91,56]],[[60,72],[60,108],[32,108]],[[60,72],[88,90],[114,106],[118,96]],[[90,58],[88,82],[86,107]]], hl:[76,86], alt:"Oberkörper mit langem Rücken über das vordere Bein geneigt, Hände am Boden"}}],
+    heelchair:[
+      {cap:"Start: Ferse auf dem Stuhl", p:{bg:CHAIR, h:[56,15], ex:[[[56,60],[56,26]],[[56,60],[56,84],[54,108],[66,108]],[[56,60],[82,70],[106,78],[110,68]],[[56,28],[62,44],[66,58]]], alt:"Stand, eine Ferse liegt auf der Sitzfläche eines Stuhls"}},
+      {cap:"Ende: aus der Hüfte vorbeugen", p:{bg:CHAIR, h:[88,31], ex:[[[54,60],[80,38]],[[54,60],[56,84],[54,108],[66,108]],[[54,60],[82,70],[106,78],[110,68]],[[79,40],[86,54],[90,68]]], hl:[72,72], alt:"Oberkörper mit geradem Rücken nach vorn geneigt, Ferse auf dem Stuhl"}}],
+    doorham:[{cap:"Ein Bein am Rahmen, eins durch die Tür", p:{bg:FLOOR+'<line class="prop" x1="102" y1="12" x2="102" y2="98"/>', h:[24,99], ex:[[[34,104],[82,104]],[[82,104],[94,76],[98,44],[89,42]],[[82,104],[108,106],[136,106],[138,97]],[[40,103],[54,96],[68,104]]], hl:[90,86], alt:"Rückenlage in der Tür, ein Bein lehnt gestreckt am Türrahmen, das andere liegt durch die Tür"}}],
+    heelrot:[
+      {cap:"Start: Hand am Hinterkopf", p:{bg:FLOOR, h:[50,86], ex:[[[110,94],[64,86]],[[110,94],[92,108],[128,108]],[[66,88],[62,106],[42,106]],[[66,86],[62,102],[50,94]]], alt:"Fersensitz, Oberkörper nach vorn, ein Unterarm am Boden, andere Hand am Hinterkopf"}},
+      {cap:"Ende: Ellbogen Richtung Decke", p:{bg:FLOOR, h:[50,80], ex:[[[110,94],[64,84]],[[110,94],[92,108],[128,108]],[[66,86],[62,106],[42,106]],[[65,83],[72,56],[54,71]]], hl:[80,87], alt:"Oberkörper aufgedreht, der Ellbogen zeigt zur Decke, Gesäß auf den Fersen"}}],
+    towelroll:[{cap:"Rolle quer unter den Schulterblättern", p:{bg:FLOOR+'<circle class="prop" cx="56" cy="104" r="5" style="fill:none"/>', h:[28,99], ex:[[[38,97],[56,93],[94,104]],[[94,104],[112,80],[126,108]],[[42,96],[30,80],[18,92]]], hl:[56,92], alt:"Rückenlage über einer Handtuchrolle, Hände am Hinterkopf, Füße aufgestellt"}}],
+    kneetoe:[
+      {cap:"Start: Schienbein senkrecht", p:{bg:GROUND, h:[66,33], ex:[[[66,76],[66,44]],[[66,76],[58,108],[30,108]],[[66,76],[94,76],[94,108],[106,108]],[[66,46],[78,62],[92,72]]], alt:"Kniender Ausfallschritt, vorderes Schienbein senkrecht"}},
+      {cap:"Ende: Knie vor, Ferse unten, halten", p:{bg:GROUND, h:[104,42], ex:[[[78,80],[97,52]],[[78,80],[62,108],[34,108]],[[78,80],[112,82],[92,108],[106,108]],[[96,54],[100,70],[112,78]]], hl:[96,99], alt:"Vorderes Knie weit über den Zehen, Oberkörper lehnt auf dem Knie, Ferse am Boden"}}],
+    soleus:[{cap:"Ferse unter die Stufe, Knie gebeugt", p:{bg:EDGE2, h:[70,20], ex:[[[66,62],[69,31]],[[66,62],[86,80],[72,104],[88,96]],[[69,34],[84,48],[110,50]]], hl:[78,94], alt:"Fußballen auf der Stufe, Ferse tiefer als die Stufenkante, Knie gebeugt, Hand am Geländer"}}],
+    crossfold:[
+      {cap:"Start: aufrecht im Schneidersitz", p:{bg:FLOOR, h:[58,47], ex:[[[56,100],[58,58]],[[56,100],[92,94],[72,108]],[[58,62],[70,78],[86,90]]], alt:"Schneidersitz, Oberkörper aufrecht"}},
+      {cap:"Ende: rund nach vorn sinken", p:{bg:FLOOR, h:[101,84], ex:[[[56,100],[62,78],[76,69],[91,74]],[[56,100],[92,96],[72,108]],[[88,75],[106,98],[126,107]]], hl:[59,86], alt:"Schneidersitz, Oberkörper sinkt mit rundem Rücken nach vorn, Hände am Boden"}}],
+    sitrot:[{cap:"Zum aufgestellten Knie drehen", p:{bg:FLOOR, h:[58,43], ex:[[[60,103],[58,54]],[[60,103],[94,105],[130,106],[132,97]],[[60,103],[84,70],[94,107],[106,107]],[[58,58],[74,78],[90,68]],[[58,58],[44,80],[36,106]]], hl:[58,90], alt:"Sitz am Boden, ein Bein lang, das andere aufgestellt, Oberkörper dreht zum Knie"}}]
+  });
+})();

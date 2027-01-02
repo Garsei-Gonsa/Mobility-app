@@ -384,7 +384,7 @@ var META = {
   pec:{m:"c", r:{shoulder:0.7}}
 };
 var ORDW = ["catcow", "pelvtilt", "neckrot", "chintuck", "armcircle", "wrist", "wristpu", "forearm", "legswing", "latswing", "addrock", "atgsplit", "revnordic", "tibraise", "inchworm", "bandhinge", "pedaldog", "wgs", "bridge", "firehydrant", "slrdl", "jcurl", "hipswitch", "lift9090", "cossack", "copen", "pancakelift", "ankrock", "heeldrop", "squathold", "thread", "openbook", "rollts", "rollquad", "glroll", "passthru", "floorslide", "swimmer", "bander", "proneoh", "scappull", "scappush", "hang", "doorhang"];
-var ORDC = ["fold", "supham", "straddle", "butterfly", "frog", "squathold", "pedaldog", "couch", "kneelhf", "lizard", "rollquad", "quadstand", "heelsit", "hip9090", "pigeon", "chairfig4", "glroll", "fig4", "calf", "heeldrop", "twist", "kneehug", "childpose", "sphinx", "openbook", "rollts", "lat", "thread", "pec", "crossbody", "necklat", "towel", "hang", "doorhang", "wrist", "forearm"];
+var ORDC = ["fold", "heelchair", "halfsplit", "supham", "doorham", "straddle", "butterfly", "frog", "squathold", "pedaldog", "couch", "kneelhf", "lizard", "rollquad", "quadstand", "heelsit", "hip9090", "pigeon", "chairfig4", "glroll", "fig4", "calf", "soleus", "kneetoe", "heeldrop", "sitrot", "crossfold", "twist", "kneehug", "childpose", "heelrot", "sphinx", "openbook", "towelroll", "rollts", "lat", "thread", "pec", "crossbody", "necklat", "towel", "hang", "doorhang", "wrist", "forearm"];
 var ORDM = ORDW.concat(ORDC).filter(function(id,i,a){ return a.indexOf(id)===i; });
 var DUR = {w:{side:[30,40,45], one:[45,60,75]}, c:{side:[45,60,90], one:[60,90,120]}};
 var MINS = [5,10,15];
@@ -715,3 +715,82 @@ EX.walkout = { name:"Brücke mit Rauslaufen", area:"Hintere Oberschenkel, Kraft"
 META.walkout = {m:"s", r:{post:1, glute:0.4}};
 LV.walkout = ["2 kleine Schritte pro Bein hinaus und zurück, dann das Becken kurz ablegen.","3 Schritte pro Bein hinaus und zurück, dann das Becken kurz ablegen.","Hinaus, bis die Beine fast gestreckt sind, und zurück. Das Becken bleibt den ganzen Satz oben.","Wie Stufe 3, ganz außen 3 Sek. halten.","Wie Stufe 3, ganz außen jedes Bein einmal 2 Sek. abheben."];
 HOMENOTE.slidecurl = "Zuhause: glatter Boden (Parkett, Laminat, Fliesen). Den Oberkörper kannst du auf die Matte legen.";
+
+/* ---------- 5.15: Neun Dehnungen für mehr Auswahl (Idee 44), Technik und Stufen vom Nutzer bestätigt ---------- */
+Object.assign(EX, {
+  halfsplit:{ name:"Halber Spagat im Knien", area:"Beinrückseite", cue:"Becken nach vorn kippen, Rücken lang, vordere Ferse am Boden.", side:["linkes Bein vorn","rechtes Bein vorn"],
+    start:"Kniestand auf einer weichen Unterlage. Stelle ein Bein nach vorn, die Ferse liegt auf, die Fußspitze zeigt nach oben.",
+    how:["Schiebe die Hüfte nach hinten, bis sie etwa über dem hinteren Knie steht.","Kippe das Becken nach vorn, als wolltest du das Gesäß nach hinten oben schieben.","Lehne dich mit langem Rücken nach vorn. Die Hände stützen dich auf einem Stuhl oder am Boden.","Halte ruhig und atme. Beuge das vordere Knie, sobald der Rücken rund wird."],
+    feel:"Dehnung hinten am vorderen Oberschenkel.", mistake:"Der Rücken rundet sich, damit der Oberkörper tiefer kommt. Korrektur: weniger weit vor, Becken gekippt lassen.",
+    easier:"Hände auf den Stuhl und das vordere Knie stärker beugen.", q:"half split stretch kneeling hamstring" },
+  heelchair:{ name:"Ferse auf dem Stuhl", area:"Beinrückseite", cue:"Becken gerade, mit langem Rücken aus der Hüfte vorbeugen.", side:["linke Ferse oben","rechte Ferse oben"],
+    start:"Stelle den Stuhl gegen etwas Festes, damit er nicht rutscht. Stelle dich davor und lege eine Ferse auf die Sitzfläche. In Stufe 1 und 2 nimmst du die Treppenstufe.",
+    how:["Beide Hüftknochen zeigen gerade nach vorn.","Kippe das Becken nach vorn und mach den Rücken lang.","Beuge dich aus der Hüfte vor, bis du hinten am Oberschenkel eine Dehnung spürst.","Halte ruhig und atme. Das Standbein bleibt leicht gebeugt."],
+    feel:"Dehnung hinten am Oberschenkel des oberen Beins.", mistake:"Der Rücken wird rund oder die Hüfte dreht auf. Korrektur: aufrechter bleiben, Standfuß gerade nach vorn.",
+    easier:"Ferse niedriger ablegen und das Knie beugen.", q:"standing hamstring stretch foot on chair" },
+  doorham:{ name:"Beinrückseite am Türrahmen", area:"Beinrückseite, im Liegen", cue:"Ein Bein lehnt am Rahmen, das andere liegt durch die Tür.", side:["linkes Bein am Rahmen","rechtes Bein am Rahmen"],
+    start:"Lege dich auf den Rücken in die Türöffnung. Ein Bein lehnt am Türrahmen nach oben, das andere liegt durch die Tür.",
+    how:["Rutsche mit dem Gesäß so nah an den Rahmen, dass du hinten am Oberschenkel eine leichte Dehnung spürst.","Das Gesäß und der untere Rücken bleiben am Boden.","Strecke das obere Bein nur so weit, wie es angenehm ist.","Lass das Bein schwer am Rahmen liegen und atme ruhig."],
+    feel:"Ruhige Dehnung hinten am Oberschenkel.", mistake:"Das Gesäß hebt ab. Korrektur: ein Stück vom Rahmen wegrutschen.",
+    easier:"Weiter vom Rahmen weg, beide Knie gebeugt.", q:"doorway hamstring stretch lying" },
+  heelrot:{ name:"Drehung im Fersensitz", area:"Brustwirbelsäule", cue:"Gesäß bleibt auf den Fersen, Ellbogen Richtung Decke.", side:["linker Ellbogen oben","rechter Ellbogen oben"],
+    start:"Setz dich auf die Fersen und lehne dich nach vorn. Ein Unterarm liegt vor dir am Boden, die andere Hand liegt am Hinterkopf.",
+    how:["Drehe den Oberkörper auf, der Ellbogen wandert Richtung Decke.","Der Blick folgt dem Ellbogen.","Das Gesäß bleibt auf den Fersen, so kommt die Drehung aus dem oberen Rücken.","Halte die Endposition und drehe mit jedem Ausatmen ein kleines Stück weiter."],
+    feel:"Dehnung im oberen Rücken und seitlich am Brustkorb.", mistake:"Das Gesäß hebt ab oder du ziehst am Kopf. Korrektur: weniger weit drehen, die Hand liegt nur locker an.",
+    easier:"Kissen zwischen Gesäß und Fersen.", q:"heel sit thoracic rotation quadruped" },
+  towelroll:{ name:"Strecken über der Handtuchrolle", area:"Brustwirbelsäule", cue:"Rolle unter den Schulterblättern, Rippen unten lassen.", side:null,
+    start:"Rolle ein Handtuch fest ein. Lege dich auf den Rücken, die Rolle liegt quer unter den Schulterblättern. Die Füße sind aufgestellt.",
+    how:["Lege die Hände an den Hinterkopf oder die Arme über den Kopf, je nach Stufe.","Lass den oberen Rücken über die Rolle nach hinten sinken.","Die unteren Rippen bleiben unten, kein Hohlkreuz.","Atme ruhig in den Brustkorb und werde mit jedem Ausatmen schwerer."],
+    feel:"Sanfte Streckung im oberen Rücken, Dehnung vorn an der Brust.", mistake:"Die Rolle liegt unter dem Nacken oder dem unteren Rücken. Korrektur: auf Höhe der Schulterblätter legen.",
+    easier:"Dünnere Rolle und ein Kissen unter den Kopf.", q:"thoracic extension towel roll lying" },
+  kneetoe:{ name:"Knie über die Zehen halten", area:"Sprunggelenk", cue:"Ferse fest am Boden, Knie über die mittleren Zehen schieben.", side:["linker Fuß vorn","rechter Fuß vorn"],
+    start:"Kniender Ausfallschritt: Ein Knie liegt weich, der andere Fuß steht flach vor dir.",
+    how:["Schiebe das vordere Knie nach vorn über die Zehen.","Die Ferse bleibt fest am Boden.","Das Knie zeigt über die mittleren Zehen und knickt nicht nach innen.","Halte die Endposition ruhig, ohne zu wippen."],
+    feel:"Dehnung unten in der Wade oder ein Druckgefühl vorn im Sprunggelenk.", mistake:"Die Ferse hebt ab. Korrektur: Knie etwas zurück, bis die Ferse wieder fest steht.",
+    easier:"Knie nur bis über die Zehen schieben, Hände auf dem Stuhl.", q:"half kneeling ankle dorsiflexion stretch hold" },
+  soleus:{ name:"Wade an der Stufe, Knie gebeugt", area:"Untere Wade und Sprunggelenk", cue:"Ferse sinken lassen, Knie bleibt gebeugt.", side:["linke Wade","rechte Wade"],
+    start:"Stelle dich mit den Fußballen auf eine Treppenstufe. Eine Hand hält sich am Geländer fest.",
+    how:["Beuge die Knie leicht.","Lass die Ferse der genannten Seite langsam unter die Stufe sinken.","Das Knie bleibt gebeugt, so wird die untere Wade gedehnt.","Halte ruhig und atme, nicht federn."],
+    feel:"Dehnung tief unten in der Wade, nah an der Achillessehne.", mistake:"Du streckst das Knie oder wippst. Korrektur: Knie gebeugt lassen und ruhig halten.",
+    easier:"Beide Füße belasten und die Ferse nur wenig absenken.", q:"soleus stretch on step bent knee" },
+  crossfold:{ name:"Vorbeuge im Schneidersitz", area:"Unterer Rücken", cue:"Langsam rund werden, Kopf locker hängen lassen.", side:null,
+    start:"Setz dich aufrecht in den Schneidersitz.",
+    how:["Mach dich erst einmal lang.","Lass dann den Oberkörper langsam nach vorn sinken. Der Rücken darf rund werden.","Der Kopf hängt locker, die Hände liegen vor dir.","Nach der Hälfte der Zeit wechselst du das vordere Bein."],
+    feel:"Sanfte Dehnung im unteren Rücken, oft auch im Gesäß.", mistake:"Du ziehst dich mit den Armen nach unten. Korrektur: nur das Gewicht des Oberkörpers wirken lassen.",
+    easier:"Auf ein Kissen setzen und die Hände auf einen Stuhl legen.", q:"seated cross legged forward fold lower back" },
+  sitrot:{ name:"Drehsitz am Boden", area:"Unterer Rücken, Gesäß und Brustwirbelsäule", cue:"Aufrecht bleiben, von unten nach oben drehen.", side:["linkes Knie aufgestellt","rechtes Knie aufgestellt"],
+    start:"Setz dich auf den Boden, ein Bein ist lang. Stelle den anderen Fuß außen neben das Knie des langen Beins.",
+    how:["Richte dich auf und stütze eine Hand hinter dir ab.","Drehe den Oberkörper zum aufgestellten Knie, zuerst unten, dann oben.","Der andere Arm hält das Knie, ohne zu reißen.","Mach dich beim Einatmen lang und drehe beim Ausatmen ein kleines Stück weiter."],
+    feel:"Dehnung seitlich am Rücken und außen am Gesäß.", mistake:"Du sackst zusammen und ziehst mit dem Arm. Korrektur: auf ein Kissen setzen und weniger weit drehen.",
+    easier:"Auf ein Kissen setzen, die Hand nur locker ans Knie legen.", q:"seated spinal twist one leg straight" }
+});
+Object.assign(META, {
+  halfsplit:{m:"c", r:{post:1}}, heelchair:{m:"c", r:{post:1}}, doorham:{m:"c", r:{post:1}},
+  heelrot:{m:"c", r:{tspine:1}}, towelroll:{m:"c", r:{tspine:0.9, shoulder:0.3}},
+  kneetoe:{m:"c", r:{ankle:1}}, soleus:{m:"c", r:{ankle:1}},
+  crossfold:{m:"c", r:{lback:1, glute:0.3}}, sitrot:{m:"c", r:{lback:0.8, tspine:0.4, glute:0.4}}
+});
+Object.assign(LV, {
+  halfsplit:["Hände auf dem Stuhl, vorderes Knie deutlich gebeugt.","Hände auf dem Stuhl, Knie leicht gebeugt.","Hände am Boden, Knie fast gestreckt.","Bein gestreckt, Fußspitze zu dir.","Brust Richtung Schienbein, der Rücken bleibt lang."],
+  heelchair:["Ferse auf der Treppenstufe, Knie gebeugt.","Ferse auf der Treppenstufe, Bein lang.","Ferse auf dem Stuhl, Knie leicht gebeugt, aufrecht.","Ferse auf dem Stuhl, Bein gestreckt, leicht vorbeugen.","Weiter vorbeugen, Fußspitze zu dir."],
+  doorham:["Gesäß weit weg vom Rahmen, beide Knie gebeugt.","Oberes Bein fast gestreckt, das untere aufgestellt.","Beide Beine gestreckt.","Näher am Rahmen, Fußspitze zu dir.","Gesäß direkt am Rahmen, die Ferse löst sich leicht vom Rahmen."],
+  heelrot:["Kissen zwischen Gesäß und Fersen, kleine Drehung.","Ohne Kissen, kleine Drehung.","Ellbogen auf Schulterhöhe.","Ellbogen über Schulterhöhe.","Oberer Arm gestreckt zur Decke."],
+  towelroll:["Dünne Rolle, Kopf auf einem Kissen.","Dünne Rolle, Hände am Hinterkopf.","Dicke Rolle, Hände am Hinterkopf.","Dicke Rolle, Arme über den Kopf.","Dicke Rolle, Besenstiel schulterbreit über dem Kopf."],
+  kneetoe:["Knie nur bis über die Zehen, Hände auf dem Stuhl.","Knie etwas weiter vor, Hände auf dem Stuhl.","Unterarme mit Gewicht auf dem vorderen Knie.","Fuß weiter hinten, die Ferse bleibt unten.","Knie so weit wie möglich vor, Oberkörper auf dem Oberschenkel."],
+  soleus:["Beide Füße auf der Stufe, mehr Gewicht auf der genannten Seite, kleine Bewegung.","Beide Füße auf der Stufe, mehr Gewicht auf der genannten Seite, tiefer.","Ein Fuß, der andere hilft leicht mit.","Ein Fuß, Ferse tief.","Ein Fuß, Ferse tief, Knie deutlich nach vorn."],
+  crossfold:["Auf einem Kissen, Hände auf dem Stuhl.","Auf einem Kissen, Hände am Boden.","Ohne Kissen, Hände am Boden.","Unterarme am Boden.","Stirn Richtung Boden."],
+  sitrot:["Auf einem Kissen, unteres Bein lang, Hand am Knie.","Ohne Kissen, Hand am Knie.","Der Arm umfasst das Knie.","Ellbogen außen am Knie.","Unteres Bein angewinkelt, Ellbogen außen am Knie."]
+});
+/* Hinweise für die Box, Gegenstück zu HOMENOTE. Wird gezeigt, wenn die Routine nicht zuhause läuft */
+var BOXNOTE = {
+  halfsplit:"In der Box: Hände auf eine Sprungbox oder Bank statt auf den Stuhl.",
+  heelchair:"In der Box: Ferse auf eine Sprungbox oder Bank. Für Stufe 1 und 2 reichen ein paar Hantelscheiben.",
+  doorham:"In der Box: Lege dich neben einen Pfosten am Rack, ein Bein lehnt daran, das andere liegt daneben.",
+  towelroll:"In der Box: Statt Handtuch geht eine eingerollte Matte, statt Besenstiel ein Stab.",
+  kneetoe:"In der Box: Hände auf eine Sprungbox statt auf den Stuhl.",
+  soleus:"In der Box: Fußballen auf eine dicke Hantelscheibe, am Rack festhalten.",
+  crossfold:"In der Box: Matte einrollen statt Kissen, Hände auf eine Sprungbox."
+};
+/* Grenzen direkt nach dem Aufstehen, nur Morgenroutine (A) und Kurzversion (K). MCAP = höchste interne Stufe (1 = angezeigt Stufe 2), MOUT = morgens gar nicht.
+   Die stehende Vorbeuge bleibt morgens drin (Entscheidung des Nutzers, 2. Jan. 2027) */
+var MCAP = {inchworm:1, halfsplit:1, heelchair:1, kneetoe:1, soleus:1}, MOUT = {jcurl:1, crossfold:1};

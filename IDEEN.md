@@ -2,7 +2,7 @@
 
 Größere inhaltliche Vorschläge, **nicht beschlossen**. Kleine Ungereimtheiten der App gehören in `SAMMELLISTE.md`. Vor dem Bauen: Rückfragen, Plan, Okay.
 
-- **Gebaute Ideen** stehen samt Quellen im `CHANGELOG.md`: 8 (5.4.2), 2, 3, 11, 12, 16, 17, 18 (5.5), 1, 5, 7, 13 (5.6), 22, 23, 24 (5.7), Jerk-Leiter, 25, 26 (5.8), 28, 29 (5.9), 35 (5.13), 6, 9, 33 (nur „gern barfuß“), 38 bis 42 und Pass-Throughs in der Hocke (5.14). Nach dem Bauen eine Idee hier entfernen und ihre Quellen dorthin übernehmen. Neue Ideen ab Nummer 43.
+- **Gebaute Ideen** stehen samt Quellen im `CHANGELOG.md`: 8 (5.4.2), 2, 3, 11, 12, 16, 17, 18 (5.5), 1, 5, 7, 13 (5.6), 22, 23, 24 (5.7), Jerk-Leiter, 25, 26 (5.8), 28, 29 (5.9), 35 (5.13), 6, 9, 33 (nur „gern barfuß“), 38 bis 42 und Pass-Throughs in der Hocke (5.14). Nach dem Bauen eine Idee hier entfernen und ihre Quellen dorthin übernehmen. Neue Ideen ab Nummer 45.
 - **Grundlage zuerst:** Wird über eine Idee gesprochen, immer zuerst Buchstellen und Studien nennen, auch wenn sie dünn sind, und die Idee beim Namen nennen, nicht nur mit Nummer.
 - **Belege** sind eine eigene Einschätzung: **mittel** = Studien passen in etwa zur Frage, haben aber Schwächen, **schwach** = vor allem Erfahrung aus Büchern. „Nur Abstract“ = nicht im Volltext gelesen.
 - **Zeitgrenzen (Nutzer):** Skill-Einheiten bis 30 Min., Mobility-Routinen höchstens 15 Min.
@@ -47,6 +47,64 @@ Die Studien hier sind **nur als Zusammenfassung aus der Suche** bekannt.
 - **Belege:** Keine unabhängige Prüfung der Garmin-Trainingsbereitschaft gefunden. Training nach HRV brachte im Ausdauersport höchstens einen kleinen Vorteil ([Übersicht](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8507742/)). **Schwach.**
 - **Wann (Vorschlag, noch nicht bestätigt):** Claude prüft nach jeder Version diese Punkte und schlägt den Umstieg vor, der Nutzer entscheidet, ob es sich fertig anfühlt. (1) 4 Wochen Nutzung ab 5.14 ohne Fehler, der eine Korrekturversion braucht. (2) Prüfliste fürs Pixel abgehakt. (3) In `SAMMELLISTE.md` nichts Wichtiges offen. (4) Alle größeren Ideen gebaut, gestrichen oder bewusst auf nach der APK verschoben. (5) Speicherformat in dieser Zeit unverändert, Sicherung auf dem Pixel gespeichert und wieder eingelesen. (6) Geklärt, welche Garmin-Daten wirklich ankommen.
 - **Beim Umstieg:** Die APK hat einen eigenen Speicher, die Daten kommen über die Sicherungsdatei hinüber.
+
+### 43. App in Rust neu schreiben
+- **Idee des Nutzers (1. Jan. 2027)** für die finale App.
+- **Einschätzung:** technisch möglich, aber nicht empfohlen. Rust lohnt sich bei viel Rechenarbeit und als Ersatz für C/C++. Diese App rechnet wenig. Alles müsste neu geschrieben und getestet werden, ohne dass der Nutzer etwas davon merkt. Töne im Hintergrund und Gesundheitsdaten laufen über Android-Schnittstellen, für die Kotlin oder Java der übliche Weg ist.
+- **Empfehlung für die APK:** die vorhandene App in eine Android-Hülle packen (z. B. Capacitor) und nur Hintergrund-Töne und Garmin-Daten in Kotlin ergänzen. Tauri (Hülle in Rust, Oberfläche bleibt) wäre der Mittelweg. Beides vor dem Bauen noch recherchieren und vergleichen.
+- **Status:** nicht entschieden, gehört zum APK-Gespräch (Idee 37).
+
+## Größere Auswahl an Übungen
+
+### 45. Übungen aus ähnlichen Apps
+- **Wunsch des Nutzers (2. Jan. 2027):** schauen, welche sinnvollen Übungen ähnliche Apps noch haben, alle gefundenen Listen gründlich sichten.
+- **Gesichtet:** GOWOD (alle 49 öffentlich gezeigten Übungen und die Übungen aus 133 Artikeln, die App selbst nennt über 300), Bend (alle 100 Routinen mit 200 Übungen), Pliability (460 Artikel, daraus die Übungsnamen aus den Überschriften, nicht jede Beschreibung), dazu acht Artikel zu Pliability-Routinen bei Coach und Fit&Well. Nicht gesichtet: Inhalte hinter Anmeldung, GMB (Seite lehnt automatische Abrufe ab), The Ready State und StretchIt (keine öffentliche Übungsliste gefunden).
+- **Aufgenommen (vom Nutzer bestätigt, 2. Jan. 2027):**
+  - **Squat to Stand** ([GOWOD](https://www.gowod.app/mobility-exercises/squat-to-stand)): Finger unter die Zehen, aus der tiefen Hocke die Knie strecken und zurück. Fast gleich wie der in Studien geprüfte „Jack-knife stretch“ (Knöchel umfassen, Brust an die Oberschenkel, Knie strecken, 5 Sek. halten). Warm-up, hintere Kette.
+  - **Trizeps-Dehnung** ([GOWOD](https://www.gowod.app/mobility-exercises/manual-triceps-stretch), auch Bend und Pliability): Hand flach auf den oberen Rücken, andere Hand zieht den Ellbogen nach innen und unten, Bauch fest.
+  - **Welpenstellung** ([GOWOD](https://www.gowod.app/mobility-exercises/the-prayer-stretch) mit Gesäß auf den Fersen, als „Puppy Pose“ auch bei [Bend](https://bend.com/routines/expert) und Pliability): Arme weit nach vorn, Brust sinkt zum Boden. Ähnlich der Lat-Dehnung an der Bank, geht aber ohne Bank.
+- **Weitere Lücken nach der Sichtung (vom Nutzer bestätigt, 2. Jan. 2027):**
+  - **Hocke mit Drehung** (GOWOD in drei Routinen, auch Pliability): in der tiefen Hocke eine Hand am Boden, anderer Arm zur Decke. Hüfte, Sprunggelenk und Brustwirbelsäule, passt zu Overhead Squat und Snatch.
+  - **Umgekehrter Tisch** (GOWOD, ähnlich Reverse Plank bei Bend): im Sitzen Hände hinter dem Körper, Arme gestreckt, Brust hoch. Schulter nach hinten, die bisher nur am Rande vorkommt, passt zum Stütz beim Muscle-Up.
+  - **Ausfallschritt mit Seitneigung** (GOWOD, Bend, Pliability): keine eigene Übung, sondern eine höhere Stufe der knienden Hüftbeuger-Dehnung.
+- **Für mehr Abwechslung (vom Nutzer bestätigt, 2. Jan. 2027):** in Bereichen mit wenig Auswahl zuhause (gehaltene Dehnungen vorher: Handgelenk 1, Nacken 1, Oberschenkel vorn 3, Innenseite 3). Oberschenkel-Dehnung in Seitlage (Bend), Happy Baby (Bend, Pliability), Schmetterling im Liegen (Bend), seitlicher Ausfallschritt gehalten (Bend), Handkreise am Boden (GOWOD), Nacken schräg nach vorn (Pliability, „Levator stretch“). Hüftrotation (6) und Schulter (5) haben genug. Auch die Schwerpunkt-Dehnungen sollen wechseln (Entscheidung des Nutzers, 2. Jan. 2027), nicht zwischen zwei Selbsttests gleich bleiben. Haltezeit und Wochenminuten pro Bereich bleiben dabei unverändert, der Fortschritt zeigt sich im Selbsttest.
+- **Auswahl in allen Bereichen (Wunsch des Nutzers, 2. Jan. 2027):** Schwerpunkte können sich ändern, der Selbsttest kann jeden der 12 Bereiche dazu machen. Deshalb braucht jeder Bereich genug Auswahl. Ziel (vom Nutzer bestätigt): mindestens 5 gehaltene Dehnungen zuhause, die als Schwerpunkt zählen (Gewicht ab 0,8), bei Nacken und Handgelenk 4 Übungen. Heute sind es: hintere Kette 2, unterer Rücken 2, Gesäß 3, Innenseite 3, Hüftbeuger 4, Oberschenkel vorn 3, Hüftrotation 4, Sprunggelenk 2 (eine davon braucht eine freie Wand), Brustwirbelsäule 2, Nacken 1, Schulter 3, Handgelenk 1. Beim unteren Rücken muss dafür die liegende Drehdehnung als Schwerpunkt mitzählen (heute Gewicht 0,7, nötig 0,8).
+- **Acht weitere, um das Ziel zu erreichen (vom Nutzer bestätigt, 2. Jan. 2027):** Knie zur Gegenschulter im Liegen (Gesäß, Hüftrotation), Hüftbeuger im Stand in Schrittstellung (Ersatz für die Bettkante, die der Nutzer nicht möchte: am Boden oder im Stehen), Oberschenkel in Bauchlage mit Handtuch um den Fuß, Wade an der Stufe mit gestrecktem Knie, Hals seitlich vorn (Skalenus), Kinn zur Brust, Handrücken am Boden im Knien, Handflächen vor der Brust zusammen nach unten. Alle kommen so oder ähnlich bei Bend oder Pliability vor.
+- **Studien (nur Abstracts, gesucht am 2. Jan. 2027):**
+  - Nacken: [Levator-Dehnung 2017](https://pubmed.ncbi.nlm.nih.gov/28578252/) (24 Studierende: im Sitzen wirksamer als im Vierfüßlerstand oder in Bauchlage). Dagegen [Studie 2022](https://pubmed.ncbi.nlm.nih.gov/35859360/) (48 ältere Frauen, 12 Wochen: Schulter beweglicher, Nacken nicht).
+  - Hüftbeuger: [Dosis 2021](https://pubmed.ncbi.nlm.nih.gov/31232167/) (26 Männer: schon 1 Min. senkt die Steifigkeit, 5 × 1 Min. mehr).
+  - Oberschenkel vorn: [Messung 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC12935568/) (Hüfte gestreckt und Knie gebeugt spannt alle Abschnitte). Spricht dafür, in Seit- und Bauchlage die Hüfte gestreckt zu halten.
+  - Handgelenk: [Studie 2025](https://pubmed.ncbi.nlm.nih.gov/40015283/) (ältere Frauen: 30 Sek. machen sofort beweglicher, ohne Verlust an Griffkraft).
+  - Squat to Stand: [Pilotstudie 2013](https://pubmed.ncbi.nlm.nih.gov/23412177/) (8 Erwachsene, 4 Wochen täglich 2 × 5 Wiederholungen mit 5 Sek. Halten: Finger-Boden-Abstand im Mittel 22 cm besser, ohne Kontrollgruppe). [Sofortwirkung 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8190268/) (12 Personen, 3 × 20 Sek.: Knie weiter streckbar). [Vergleich 2019](https://pubmed.ncbi.nlm.nih.gov/31136870/) (randomisiert, nur Titel lesbar: gleich gut wie aktives Kniestrecken).
+  - Trizeps-Dehnung: keine Studie zur Wirkung auf die Beweglichkeit über Kopf gefunden.
+  - Welpenstellung: keine Studie zu genau dieser Übung. [Messung 2021](https://pubmed.ncbi.nlm.nih.gov/33618168/) (14 Männer: Latissimus mit Arm oben am stärksten gedehnt, wenn der Oberkörper zur Gegenseite dreht, unterer Teil auch bei Seitneigung). Spricht für eine Variante mit Händen zur Seite und stützt die Seitneigung im Ausfallschritt. [Übersicht Yoga 2024](https://pubmed.ncbi.nlm.nih.gov/39593648/) (8 Studien: zur Schulter nur wenig Belege).
+  - Schulter nach hinten: [Studie 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10235143/) (38 Personen, 7 Wochen, 3 × 15 Min. Brustdehnung pro Woche: Schulter etwa 6 % weiter nach hinten). Geprüft wurden Brustdehnungen, nicht der umgekehrte Tisch.
+  - Hocke mit Drehung: keine Studie gefunden.
+- **Einschätzung:** Squat to Stand schwach bis mittel belegt, am passendsten zur hinteren Kette. Die anderen schwach oder gar nicht, sie schließen vor allem Lücken in der Auswahl.
+- **Geprüft, nicht empfohlen:** zu ähnlich (Kobra, Sattel, Kang Squat, Drehen im Vierfüßlerstand, Taube mit Band), braucht freie Wand (Wall Hang, Wandtwist, Beine an die Wand), viel Druck auf den Nacken (Pflug, Schulterstand), Halte-Kraftübungen ohne Mobility-Nutzen (Planks, Crunches).
+- **Stufen 1 bis 5 (eigene Einschätzung, vom Nutzer bestätigt, 2. Jan. 2027):**
+  - **Squat to Stand:** 1 Hände an den Schienbeinen, Knie nur halb strecken. 2 Hände an den Knöcheln. 3 Finger unter den Zehen, Knie weit strecken. 4 Knie fast ganz gestreckt, oben 5 Sek. halten. 5 Brust bleibt an den Oberschenkeln, Knie ganz strecken.
+  - **Trizeps-Dehnung:** 1 Ellbogen nur bis auf Augenhöhe, mit der anderen Hand stützen. 2 Ellbogen neben dem Ohr. 3 Hand auf den oberen Rücken, leicht ziehen. 4 Hand tiefer. 5 dazu Oberkörper leicht zur Gegenseite neigen.
+  - **Welpenstellung:** 1 Unterarme auf dem Stuhl. 2 Hände am Boden, Stirn auf einem Kissen. 3 Stirn am Boden. 4 Brust tiefer, Achseln sinken. 5 beide Hände zu einer Seite.
+  - **Hocke mit Drehung:** 1 eine Hand am Stuhl, Fersen auf gefaltetem Handtuch. 2 Hand am Stuhl, Fersen am Boden. 3 Hand am Boden, Arm auf Schulterhöhe. 4 Arm zur Decke. 5 Arm zur Decke, oben 5 Sek. halten, Knie aktiv nach außen.
+  - **Umgekehrter Tisch:** 1 Hände knapp hinter dem Gesäß, Ellbogen leicht gebeugt. 2 Arme gestreckt. 3 Brust hoch, Schultern tief. 4 Gesäß Richtung Fersen schieben, Hände bleiben hinten. 5 Gesäß heben bis zur Tischposition.
+  - **Oberschenkel in Seitlage:** 1 Handtuch um den Fuß. 2 Fuß mit der Hand greifen. 3 Ferse nah ans Gesäß. 4 Gesäß anspannen, Knie leicht nach hinten. 5 unteres Knie zur Brust ziehen, oberes weiter nach hinten.
+  - **Happy Baby:** 1 Hände an den Oberschenkeln. 2 Hände an den Schienbeinen. 3 Hände an den Füßen. 4 Knie Richtung Achseln, Kreuzbein am Boden. 5 Beine weiter strecken.
+  - **Schmetterling im Liegen:** 1 Kissen unter beiden Knien. 2 Füße weit vom Körper. 3 ohne Kissen. 4 Füße näher am Körper. 5 Arme über den Kopf.
+  - **Seitlicher Ausfallschritt, gehalten:** 1 Hände am Stuhl, kleine Tiefe. 2 Hände am Stuhl, tiefer. 3 ohne Stuhl. 4 Hände am Boden. 5 ganz tief, Ferse unten.
+  - **Handkreise am Boden:** 1 kaum Gewicht, kleine Kreise. 2 mehr Gewicht. 3 Schultern über den Händen. 4 große Kreise. 5 Finger zeigen zu den Knien.
+  - **Nacken schräg nach vorn:** im Sitzen. 1 Kopf halb drehen, Nase leicht senken. 2 Nase Richtung Achsel. 3 Gegenschulter aktiv nach unten. 4 Hand liegt locker auf dem Kopf. 5 dazu unter dem Stuhl festhalten. Nie ziehen.
+  - **Knie zur Gegenschulter im Liegen:** 1 Knie nur zur Brust, anderes Bein angestellt. 2 Knie Richtung Gegenschulter. 3 anderes Bein lang. 4 näher an die Schulter. 5 Schienbein quer vor die Brust.
+  - **Hüftbeuger im Stand:** Schrittstellung, hintere Ferse hoch, Gesäß anspannen, Becken nach hinten kippen. 1 Hand am Stuhl, kleiner Schritt. 2 größerer Schritt. 3 ohne Halt. 4 vorderes Knie tiefer beugen. 5 Arm der hinteren Seite hoch und leicht zur Gegenseite neigen.
+  - **Oberschenkel in Bauchlage:** 1 Handtuch um den Fuß, leicht ziehen. 2 Ferse weiter Richtung Gesäß. 3 Fuß mit der Hand greifen. 4 Ferse am Gesäß, Hüfte am Boden. 5 gefaltetes Handtuch unter das Knie.
+  - **Wade an der Stufe, Knie gestreckt:** wie Übung (g) in Idee 44, aber mit langem Knie. 1 beide Füße, kleine Bewegung. 2 beide Füße, tiefer. 3 ein Fuß, der andere hilft. 4 ein Fuß, tief. 5 ein Fuß, tief, Gewicht weiter nach vorn.
+  - **Hals seitlich vorn:** 1 Kopf leicht neigen. 2 Hand aufs Schlüsselbein legen. 3 Kinn leicht anheben. 4 Kopf leicht zur Decke drehen. 5 Schulter aktiv tief. Kein Druck auf den Hals, bei Schwindel aufhören.
+  - **Kinn zur Brust:** 1 Kinn nur leicht senken. 2 weiter senken. 3 erst Kinn zurück, dann senken. 4 oberer Rücken rundet mit. 5 Hände liegen locker am Hinterkopf, ohne zu ziehen.
+  - **Handrücken am Boden:** im Knien, Finger zu den Knien. 1 kaum Gewicht, Ellbogen gebeugt. 2 etwas Gewicht. 3 Ellbogen fast gestreckt. 4 Ellbogen gestreckt. 5 Gesäß weiter Richtung Fersen.
+  - **Handflächen zusammen:** 1 Hände auf Kinnhöhe. 2 auf Brusthöhe. 3 Unterarme fast waagerecht. 4 Unterarme waagerecht. 5 Hände noch tiefer, Ballen bleiben zusammen.
+  - **Kniende Hüftbeuger-Dehnung (vorhanden):** Seitneigung mit Arm hoch ab Stufe 4 einbauen.
+- **Morgens höchstens Stufe 2 (vom Nutzer bestätigt):** Squat to Stand, Hocke mit Drehung, umgekehrter Tisch, seitlicher Ausfallschritt, Wade an der Stufe, Handrücken am Boden. Der Rest auf normaler Stufe.
+- **Bauen (Entscheidung des Nutzers, 2. Jan. 2027):** als Version 5.16 nach 5.15 (Idee 44), ohne auf das Ende der Testphase zu warten. Die 4 Wochen ab 5.14 laufen weiter. Vorschlag: 5.16 soll vor dem APK-Gespräch mindestens 2 Wochen laufen.
 
 ## Danach: Leiter Ring Muscle-Up
 - Level 1 Guide (S. 232–235): Stütz, Ring-Dip, False Grip, Muscle-Up im Knien, dann ganz. Strikt vor Kipping.

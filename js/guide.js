@@ -46,7 +46,7 @@ function announce(i){
   }
   if(eyesOn()){
     var sl = sideLine(s,e);
-    if(s.si===0){ parts.push(e.name+"."); parts.push(e.cue); if(g.home && HOMENOTE[s.ex]){ parts.push(HOMENOTE[s.ex]); } if(sl){ parts.push(sl+"."); } }
+    if(s.si===0){ parts.push(e.name+"."); parts.push(e.cue); if(placeNote(s.ex)){ parts.push(placeNote(s.ex)); } if(sl){ parts.push(sl+"."); } }
     else if(/^(Links|Rechts)/.test(s.label)){ parts.push("Seite wechseln."); if(sl){ parts.push(sl+"."); } }
     if(s.set===0){ parts.push("Aufwärmsatz, 5 langsame Wiederholungen."); }
     if(/^(Linkes|Rechtes) Bein/.test(s.label)){ parts.push(s.label+"."); }
@@ -215,6 +215,8 @@ function nextHtml(){
 }
 function lvIcon(lv){ var s = '<svg class="lvi" viewBox="0 0 19 12" aria-hidden="true">'; for(var i=0;i<5;i++){ s += '<rect x="'+(i*4)+'" y="'+(10-i*2.5)+'" width="2.8" height="'+(2+i*2.5)+'" rx=".8"'+(i<=lv?'':' class="off"')+'/>'; } return s + '</svg>'; }
 var ICOPAUSE = '<svg class="pico" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>', ICOPLAY = '<svg class="pico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6a.8.8 0 0 0 1.2.7l9-5.8a.8.8 0 0 0 0-1.4l-9-5.8a.8.8 0 0 0-1.2.7z"/></svg>';
+/* Hinweis zum Ort: zuhause HOMENOTE, in der Box BOXNOTE (ab 5.15) */
+function placeNote(id){ return (g.home ? HOMENOTE : BOXNOTE)[id] || ""; }
 function renderGuide(){
   var el = document.getElementById("guide"), s = g.flat[g.i], P = PROGS[g.p];
   if(g.pre){ el.innerHTML = rdlPreHtml(); return; }
@@ -228,7 +230,7 @@ function renderGuide(){
       el.innerHTML = '<div class="wrap"><div class="grow center"><h1>Nicht gezählt</h1><p class="muted mt8">Du hast Übungen ausgelassen. Für Streak und Wochenziel zählt eine Routine nur, wenn alle Übungen bis zum Ende laufen.</p></div><div class="ctrl two onecol"><button class="primary" data-act="finish">Schließen</button></div></div>';
       return;
     }
-    if(!g.saved){ var wasGoal = weekCount(0)>=goal, shB = streakInfo().shields; var kf=dayKey(); done[kf]=done[kf]||{}; done[kf][g.key]=true; clearResume(); store.set("mob.done",done); if(g.p==="P" && prog && prog.sessions.indexOf(kf)<0){ prog.sessions.push(kf); store.set("mob.prog",prog); } g.saved=true;
+    if(!g.saved){ var wasGoal = weekCount(0)>=goal, shB = streakInfo().shields; var kf=dayKey(); done[kf]=done[kf]||{}; done[kf][g.key]=true; noteDay(g.key,P.items); clearResume(); store.set("mob.done",done); if(g.p==="P" && prog && prog.sessions.indexOf(kf)<0){ prog.sessions.push(kf); store.set("mob.prog",prog); } g.saved=true;
       var info = recordStats(), pr = praiseFor(info, streakNow(), weekCount(0), wasGoal, streakInfo().shields>shB); g.cele = {head:pr[0], text:pr[1], secs:info.secs, nb:newBadges()}; if(g.key==="S" && P.kg){ rdl.log.push({date:kf, wt:P.kg, ok:null}); if(rdl.log.length>400) rdl.log = rdl.log.slice(-400); saveRdl(); g.rq = 1; } }
     if(g.rq){ el.innerHTML = rdlAskHtml(); return; }
     if(!g.cheered){ g.cheered = true; cheer(); }
@@ -240,9 +242,11 @@ function renderGuide(){
     return;
   }
   var pct = Math.round(g.i / g.flat.length * 100), e = EX[s.ex], sl = sideLine(s,e), sm = g.how ? " sm" : "";
-  var h = '<div class="wrap"><div class="row between nw"><span class="muted small">'+esc(P.name)+' · Übung '+(s.exi+1)+' von '+s.exn+'</span><button class="small ghost" data-act="close">Beenden</button></div>';
+  /* ab 5.15: Kopf und Knöpfe stehen fest, nur der Teil dazwischen (.gs) scrollt. Die Stelle bleibt beim Neuzeichnen derselben Übung erhalten */
+  var old = el.querySelector(".gs"), top = old && g.gsAt===g.i ? old.scrollTop : 0; g.gsAt = g.i;
+  var h = '<div class="wrap run"><div class="row between nw"><span class="muted small">'+esc(P.name)+' · Übung '+(s.exi+1)+' von '+s.exn+'</span><button class="small ghost" data-act="close">Beenden</button></div>';
   h += segBar(s,pct);
-  h += '<div class="grow center"><h1 class="gname">'+esc(e.name)+'</h1><p class="muted glabel">'+esc(s.label)+(s.sn>1 && s.bk==null && !P.xb && !P.mini && !/^(Aufwärmsatz|Satz \d)/.test(s.label)?' · '+(s.si+1)+' von '+s.sn:'')+(s.lv!=null && LV[s.ex] && s.ex!=="breath" && !P.kg ? ' · '+lvIcon(s.lv)+' '+LVN[s.lv] : '')+'</p>';
+  h += '<div class="grow center gs"><h1 class="gname">'+esc(e.name)+'</h1><p class="muted glabel">'+esc(s.label)+(s.sn>1 && s.bk==null && !P.xb && !P.mini && !/^(Aufwärmsatz|Satz \d)/.test(s.label)?' · '+(s.si+1)+' von '+s.sn:'')+(s.lv!=null && LV[s.ex] && s.ex!=="breath" && !P.kg ? ' · '+lvIcon(s.lv)+' '+LVN[s.lv] : '')+'</p>';
   if(sl){ h += '<p class="small m2-0"><b>'+esc(sl)+'</b></p>'; }
   var showFig = !g.how && FIG[s.ex] && !(g.phase==="run" && s.ex==="breath");
   h += '<div class="gstage'+(g.phase==="reps" && P.sk && s.q ? ' cntm' : '')+'">';
@@ -255,7 +259,7 @@ function renderGuide(){
   if(g.phase==="run" && s.ex==="breath"){ var bpos = (s.s-g.left)%14; setTimeout(function(){ if(g && !g.fin) breathUpdate(g.flat[g.i]); }, 60); h += '<div class="breath"><div id="bcirc" class="bc '+(bpos===0?'':bpos<4?'in':bpos<8?'hold':'out')+'"></div><p id="bph" class="bph">'+(bpos<4?'Einatmen':bpos<8?'Halten':'Ausatmen')+'</p></div>'; }
   if(g.phase==="run" && hasPails(s)){ var ph = pailsPhase(s,g.left); h += ph ? '<div class="pails"><b>'+(ph===1?'Dagegen drücken':'In die Dehnung ziehen')+'</b><br>'+esc(PAILS[s.ex][ph-1])+'</div>' : '<p class="small muted m6-0">Ab 0:20 folgt Anspannen in der Endposition.</p>'; }
   h += '<p class="gcue">'+esc(e.cue)+'</p>';
-  if(g.home && HOMENOTE[s.ex]){ h += '<p class="small m6-0"><b>'+esc(HOMENOTE[s.ex])+'</b></p>'; }
+  if(placeNote(s.ex)){ h += '<p class="small m6-0"><b>'+esc(placeNote(s.ex))+'</b></p>'; }
   if(g.how){
     h += '<div class="card tl mt14">'+figsHtml(s.ex)+'<p class="m12-0"><b>Startposition</b></p><p style="margin:2px 0 10px">'+esc(e.start)+'</p><b>Ausführung</b><ol class="plain">';
     e.how.forEach(function(x){ h += '<li>'+esc(x)+'</li>'; });
@@ -263,16 +267,19 @@ function renderGuide(){
   }
   h += '<div class="row" style="justify-content:center;margin-top:10px"><button class="small ghost" data-act="how">'+(g.how?"Ausführung verbergen":"Ausführung anzeigen")+'</button>';
   if(canSpeak()){ var vm = vmode(); h += '<button class="small ghost" data-act="vmode" aria-label="Ansage wechseln, aktuell '+VMN[vm]+'">Ansage: '+VMN[vm]+'</button>'; }
-  h += '</div></div>';
+  h += '</div>';
+  if(g.skipped && g.phase!=="reps" && !P.sk && !P.xb && !P.mini){ h += '<p class="small center m8-0" style="color:var(--bad)">Ausgelassen: Diese Routine zählt nicht für die Streak.</p>'; }
+  h += '<p class="m8-0 muted small center'+(wakeState==="api"||wakeState==="nosleep"?' wok':'')+'" id="gwake">'+wakeText()+'</p></div>';
   h += nextHtml();
   if(g.phase==="reps"){
     h += '<div class="ctrl"><button data-act="prev">Zurück</button><button class="primary" data-act="next">Fertig</button><button data-act="skip">Auslassen</button></div>';
   } else {
-    h += '<div class="ctrl"><button data-act="prev">Zurück</button><button class="'+(g.running?'primary':'resume')+'" data-act="pause">'+(g.running?ICOPAUSE+"Pause":ICOPLAY+"Weiter")+'</button>'+(g.phase==="ready"?'<button data-act="go">Jetzt starten</button>':'<button data-act="skip">Auslassen</button>')+'</div>';
-    if(g.skipped && !P.sk && !P.xb && !P.mini){ h += '<p class="small center" style="margin:0;color:var(--bad)">Ausgelassen: Diese Routine zählt nicht für die Streak.</p>'; }
+    h += '<div class="ctrl"><button data-act="prev">Zurück</button><button class="'+(g.running?'primary':'resume')+'" data-act="pause">'+(g.running?ICOPAUSE+"Pause":ICOPLAY+"Weiter")+'</button>'+(g.phase==="ready"?'<button data-act="go">Starten</button>':'<button data-act="skip">Auslassen</button>')+'</div>';
   }
-  h += '<p class="m0 muted small center'+(wakeState==="api"||wakeState==="nosleep"?' wok':'')+'" id="gwake">'+wakeText()+'</p></div>';
-  el.innerHTML = h;
+  el.innerHTML = h + '</div>';
+  /* Passt es nicht ganz, stehen Figur und Ring nebeneinander. Gilt dann für die ganze Übung, damit nichts hin und her springt */
+  var gs = el.querySelector(".gs"); if(g.tight===s.exi || (!g.how && gs.scrollHeight>gs.clientHeight+2)){ g.tight = s.exi; el.firstChild.classList.add("tight"); }
+  if(top){ gs.scrollTop = top; }
 }
 
 /* ---------- Bildschirm anlassen ---------- */
